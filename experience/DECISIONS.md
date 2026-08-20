@@ -29,6 +29,15 @@ Accepted project decisions are append-only. If a decision changes, add a new ent
 **Consequences:** Direct membership changes require a dedicated future secure function. The trusted service role can technically mutate audit rows, but the current server-only audit helper exposes insert-only behavior. Phase 2 tables must retain `tenant_id`, RLS, and the same database-authoritative access model.
 **Revisit when:** Local pgTAP results expose a policy issue, a reviewed membership-management workflow is required, or measured workload supports a service boundary.
 
+## Decision — 2026-08-20
+
+**Context:** Supabase may be configured either to require email confirmation or to return a session at signup, and passwords are exact credentials rather than normalized identity data.
+**Decision:** Route signup to tenant onboarding only when Supabase returns a session; otherwise show the confirmation message. Trim email and navigation fields, but preserve password input exactly. Use a shared pending button for server-action forms.
+**Alternatives considered:** Always show the confirmation message; trim every field through one form helper; rely on a browser-only loading flag in each form.
+**Rationale:** This reflects the actual Auth result, prevents accidental credential changes, and prevents duplicate submissions with one accessible, reusable implementation.
+**Consequences:** Signup behavior stays correct for both confirmation settings, while test coverage protects the session branch and raw-password boundary.
+**Revisit when:** Passwordless authentication or a different account-confirmation contract is introduced.
+
 ## Decision — YYYY-MM-DD
 
 **Context:**  

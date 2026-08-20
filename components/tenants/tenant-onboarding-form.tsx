@@ -1,4 +1,5 @@
 import { createTenantAction } from "@/app/onboarding/actions";
+import { SubmitButton } from "@/components/forms/submit-button";
 
 interface TenantOnboardingFormProps {
   error?: string;
@@ -30,9 +31,7 @@ export function TenantOnboardingForm({ error }: TenantOnboardingFormProps) {
           {error}
         </p>
       ) : null}
-      <button className="button" type="submit">
-        Create workspace
-      </button>
+      <SubmitButton pendingLabel="Creating workspace…">Create workspace</SubmitButton>
     </form>
   );
 }

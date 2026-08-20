@@ -32,13 +32,15 @@ Configuration is validated lazily. A production build can finish without local S
 ## Authentication and routing
 
 - `/` is public.
-- `/login` and `/signup` use email/password Supabase Auth server actions.
+- `/login` and `/signup` use email/password Supabase Auth server actions. Email is trimmed, while passwords are intentionally passed unchanged; an immediately authenticated signup continues to onboarding and a confirmation-only signup receives the email-confirmation message.
 - `/auth/callback` exchanges confirmation or OAuth-compatible codes and permits only safe relative return paths.
 - `/dashboard` calls `requireTenantContext()` in its server layout. This is the actual authorization check, rather than relying on `proxy.ts` or a hidden button.
 - `/app` also calls `requireTenantContext()` before redirecting to `/dashboard` for compatibility with the original route interface.
 - A signed-in user with no membership is redirected to `/onboarding`.
 - Onboarding validates the name and URL slug, then calls `create_tenant_with_owner`.
 - Sign-out is a server action that clears the Supabase session.
+
+The shared client submit button disables itself and announces a pending label while any of these server actions runs, preventing duplicate submissions without moving authorization into the browser.
 
 `proxy.ts` follows the current Next.js convention and refreshes a configured session. It is a performance and cookie-refresh helper, not the security boundary.
 

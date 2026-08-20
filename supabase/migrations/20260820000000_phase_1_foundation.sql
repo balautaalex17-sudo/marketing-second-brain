@@ -222,6 +222,21 @@ create policy "audit_logs_select_administrators"
 on public.audit_logs for select to authenticated
 using (public.has_tenant_role(tenant_id, array['owner', 'admin']::public.tenant_role[]));
 
+comment on policy "profiles_select_own" on public.profiles is
+  'Authenticated users may read only their own profile row.';
+comment on policy "profiles_update_own" on public.profiles is
+  'Authenticated users may update only their own profile row; grants further limit writable columns.';
+comment on policy "tenants_select_membership" on public.tenants is
+  'Authenticated users may read tenants only when their membership matches auth.uid().';
+comment on policy "tenants_update_administrators" on public.tenants is
+  'Only owner or admin members may update their tenant, including the post-update row check.';
+comment on policy "tenants_delete_owner" on public.tenants is
+  'Only an owner member may delete their tenant.';
+comment on policy "tenant_memberships_select_membership" on public.tenant_memberships is
+  'Authenticated members may read membership rows for their own tenant; no direct write policy exists.';
+comment on policy "audit_logs_select_administrators" on public.audit_logs is
+  'Only owner or admin members may read audit rows for their tenant; no browser write policy exists.';
+
 -- Explicit grants form a second boundary. There are intentionally no direct membership or audit writes.
 revoke all on table public.profiles, public.tenants, public.tenant_memberships, public.audit_logs from anon, authenticated;
 grant select on public.profiles to authenticated;

@@ -19,7 +19,9 @@ export interface Database {
           updated_at?: string;
         };
         Update: {
+          id?: string;
           display_name?: string | null;
+          created_at?: string;
           updated_at?: string;
         };
         Relationships: [
@@ -50,8 +52,11 @@ export interface Database {
           updated_at?: string;
         };
         Update: {
+          id?: string;
           name?: string;
           slug?: string;
+          created_by?: string;
+          created_at?: string;
           updated_at?: string;
         };
         Relationships: [
@@ -80,7 +85,10 @@ export interface Database {
           updated_at?: string;
         };
         Update: {
+          tenant_id?: string;
+          user_id?: string;
           role?: TenantRole;
+          created_at?: string;
           updated_at?: string;
         };
         Relationships: [
@@ -123,8 +131,8 @@ export interface Database {
           metadata?: Json;
           created_at?: string;
         };
-        // This reflects the SQL table shape. RLS and explicit grants, not TypeScript,
-        // make audit rows append-only for browser/authenticated clients.
+        // These are schema shapes, not role permissions. RLS and explicit grants, not
+        // TypeScript, make audit rows append-only for browser/authenticated clients.
         Update: {
           id?: string;
           tenant_id?: string | null;

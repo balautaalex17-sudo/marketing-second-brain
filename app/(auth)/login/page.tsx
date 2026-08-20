@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { AuthCard } from "@/components/auth/auth-card";
+import { SubmitButton } from "@/components/forms/submit-button";
 
 import { signInAction } from "../actions";
 
@@ -39,9 +40,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
             {parameters.message}
           </p>
         ) : null}
-        <button className="button" type="submit">
-          Sign in
-        </button>
+        <SubmitButton pendingLabel="Signing in…">Sign in</SubmitButton>
       </form>
       <p>
         New here? <Link href="/signup">Create an account</Link>.

@@ -2,26 +2,22 @@
 
 import { redirect } from "next/navigation";
 
+import { credentialFormValues, trimmedFormValue } from "@/lib/auth/form-values";
 import { safeRedirectPath } from "@/lib/auth/redirect";
 import { closeSessionForSignOutAudit } from "@/lib/auth/sign-out";
+import { signUpSuccessPath } from "@/lib/auth/signup";
 import { tryWriteAuditLog } from "@/lib/audit/write-audit-log";
 import { logger } from "@/lib/observability/logger";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getPublicEnv } from "@/lib/validation/env";
-
-function formValue(formData: FormData, name: string): string {
-  const value = formData.get(name);
-  return typeof value === "string" ? value.trim() : "";
-}
 
 function authFailurePath(path: "/login" | "/signup"): string {
   return `${path}?error=Authentication%20was%20not%20accepted.%20Check%20your%20details%20and%20try%20again.`;
 }
 
 export async function signInAction(formData: FormData): Promise<void> {
-  const email = formValue(formData, "email");
-  const password = formValue(formData, "password");
-  const nextPath = safeRedirectPath(formValue(formData, "next"), "/dashboard");
+  const { email, password } = credentialFormValues(formData);
+  const nextPath = safeRedirectPath(trimmedFormValue(formData, "next"), "/dashboard");
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
@@ -35,10 +31,9 @@ export async function signInAction(formData: FormData): Promise<void> {
 }
 
 export async function signUpAction(formData: FormData): Promise<void> {
-  const email = formValue(formData, "email");
-  const password = formValue(formData, "password");
+  const { email, password } = credentialFormValues(formData);
   const supabase = await createSupabaseServerClient();
-  const { error } = await supabase.auth.signUp({
+  const result = await supabase.auth.signUp({
     email,
     password,
     options: {
@@ -46,12 +41,12 @@ export async function signUpAction(formData: FormData): Promise<void> {
     },
   });
 
-  if (error) {
+  if (result.error) {
     logger.warn("auth.sign_up_failed", { action: "auth.sign_up" });
     redirect(authFailurePath("/signup"));
   }
 
-  redirect("/login?message=Check%20your%20email%20to%20confirm%20your%20account.");
+  redirect(signUpSuccessPath(result.data.session));
 }
 
 export async function signOutAction(): Promise<void> {

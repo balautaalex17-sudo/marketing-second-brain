@@ -20,6 +20,8 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 - Added structured secret-redacting logging, truthful sign-out handling, a provider-neutral error-reporter interface, and a typed idempotent Inngest health-check function with terminal failure logging.
 - Added Vitest unit and route-contract tests plus a 21-assertion pgTAP RLS suite with static plan validation.
 - Added local setup, security/access documentation, and a Phase 0/1 implementation runbook.
+- Corrected signup routing to continue immediately authenticated users to onboarding, preserved passwords exactly while trimming identity fields, and added accessible pending submit buttons to authentication and onboarding forms.
+- Completed the Phase 0/1 runbook with database, RLS/grant, route, job/logging, test, verification, and manual-setup contracts; added RLS policy comments and full schema-shaped temporary `Update` types.
 
 ### Blocked
 

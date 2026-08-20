@@ -1,7 +1,5 @@
 # Failures
 
-No project failures have been recorded yet. Record failed attempts even when they produce no reusable output, provided the root cause and evidence are known.
-
 ## Failure — 2026-08-20
 
 **What was attempted:** Start the local Supabase database test workflow.
