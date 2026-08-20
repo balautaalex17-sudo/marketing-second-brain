@@ -18,6 +18,10 @@ describe("Phase 1 route contracts", () => {
     await expect(source("app/(protected)/dashboard/layout.tsx")).resolves.toContain(
       "requireTenantContext",
     );
+    await expect(source("app/(protected)/app/page.tsx")).resolves.toContain("requireTenantContext");
+    await expect(source("app/(protected)/app/page.tsx")).resolves.toContain(
+      'redirect("/dashboard")',
+    );
     await expect(source("app/onboarding/page.tsx")).resolves.toContain(
       "Create your first workspace",
     );

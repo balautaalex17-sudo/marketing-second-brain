@@ -13,13 +13,13 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 
 ### Phase 1 secure foundation
 
-- Added a strict-TypeScript Next.js App Router modular monolith with public, auth, onboarding, dashboard, health, and Inngest routes.
-- Added lazy public/server environment parsing, separate Supabase browser/server/proxy/admin clients, server-side authorization helpers, and safe redirect handling.
+- Added a strict-TypeScript Next.js App Router modular monolith with public, auth, onboarding, dashboard, protected `/app` compatibility, health, and Inngest routes.
+- Added lazy public/server environment parsing with explicit browser-safe `NEXT_PUBLIC_*` references, separate Supabase browser/server/proxy/admin clients, server-side authorization helpers, and normalized safe redirect handling.
 - Added the first Supabase migration: profiles, tenants, tenant memberships, audit logs, UUIDs, timestamps, constraints, indexes, profile provisioning, RLS, explicit privileges, and atomic `create_tenant_with_owner` onboarding.
 - Added roles `owner`, `admin`, `editor`, and `viewer`; direct membership mutations and browser audit writes are default-deny.
-- Added structured secret-redacting logging, a provider-neutral error-reporter interface, and a typed idempotent Inngest health-check function.
-- Added Vitest unit and route-contract tests plus an 18-case pgTAP RLS suite.
-- Added local setup and Phase 1 security/access documentation.
+- Added structured secret-redacting logging, truthful sign-out handling, a provider-neutral error-reporter interface, and a typed idempotent Inngest health-check function with terminal failure logging.
+- Added Vitest unit and route-contract tests plus a 21-assertion pgTAP RLS suite with static plan validation.
+- Added local setup, security/access documentation, and a Phase 0/1 implementation runbook.
 
 ### Blocked
 
@@ -37,4 +37,4 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 ### State
 
 - Documentation foundation complete.
-- Application implementation not started.
+- Phase 1 implementation is committed and non-Docker checked; local database/RLS execution remains blocked by unavailable Docker or Podman.

@@ -7,6 +7,14 @@ export const foundationHealthCheck = inngest.createFunction(
     retries: 2,
     idempotency: "event.data.requestId",
     triggers: [{ event: healthCheckEvent }],
+    onFailure: async ({ event, error }) => {
+      logger.error("inngest.foundation_health_check.failed", {
+        requestId: event.data.run_id,
+        action: "app.health_check",
+        errorCode: error.name,
+        metadata: { functionId: event.data.function_id },
+      });
+    },
   },
   async ({ event, step }) => {
     return step.run("confirm-foundation-health", () => {

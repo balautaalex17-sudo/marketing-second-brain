@@ -9,7 +9,7 @@ This document defines product requirements and planning controls. It is not lega
 - strict tenant isolation;
 - encrypted credentials;
 - explicit permissions;
-- immutable audit logs;
+- audit logs append-only for browser/authenticated clients, with least-privilege trusted service-role access;
 - GDPR considerations;
 - customer data ownership and control;
 - opt-in cross-account learning;
@@ -128,4 +128,3 @@ Early in the project, one person may fill several roles, but the decisions remai
 - release owner approves policy or model promotion.
 
 High-impact decisions must never be approved solely by the same automated component that proposed them.
-

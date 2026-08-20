@@ -9,7 +9,7 @@
 
 The product vision, governed second-brain architecture, memory states, experiment model, initial technical direction, evaluation approach, privacy rules, and development sequence are documented. On 2026-08-20, the required documentation set, non-empty-file checks, and local Markdown links were verified by `scripts/check-docs.mjs`; Git was initialized with a Phase 0 baseline. Phase 1 now adds a Next.js modular monolith, strict TypeScript, lazy Supabase configuration, email/password auth routes, server-validated tenant onboarding, role checks, PostgreSQL migrations with RLS, audit infrastructure, structured logging, and an idempotent Inngest health check.
 
-The local Supabase CLI is project-local, but Docker is absent on this machine. Unit and application-build checks can run without credentials; the pgTAP database/RLS suite remains unexecuted until Docker starts the local Supabase stack.
+The local Supabase CLI is project-local, but Docker and Podman are absent on this machine. Unit, public-route smoke, and application-build checks can run without credentials; the pgTAP database/RLS suite remains unexecuted until Docker or Podman starts the local Supabase stack. The checked-in Supabase database types are temporary and must be regenerated from the local schema after that stack runs.
 
 ## First engineering milestone
 
@@ -32,7 +32,7 @@ Deliver a reviewable foundation containing:
 
 ## Immediate next actions
 
-1. Install and start Docker, then run `npm run db:start`, `npm run db:reset`, and `npm run db:test`.
+1. Install and start Docker or Podman, then run `npm run db:start`, `npm run db:reset`, `npm run db:test`, and the documented project-local type-generation command.
 2. Write the product and measurement specification for the first launch category.
 3. Define activation, retention, revenue, cost, and contribution-margin events.
 4. Create the first evaluation set before building strategy generation.

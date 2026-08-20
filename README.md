@@ -45,6 +45,6 @@ The system optimizes for activated and retained customers, revenue, and contribu
 
 Phase 0 documentation validation and the Phase 1 secure application foundation are implemented. The foundation includes a Next.js App Router application, Supabase Auth integration points, tenant isolation, roles, RLS migration source, audit logging, structured logging, and an Inngest health-check job.
 
-The local database stack is not yet verified in this workspace because Docker is required to run Supabase locally. See [local development](docs/LOCAL_DEVELOPMENT.md) and the [security and access model](docs/17_SECURITY_AND_ACCESS_MODEL.md) before adding Phase 2 data tables.
+The local database stack is not yet verified in this workspace because Docker or Podman is required to run Supabase locally. See the [Phase 0/1 implementation runbook](docs/17_PHASE_0_1_IMPLEMENTATION.md), [local development](docs/LOCAL_DEVELOPMENT.md), and the [security and access model](docs/17_SECURITY_AND_ACCESS_MODEL.md) before adding Phase 2 data tables.
 
 Start with the [documentation index](docs/INDEX.md), then read [objectives](OBJECTIVES.md) and [current state](STATE.md).

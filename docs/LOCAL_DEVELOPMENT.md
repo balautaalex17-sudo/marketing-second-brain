@@ -25,6 +25,14 @@ npm run db:test
 
 `db:reset` recreates the local development database and applies every file in `supabase/migrations`. It is safe only for local disposable data, not a hosted project with real customer data.
 
+`lib/supabase/database.types.ts` is a checked-in temporary type definition because type generation cannot run until the local database starts. After the commands above succeed, regenerate it with the project-local CLI:
+
+```powershell
+npm exec -- supabase gen types typescript --local --schema public > lib/supabase/database.types.ts
+```
+
+Generation has not been completed in this workspace; inspect and commit the generated result only after local Supabase is running.
+
 ## Run the application
 
 ```powershell

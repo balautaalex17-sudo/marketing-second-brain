@@ -22,7 +22,15 @@ export interface Database {
           display_name?: string | null;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "profiles_id_fkey";
+            columns: ["id"];
+            isOneToOne: true;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       tenants: {
         Row: {
@@ -46,7 +54,15 @@ export interface Database {
           slug?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "tenants_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       tenant_memberships: {
         Row: {
@@ -67,7 +83,22 @@ export interface Database {
           role?: TenantRole;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "tenant_memberships_tenant_id_fkey";
+            columns: ["tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "tenants";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "tenant_memberships_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       audit_logs: {
         Row: {
@@ -92,12 +123,47 @@ export interface Database {
           metadata?: Json;
           created_at?: string;
         };
-        Update: never;
-        Relationships: [];
+        // This reflects the SQL table shape. RLS and explicit grants, not TypeScript,
+        // make audit rows append-only for browser/authenticated clients.
+        Update: {
+          id?: string;
+          tenant_id?: string | null;
+          actor_user_id?: string | null;
+          action?: string;
+          entity_type?: string | null;
+          entity_id?: string | null;
+          request_id?: string | null;
+          metadata?: Json;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "audit_logs_tenant_id_fkey";
+            columns: ["tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "tenants";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "audit_logs_actor_user_id_fkey";
+            columns: ["actor_user_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+        ];
       };
     };
     Views: Record<string, never>;
     Functions: {
+      has_tenant_role: {
+        Args: { target_tenant_id: string; allowed_roles: TenantRole[] };
+        Returns: boolean;
+      };
+      is_tenant_member: {
+        Args: { target_tenant_id: string };
+        Returns: boolean;
+      };
       create_tenant_with_owner: {
         Args: { tenant_name: string; tenant_slug: string };
         Returns: string;

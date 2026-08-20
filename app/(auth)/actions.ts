@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 
 import { safeRedirectPath } from "@/lib/auth/redirect";
+import { closeSessionForSignOutAudit } from "@/lib/auth/sign-out";
 import { tryWriteAuditLog } from "@/lib/audit/write-audit-log";
 import { logger } from "@/lib/observability/logger";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -55,8 +56,11 @@ export async function signUpAction(formData: FormData): Promise<void> {
 
 export async function signOutAction(): Promise<void> {
   const supabase = await createSupabaseServerClient();
-  const { data } = await supabase.auth.getUser();
-  await supabase.auth.signOut();
-  if (data.user) await tryWriteAuditLog({ action: "auth.sign_out", actorUserId: data.user.id });
+  const outcome = await closeSessionForSignOutAudit(supabase.auth);
+  if (!outcome.success) {
+    redirect("/login?error=We%20could%20not%20sign%20you%20out.%20Please%20try%20again.");
+  }
+
+  await tryWriteAuditLog({ action: "auth.sign_out", actorUserId: outcome.actorUserId });
   redirect("/");
 }

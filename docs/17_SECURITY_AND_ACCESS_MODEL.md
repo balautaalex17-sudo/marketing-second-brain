@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-Phase 1 creates the smallest secure application foundation. It implements accounts, isolated workspaces, roles, an append-only audit foundation, structured safe logging, and a harmless Inngest health-check job. It does not implement Marketing Intelligence, Product Brain, competitor analysis, content, recommendations, or external campaign actions.
+Phase 1 creates the smallest secure application foundation. It implements accounts, isolated workspaces, roles, an audit foundation that is append-only for browser/authenticated clients, structured safe logging, and a harmless Inngest health-check job. It does not implement Marketing Intelligence, Product Brain, competitor analysis, content, recommendations, or external campaign actions.
 
 The database migration and pgTAP suite are present. Their execution requires Docker because Supabase local runs its PostgreSQL stack in containers.
 
@@ -35,6 +35,7 @@ Configuration is validated lazily. A production build can finish without local S
 - `/login` and `/signup` use email/password Supabase Auth server actions.
 - `/auth/callback` exchanges confirmation or OAuth-compatible codes and permits only safe relative return paths.
 - `/dashboard` calls `requireTenantContext()` in its server layout. This is the actual authorization check, rather than relying on `proxy.ts` or a hidden button.
+- `/app` also calls `requireTenantContext()` before redirecting to `/dashboard` for compatibility with the original route interface.
 - A signed-in user with no membership is redirected to `/onboarding`.
 - Onboarding validates the name and URL slug, then calls `create_tenant_with_owner`.
 - Sign-out is a server action that clears the Supabase session.
@@ -50,7 +51,7 @@ The migration creates four tables:
 | `profiles` | one optional display name per `auth.users` account | users can read/update only themselves |
 | `tenants` | one business workspace | members can read; owner/admin can update; only owner can delete |
 | `tenant_memberships` | user-to-workspace role relationship | members can read their workspace membership list; direct browser writes are denied |
-| `audit_logs` | immutable security and business-event record | owner/admin can read their workspace; browser writes/updates/deletes are denied |
+| `audit_logs` | append-only security and business-event record for browser/authenticated clients | owner/admin can read their workspace; browser writes/updates/deletes are denied |
 
 All IDs are UUIDs. All timestamps use `timestamptz`. The migration adds input constraints, useful lookup indexes, and an `updated_at` trigger.
 
@@ -76,16 +77,16 @@ The original Phase 1 brief mentioned `member`; this implementation uses `editor`
 
 `create_tenant_with_owner(name, slug)` is the only browser-authenticated tenant insertion route. It reads the owner only from `auth.uid()`, normalizes and validates the slug, creates the tenant, creates the owner membership, and inserts a safe `tenant.created` audit event in one database transaction. A failure rolls back all three writes.
 
-Table privileges provide a second boundary: anonymous users have no table access, authenticated clients cannot insert tenants directly, cannot mutate memberships, and cannot write, update, or delete audit logs. The trusted server audit helper uses the service role only on the server.
+Table privileges provide a second boundary: anonymous users have no table access, authenticated clients cannot insert tenants directly, cannot mutate memberships, and cannot write, update, or delete audit logs. The trusted server audit helper uses the service role only on the server and currently exposes insert-only behavior. A service-role database client can technically mutate rows, so append-only protection is accurately scoped to browser/authenticated clients rather than claimed as absolute immutability.
 
 ## Logging and jobs
 
 `lib/observability/logger.ts` emits JSON logs with optional request, tenant, user, action, duration, and error-code fields. It recursively redacts password, token, secret, authorization, cookie, API-key, service-role, and direct contact-data keys before output.
 
-`app/api/inngest` registers one typed `app/health-check.requested` event. Its function has a stable idempotency expression based on `requestId`, retries twice, and logs safe completion metadata. It has no marketing side effects.
+`app/api/inngest` registers one typed `app/health-check.requested` event. Its function has a stable idempotency expression based on `requestId`, retries twice, logs safe completion metadata, and logs terminal failure metadata only after retries are exhausted. It has no marketing side effects.
 
 ## Tests and current limitation
 
-Vitest checks slug normalization, role hierarchy, centralized permissions, lazy environment parsing, metadata redaction, and route-entry-point contracts. The pgTAP suite has 19 positive and negative checks for provisioning, anonymous denial, own/cross-tenant reads, role-sensitive updates, default-deny membership mutation, atomic onboarding, audit visibility, fabricated-audit denial, and append-only audit behavior.
+Vitest checks slug normalization, role hierarchy, centralized permissions, lazy environment parsing, metadata redaction, redirect safety, sign-out truthfulness, Inngest failure wiring, pgTAP-plan alignment, and route-entry-point contracts. The pgTAP suite has 21 positive and negative checks for provisioning, anonymous denial, own/cross-tenant reads, role-sensitive updates, default-deny membership mutation by editors and admins, atomic onboarding, audit visibility, fabricated-audit denial, and append-only browser audit behavior.
 
 Run `npm run db:start`, `npm run db:reset`, and `npm run db:test` after Docker is installed and running. Until then, database tests are intentionally reported as blocked, not passed.

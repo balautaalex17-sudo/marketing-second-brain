@@ -1,6 +1,6 @@
 begin;
 
-select plan(19);
+select plan(21);
 
 insert into auth.users (
   id,
@@ -18,7 +18,8 @@ values
   ('00000000-0000-0000-0000-0000000000b2', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'owner-b@example.test', 'not-used-in-test', now(), '{}', '{}'),
   ('00000000-0000-0000-0000-0000000000c3', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'viewer@example.test', 'not-used-in-test', now(), '{}', '{}'),
   ('00000000-0000-0000-0000-0000000000d4', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'admin@example.test', 'not-used-in-test', now(), '{}', '{}'),
-  ('00000000-0000-0000-0000-0000000000e5', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'onboarding@example.test', 'not-used-in-test', now(), '{}', '{}');
+  ('00000000-0000-0000-0000-0000000000e5', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'onboarding@example.test', 'not-used-in-test', now(), '{}', '{}'),
+  ('00000000-0000-0000-0000-0000000000f6', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'editor@example.test', 'not-used-in-test', now(), '{}', '{}');
 
 select ok(
   exists (select 1 from public.profiles where id = '00000000-0000-0000-0000-0000000000a1'),
@@ -35,7 +36,8 @@ values
   ('10000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000a1', 'owner'),
   ('10000000-0000-0000-0000-0000000000b2', '00000000-0000-0000-0000-0000000000b2', 'owner'),
   ('10000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000c3', 'viewer'),
-  ('10000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000d4', 'admin');
+  ('10000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000d4', 'admin'),
+  ('10000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000f6', 'editor');
 
 insert into public.audit_logs (tenant_id, actor_user_id, action, entity_type)
 values ('10000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000a1', 'tenant.created', 'tenant');
@@ -49,11 +51,28 @@ reset role;
 
 set local role authenticated;
 select set_config('request.jwt.claim.role', 'authenticated', true);
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000b2', true);
+select is((select count(*)::integer from public.tenants where id = '10000000-0000-0000-0000-0000000000a1'), 0, 'User B cannot read Tenant A');
+reset role;
+
+set local role authenticated;
+select set_config('request.jwt.claim.role', 'authenticated', true);
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000c3', true);
 select is((select count(*)::integer from public.tenants where id = '10000000-0000-0000-0000-0000000000a1'), 1, 'viewer reads their own tenant');
 update public.tenants set name = 'Viewer changed this' where id = '10000000-0000-0000-0000-0000000000a1';
 reset role;
 select is((select name from public.tenants where id = '10000000-0000-0000-0000-0000000000a1'), 'Tenant A', 'viewer cannot update a tenant');
+
+set local role authenticated;
+select set_config('request.jwt.claim.role', 'authenticated', true);
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000f6', true);
+select throws_ok(
+  $$update public.tenant_memberships set role = 'viewer' where tenant_id = '10000000-0000-0000-0000-0000000000a1' and user_id = '00000000-0000-0000-0000-0000000000f6'$$,
+  '42501',
+  'permission denied for table tenant_memberships',
+  'editor cannot mutate a membership role through direct membership mutation'
+);
+reset role;
 
 set local role authenticated;
 select set_config('request.jwt.claim.role', 'authenticated', true);

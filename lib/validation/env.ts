@@ -56,18 +56,18 @@ export function parseServerEnv(environment: RuntimeEnvironment): ServerEnv {
   return parseOrThrow(serverEnvSchema, "server", environment);
 }
 
-// These functions are deliberately lazy. Next.js can compile without local credentials,
-// while a route or server action fails clearly only when it actually needs Supabase.
+// This function is deliberately lazy. Next.js can compile without local credentials,
+// while a browser client fails clearly only when it actually needs Supabase.
 export function getPublicEnv(): PublicEnv {
-  return parsePublicEnv(process.env);
-}
-
-export function getServerEnv(): ServerEnv {
-  return parseServerEnv(process.env);
+  return parsePublicEnv({
+    NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
+    NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  });
 }
 
 export function getLogLevel(
-  environment: RuntimeEnvironment = process.env,
+  environment: RuntimeEnvironment = { LOG_LEVEL: process.env.LOG_LEVEL },
 ): z.infer<typeof logLevelSchema> {
   return logLevelSchema.catch("info").parse(environment.LOG_LEVEL);
 }

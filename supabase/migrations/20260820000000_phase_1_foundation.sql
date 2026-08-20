@@ -1,4 +1,4 @@
--- Phase 1: secure tenancy, roles, profiles, and append-only audit records.
+-- Phase 1: secure tenancy, roles, profiles, and audit records append-only for browser/authenticated clients.
 -- PostgreSQL is authoritative. Every future tenant-owned table must carry tenant_id and enable RLS.
 
 create extension if not exists pgcrypto;

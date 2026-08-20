@@ -2,7 +2,7 @@ import "server-only";
 
 import { createClient } from "@supabase/supabase-js";
 
-import { getServerEnv } from "@/lib/validation/env";
+import { getServerEnv } from "@/lib/validation/env.server";
 
 import type { Database } from "./database.types";
 
