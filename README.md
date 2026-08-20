@@ -43,8 +43,8 @@ The system optimizes for activated and retained customers, revenue, and contribu
 
 ## Status
 
-Phase 0 documentation validation and the Phase 1 secure application foundation are implemented. The foundation includes a Next.js App Router application, session-aware Supabase Auth flows, duplicate-submit protection, tenant isolation, roles, RLS migration source, audit logging, structured logging, and an Inngest health-check job.
+Phase 0 documentation validation, the Phase 1 secure application foundation, and the Phase 2 empty memory foundation are implemented. The project now includes session-aware Supabase Auth, tenant isolation and roles, RLS-protected memory/provenance tables, centralized state transitions, deterministic full-text Context Builder retrieval, audit logging, structured logging, and an Inngest health-check job.
 
-The local database stack is not yet verified in this workspace because Docker or Podman is required to run Supabase locally. See the [Phase 0/1 implementation runbook](docs/17_PHASE_0_1_IMPLEMENTATION.md), [local development](docs/LOCAL_DEVELOPMENT.md), and the [security and access model](docs/17_SECURITY_AND_ACCESS_MODEL.md) before adding Phase 2 data tables.
+The empty hosted development database has all current migrations and passed the 21-assertion Phase 1 suite plus the 57-assertion Phase 2 suite. See the [Phase 2 memory foundation](docs/18_PHASE_2_MEMORY_FOUNDATION.md), [Context Builder](docs/19_CONTEXT_BUILDER.md), and [local development](docs/LOCAL_DEVELOPMENT.md).
 
 Start with the [documentation index](docs/INDEX.md), then read [objectives](OBJECTIVES.md) and [current state](STATE.md).

@@ -36,6 +36,24 @@
 **Prevention:** Leave `SUPABASE_SERVICE_ROLE_KEY` blank and require one manual dashboard copy into the ignored file; never reconstruct, log, or guess an administrative credential.
 **Reusable lesson:** Secret automation must fail closed. An incomplete or transcript-exposed admin key is worse than a short manual handoff.
 
+## Failure — 2026-08-20
+
+**What was attempted:** Rerun the complete 57-assertion hosted Phase 2 pgTAP suite after the earlier trigger fixes.
+**What failed:** The first fresh run found that the transition RPC treated an existing fixture record as missing. After that function was corrected and migrated, the second run found a data-modifying CTE nested inside a pgTAP expression, which PostgreSQL rejects.
+**Root cause:** Dynamic PL/pgSQL `EXECUTE` does not update the `FOUND` flag, and a test-only `INSERT ... RETURNING` CTE was not placed at the statement's top level.
+**Detection:** Hosted execution reported `P0002: Memory entity was not found`, then PostgreSQL error `0A000: WITH clause containing a data-modifying statement must be at the top level`.
+**Prevention:** Use `GET DIAGNOSTICS ... ROW_COUNT` after dynamic SQL, keep data-modifying CTEs at statement top level, and retain static source assertions for the row-count contract.
+**Reusable lesson:** PostgreSQL control-state and CTE placement rules need live execution coverage. Stop after two full-suite failures, correct the source, and verify in a fresh run.
+
+## Failure — 2026-08-20
+
+**What was attempted:** Execute the clean corrected 57-assertion Phase 2 acceptance suite.
+**What failed:** One isolation assertion expected one Business A2 retrieval projection, while its fixtures intentionally produced two.
+**Root cause:** The fixture later gained both a business-scoped claim and a business fact, but the older exact-count expectation was not updated.
+**Detection:** pgTAP test 18 reported `have: 2` and `want: 1`; a focused 18-assertion rerun passed after correcting the expectation, followed by a 57/57 full pass.
+**Prevention:** When adding fixtures, audit exact-count assertions that share their scope and prefer labels that name the expected record set.
+**Reusable lesson:** A failing isolation count can be stale test data rather than leaked data; identify the actual rows before weakening or changing an authorization assertion.
+
 ## Failure — YYYY-MM-DD
 
 **What was attempted:**  

@@ -4,7 +4,7 @@
 
 `npm install` installs the application, local Supabase CLI, test runner, and format/lint tools. Docker is still required because the Supabase CLI starts local PostgreSQL, Auth, Storage, and test services inside containers.
 
-You must create `.env.local` from `.env.example` and fill the Supabase values after the local stack starts, or use values from an approved hosted Supabase project. This workspace currently has ignored public values for the empty hosted development project. Its service-role/secret key is intentionally blank. Never put a real service-role key in browser code, Git, Markdown, chat, or logs.
+You must create `.env.local` from `.env.example` and fill the Supabase values after the local stack starts, or use values from an approved hosted Supabase project. This workspace currently has ignored public values and a server secret for the empty hosted development project. `SUPABASE_SERVICE_ROLE_KEY` must contain a server-only `sb_secret_...` value, never an `sb_publishable_...` value. Never put the secret in browser code, Git, Markdown, chat, or logs.
 
 ## First local setup
 

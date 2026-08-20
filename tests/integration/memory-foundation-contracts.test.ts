@@ -51,6 +51,8 @@ describe("Phase 2 database and server contracts", () => {
     expect(sql).toContain("current_setting('request.jwt.claim.role', true) = 'service_role'");
     expect(sql).not.toContain("auth.role()");
     expect(sql).toContain("for update");
+    expect(sql).toContain("get diagnostics entity_row_count = row_count");
+    expect(sql).toContain("if entity_row_count = 0 then");
     expect(sql).toContain("Initial memory states must use the governed draft state");
     expect(sql).toContain("grant update (");
     expect(sql).not.toMatch(/grant\s+update\s+on\s+public\./i);

@@ -105,7 +105,7 @@ select is((select count(*)::integer from public.business_facts where id = '80000
 select is((select count(*)::integer from public.business_hypotheses where id = '90000000-0000-0000-0000-0000000000b2'), 0, 'Tenant A cannot access Tenant B hypotheses');
 select is((select count(*)::integer from public.lessons where id = 'a0000000-0000-0000-0000-0000000000b2'), 0, 'Tenant A cannot access Tenant B lessons');
 select is((select count(*)::integer from public.decision_records where id = 'd0000000-0000-0000-0000-0000000000b2'), 0, 'Tenant A cannot access Tenant B decision history');
-select is((select count(*)::integer from public.memory_records where business_id = '30000000-0000-0000-0000-0000000000a2'), 1, 'tenant owner can inspect same-tenant business projection only through its explicit business id');
+select is((select count(*)::integer from public.memory_records where business_id = '30000000-0000-0000-0000-0000000000a2'), 2, 'tenant owner can inspect both same-tenant Business A2 projections through its explicit business id');
 select ok(public.transition_memory_state('claims', '60000000-0000-0000-0000-0000000000a1', 'FACT', 'Fixture confirmation', '[]'::jsonb, '{}'::jsonb, true, 0) is not null, 'owner may explicitly confirm an eligible claim through the RPC');
 select is((select count(*)::integer from public.memory_state_transitions where entity_id = '60000000-0000-0000-0000-0000000000a1'), 1, 'successful transition writes immutable history');
 select is((select memory_state::text from public.memory_records where entity_id = '60000000-0000-0000-0000-0000000000a1'), 'FACT', 'transition refreshes the retrieval projection');
@@ -150,11 +150,12 @@ select throws_ok($$insert into public.claims (tenant_id, scope, statement, memor
 insert into public.claims (id, tenant_id, scope, statement, memory_state, created_by) values ('60000000-0000-0000-0000-0000000000d4', '20000000-0000-0000-0000-0000000000a1', 'TENANT', 'Editor draft fixture', 'HYPOTHESIS', '00000000-0000-0000-0000-0000000002d4');
 select is((select count(*)::integer from public.claims where id = '60000000-0000-0000-0000-0000000000d4' and review_status = 'DRAFT'), 1, 'editor can read their own draft');
 select throws_ok($$update public.claims set evidence_quality = 'REPLICATED' where id = '60000000-0000-0000-0000-0000000000d4'$$, '42501', null, 'editor cannot self-assign claim evidence quality through the Data API');
-select ok((with inserted as (
+with inserted as (
   insert into public.claim_evidence (claim_id, source_version_id, relationship, created_by)
   values ('60000000-0000-0000-0000-0000000000d4', '50000000-0000-0000-0000-0000000000a1', 'SUPPORTS', '00000000-0000-0000-0000-0000000002d4')
   returning id
-) select count(*) = 1 from inserted), 'editor can attach permitted evidence to an own draft through the security-definer projection refresher');
+)
+select is((select count(*)::integer from inserted), 1, 'editor can attach permitted evidence to an own draft through the security-definer projection refresher');
 insert into public.sources (id, tenant_id, scope, source_type, rights_status, title, created_by) values
   ('40000000-0000-0000-0000-0000000000a7', '20000000-0000-0000-0000-0000000000a1', 'TENANT', 'INTERNAL', 'AUTHORIZED_INTERNAL', 'Editor source draft', '00000000-0000-0000-0000-0000000002d4');
 insert into public.playbooks (id, tenant_id, scope, title, created_by) values

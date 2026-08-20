@@ -1326,6 +1326,7 @@ declare
   record_scope public.knowledge_scope;
   record_replication_count integer := 0;
   record_replication_metadata jsonb := '{}'::jsonb;
+  entity_row_count bigint := 0;
   transition_id uuid;
   is_trusted_service boolean := current_setting('request.jwt.claim.role', true) = 'service_role';
   evidence_count integer := 0;
@@ -1368,7 +1369,8 @@ begin
     execute format('select tenant_id, business_id, memory_state, scope from public.%I where id = $1 for update', target_entity_table)
       into record_tenant_id, record_business_id, current_state, record_scope using target_entity_id;
   end if;
-  if not found then
+  get diagnostics entity_row_count = row_count;
+  if entity_row_count = 0 then
     raise exception using errcode = 'P0002', message = 'Memory entity was not found.';
   end if;
   if current_state = target_state then

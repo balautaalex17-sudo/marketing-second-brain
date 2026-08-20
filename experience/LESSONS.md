@@ -30,6 +30,26 @@
 **Applicability:** Any PostgreSQL trigger function shared across tables with different columns.
 **Next action:** Preserve a live regression case for every table-specific branch in the corrected full pgTAP rerun.
 
+## Lesson — 2026-08-20
+
+**Context:** The centralized state-transition function finds and locks a record through dynamic SQL because it supports several allowed tables.
+**Observation:** The row existed, but PL/pgSQL's `FOUND` flag still held an earlier value because dynamic `EXECUTE` does not update it.
+**Lesson:** After dynamic SQL, inspect `ROW_COUNT` with `GET DIAGNOSTICS` instead of using `FOUND` to decide whether a record was returned.
+**Evidence:** The hosted `P0002` failure, the corrective migration, and the local static regression contract.
+**Confidence:** LOCAL_LESSON.
+**Applicability:** PL/pgSQL functions that use dynamic `EXECUTE` for `SELECT`, `UPDATE`, or `DELETE` behavior checks.
+**Next action:** Preserve the row-count regression contract as the transition function evolves.
+
+## Lesson — 2026-08-20
+
+**Context:** A tenant-isolation assertion counted retrieval projections for a second business in the same tenant.
+**Observation:** The query correctly returned the business-scoped claim and fact, while the test still expected only one record.
+**Lesson:** Before changing an RLS policy after a count mismatch, enumerate which authorized fixtures produced the rows and update only a demonstrably stale expectation.
+**Evidence:** Focused test 18 passed with the two intentional Business A2 projections, followed by the complete 57/57 hosted suite.
+**Confidence:** LOCAL_LESSON.
+**Applicability:** Database authorization tests whose fixtures evolve over time.
+**Next action:** Keep exact-count assertion labels synchronized with the fixtures they prove.
+
 ## Lesson — YYYY-MM-DD
 
 **Context:**  

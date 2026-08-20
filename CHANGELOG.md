@@ -38,11 +38,14 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 - Corrected decision-record `selected_action` to a required structured JSON object across the migration, server validation, types, test fixture, and documentation.
 - Hardened provenance, retrieval, and review contracts with same-business source/link boundaries, database-enforced source rights, truthful fact quality, editor draft submission, deterministic projection refreshers, and authoritative lesson replication checks.
 - Removed draft-capable authenticated evidence-quality column grants so quality remains trigger/RPC-controlled rather than client-assigned.
-- Expanded the transaction-rolled-back pgTAP source contract to 57 assertions. Two hosted diagnostic runs exposed and led to fixes for fixture column alignment and a shared-trigger record-field bug; the complete corrected suite still needs one clean rerun.
-- Created a new empty hosted Supabase development project, applied all four migrations, enabled pgTAP for development verification, and passed all 21 Phase 1 live RLS assertions.
+- Expanded the transaction-rolled-back pgTAP source contract to 57 assertions. Iterative hosted execution exposed and led to fixes for fixture column alignment, a shared-trigger record-field bug, incorrect dynamic-SQL row detection, a nested data-modifying CTE, and one stale expected projection count. The final corrected suite passed 57/57.
+- Created a new empty hosted Supabase development project, applied all five current migrations, enabled pgTAP for development verification, and passed all 21 Phase 1 live RLS assertions.
 - Added a project-scoped `.mcp.json`, configured ignored local public environment values, and regenerated TypeScript database types directly from the hosted schema.
 - Hardened database function privileges so anonymous users cannot execute internal or authenticated-only functions, cached direct `auth.uid()` policy checks, and added all missing foreign-key indexes. Supabase advisors now report no anonymous function, missing foreign-key index, or RLS init-plan findings.
 - Confirmed all 18 public tables have RLS enabled and zero production rows. A focused rolled-back live smoke passed the corrected claim-relationship and source-less-fact trigger paths.
+- Replaced `FOUND` with `GET DIAGNOSTICS ... ROW_COUNT` after the transition RPC's dynamic entity lookup, applied the corrective hosted migration, and added a static regression contract.
+- Confirmed the final Phase 2 pgTAP suite passes 57/57 against the empty hosted project and rolls all fictional fixtures back.
+- Upgraded the development Inngest CLI to 1.43.0 and overrode its vulnerable transitive `adm-zip` dependency with security-fixed 0.6.0; the CLI help smoke and npm audit both pass.
 - Created the private GitHub repository `balautaalex17-sudo/marketing-second-brain` and connected it as the local `origin` remote.
 - No marketing research, source ingestion, embeddings, external APIs, AI calls, or production knowledge records were added.
 
@@ -58,4 +61,4 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 ### State
 
 - Documentation foundation complete.
-- Phase 1 implementation is committed; its 21-assertion database/RLS suite passed on the empty hosted development project. Full Phase 2 database acceptance awaits one clean corrected-suite rerun.
+- Phase 1 passed 21/21 hosted database/RLS assertions, and Phase 2 passed 57/57 hosted memory, provenance, transition, role, and isolation assertions.

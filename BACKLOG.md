@@ -23,7 +23,7 @@ Items are ordered within each section. Moving an item requires updating `STATE.m
 - [ ] Define canonical activation, retention, revenue, cost, and contribution-margin events.
 - [x] Extend the Phase 1 tenancy schema with the authoritative memory and knowledge model and apply it to the empty hosted development project.
 - [x] Extend the Phase 1 RLS policies and isolation-test source to future tenant-owned knowledge data.
-- [ ] Rerun the corrected 57-assertion Phase 2 pgTAP suite once; two diagnostic runs found defects that are now corrected, but the complete suite is not yet green.
+- [x] Execute the corrected 57-assertion Phase 2 pgTAP suite against the empty hosted development project; all 57 passed with rollback-only fictional fixtures.
 - [x] Convert the Product Brain and memory-state boundaries into versioned typed Phase 2 contracts.
 - [ ] Define prompt, model, policy, and schema version records.
 
