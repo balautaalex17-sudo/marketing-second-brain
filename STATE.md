@@ -1,29 +1,45 @@
 # Project State
 
-**Last updated:** 2026-08-20  
-**Project stage:** Phase 2 memory and knowledge foundation
-**Implementation status:** Hosted development schema is live; Phase 1 passed 21/21 database checks and Phase 2 passed 57/57
-**Current source of truth:** This documentation workspace
+**Last updated:** 2026-08-21
+**Project stage:** Phase 2 empty memory and knowledge foundation complete; controlled Phase 3 ingestion is next
+**Implementation status:** Phase 0 verified; Phase 1 passed 21/21 hosted database checks; Phase 2 passed 57/57 hosted database checks; local Docker parity remains pending
+**Current source of truth:** This documentation workspace and verified `main` repository state
 
 ## Current position
 
-The product vision, governed second-brain architecture, memory states, experiment model, initial technical direction, evaluation approach, privacy rules, and development sequence are documented. On 2026-08-20, the required documentation set, non-empty-file checks, and local Markdown links were verified by `scripts/check-docs.mjs`; Git was initialized with a Phase 0 baseline. Phase 1 now adds a Next.js modular monolith, strict TypeScript, lazy Supabase configuration, session-aware email/password auth with duplicate-submit protection, server-validated tenant onboarding, role checks, PostgreSQL migrations with RLS, audit infrastructure, structured logging, and an idempotent Inngest health check. Phase 2 adds an intentionally empty authoritative memory schema, provenance/rights registry, separate business facts and hypotheses, centralized state transitions, a full-text derived retrieval projection, typed server services, minimal protected management pages, and static/pgTAP contracts.
+The product vision, governed second-brain architecture, memory states, experiment model, technical direction, evaluation approach, privacy rules, and development sequence are documented. The required documentation workspace was verified and committed in Phase 0.
 
-The local Supabase CLI is project-local, but Docker and Podman are absent on this machine. A new empty hosted development project named `Marketing Second Brain` now has the Phase 1, Phase 2, trigger-correction, database-hardening, and transition-row-detection migrations applied through the project-scoped Supabase MCP connection. All 18 public tables have RLS enabled and remain empty. The Phase 1 pgTAP suite passed all 21 live assertions, and the final corrected Phase 2 suite passed all 57 live assertions. Iterative hosted execution exposed and corrected fixture column misalignment, unsafe shared-trigger field access, incorrect reliance on `FOUND` after dynamic SQL, a nested data-modifying CTE, and one stale expected projection count. Supabase-generated TypeScript types now replace the temporary handwritten snapshot. No marketing research, source ingestion, embeddings, external calls, AI calls, or production knowledge rows occurred during Phase 2.
+Phase 1 includes a Next.js modular monolith, strict TypeScript, lazy Supabase configuration, email/password authentication, tenant onboarding, role checks, PostgreSQL migration source with RLS, audit infrastructure, structured logging, Inngest wiring, unit/smoke tests, and implementation/local-development runbooks. Its hosted pgTAP suite passed 21/21 assertions.
+
+Phase 2 adds an intentionally empty authoritative memory schema, provenance/rights registry, separate business facts and hypotheses, centralized state transitions, deterministic PostgreSQL full-text Context Builder retrieval, typed server services, protected management pages, and static/pgTAP contracts. The empty hosted `Marketing Second Brain` project has all five current migrations applied, all 18 public tables have RLS enabled, and its final Phase 2 suite passed 57/57 assertions using rolled-back fictional fixtures.
+
+The local Supabase CLI is project-local, but Docker and Podman remain unavailable on this machine. Therefore `npm run db:start`, `npm run db:reset`, and `npm run db:test` are still pending as local-parity checks even though the equivalent hosted security suites passed. Supabase-generated TypeScript types from the hosted schema replace the earlier handwritten snapshot.
+
+Phase 2 is deliberately **structure-only**. It did not browse for marketing sources, scrape content, ingest courses or YouTube transcripts, call research APIs, generate professional knowledge with an LLM, or populate production knowledge tables with invented content.
+
+## Verified phase status
+
+- **Phase 0 — Documentation workspace:** COMPLETE.
+- **Phase 1 — Secure application foundation:** COMPLETE; hosted database/RLS suite passed 21/21.
+- **Phase 1 — Local database/RLS parity:** PENDING until Docker or Podman is available.
+- **Phase 2 — Empty Second-Brain memory and knowledge infrastructure:** COMPLETE; hosted memory/RLS suite passed 57/57 and production knowledge remains empty.
 
 ## First engineering milestone
 
-Deliver a reviewable foundation containing:
+The first engineering milestone is delivered and contains:
 
-1. a multi-tenant data model and row-level security design;
-2. a licensed source registry with claims and provenance;
-3. a private Product Brain that separates facts from hypotheses;
-4. an immutable Experiment Ledger with manual outcome entry;
-5. versioned prompts, models, policies, and evaluation cases.
+1. source and rights metadata;
+2. claims, evidence, contradictions, and structured playbooks;
+3. private business facts and hypotheses kept structurally separate;
+4. auditable memory-state transitions;
+5. deterministic tenant-safe Context Builder retrieval;
+6. tests proving isolation, legal transitions, provenance, and an empty production knowledge state.
+
+No external marketing source ingestion belongs in this milestone.
 
 ## Current major risks
 
-- The first launch category and channel pair are not selected.
+- Local Supabase parity has not yet run because Docker/Podman is unavailable, although the hosted database suites passed.
 - Attribution requirements are not yet specified at event level.
 - There is no evidence yet that this automation outperforms a human-assisted baseline.
 - Cross-account consent, anonymization, and minimum sample rules remain design questions.
@@ -33,22 +49,25 @@ Deliver a reviewable foundation containing:
 ## Immediate next actions
 
 1. Complete an authenticated browser smoke test for signup, onboarding, tenant isolation, and the empty knowledge screens.
-2. Write the product and measurement specification for the first launch category.
-3. Define activation, retention, revenue, cost, and contribution-margin events, then create the first evaluation set.
-4. Run the local Supabase reset and pgTAP suites after Docker becomes available as a local-parity check.
+2. Run the local Supabase reset and pgTAP suites after Docker or Podman becomes available, then compare regenerated types with the hosted snapshot.
+3. Write the product and measurement specification for the first launch category.
+4. Define activation, retention, revenue, cost, and contribution-margin events, then create the first evaluation set.
+5. Plan controlled Phase 3 ingestion using only authorized sources and explicit rights review.
 
 ## Known decisions
 
 - Use a modular monolith initially, implemented with Next.js App Router.
-- Use one Growth Orchestrator with typed specialist modules.
-- Treat PostgreSQL as the authoritative operational store; Phase 1 migration source is present.
+- Use one Growth Orchestrator with typed specialist modules later.
+- Treat PostgreSQL as the authoritative operational store.
 - Keep private business evidence tenant-isolated through `tenant_id`, RLS, and server-side authorization.
 - Use roles `owner`, `admin`, `editor`, and `viewer`; membership writes are default-deny.
 - Use Inngest for the initial durable-job foundation.
+- Phase 2 must not search, browse, scrape, or ingest marketing knowledge.
+- Separate building the knowledge infrastructure from populating the Professional Marketing Core.
 - Treat prices, timelines, margins, and competitor descriptions as planning hypotheses until verified.
 - Validate measurement and memory before dashboard breadth.
-- Keep Phase 2 production knowledge tables empty until rights-aware manual source handling and database/RLS execution are verified.
+- Keep production knowledge tables empty until the authenticated review/source-handling flow is smoke-tested and a controlled Phase 3 ingestion plan is approved.
 
 ## Next review trigger
 
-Update this file when the corrected Phase 2 pgTAP suite passes cleanly, the first launch category is chosen, the Phase 2 schema is accepted, or any major assumption is replaced by evidence.
+Update this file when local database parity passes, the first launch category is chosen, controlled Phase 3 ingestion begins, or a major architecture assumption is replaced by evidence.

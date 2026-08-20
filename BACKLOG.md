@@ -2,6 +2,18 @@
 
 Items are ordered within each section. Moving an item requires updating `STATE.md` when it changes the project’s actual stage or milestone.
 
+## VERIFIED PHASE STATUS
+
+Repository state verified against `main` on 2026-08-21.
+
+- [x] **Phase 0 — Documentation workspace:** required project documentation, documentation checker, Git initialization, and baseline commit are present.
+- [x] **Phase 1 — Secure application foundation implementation:** Next.js modular monolith, strict TypeScript, Supabase auth foundation, tenancy/roles, RLS policy source, audit/logging infrastructure, Inngest wiring, tests, and runbooks are present.
+- [x] **Phase 1 — Hosted database/RLS execution:** all 21 assertions passed against the empty hosted development project.
+- [ ] **Phase 1 — Local database/RLS parity:** still pending because Docker or Podman is unavailable. Do not mark local parity complete until `db:start`, `db:reset`, and `db:test` execute successfully.
+- [x] **Phase 2 — Empty Second-Brain memory and knowledge infrastructure:** implemented with five migrations, management routes, deterministic Context Builder retrieval, documentation, and 57/57 hosted pgTAP assertions passing.
+
+Phase 2 is **structure-only**. It does not browse for marketing sources, scrape content, ingest courses or YouTube transcripts, call research APIs, generate professional claims with an LLM, or populate production knowledge tables with invented marketing knowledge.
+
 ## NOW
 
 ### Completed workspace checkpoint
@@ -15,29 +27,42 @@ Items are ordered within each section. Moving an item requires updating `STATE.m
 - [x] Add Supabase Auth routes, tenancy, roles, RLS policy source, and a 21-assertion isolation-test suite; all 21 passed against the empty hosted development project.
 - [x] Add safe audit logging for browser/authenticated clients, structured application logging, and an idempotent Inngest health-job wire-up with terminal failure logging.
 - [x] Document local Supabase setup and execute every check available without Docker.
-- [ ] Run `npm run db:start`, `npm run db:reset`, and `npm run db:test` after Docker is available as a local-parity check.
+- [ ] Run `npm run db:start`, `npm run db:reset`, and `npm run db:test` after Docker or Podman is available.
+- [ ] Compare locally regenerated Supabase TypeScript types with the hosted-schema snapshot after local parity passes.
 
-### Week 1: measurement, tenancy, and memory contracts
+### Phase 2: empty memory and knowledge foundation
 
-- [ ] Choose the first launch category and write its product and measurement specification.
-- [ ] Define canonical activation, retention, revenue, cost, and contribution-margin events.
-- [x] Extend the Phase 1 tenancy schema with the authoritative memory and knowledge model and apply it to the empty hosted development project.
-- [x] Extend the Phase 1 RLS policies and isolation-test source to future tenant-owned knowledge data.
-- [x] Execute the corrected 57-assertion Phase 2 pgTAP suite against the empty hosted development project; all 57 passed with rollback-only fictional fixtures.
-- [x] Convert the Product Brain and memory-state boundaries into versioned typed Phase 2 contracts.
-- [ ] Define prompt, model, policy, and schema version records.
-
-### Week 2: professional knowledge foundation
-
-- [x] Implement the empty source and license registry infrastructure only; do not ingest source bodies.
-- [x] Define claim, evidence, contradiction, review, expiration, provenance, and citation records.
-- [x] Define evidence-quality and confidence storage and retrieval guards.
-- [ ] Author the first five expert-reviewed digital-product playbooks.
-- [ ] Create Marketing License Exam scenarios and a generic-LLM baseline.
+- [x] Create enums/constraints for memory state, scope, memory type, review status, evidence relationship, evidence quality, source type, and rights status.
+- [x] Create source and source-version tables without ingesting source content automatically.
+- [x] Create claims, claim evidence, and claim relationship/contradiction tables.
+- [x] Create structured playbook and playbook-step tables; leave production playbooks empty.
+- [x] Create the minimal private business-memory foundation: businesses, facts, hypotheses, decision records, and lessons.
+- [x] Implement the normalized `memory_records` retrieval projection using PostgreSQL full-text search only.
+- [x] Implement audited memory-state transitions and prevent arbitrary promotion.
+- [x] Extend tenant isolation and RLS across all new private knowledge and business-memory tables.
+- [x] Implement typed server-side CRUD/review services with provenance and audit integration.
+- [x] Build the deterministic Context Builder using only records already stored in the database.
+- [x] Add minimal manual management interfaces and explicit empty states.
+- [x] Add unit, integration, RLS, transition, retrieval, and production-emptiness tests.
+- [x] Create `docs/18_PHASE_2_MEMORY_FOUNDATION.md` and `docs/19_CONTEXT_BUILDER.md` and update `docs/INDEX.md`.
+- [x] Verify the hosted schema leaves production sources, claims, playbooks, and lessons empty.
+- [x] Verify Phase 2 contains no source research, external marketing ingestion, or AI-generated knowledge population.
+- [x] Execute the corrected 57-assertion Phase 2 pgTAP suite against the empty hosted project with rollback-only fictional fixtures.
 
 ## NEXT
 
-### Week 3: private Product Brain
+### Phase 3: controlled Professional Marketing Core ingestion
+
+Begin only after Phase 2 passes its security, state-transition, retrieval, and emptiness tests.
+
+- [ ] Define the authorized-source ingestion workflow separately from Phase 2 infrastructure.
+- [ ] Define rights/licensing review before content enters the knowledge system.
+- [ ] Define claim extraction and human/expert review workflows.
+- [ ] Define evidence-quality and confidence rubrics.
+- [ ] Author/review the first professional playbooks only from authorized material.
+- [ ] Create Marketing License Exam scenarios and a generic-LLM baseline.
+
+### Private Product Brain after the knowledge foundation
 
 - [ ] Add authorized website ingestion.
 - [ ] Build fact, user-confirmed fact, hypothesis, unknown, and preference review flows.
@@ -45,7 +70,7 @@ Items are ordered within each section. Moving an item requires updating `STATE.m
 - [ ] Require user review for consequential inferred facts.
 - [ ] Test cross-tenant isolation and deletion behavior.
 
-### Week 4: experiment and learning loop
+### Experiment and learning loop
 
 - [ ] Build the immutable Experiment Ledger.
 - [ ] Support manual cost and outcome entry.
@@ -55,6 +80,7 @@ Items are ordered within each section. Moving an item requires updating `STATE.m
 
 ## LATER
 
+- [ ] Define canonical activation, retention, revenue, cost, and contribution-margin events for the first validated launch category.
 - [ ] Build the strategy and bottleneck-diagnosis engine.
 - [ ] Add the creative and campaign engine.
 - [ ] Integrate one paid channel and one organic channel.
@@ -64,6 +90,8 @@ Items are ordered within each section. Moving an item requires updating `STATE.m
 - [ ] Expand channel and industry breadth only after closed-loop validation.
 
 ## RESEARCH
+
+These are future product-research tasks, not Phase 2 implementation tasks.
 
 - [ ] Compare candidate launch categories by measurable demand, cycle length, data access, and founder distribution advantage.
 - [ ] Select the first paid platform and first organic platform.
@@ -76,6 +104,7 @@ Items are ordered within each section. Moving an item requires updating `STATE.m
 
 ## BLOCKED
 
+- Phase 1 local database/RLS execution: blocked until Docker or Podman is available.
 - Cross-account learning policy: blocked until the consent model, privacy review, and minimum aggregation threshold are approved.
 - Autonomous ad-spend increases: blocked until spend governors, approval levels, audit logs, and rollback behavior are implemented and tested.
 - Public self-improving claim: blocked until a complete documented cycle improves a subsequent decision against a fixed baseline.
