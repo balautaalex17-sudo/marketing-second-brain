@@ -1,0 +1,79 @@
+# Backlog
+
+Items are ordered within each section. Moving an item requires updating `STATE.md` when it changes the project’s actual stage or milestone.
+
+## NOW
+
+### Completed workspace checkpoint
+
+- [x] Verify all required documentation, non-empty files, and local Markdown links with `scripts/check-docs.mjs`.
+- [x] Initialize Git and record the Phase 0 documentation baseline.
+
+### Phase 1: secure application foundation
+
+- [ ] Scaffold the Next.js modular monolith with strict TypeScript.
+- [ ] Add Supabase Auth, tenancy, roles, RLS policies, and isolation tests.
+- [ ] Add safe audit logging, structured application logging, and Inngest health-job wiring.
+- [ ] Document local Supabase setup and execute every check available without Docker.
+
+### Week 1: measurement, tenancy, and memory contracts
+
+- [ ] Choose the first launch category and write its product and measurement specification.
+- [ ] Define canonical activation, retention, revenue, cost, and contribution-margin events.
+- [ ] Extend the Phase 1 tenancy schema with the authoritative memory and knowledge model.
+- [ ] Extend the Phase 1 RLS policies and isolation tests to future tenant-owned knowledge data.
+- [ ] Convert the Product Brain, Experiment, Lesson, and memory-state Markdown schemas into versioned typed contracts.
+- [ ] Define prompt, model, policy, and schema version records.
+
+### Week 2: professional knowledge foundation
+
+- [ ] Implement the source and license registry design.
+- [ ] Define claim, evidence, contradiction, review, and expiration records.
+- [ ] Define evidence-quality and confidence rubrics.
+- [ ] Author the first five expert-reviewed digital-product playbooks.
+- [ ] Create Marketing License Exam scenarios and a generic-LLM baseline.
+
+## NEXT
+
+### Week 3: private Product Brain
+
+- [ ] Add authorized website ingestion.
+- [ ] Build fact, user-confirmed fact, hypothesis, unknown, and preference review flows.
+- [ ] Create persistent private business memory.
+- [ ] Require user review for consequential inferred facts.
+- [ ] Test cross-tenant isolation and deletion behavior.
+
+### Week 4: experiment and learning loop
+
+- [ ] Build the immutable Experiment Ledger.
+- [ ] Support manual cost and outcome entry.
+- [ ] Generate contextual lesson candidates without automatic promotion.
+- [ ] Recommend the next falsifiable experiment.
+- [ ] Replay the complete belief-to-outcome-to-memory flow on held-out cases.
+
+## LATER
+
+- [ ] Build the strategy and bottleneck-diagnosis engine.
+- [ ] Add the creative and campaign engine.
+- [ ] Integrate one paid channel and one organic channel.
+- [ ] Add account-specific performance policies and contextual bandits.
+- [ ] Pilot permissioned cross-account intelligence.
+- [ ] Add controlled autonomy, canaries, and automatic rollback.
+- [ ] Expand channel and industry breadth only after closed-loop validation.
+
+## RESEARCH
+
+- [ ] Compare candidate launch categories by measurable demand, cycle length, data access, and founder distribution advantage.
+- [ ] Select the first paid platform and first organic platform.
+- [ ] Design attribution and incrementality standards for low-volume businesses.
+- [ ] Define minimum data thresholds for personalization and lesson promotion.
+- [ ] Validate professional source licenses and estimate expert-review cost.
+- [ ] Benchmark AI-only, human-assisted, and fixed-playbook performance.
+- [ ] Verify current competitor capabilities before using comparisons externally.
+- [ ] Design customer acquisition for Marketing Second Brain itself.
+
+## BLOCKED
+
+- Cross-account learning policy: blocked until the consent model, privacy review, and minimum aggregation threshold are approved.
+- Autonomous ad-spend increases: blocked until spend governors, approval levels, audit logs, and rollback behavior are implemented and tested.
+- Public self-improving claim: blocked until a complete documented cycle improves a subsequent decision against a fixed baseline.

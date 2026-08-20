@@ -1,0 +1,30 @@
+# Decisions
+
+Accepted project decisions are append-only. If a decision changes, add a new entry that names the superseded decision and update `STATE.md`.
+
+## Decision — 2026-08-20
+
+**Context:** The project needed a durable source of truth before application implementation.  
+**Decision:** Establish a measurement-first, governed documentation workspace; begin future engineering with a modular monolith, multi-tenant data model, source registry, Product Brain, and Experiment Ledger.  
+**Alternatives considered:** Scaffold the dashboard first; build many autonomous agents first; initialize external services immediately; begin by cloning the visible breadth of another platform.  
+**Rationale:** Measurement, provenance, tenant isolation, and replayable experiments are prerequisites for trustworthy learning and execution. The documentation task explicitly excludes application scaffolding and external-service initialization.  
+**Consequences:** Implementation remains not started. The first engineering work must define outcomes and data contracts before channel or interface breadth.  
+**Revisit when:** The first complete closed loop exposes a demonstrated architecture limit or an explicit user decision changes the scope.
+
+## Decision — 2026-08-20
+
+**Context:** The permanent workspace needed a repeatable objective integrity check before application code could rely on its documents.  
+**Decision:** Use `scripts/check-docs.mjs` as the Phase 0 check for the required document inventory, non-empty files, and local Markdown-link targets; initialize this documentation-only repository in Git.  
+**Alternatives considered:** Rely on a one-time manual directory review; add a heavy documentation-site generator; delay version control until application code exists.  
+**Rationale:** A small Node script can run locally and in future automation without introducing a documentation platform or changing the accepted architecture.  
+**Consequences:** Documentation additions must keep local links valid. The initial Git history has a clear pre-application checkpoint.  
+**Revisit when:** Documentation needs anchor validation, generated API references, or another verified documentation requirement beyond local file links.
+
+## Decision — YYYY-MM-DD
+
+**Context:**  
+**Decision:**  
+**Alternatives considered:**  
+**Rationale:**  
+**Consequences:**  
+**Revisit when:**

@@ -1,0 +1,21 @@
+# Dependencies and framework output
+node_modules/
+.next/
+out/
+coverage/
+
+# Test and deployment output
+playwright-report/
+test-results/
+.vercel/
+*.log
+
+# Local credentials and Supabase runtime state
+.env
+.env.local
+.env.*.local
+supabase/.temp/
+
+# Operating-system files
+.DS_Store
+Thumbs.db

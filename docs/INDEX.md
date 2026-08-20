@@ -1,0 +1,73 @@
+# Documentation Index
+
+This index is the navigation map for the permanent project workspace. Read `AGENTS.md`, `OBJECTIVES.md`, and `STATE.md` before selecting the documents relevant to a task.
+
+## Root project documents
+
+| Document | Purpose |
+| --- | --- |
+| [README.md](../README.md) | Concise product definition, positioning, formula, and project status. |
+| [AGENTS.md](../AGENTS.md) | Mandatory operating, evidence, privacy, learning, and completion rules for agents. |
+| [OBJECTIVES.md](../OBJECTIVES.md) | Primary objective, strategic goals, scope, success criteria, and non-goals. |
+| [STATE.md](../STATE.md) | Current project stage, accepted decisions, risks, and immediate actions. |
+| [BACKLOG.md](../BACKLOG.md) | Prioritized 30-day work and later, research, and blocked items. |
+| [CHANGELOG.md](../CHANGELOG.md) | Dated record of meaningful workspace changes. |
+
+## Product and architecture
+
+| Document | Purpose |
+| --- | --- |
+| [00_PRODUCT_VISION.md](00_PRODUCT_VISION.md) | Product thesis, users, core promise, success measures, boundaries, and moat. |
+| [01_SECOND_BRAIN_ARCHITECTURE.md](01_SECOND_BRAIN_ARCHITECTURE.md) | Governed hierarchical intelligence layers and end-to-end operating flow. |
+| [02_PROFESSIONAL_MARKETING_CORE.md](02_PROFESSIONAL_MARKETING_CORE.md) | Expert knowledge domains, structured playbooks, evidence controls, and license exam. |
+| [03_MEMORY_ARCHITECTURE.md](03_MEMORY_ARCHITECTURE.md) | Memory types, provenance, retrieval, decay, contradictions, and lesson promotion. |
+| [04_EXPERIMENTATION_AND_CAUSAL_LEARNING.md](04_EXPERIMENTATION_AND_CAUSAL_LEARNING.md) | Experiment lifecycle, causal standards, uncertainty, and exploration policy. |
+| [05_PRIVATE_PRODUCT_BRAIN.md](05_PRIVATE_PRODUCT_BRAIN.md) | Tenant-isolated business context, onboarding, fact review, and personalization. |
+| [06_MARKETING_EXECUTION_ENGINE.md](06_MARKETING_EXECUTION_ENGINE.md) | Organic, paid, creative, lifecycle, and controlled execution capabilities. |
+| [07_PRODUCT_AND_GROWTH_DIAGNOSIS.md](07_PRODUCT_AND_GROWTH_DIAGNOSIS.md) | Evidence-based identification of market, product, funnel, and economics bottlenecks. |
+| [08_TECHNICAL_ARCHITECTURE.md](08_TECHNICAL_ARCHITECTURE.md) | Initial stack, modular monolith boundaries, contracts, workflows, and security. |
+| [09_DATA_MODEL.md](09_DATA_MODEL.md) | Core knowledge, business, experiment, learning, governance, and audit entities. |
+| [10_DEVELOPMENT_ROADMAP.md](10_DEVELOPMENT_ROADMAP.md) | Measurement-first development order, 30-day plan, gates, and estimates. |
+| [11_EVALUATION_AND_VALIDATION.md](11_EVALUATION_AND_VALIDATION.md) | Ablations, offline and live metrics, release gates, and self-improvement proof. |
+| [12_PRIVACY_LEGAL_AND_GOVERNANCE.md](12_PRIVACY_LEGAL_AND_GOVERNANCE.md) | Tenant isolation, consent, approvals, data rights, licensing, and rollback. |
+| [13_BUSINESS_MODEL_AND_PROFITABILITY.md](13_BUSINESS_MODEL_AND_PROFITABILITY.md) | Pricing and margin hypotheses, cost controls, and profitability risks. |
+| [14_COMPETITIVE_POSITIONING_OKARA.md](14_COMPETITIVE_POSITIONING_OKARA.md) | Provisional Okara-style comparison and differentiation strategy. |
+| [15_KNOWLEDGE_SOURCES_AND_INGESTION.md](15_KNOWLEDGE_SOURCES_AND_INGESTION.md) | Preferred sources, rights-aware ingestion pipeline, reviews, and releases. |
+| [16_RISKS_OPEN_QUESTIONS_AND_ASSUMPTIONS.md](16_RISKS_OPEN_QUESTIONS_AND_ASSUMPTIONS.md) | Major risks, unresolved choices, assumptions, and validation actions. |
+
+## Schemas
+
+| Document | Purpose |
+| --- | --- |
+| [BUSINESS_BRAIN_SCHEMA.md](../schemas/BUSINESS_BRAIN_SCHEMA.md) | Versioned contract and example for private business memory. |
+| [EXPERIMENT_SCHEMA.md](../schemas/EXPERIMENT_SCHEMA.md) | Pre-registration, result, causal-review, and lesson-candidate contract. |
+| [LESSON_SCHEMA.md](../schemas/LESSON_SCHEMA.md) | Contextual lesson, evidence, replication, privacy, and expiration contract. |
+| [MEMORY_STATES.md](../schemas/MEMORY_STATES.md) | State definitions, allowed transitions, promotion evidence, and demotion rules. |
+
+## Agent prompts
+
+| Document | Purpose |
+| --- | --- |
+| [GROWTH_ORCHESTRATOR.md](../prompts/GROWTH_ORCHESTRATOR.md) | Selects the objective, bottleneck, specialist work, and next governed experiment. |
+| [KNOWLEDGE_CURATOR.md](../prompts/KNOWLEDGE_CURATOR.md) | Extracts sourced claims and creates reviewable playbooks without unsupported promotion. |
+| [RESEARCH_AGENT.md](../prompts/RESEARCH_AGENT.md) | Produces timestamped current-market research with facts separated from hypotheses. |
+| [EXPERIMENT_DESIGNER.md](../prompts/EXPERIMENT_DESIGNER.md) | Designs falsifiable, affordable, measurable experiments with stopping rules. |
+| [CAUSAL_ANALYST.md](../prompts/CAUSAL_ANALYST.md) | Assesses attribution, uncertainty, confounders, and replication needs. |
+| [MEMORY_CURATOR.md](../prompts/MEMORY_CURATOR.md) | Stores, promotes, weakens, expires, and isolates memory under evidence rules. |
+
+## Permanent experience
+
+| Document | Purpose |
+| --- | --- |
+| [DECISIONS.md](../experience/DECISIONS.md) | Accepted decisions, alternatives, rationale, consequences, and revisit triggers. |
+| [LESSONS.md](../experience/LESSONS.md) | Reusable evidence-backed lessons and their applicability. |
+| [FAILURES.md](../experience/FAILURES.md) | Failed attempts, root causes, detection, and prevention. |
+| [EXPERIMENTS.md](../experience/EXPERIMENTS.md) | Human-readable experiment summaries linked to durable evidence. |
+
+## Reading routes
+
+- **First engineering milestone:** `08`, `09`, the four schemas, `12`, then `10`.
+- **Knowledge work:** `02`, `03`, `15`, Knowledge Curator prompt, then `11`.
+- **Campaign work:** `05`, `06`, `04`, `07`, the Experiment schema, then governance.
+- **Product decisions:** `00`, `OBJECTIVES.md`, `07`, `13`, `16`, then prior decisions.
+
