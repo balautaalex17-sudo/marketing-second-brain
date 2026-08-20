@@ -29,6 +29,8 @@ const requiredDocuments = [
   "docs/14_COMPETITIVE_POSITIONING_OKARA.md",
   "docs/15_KNOWLEDGE_SOURCES_AND_INGESTION.md",
   "docs/16_RISKS_OPEN_QUESTIONS_AND_ASSUMPTIONS.md",
+  "docs/18_PHASE_2_MEMORY_FOUNDATION.md",
+  "docs/19_CONTEXT_BUILDER.md",
   "experience/DECISIONS.md",
   "experience/LESSONS.md",
   "experience/FAILURES.md",

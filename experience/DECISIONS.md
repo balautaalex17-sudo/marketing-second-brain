@@ -38,6 +38,24 @@ Accepted project decisions are append-only. If a decision changes, add a new ent
 **Consequences:** Signup behavior stays correct for both confirmation settings, while test coverage protects the session branch and raw-password boundary.
 **Revisit when:** Passwordless authentication or a different account-confirmation contract is introduced.
 
+## Decision — 2026-08-20
+
+**Context:** The project needs an operational memory boundary before any source ingestion, research, generation, or campaign execution is allowed.
+**Decision:** Keep PostgreSQL authoritative; implement an empty provenance-preserving schema with RLS on every Phase 2 table, a derived full-text projection, separate facts and hypotheses, centralized transactional state transitions, and a deterministic stored-record Context Builder. Do not add embeddings, production knowledge, source bodies, external APIs, or AI calls in this phase.
+**Alternatives considered:** Seed example marketing playbooks; add vectors before authoritative records; let individual services update memory states; use a client-trusted tenant ID; fold hypotheses into confirmed facts.
+**Rationale:** Tenant isolation, legal source rights, review, immutable transition history, and reproducible retrieval are prerequisites for trustworthy knowledge work. An intentionally empty foundation makes the absence of evidence visible.
+**Consequences:** Local pgTAP execution remains a required gate before manual production knowledge is added. Future semantic retrieval must stay a secondary index and preserve all scope, rights, review, and expiry controls.
+**Revisit when:** Docker-backed database verification passes, a reviewed source-handling workflow is approved, or evidence shows that full-text retrieval is insufficient.
+
+## Decision — 2026-08-20
+
+**Context:** Local Docker remained unavailable, but migration and RLS behavior needed live database evidence before further product work.
+**Decision:** Use a new empty hosted Supabase development project scoped through the repository's `.mcp.json`; apply reviewed migrations there, retain zero production knowledge rows, and keep local Docker verification as a parity check rather than the only verification path.
+**Alternatives considered:** Continue with static-only checks; reuse an unrelated Supabase database; wait indefinitely for local Docker; add real sample knowledge to make testing easier.
+**Rationale:** A dedicated empty project provides live PostgreSQL, Auth, RLS, pgTAP, generated types, and advisors without mixing accounts or data boundaries.
+**Consequences:** Phase 1 has live database evidence. Phase 2 defects found by diagnostic runs are corrected, but its complete 57-assertion suite still needs a clean rerun. Hosted and local migration histories must both be treated as controlled development state.
+**Revisit when:** The corrected Phase 2 suite passes, a production project is provisioned, or local Docker becomes available.
+
 ## Decision — YYYY-MM-DD
 
 **Context:**  

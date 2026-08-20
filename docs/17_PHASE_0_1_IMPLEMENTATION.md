@@ -18,7 +18,7 @@ app/                       App Router pages, route handlers, and server actions
   api/                     health and Inngest endpoints
 components/                auth card, layout, tenant form, pending submit button
 lib/auth/                  form handling, redirects, sessions, roles, sign-out checks
-lib/supabase/              browser, server, proxy, admin clients, temporary database types
+lib/supabase/              browser, server, proxy, admin clients, generated database types
 lib/tenancy/               roles and normalized tenant-slug validation
 lib/audit/                 server-only audit-write helper
 lib/observability/         structured safe logger and error-reporter boundary
@@ -65,7 +65,7 @@ The source migration creates this PostgreSQL foundation:
 | indexes | `tenant_memberships_user_tenant_idx`; tenant, actor, and action audit timeline indexes |
 | constraints | bounded/nonblank profile, tenant, and action text; unique normalized slug; membership primary key; JSON-object audit metadata |
 
-Constraints enforce UUID foreign keys, unique normalized slugs, nonblank bounded names/actions, membership uniqueness, and object-shaped audit metadata. Indexes support membership lookup and tenant, actor, and action audit timelines. The checked-in `lib/supabase/database.types.ts` is temporary: it represents schema shapes, including optional `Update` fields, but does not grant any write capability.
+Constraints enforce UUID foreign keys, unique normalized slugs, nonblank bounded names/actions, membership uniqueness, and object-shaped audit metadata. Indexes support membership lookup and tenant, actor, and action audit timelines. The checked-in `lib/supabase/database.types.ts` is generated from the hosted development schema and does not grant any write capability.
 
 ## Roles, RLS, and grants
 
@@ -103,11 +103,11 @@ Vitest covers environment parsing, safe metadata redaction, roles, slug validati
 | Production dependency audit | passed | `npm audit --omit=dev --audit-level=high` |
 | Secret scan and whitespace diff | passed | repository scan and `git diff --check` |
 | Public production smoke | passed | `/`, `/login`, `/signup`, `/api/health` return HTTP 200 |
-| pgTAP plan/count | passed statically | 21 `ok`/`is`/`throws_ok` assertions match `plan(21)` |
+| pgTAP plan/count | passed live | 21/21 assertions passed against the empty hosted development project |
 | Local migration and pgTAP execution | blocked | Docker/Podman and local PostgreSQL are unavailable |
-| Authenticated browser end-to-end smoke | blocked | requires local Supabase/Auth configuration |
+| Authenticated browser end-to-end smoke | pending | hosted Supabase public configuration is present; a test user and flow verification are still required |
 
-Do not describe the database/RLS suite as executed until the blocked commands succeed.
+The Phase 1 database/RLS suite is live-verified on hosted development. Keep local execution and authenticated browser flow status separate.
 
 ## Manual setup after Docker is available
 
@@ -126,4 +126,4 @@ Copy the local CLI values into `.env.local`, keep `SUPABASE_SERVICE_ROLE_KEY` se
 
 ## Deferred work
 
-Phase 2 may add authoritative sources, claims, evidence, business facts, hypotheses, memory states, prompt versions, model versions, and audit-safe retrieval boundaries only after local RLS verification passes.
+Phase 2 now adds authoritative empty sources, claims, evidence, business facts, hypotheses, memory states, and audit-safe retrieval boundaries. Prompt, model, policy, and schema version records remain deferred.

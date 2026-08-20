@@ -25,7 +25,26 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 
 ### Blocked
 
-- Local Supabase migration and pgTAP execution require Docker, which is not installed in this environment.
+- Local Supabase execution still requires Docker, which is not installed in this environment; hosted development verification is now available.
+
+### Phase 2 memory and knowledge foundation
+
+- Added an empty authoritative PostgreSQL schema for sources, provenance versions, claims/evidence/relationships, playbooks/steps, businesses, separate facts and hypotheses, decisions, lessons, derived full-text retrieval records, and immutable state-transition history.
+- Added strict scope constraints, composite tenant/business references, RLS/grants on every new table, source/link validation, fixed-search-path security-definer helpers, and centralized transactional state-transition and fact-supersession RPCs.
+- Added typed server-only memory services, pure validation/transition/ranking/citation helpers, and a deterministic stored full-text Context Builder with citations, exclusions, and optional contradictions.
+- Added protected manual management routes for businesses, sources, claims, playbooks, review/approval/archive controls, fact/hypothesis separation, provenance, transition history, and Context Builder testing.
+- Added a rolled-back Phase 2 pgTAP isolation contract, unit/static contracts, and Phase 2 implementation/retrieval documentation.
+- Corrected the Phase 2 schema with normalized tenant-unique business slugs; metadata-only source and version fields; source-or-version evidence; structured playbook/fact/hypothesis/decision/lesson fields; business transition history; governed initial states; column-level mutation grants; and same-tenant business filtering in deterministic retrieval.
+- Corrected decision-record `selected_action` to a required structured JSON object across the migration, server validation, types, test fixture, and documentation.
+- Hardened provenance, retrieval, and review contracts with same-business source/link boundaries, database-enforced source rights, truthful fact quality, editor draft submission, deterministic projection refreshers, and authoritative lesson replication checks.
+- Removed draft-capable authenticated evidence-quality column grants so quality remains trigger/RPC-controlled rather than client-assigned.
+- Expanded the transaction-rolled-back pgTAP source contract to 57 assertions. Two hosted diagnostic runs exposed and led to fixes for fixture column alignment and a shared-trigger record-field bug; the complete corrected suite still needs one clean rerun.
+- Created a new empty hosted Supabase development project, applied all four migrations, enabled pgTAP for development verification, and passed all 21 Phase 1 live RLS assertions.
+- Added a project-scoped `.mcp.json`, configured ignored local public environment values, and regenerated TypeScript database types directly from the hosted schema.
+- Hardened database function privileges so anonymous users cannot execute internal or authenticated-only functions, cached direct `auth.uid()` policy checks, and added all missing foreign-key indexes. Supabase advisors now report no anonymous function, missing foreign-key index, or RLS init-plan findings.
+- Confirmed all 18 public tables have RLS enabled and zero production rows. A focused rolled-back live smoke passed the corrected claim-relationship and source-less-fact trigger paths.
+- Created the private GitHub repository `balautaalex17-sudo/marketing-second-brain` and connected it as the local `origin` remote.
+- No marketing research, source ingestion, embeddings, external APIs, AI calls, or production knowledge records were added.
 
 ### Added
 
@@ -39,4 +58,4 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 ### State
 
 - Documentation foundation complete.
-- Phase 1 implementation is committed and non-Docker checked; local database/RLS execution remains blocked by unavailable Docker or Podman.
+- Phase 1 implementation is committed; its 21-assertion database/RLS suite passed on the empty hosted development project. Full Phase 2 database acceptance awaits one clean corrected-suite rerun.

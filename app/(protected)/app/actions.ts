@@ -1,0 +1,347 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+
+import {
+  addBusinessFact,
+  addPlaybookStep,
+  addSourceVersion,
+  approveClaim,
+  approvePlaybook,
+  approveSource,
+  archiveMemoryRecord,
+  archiveSource,
+  attachClaimEvidence,
+  createBusiness,
+  createBusinessHypothesis,
+  createClaim,
+  createLessonDraft,
+  createPlaybook,
+  createSource,
+  relateClaims,
+  reviewBusinessHypothesis,
+  submitClaimForReview,
+  submitPlaybookForReview,
+  submitSourceForReview,
+  supersedeBusinessFact,
+  transitionMemoryState,
+  updateClaim,
+  updatePlaybook,
+  updateSource,
+} from "@/lib/memory/services";
+import { evidenceQualityValues, memoryStateValues } from "@/lib/memory/types";
+import { uuidSchema } from "@/lib/memory/validation";
+
+const entityTableSchema = z.enum([
+  "claims",
+  "playbooks",
+  "business_facts",
+  "business_hypotheses",
+  "decision_records",
+  "lessons",
+]);
+const archiveTableSchema = z.enum([
+  "sources",
+  "claims",
+  "playbooks",
+  "business_facts",
+  "business_hypotheses",
+  "decision_records",
+  "lessons",
+]);
+const scopeSchema = z.enum(["TENANT", "BUSINESS"]);
+const reviewDecisionSchema = z.enum(["APPROVED", "REJECTED"]);
+const relationSchema = z.enum(["SUPPORTS", "CONTRADICTS", "QUALIFIES", "DUPLICATES", "SUPERSEDES"]);
+
+function text(data: FormData, name: string): string | undefined {
+  const value = data.get(name);
+  return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
+function numberValue(data: FormData, name: string, fallback: number): number {
+  const value = text(data, name);
+  return value === undefined ? fallback : z.coerce.number().finite().parse(value);
+}
+function list(data: FormData, name: string): string[] {
+  return (text(data, name) ?? "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+}
+function evidenceReferences(data: FormData): { sourceVersionId: string }[] {
+  return list(data, "evidenceRefs").map((sourceVersionId) => ({
+    sourceVersionId: uuidSchema.parse(sourceVersionId),
+  }));
+}
+function path(data: FormData, fallback: string): string {
+  const value = text(data, "returnPath");
+  return value?.startsWith("/app") ? value : fallback;
+}
+
+export async function createBusinessAction(data: FormData) {
+  const business = await createBusiness({
+    name: text(data, "name") ?? "",
+    slug: text(data, "slug") ?? "",
+    description: text(data, "description"),
+    industry: text(data, "industry"),
+    websiteUrl: text(data, "websiteUrl"),
+  });
+  redirect(`/app/businesses/${business.id}`);
+}
+export async function createSourceAction(data: FormData) {
+  await createSource({
+    scope: scopeSchema.parse(text(data, "scope") ?? "TENANT"),
+    businessId: text(data, "businessId"),
+    sourceType: text(data, "sourceType") ?? "OTHER",
+    rightsStatus: text(data, "rightsStatus") ?? "UNKNOWN",
+    title: text(data, "title") ?? "",
+    authorName: text(data, "authorName"),
+    publisher: text(data, "publisher"),
+    canonicalUrl: text(data, "canonicalUrl"),
+    externalReference: text(data, "externalReference"),
+    attribution: text(data, "attribution"),
+    permittedUse: text(data, "permittedUse"),
+    rightsNotes: text(data, "rightsNotes"),
+    summary: text(data, "summary"),
+  });
+  revalidatePath("/app/knowledge/sources");
+}
+export async function updateSourceAction(data: FormData) {
+  await updateSource({
+    sourceId: uuidSchema.parse(text(data, "sourceId")),
+    title: text(data, "title"),
+    publisher: text(data, "publisher"),
+    canonicalUrl: text(data, "canonicalUrl"),
+    externalReference: text(data, "externalReference"),
+    attribution: text(data, "attribution"),
+    permittedUse: text(data, "permittedUse"),
+    rightsNotes: text(data, "rightsNotes"),
+    summary: text(data, "summary"),
+  });
+  revalidatePath("/app/knowledge/sources");
+}
+export async function addSourceVersionAction(data: FormData) {
+  await addSourceVersion({
+    sourceId: uuidSchema.parse(text(data, "sourceId")),
+    versionLabel: text(data, "versionLabel") ?? "",
+    locator: text(data, "locator"),
+    notes: text(data, "notes"),
+  });
+  revalidatePath("/app/knowledge/sources");
+}
+export async function submitSourceAction(data: FormData) {
+  await submitSourceForReview(uuidSchema.parse(text(data, "sourceId")));
+  revalidatePath("/app/knowledge/sources");
+}
+export async function approveSourceAction(data: FormData) {
+  await approveSource(uuidSchema.parse(text(data, "sourceId")));
+  revalidatePath("/app/knowledge/sources");
+}
+
+export async function createClaimAction(data: FormData) {
+  await createClaim({
+    scope: scopeSchema.parse(text(data, "scope") ?? "TENANT"),
+    businessId: text(data, "businessId"),
+    statement: text(data, "statement") ?? "",
+    confidence: numberValue(data, "confidence", 0.5),
+    confidenceBasis: text(data, "confidenceBasis"),
+    conditions: list(data, "conditions"),
+    exceptions: list(data, "exceptions"),
+  });
+  revalidatePath("/app/knowledge/claims");
+}
+export async function updateClaimAction(data: FormData) {
+  await updateClaim({
+    claimId: uuidSchema.parse(text(data, "claimId")),
+    statement: text(data, "statement"),
+    confidence: numberValue(data, "confidence", 0.5),
+    confidenceBasis: text(data, "confidenceBasis"),
+    conditions: list(data, "conditions"),
+    exceptions: list(data, "exceptions"),
+  });
+  revalidatePath("/app/knowledge/claims");
+}
+export async function attachClaimEvidenceAction(data: FormData) {
+  await attachClaimEvidence({
+    claimId: uuidSchema.parse(text(data, "claimId")),
+    sourceId: text(data, "sourceId"),
+    sourceVersionId: text(data, "sourceVersionId"),
+    relationship: relationSchema.parse(text(data, "relationship") ?? "SUPPORTS"),
+    evidenceQuality: z
+      .enum(evidenceQualityValues)
+      .parse(text(data, "evidenceQuality") ?? "SOURCE_SUPPORTED"),
+    confidence: numberValue(data, "evidenceConfidence", 0.5),
+    locationNote: text(data, "locationNote"),
+    notes: text(data, "notes"),
+  });
+  revalidatePath("/app/knowledge/claims");
+}
+export async function relateClaimsAction(data: FormData) {
+  await relateClaims({
+    claimId: uuidSchema.parse(text(data, "claimId")),
+    relatedClaimId: uuidSchema.parse(text(data, "relatedClaimId")),
+    relationship: relationSchema.parse(text(data, "relationship") ?? "CONTRADICTS"),
+    notes: text(data, "notes"),
+  });
+  revalidatePath("/app/knowledge/claims");
+}
+export async function submitClaimAction(data: FormData) {
+  await submitClaimForReview(uuidSchema.parse(text(data, "claimId")));
+  revalidatePath("/app/knowledge/claims");
+}
+export async function approveClaimAction(data: FormData) {
+  await approveClaim(uuidSchema.parse(text(data, "claimId")));
+  revalidatePath("/app/knowledge/claims");
+}
+
+const playbookFields = (data: FormData) => ({
+  version: text(data, "version") ?? "1.0.0",
+  businessTypes: list(data, "businessTypes"),
+  channels: list(data, "channels"),
+  prerequisites: list(data, "prerequisites"),
+  requiredInformation: list(data, "requiredInformation"),
+  recommendedActions: list(data, "recommendedActions"),
+  prohibitedActions: list(data, "prohibitedActions"),
+  successMetrics: list(data, "successMetrics"),
+  scaleConditions: list(data, "scaleConditions"),
+  stopConditions: list(data, "stopConditions"),
+  exceptions: list(data, "exceptions"),
+});
+export async function createPlaybookAction(data: FormData) {
+  await createPlaybook({
+    scope: scopeSchema.parse(text(data, "scope") ?? "TENANT"),
+    businessId: text(data, "businessId"),
+    title: text(data, "title") ?? "",
+    description: text(data, "description"),
+    confidence: numberValue(data, "confidence", 0.5),
+    ...playbookFields(data),
+  });
+  revalidatePath("/app/knowledge/playbooks");
+}
+export async function updatePlaybookAction(data: FormData) {
+  await updatePlaybook({
+    playbookId: uuidSchema.parse(text(data, "playbookId")),
+    title: text(data, "title"),
+    description: text(data, "description"),
+    ...playbookFields(data),
+  });
+  revalidatePath("/app/knowledge/playbooks");
+}
+export async function addPlaybookStepAction(data: FormData) {
+  await addPlaybookStep({
+    playbookId: uuidSchema.parse(text(data, "playbookId")),
+    stepOrder: z.coerce.number().int().positive().parse(text(data, "stepOrder")),
+    title: text(data, "title"),
+    instruction: text(data, "instruction") ?? "",
+    guardrails: text(data, "guardrails"),
+    conditions: list(data, "conditions"),
+    requiredInputs: list(data, "requiredInputs"),
+    expectedOutputs: list(data, "expectedOutputs"),
+    failureConditions: list(data, "failureConditions"),
+  });
+  revalidatePath("/app/knowledge/playbooks");
+}
+export async function submitPlaybookAction(data: FormData) {
+  await submitPlaybookForReview(uuidSchema.parse(text(data, "playbookId")));
+  revalidatePath("/app/knowledge/playbooks");
+}
+export async function approvePlaybookAction(data: FormData) {
+  await approvePlaybook(uuidSchema.parse(text(data, "playbookId")));
+  revalidatePath("/app/knowledge/playbooks");
+}
+
+export async function addBusinessFactAction(data: FormData) {
+  const businessId = uuidSchema.parse(text(data, "businessId"));
+  await addBusinessFact({
+    businessId,
+    category: text(data, "category") ?? "GENERAL",
+    factKey: text(data, "factKey") ?? "",
+    label: text(data, "label") ?? "",
+    statement: text(data, "statement") ?? "",
+    value: {},
+    confidence: numberValue(data, "confidence", 0),
+    confidenceBasis: text(data, "confidenceBasis") ?? "",
+    verificationMethod: text(data, "verificationMethod") ?? "",
+    origin: text(data, "origin") ?? "MANUAL_ENTRY",
+    sourceVersionId: text(data, "sourceVersionId"),
+  });
+  revalidatePath(`/app/businesses/${businessId}/memory`);
+}
+export async function supersedeBusinessFactAction(data: FormData) {
+  const businessId = uuidSchema.parse(text(data, "businessId"));
+  await supersedeBusinessFact({
+    previousFactId: uuidSchema.parse(text(data, "previousFactId")),
+    replacementCategory: text(data, "category") ?? "GENERAL",
+    replacementFactKey: text(data, "factKey") ?? "",
+    replacementLabel: text(data, "label") ?? "",
+    replacementStatement: text(data, "statement") ?? "",
+    replacementValue: {},
+    replacementConfidence: numberValue(data, "confidence", 0),
+    replacementConfidenceBasis: text(data, "confidenceBasis") ?? "",
+    replacementVerificationMethod: text(data, "verificationMethod") ?? "",
+    replacementSourceVersionId: text(data, "sourceVersionId"),
+    reason: text(data, "reason"),
+  });
+  revalidatePath(`/app/businesses/${businessId}/memory`);
+}
+export async function createBusinessHypothesisAction(data: FormData) {
+  const businessId = uuidSchema.parse(text(data, "businessId"));
+  await createBusinessHypothesis({
+    businessId,
+    label: text(data, "label") ?? "",
+    statement: text(data, "statement") ?? "",
+    hypothesisType: text(data, "hypothesisType") ?? "GENERAL",
+    rationale: text(data, "rationale") ?? "",
+    verificationPlan: text(data, "verificationPlan") ?? "",
+    confidence: numberValue(data, "confidence", 0.5),
+  });
+  revalidatePath(`/app/businesses/${businessId}/memory`);
+}
+export async function createLessonDraftAction(data: FormData) {
+  const businessId = text(data, "businessId");
+  await createLessonDraft({
+    scope: scopeSchema.parse(text(data, "scope") ?? (businessId ? "BUSINESS" : "TENANT")),
+    businessId,
+    title: text(data, "title") ?? "",
+    statement: text(data, "statement") ?? "",
+    context: {},
+    evidenceRefs: evidenceReferences(data),
+    replicationCount: numberValue(data, "replicationCount", 0),
+    replicationMetadata: {
+      reviewedReplication: text(data, "reviewedReplication") === "true",
+    },
+  });
+  revalidatePath(path(data, businessId ? `/app/businesses/${businessId}/memory` : "/app"));
+}
+export async function reviewBusinessHypothesisAction(data: FormData) {
+  const businessId = uuidSchema.parse(text(data, "businessId"));
+  await reviewBusinessHypothesis({
+    hypothesisId: uuidSchema.parse(text(data, "hypothesisId")),
+    reviewStatus: reviewDecisionSchema.parse(text(data, "reviewStatus") ?? "REJECTED"),
+    reason: text(data, "reason"),
+  });
+  revalidatePath(`/app/businesses/${businessId}/memory`);
+}
+export async function transitionMemoryStateAction(data: FormData) {
+  await transitionMemoryState({
+    entityTable: entityTableSchema.parse(text(data, "entityTable") ?? "claims"),
+    entityId: uuidSchema.parse(text(data, "entityId")),
+    targetState: z.enum(memoryStateValues).parse(text(data, "targetState") ?? "STALE"),
+    reason: text(data, "reason") ?? "Manual review.",
+    explicitConfirmation: text(data, "explicitConfirmation") === "true",
+    evidenceRefs: evidenceReferences(data),
+    requirementsCheck: {
+      reviewedReplication: text(data, "reviewedReplication") === "true",
+    },
+    replicationCount: numberValue(data, "replicationCount", 0),
+  });
+  revalidatePath(path(data, "/app"));
+}
+export async function archiveMemoryRecordAction(data: FormData) {
+  const entityTable = archiveTableSchema.parse(text(data, "entityTable"));
+  const entityId = uuidSchema.parse(text(data, "entityId"));
+  if (entityTable === "sources") await archiveSource(entityId);
+  else await archiveMemoryRecord({ entityTable, entityId });
+  revalidatePath(path(data, "/app"));
+}

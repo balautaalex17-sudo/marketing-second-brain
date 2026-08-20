@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "supabase-marketing-second-brain": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp?project_ref=izrpnbtvucviexrnezco&features=database,debugging,development,docs"
+    }
+  }
+}

@@ -9,6 +9,33 @@
 **Prevention:** Install and start Docker before running `npm run db:start`, `npm run db:reset`, or `npm run db:test`.
 **Reusable lesson:** A migration and SQL test file are not equivalent to executed database verification; report this state as blocked.
 
+## Failure — 2026-08-20
+
+**What was attempted:** Execute the Phase 2 pgTAP memory/RLS verification command.
+**What failed:** The local PostgreSQL/Supabase stack remains unavailable, so the new migration and RLS suite cannot execute in this environment.
+**Root cause:** Docker or Podman is still not installed or available on this Windows environment.
+**Detection:** `npm run db:test` returned `ECONNREFUSED 127.0.0.1:54322` on 2026-08-20; no second retry was made while the local stack remained unavailable.
+**Prevention:** Install and start Docker before treating schema/RLS behavior as verified, then run the documented migration reset and `npm run db:test` once.
+**Reusable lesson:** Static SQL and TypeScript checks can validate contracts, but they cannot prove live database permissions or trigger behavior.
+
+## Failure — 2026-08-20
+
+**What was attempted:** Execute the complete 57-assertion Phase 2 suite against the new empty hosted development database.
+**What failed:** The first run found unequal fixture `VALUES` lengths; the corrected second run reached a shared trigger that referenced `NEW.source_version_id` while processing a table without that field.
+**Root cause:** The static assertion counter validated plan shape but could not execute SQL fixture arity or PostgreSQL's shared-record field resolution.
+**Detection:** Live pgTAP execution reported the fixture error, then `record "new" has no field "source_version_id"` in `validate_memory_link`.
+**Prevention:** Keep fixture column lists aligned explicitly and isolate table-specific `NEW` fields inside `TG_TABLE_NAME` branches. Maintain focused live smoke cases alongside the full suite.
+**Reusable lesson:** Static SQL contracts are useful, but trigger polymorphism and fixture executability require a real PostgreSQL run. Stop after two failures, record both, and rerun the complete corrected suite in a fresh session.
+
+## Failure — 2026-08-20
+
+**What was attempted:** Transfer the existing hosted Supabase `sb_secret_` server credential directly from the protected dashboard into ignored `.env.local` through browser control.
+**What failed:** The dashboard copy control did not populate either browser or Windows clipboard, and the briefly revealed key was removed before an automation snapshot could capture a complete value.
+**Root cause:** The dashboard intentionally splits and masks the secret in transient UI fragments, while the connected browser surface does not expose a reliable complete clipboard value.
+**Detection:** Clipboard checks remained empty, and every safe capture attempt failed format validation without writing a partial key.
+**Prevention:** Leave `SUPABASE_SERVICE_ROLE_KEY` blank and require one manual dashboard copy into the ignored file; never reconstruct, log, or guess an administrative credential.
+**Reusable lesson:** Secret automation must fail closed. An incomplete or transcript-exposed admin key is worse than a short manual handoff.
+
 ## Failure — YYYY-MM-DD
 
 **What was attempted:**  

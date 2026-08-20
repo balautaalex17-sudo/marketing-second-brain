@@ -4,7 +4,7 @@
 
 `npm install` installs the application, local Supabase CLI, test runner, and format/lint tools. Docker is still required because the Supabase CLI starts local PostgreSQL, Auth, Storage, and test services inside containers.
 
-You must create `.env.local` from `.env.example` and fill the Supabase values after the local stack starts, or use values from an approved hosted Supabase project. Never put a real service-role key in browser code, Git, Markdown, or logs.
+You must create `.env.local` from `.env.example` and fill the Supabase values after the local stack starts, or use values from an approved hosted Supabase project. This workspace currently has ignored public values for the empty hosted development project. Its service-role/secret key is intentionally blank. Never put a real service-role key in browser code, Git, Markdown, chat, or logs.
 
 ## First local setup
 
@@ -25,13 +25,17 @@ npm run db:test
 
 `db:reset` recreates the local development database and applies every file in `supabase/migrations`. It is safe only for local disposable data, not a hosted project with real customer data.
 
-`lib/supabase/database.types.ts` is a checked-in temporary type definition because type generation cannot run until the local database starts. After the commands above succeed, regenerate it with the project-local CLI:
+`lib/supabase/database.types.ts` is generated from the current hosted development schema. After a local reset or any schema migration, regenerate it from the matching database. For a local stack:
 
 ```powershell
 npm exec -- supabase gen types typescript --local --schema public > lib/supabase/database.types.ts
 ```
 
-Generation has not been completed in this workspace; inspect and commit the generated result only after local Supabase is running.
+Inspect the generated diff before committing it. Generated database files describe schema types; they do not bypass RLS or grant permissions.
+
+## Project-scoped Supabase MCP
+
+The checked-in `.mcp.json` scopes its Supabase connection to this project only and exposes database, debugging, development, and documentation capabilities. The file contains no database secret. On a new computer or account, connect the Supabase plugin in Codex and approve this project's MCP connection before using it.
 
 ## Run the application
 

@@ -36,6 +36,8 @@ This index is the navigation map for the permanent project workspace. Read `AGEN
 | [16_RISKS_OPEN_QUESTIONS_AND_ASSUMPTIONS.md](16_RISKS_OPEN_QUESTIONS_AND_ASSUMPTIONS.md) | Major risks, unresolved choices, assumptions, and validation actions. |
 | [17_SECURITY_AND_ACCESS_MODEL.md](17_SECURITY_AND_ACCESS_MODEL.md) | Phase 1 authentication, tenancy, role, RLS, audit, logging, and job-security implementation. |
 | [17_PHASE_0_1_IMPLEMENTATION.md](17_PHASE_0_1_IMPLEMENTATION.md) | Phase 0/1 implementation summary, route list, verification status, and local runbook. |
+| [18_PHASE_2_MEMORY_FOUNDATION.md](18_PHASE_2_MEMORY_FOUNDATION.md) | Empty authoritative memory schema, RLS, provenance, review, state, and management implementation. |
+| [19_CONTEXT_BUILDER.md](19_CONTEXT_BUILDER.md) | Deterministic stored full-text retrieval, ranking, exclusions, and citation contract. |
 | [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md) | Beginner-friendly local setup, Supabase, verification, and deployment configuration. |
 
 ## Schemas

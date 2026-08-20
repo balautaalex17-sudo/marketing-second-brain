@@ -12,25 +12,26 @@ Items are ordered within each section. Moving an item requires updating `STATE.m
 ### Phase 1: secure application foundation
 
 - [x] Scaffold the Next.js modular monolith with strict TypeScript.
-- [x] Add Supabase Auth routes, tenancy, roles, RLS policy source, and a 21-assertion isolation-test suite pending Docker execution.
+- [x] Add Supabase Auth routes, tenancy, roles, RLS policy source, and a 21-assertion isolation-test suite; all 21 passed against the empty hosted development project.
 - [x] Add safe audit logging for browser/authenticated clients, structured application logging, and an idempotent Inngest health-job wire-up with terminal failure logging.
 - [x] Document local Supabase setup and execute every check available without Docker.
-- [ ] Run `npm run db:start`, `npm run db:reset`, and `npm run db:test` after Docker is available.
+- [ ] Run `npm run db:start`, `npm run db:reset`, and `npm run db:test` after Docker is available as a local-parity check.
 
 ### Week 1: measurement, tenancy, and memory contracts
 
 - [ ] Choose the first launch category and write its product and measurement specification.
 - [ ] Define canonical activation, retention, revenue, cost, and contribution-margin events.
-- [ ] Extend the Phase 1 tenancy schema with the authoritative memory and knowledge model.
-- [ ] Extend the Phase 1 RLS policies and isolation tests to future tenant-owned knowledge data.
-- [ ] Convert the Product Brain, Experiment, Lesson, and memory-state Markdown schemas into versioned typed contracts.
+- [x] Extend the Phase 1 tenancy schema with the authoritative memory and knowledge model and apply it to the empty hosted development project.
+- [x] Extend the Phase 1 RLS policies and isolation-test source to future tenant-owned knowledge data.
+- [ ] Rerun the corrected 57-assertion Phase 2 pgTAP suite once; two diagnostic runs found defects that are now corrected, but the complete suite is not yet green.
+- [x] Convert the Product Brain and memory-state boundaries into versioned typed Phase 2 contracts.
 - [ ] Define prompt, model, policy, and schema version records.
 
 ### Week 2: professional knowledge foundation
 
-- [ ] Implement the source and license registry design.
-- [ ] Define claim, evidence, contradiction, review, and expiration records.
-- [ ] Define evidence-quality and confidence rubrics.
+- [x] Implement the empty source and license registry infrastructure only; do not ingest source bodies.
+- [x] Define claim, evidence, contradiction, review, expiration, provenance, and citation records.
+- [x] Define evidence-quality and confidence storage and retrieval guards.
 - [ ] Author the first five expert-reviewed digital-product playbooks.
 - [ ] Create Marketing License Exam scenarios and a generic-LLM baseline.
 

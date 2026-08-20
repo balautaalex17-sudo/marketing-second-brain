@@ -18,7 +18,9 @@ a {
 }
 
 button,
-input {
+input,
+select,
+textarea {
   font: inherit;
 }
 
@@ -62,11 +64,20 @@ button {
   gap: 0.4rem;
 }
 
-.field input {
+.field input,
+.field select,
+.field textarea {
   min-height: 2.6rem;
   padding: 0.55rem 0.7rem;
   border: 1px solid #a8b0c0;
   border-radius: 6px;
+  background: #fff;
+  color: inherit;
+}
+
+.field textarea {
+  min-height: 6rem;
+  resize: vertical;
 }
 
 .button {
@@ -92,4 +103,92 @@ button {
 
 .muted {
   color: #5d6676;
+}
+
+.app-nav {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.app-nav a {
+  font-size: 0.9rem;
+}
+
+.secondary-button {
+  background: #44506a;
+}
+
+.danger-button {
+  background: #a11515;
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #1e4fbf;
+  text-decoration: underline;
+}
+
+.memory-list {
+  display: grid;
+  gap: 0.8rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.memory-list li {
+  padding: 0.85rem;
+  border: 1px solid #d8dce5;
+  border-radius: 8px;
+}
+
+.memory-list p {
+  margin: 0.4rem 0 0;
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.memory-card {
+  max-width: none;
+}
+
+.compact-stack {
+  gap: 0.5rem;
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #1e4fbf;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .shell {
+    width: min(100% - 1.25rem, 960px);
+    padding: 1.5rem 0;
+  }
+
+  .two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .button {
+    min-height: 2.75rem;
+  }
 }

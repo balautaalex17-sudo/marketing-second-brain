@@ -16,3 +16,17 @@ export function canAssignRole(actorRole: TenantRole, targetRole: TenantRole): bo
   if (targetRole === "owner") return actorRole === "owner";
   return true;
 }
+
+/** Knowledge managers can review, approve, archive, and confirm business facts. */
+export function canManageKnowledge(role: TenantRole): boolean {
+  return role === "owner" || role === "admin";
+}
+
+/** Editors can propose their own drafts; viewers remain read-only. */
+export function canCreateKnowledgeDraft(role: TenantRole): boolean {
+  return role === "owner" || role === "admin" || role === "editor";
+}
+
+export function canReviewKnowledge(role: TenantRole): boolean {
+  return canManageKnowledge(role);
+}

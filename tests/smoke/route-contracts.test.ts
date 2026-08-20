@@ -19,13 +19,31 @@ describe("Phase 1 route contracts", () => {
       "requireTenantContext",
     );
     await expect(source("app/(protected)/app/page.tsx")).resolves.toContain("requireTenantContext");
-    await expect(source("app/(protected)/app/page.tsx")).resolves.toContain(
-      'redirect("/dashboard")',
-    );
+    await expect(source("app/(protected)/app/page.tsx")).resolves.toContain("Memory foundation");
     await expect(source("app/onboarding/page.tsx")).resolves.toContain(
       "Create your first workspace",
     );
     await expect(source("app/api/health/route.ts")).resolves.toContain('status: "ok"');
     await expect(source("app/api/inngest/route.ts")).resolves.toContain("serve");
+  });
+
+  it("keeps every Phase 2 protected management route behind the shared app layout", async () => {
+    const routes = [
+      "app/(protected)/app/layout.tsx",
+      "app/(protected)/app/businesses/page.tsx",
+      "app/(protected)/app/businesses/new/page.tsx",
+      "app/(protected)/app/businesses/[businessId]/page.tsx",
+      "app/(protected)/app/businesses/[businessId]/memory/page.tsx",
+      "app/(protected)/app/knowledge/sources/page.tsx",
+      "app/(protected)/app/knowledge/claims/page.tsx",
+      "app/(protected)/app/knowledge/playbooks/page.tsx",
+    ];
+    for (const route of routes) await expect(source(route)).resolves.toBeTruthy();
+    await expect(source("app/(protected)/app/layout.tsx")).resolves.toContain(
+      "requireTenantContext",
+    );
+    await expect(
+      source("app/(protected)/app/businesses/[businessId]/memory/page.tsx"),
+    ).resolves.toContain("ContextBuilderForm");
   });
 });
