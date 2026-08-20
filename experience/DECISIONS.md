@@ -20,6 +20,15 @@ Accepted project decisions are append-only. If a decision changes, add a new ent
 **Consequences:** Documentation additions must keep local links valid. The initial Git history has a clear pre-application checkpoint.  
 **Revisit when:** Documentation needs anchor validation, generated API references, or another verified documentation requirement beyond local file links.
 
+## Decision — 2026-08-20
+
+**Context:** Phase 1 needs a secure, narrow tenancy foundation without implementing later intelligence modules.
+**Decision:** Use a Next.js App Router modular monolith, Supabase Auth/PostgreSQL, roles `owner/admin/editor/viewer`, RLS on all Phase 1 tables, a default-deny membership model, append-only browser-inaccessible audit logs, and Inngest for a typed idempotent health-check job.
+**Alternatives considered:** Client-side role checks; a broad membership-management API; a service-role browser client; early microservices; an untested application-only tenant filter.
+**Rationale:** Server-side checks plus PostgreSQL RLS provide defense in depth while keeping the first deployable application small. The settled interface requires `editor`; it supersedes the earlier draft word `member` for the non-administrative role.
+**Consequences:** Direct membership changes require a dedicated future secure function. Phase 2 tables must retain `tenant_id`, RLS, and the same database-authoritative access model.
+**Revisit when:** Local pgTAP results expose a policy issue, a reviewed membership-management workflow is required, or measured workload supports a service boundary.
+
 ## Decision — YYYY-MM-DD
 
 **Context:**  

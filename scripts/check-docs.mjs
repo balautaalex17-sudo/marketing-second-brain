@@ -90,9 +90,7 @@ async function validateLocalLinks(errors) {
       try {
         await access(targetPath);
       } catch {
-        errors.push(
-          `${path.relative(projectRoot, markdownFile)} links to missing ${rawTarget}.`,
-        );
+        errors.push(`${path.relative(projectRoot, markdownFile)} links to missing ${rawTarget}.`);
       }
     }
   }

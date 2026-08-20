@@ -11,10 +11,11 @@ Items are ordered within each section. Moving an item requires updating `STATE.m
 
 ### Phase 1: secure application foundation
 
-- [ ] Scaffold the Next.js modular monolith with strict TypeScript.
-- [ ] Add Supabase Auth, tenancy, roles, RLS policies, and isolation tests.
-- [ ] Add safe audit logging, structured application logging, and Inngest health-job wiring.
-- [ ] Document local Supabase setup and execute every check available without Docker.
+- [x] Scaffold the Next.js modular monolith with strict TypeScript.
+- [x] Add Supabase Auth routes, tenancy, roles, RLS policy source, and an isolation-test suite.
+- [x] Add safe audit logging, structured application logging, and an idempotent Inngest health-job wire-up.
+- [x] Document local Supabase setup and execute every check available without Docker.
+- [ ] Run `npm run db:start`, `npm run db:reset`, and `npm run db:test` after Docker is available.
 
 ### Week 1: measurement, tenancy, and memory contracts
 

@@ -1,0 +1,27 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { describe, expect, it } from "vitest";
+
+const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+
+async function source(relativePath: string): Promise<string> {
+  return readFile(path.join(projectRoot, relativePath), "utf8");
+}
+
+describe("Phase 1 route contracts", () => {
+  it("keeps the public, auth, protected, onboarding, health, and job route entry points", async () => {
+    await expect(source("app/page.tsx")).resolves.toContain("Create an account");
+    await expect(source("app/(auth)/login/page.tsx")).resolves.toContain("Sign in");
+    await expect(source("app/(auth)/signup/page.tsx")).resolves.toContain("Create account");
+    await expect(source("app/(protected)/dashboard/layout.tsx")).resolves.toContain(
+      "requireTenantContext",
+    );
+    await expect(source("app/onboarding/page.tsx")).resolves.toContain(
+      "Create your first workspace",
+    );
+    await expect(source("app/api/health/route.ts")).resolves.toContain('status: "ok"');
+    await expect(source("app/api/inngest/route.ts")).resolves.toContain("serve");
+  });
+});

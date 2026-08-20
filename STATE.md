@@ -1,13 +1,15 @@
 # Project State
 
 **Last updated:** 2026-08-20  
-**Project stage:** Phase 0 workspace verification complete  
-**Implementation status:** Phase 1 foundation not started  
+**Project stage:** Phase 1 secure application foundation
+**Implementation status:** Implemented; local database/RLS verification blocked by missing Docker
 **Current source of truth:** This documentation workspace
 
 ## Current position
 
-The product vision, governed second-brain architecture, memory states, experiment model, initial technical direction, evaluation approach, privacy rules, and development sequence are documented. On 2026-08-20, the required documentation set, non-empty-file checks, and local Markdown links were verified by `scripts/check-docs.mjs`. Git was initialized and the Phase 0 baseline is recorded in the repository history. No dependencies, application code, databases, integrations, or external services have been initialized yet.
+The product vision, governed second-brain architecture, memory states, experiment model, initial technical direction, evaluation approach, privacy rules, and development sequence are documented. On 2026-08-20, the required documentation set, non-empty-file checks, and local Markdown links were verified by `scripts/check-docs.mjs`; Git was initialized with a Phase 0 baseline. Phase 1 now adds a Next.js modular monolith, strict TypeScript, lazy Supabase configuration, email/password auth routes, server-validated tenant onboarding, role checks, PostgreSQL migrations with RLS, audit infrastructure, structured logging, and an idempotent Inngest health check.
+
+The local Supabase CLI is project-local, but Docker is absent on this machine. Unit and application-build checks can run without credentials; the pgTAP database/RLS suite remains unexecuted until Docker starts the local Supabase stack.
 
 ## First engineering milestone
 
@@ -30,21 +32,23 @@ Deliver a reviewable foundation containing:
 
 ## Immediate next actions
 
-1. Scaffold the secure modular-monolith foundation: Next.js, Supabase Auth, tenancy, RLS, audit logging, and background-job wiring.
-2. Run the local PostgreSQL/RLS suite once Docker and the local Supabase stack are available.
-3. Write the product and measurement specification for the first launch category.
-4. Define activation, retention, revenue, cost, and contribution-margin events.
-5. Create the first evaluation set before building strategy generation.
+1. Install and start Docker, then run `npm run db:start`, `npm run db:reset`, and `npm run db:test`.
+2. Write the product and measurement specification for the first launch category.
+3. Define activation, retention, revenue, cost, and contribution-margin events.
+4. Create the first evaluation set before building strategy generation.
+5. Begin the authoritative memory and knowledge data foundation only after the RLS suite passes.
 
 ## Known decisions
 
-- Use a modular monolith initially.
+- Use a modular monolith initially, implemented with Next.js App Router.
 - Use one Growth Orchestrator with typed specialist modules.
-- Treat PostgreSQL as the future authoritative operational store.
-- Keep private business evidence tenant-isolated.
+- Treat PostgreSQL as the authoritative operational store; Phase 1 migration source is present.
+- Keep private business evidence tenant-isolated through `tenant_id`, RLS, and server-side authorization.
+- Use roles `owner`, `admin`, `editor`, and `viewer`; membership writes are default-deny.
+- Use Inngest for the initial durable-job foundation.
 - Treat prices, timelines, margins, and competitor descriptions as planning hypotheses until verified.
 - Validate measurement and memory before dashboard breadth.
 
 ## Next review trigger
 
-Update this file when the foundation implementation is verified, the first launch category is chosen, the first schema is accepted, or any major assumption is replaced by evidence.
+Update this file when local database verification passes, the first launch category is chosen, the Phase 2 schema is accepted, or any major assumption is replaced by evidence.

@@ -11,6 +11,20 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 - Verified the existing documentation index already links the required major documents; no objective documentation repair was needed.
 - Initialized Git and prepared the baseline documentation checkpoint.
 
+### Phase 1 secure foundation
+
+- Added a strict-TypeScript Next.js App Router modular monolith with public, auth, onboarding, dashboard, health, and Inngest routes.
+- Added lazy public/server environment parsing, separate Supabase browser/server/proxy/admin clients, server-side authorization helpers, and safe redirect handling.
+- Added the first Supabase migration: profiles, tenants, tenant memberships, audit logs, UUIDs, timestamps, constraints, indexes, profile provisioning, RLS, explicit privileges, and atomic `create_tenant_with_owner` onboarding.
+- Added roles `owner`, `admin`, `editor`, and `viewer`; direct membership mutations and browser audit writes are default-deny.
+- Added structured secret-redacting logging, a provider-neutral error-reporter interface, and a typed idempotent Inngest health-check function.
+- Added Vitest unit and route-contract tests plus an 18-case pgTAP RLS suite.
+- Added local setup and Phase 1 security/access documentation.
+
+### Blocked
+
+- Local Supabase migration and pgTAP execution require Docker, which is not installed in this environment.
+
 ### Added
 
 - Created the complete Marketing Second Brain documentation workspace.

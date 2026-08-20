@@ -34,6 +34,8 @@ This index is the navigation map for the permanent project workspace. Read `AGEN
 | [14_COMPETITIVE_POSITIONING_OKARA.md](14_COMPETITIVE_POSITIONING_OKARA.md) | Provisional Okara-style comparison and differentiation strategy. |
 | [15_KNOWLEDGE_SOURCES_AND_INGESTION.md](15_KNOWLEDGE_SOURCES_AND_INGESTION.md) | Preferred sources, rights-aware ingestion pipeline, reviews, and releases. |
 | [16_RISKS_OPEN_QUESTIONS_AND_ASSUMPTIONS.md](16_RISKS_OPEN_QUESTIONS_AND_ASSUMPTIONS.md) | Major risks, unresolved choices, assumptions, and validation actions. |
+| [17_SECURITY_AND_ACCESS_MODEL.md](17_SECURITY_AND_ACCESS_MODEL.md) | Phase 1 authentication, tenancy, role, RLS, audit, logging, and job-security implementation. |
+| [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md) | Beginner-friendly local setup, Supabase, verification, and deployment configuration. |
 
 ## Schemas
 
@@ -70,4 +72,4 @@ This index is the navigation map for the permanent project workspace. Read `AGEN
 - **Knowledge work:** `02`, `03`, `15`, Knowledge Curator prompt, then `11`.
 - **Campaign work:** `05`, `06`, `04`, `07`, the Experiment schema, then governance.
 - **Product decisions:** `00`, `OBJECTIVES.md`, `07`, `13`, `16`, then prior decisions.
-
+- **Foundation implementation:** `17`, `LOCAL_DEVELOPMENT.md`, then the migrations and pgTAP tests.
