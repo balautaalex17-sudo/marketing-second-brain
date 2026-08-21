@@ -16,6 +16,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "docs:check": "node scripts/check-docs.mjs",
+    "marketing-core:build": "node lib/marketing-core/build-candidate-bundle.mjs",
+    "marketing-core:validate": "node scripts/validate-marketing-core.mjs data/marketing-core-v0.1",
     "format": "prettier --write \"{app,components,lib,workers,tests,scripts}/**/*.{js,mjs,ts,tsx}\" \"*.{js,mjs,ts,json}\"",
     "format:check": "prettier --check \"{app,components,lib,workers,tests,scripts}/**/*.{js,mjs,ts,tsx}\" \"*.{js,mjs,ts,json}\"",
     "check": "npm run docs:check && npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",

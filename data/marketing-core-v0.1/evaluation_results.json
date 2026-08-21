@@ -1,0 +1,15 @@
+{
+  "core_version": "0.1.0-candidate.1",
+  "generic_baseline": {
+    "status": "NOT_EXECUTED",
+    "reason": "No approved evaluation runner or human scoring."
+  },
+  "structured_core": {
+    "status": "NOT_EXECUTED",
+    "reason": "The candidate has not been imported into the empty database."
+  },
+  "live_context_builder": {
+    "status": "NOT_EXECUTED",
+    "reason": "No authorized database import or authenticated test tenant."
+  }
+}
