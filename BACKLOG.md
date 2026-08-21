@@ -11,6 +11,7 @@ Repository state verified against `main` on 2026-08-21.
 - [x] **Phase 1 — Hosted database/RLS execution:** all 21 assertions passed against the empty hosted development project.
 - [ ] **Phase 1 — Local database/RLS parity:** still pending because Docker or Podman is unavailable. Do not mark local parity complete until `db:start`, `db:reset`, and `db:test` execute successfully.
 - [x] **Phase 2 — Empty Second-Brain memory and knowledge infrastructure:** implemented with five migrations, management routes, deterministic Context Builder retrieval, documentation, and 57/57 hosted pgTAP assertions passing.
+- [x] **Phase 3 — Offline Marketing Core candidate:** prepared a 63-source, 126-claim reference-only bundle, deterministic validator, rights-control migration, workbook, and review documentation. This is not an authorized import or release.
 
 Phase 2 is **structure-only**. It does not browse for marketing sources, scrape content, ingest courses or YouTube transcripts, call research APIs, generate professional claims with an LLM, or populate production knowledge tables with invented marketing knowledge.
 
@@ -55,12 +56,11 @@ Phase 2 is **structure-only**. It does not browse for marketing sources, scrape 
 
 Begin only after Phase 2 passes its security, state-transition, retrieval, and emptiness tests.
 
-- [ ] Define the authorized-source ingestion workflow separately from Phase 2 infrastructure.
-- [ ] Define rights/licensing review before content enters the knowledge system.
-- [ ] Define claim extraction and human/expert review workflows.
-- [ ] Define evidence-quality and confidence rubrics.
-- [ ] Author/review the first professional playbooks only from authorized material.
-- [ ] Create Marketing License Exam scenarios and a generic-LLM baseline.
+- [x] Define the candidate ingestion workflow, granular rights controls, extraction comparison, confidence, challenge, and frozen-manifest contracts.
+- [x] Create candidate playbooks, anti-playbooks, 50 held-out scenarios, and offline retrieval-test specifications without claiming execution.
+- [ ] Obtain qualified rights/legal and domain-expert review before any source import, embeddings, source-body retention, or approval.
+- [ ] Execute the generic-versus-structured Marketing License Exam and live Context Builder/database retrieval after an authorized import.
+- [ ] Authorize a release owner to approve or reject the exact frozen candidate manifest.
 
 ### Private Product Brain after the knowledge foundation
 

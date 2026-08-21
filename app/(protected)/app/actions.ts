@@ -32,7 +32,11 @@ import {
   updateSource,
 } from "@/lib/memory/services";
 import { evidenceQualityValues, memoryStateValues } from "@/lib/memory/types";
-import { uuidSchema } from "@/lib/memory/validation";
+import {
+  optionalUtcDateTimeLocal,
+  updateUtcDateTimeLocal,
+  uuidSchema,
+} from "@/lib/memory/validation";
 
 const entityTableSchema = z.enum([
   "claims",
@@ -78,6 +82,21 @@ function path(data: FormData, fallback: string): string {
   const value = text(data, "returnPath");
   return value?.startsWith("/app") ? value : fallback;
 }
+function checked(data: FormData, key: string): boolean {
+  return data.get(key) === "true";
+}
+function sourcePermissions(data: FormData) {
+  return {
+    storeMetadata: true,
+    storeOriginalSummary: true,
+    storeShortExcerpt: checked(data, "storeShortExcerpt"),
+    storeFullText: checked(data, "storeFullText"),
+    createEmbeddings: checked(data, "createEmbeddings"),
+    fineTune: checked(data, "fineTune"),
+    redistribute: checked(data, "redistribute"),
+    commercialInternalUse: checked(data, "commercialInternalUse"),
+  };
+}
 
 export async function createBusinessAction(data: FormData) {
   const business = await createBusiness({
@@ -103,6 +122,8 @@ export async function createSourceAction(data: FormData) {
     attribution: text(data, "attribution"),
     permittedUse: text(data, "permittedUse"),
     rightsNotes: text(data, "rightsNotes"),
+    rightsExpiresAt: optionalUtcDateTimeLocal(text(data, "rightsExpiresAt")),
+    sourcePermissions: sourcePermissions(data),
     summary: text(data, "summary"),
   });
   revalidatePath("/app/knowledge/sources");
@@ -117,6 +138,12 @@ export async function updateSourceAction(data: FormData) {
     attribution: text(data, "attribution"),
     permittedUse: text(data, "permittedUse"),
     rightsNotes: text(data, "rightsNotes"),
+    rightsStatus: text(data, "rightsStatus"),
+    rightsExpiresAt: updateUtcDateTimeLocal(
+      text(data, "rightsExpiresAt"),
+      text(data, "originalRightsExpiresAt"),
+    ),
+    sourcePermissions: sourcePermissions(data),
     summary: text(data, "summary"),
   });
   revalidatePath("/app/knowledge/sources");

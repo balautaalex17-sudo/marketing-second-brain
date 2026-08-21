@@ -1,0 +1,41 @@
+{
+  "lane": "J",
+  "status": "DATA_REQUIRED",
+  "reason": "No authorized customer data is connected; no customer or performance result has been invented.",
+  "required_events": [
+    "impression",
+    "click",
+    "landing_view",
+    "signup",
+    "activation",
+    "purchase",
+    "refund",
+    "retention_checkpoint"
+  ],
+  "identity": [
+    "pseudonymous user_id",
+    "session_id",
+    "consent status",
+    "source and campaign identifiers"
+  ],
+  "attribution": [
+    "event definition version",
+    "attribution model",
+    "window",
+    "known tracking gaps"
+  ],
+  "economics": [
+    "currency",
+    "spend",
+    "revenue",
+    "refund",
+    "contribution-margin inputs"
+  ],
+  "retention": [
+    "cohort date",
+    "activation date",
+    "retention window",
+    "event version"
+  ],
+  "retention_policy": "Tenant-scoped, purpose-limited, deletion-aware, and subject to explicit consent and legal review."
+}

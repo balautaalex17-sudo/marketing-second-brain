@@ -122,6 +122,14 @@ export async function createSource(input: unknown) {
       published_at: values.publishedAt ?? null,
       accessed_at: values.accessedAt ?? null,
       rights_expires_at: values.rightsExpiresAt ?? null,
+      store_metadata: values.sourcePermissions.storeMetadata,
+      store_original_summary: values.sourcePermissions.storeOriginalSummary,
+      store_short_excerpt: values.sourcePermissions.storeShortExcerpt,
+      store_full_text: values.sourcePermissions.storeFullText,
+      create_embeddings: values.sourcePermissions.createEmbeddings,
+      fine_tune: values.sourcePermissions.fineTune,
+      redistribute: values.sourcePermissions.redistribute,
+      commercial_internal_use: values.sourcePermissions.commercialInternalUse,
       metadata: toJson(values.metadata),
       review_status: "DRAFT",
       created_by: service.userId,
@@ -150,6 +158,8 @@ const sourceUpdateSchema = z.object({
   rightsStatus: z
     .enum([
       "UNKNOWN",
+      "REFERENCE_ONLY",
+      "CREATIVE_COMMONS",
       "USER_OWNED",
       "PUBLIC_DOMAIN",
       "AUTHORIZED_INTERNAL",
@@ -158,6 +168,18 @@ const sourceUpdateSchema = z.object({
     ])
     .optional(),
   rightsExpiresAt: z.iso.datetime().nullable().optional(),
+  sourcePermissions: z
+    .object({
+      storeMetadata: z.boolean(),
+      storeOriginalSummary: z.boolean(),
+      storeShortExcerpt: z.boolean(),
+      storeFullText: z.boolean(),
+      createEmbeddings: z.boolean(),
+      fineTune: z.boolean(),
+      redistribute: z.boolean(),
+      commercialInternalUse: z.boolean(),
+    })
+    .optional(),
   metadata: plainObjectSchema.optional(),
 });
 
@@ -183,6 +205,18 @@ export async function updateSource(input: unknown) {
       ...(values.rightsStatus !== undefined ? { rights_status: values.rightsStatus } : {}),
       ...(values.rightsExpiresAt !== undefined
         ? { rights_expires_at: values.rightsExpiresAt }
+        : {}),
+      ...(values.sourcePermissions !== undefined
+        ? {
+            store_metadata: values.sourcePermissions.storeMetadata,
+            store_original_summary: values.sourcePermissions.storeOriginalSummary,
+            store_short_excerpt: values.sourcePermissions.storeShortExcerpt,
+            store_full_text: values.sourcePermissions.storeFullText,
+            create_embeddings: values.sourcePermissions.createEmbeddings,
+            fine_tune: values.sourcePermissions.fineTune,
+            redistribute: values.sourcePermissions.redistribute,
+            commercial_internal_use: values.sourcePermissions.commercialInternalUse,
+          }
         : {}),
       ...(values.metadata !== undefined ? { metadata: toJson(values.metadata) } : {}),
       updated_by: service.userId,

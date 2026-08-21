@@ -56,6 +56,24 @@ Accepted project decisions are append-only. If a decision changes, add a new ent
 **Consequences:** Phase 1 has live database evidence. Phase 2 defects found by diagnostic runs are corrected, but its complete 57-assertion suite still needs a clean rerun. Hosted and local migration histories must both be treated as controlled development state.
 **Revisit when:** The corrected Phase 2 suite passes, a production project is provisioned, or local Docker becomes available.
 
+## Decision — 2026-08-21
+
+**Context:** Phase 3 required public research without converting public access into a license to retain or train on source content.
+**Decision:** Store this first candidate as `REFERENCE_ONLY`: metadata and original paraphrased notes are allowed, while excerpts, full text, embeddings, fine-tuning, redistribution, and commercial source reuse are disabled by default and enforced in the schema.
+**Alternatives considered:** Treat public documentation as public domain; retain short excerpts by default; postpone rights fields until an import is requested.
+**Rationale:** Explicit permissions make an uncertain right visible and stop derived uses before a human rights review can occur.
+**Consequences:** The candidate is useful for review and citation but cannot become a source-body or embedding corpus without a separate license and frozen manifest.
+**Revisit when:** A qualified rights/legal reviewer approves a specific source class and its exact permissions.
+
+## Decision — 2026-08-21
+
+**Context:** The candidate meets structural counts but has no qualified reviewers, no approved claims, and no executed baseline or live retrieval evaluation.
+**Decision:** Freeze it as `Marketing Core v0.1 Candidate`, not `RELEASED`.
+**Alternatives considered:** Label it released because the JSONL validator passes; hide incomplete cases; mark candidate claims approved by automation.
+**Rationale:** A deterministic structural check cannot replace expertise, rights review, empirical evaluation, or accountable release approval.
+**Consequences:** The release manifest lists explicit blockers and rollback keeps the Phase 2 production knowledge tables empty.
+**Revisit when:** All recorded blockers resolve against the exact manifest or a new frozen version.
+
 ## Decision — YYYY-MM-DD
 
 **Context:**  

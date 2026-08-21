@@ -53,12 +53,37 @@ export const sourceTypeValues = [
 ] as const satisfies readonly SourceType[];
 export const rightsStatusValues = [
   "UNKNOWN",
+  "REFERENCE_ONLY",
+  "CREATIVE_COMMONS",
   "USER_OWNED",
   "PUBLIC_DOMAIN",
   "AUTHORIZED_INTERNAL",
   "LICENSED_COMMERCIAL",
   "RESTRICTED",
 ] as const satisfies readonly RightsStatus[];
+
+export interface SourcePermissions {
+  readonly storeMetadata: boolean;
+  /** Original analysis written by this product, not copied source text. */
+  readonly storeOriginalSummary: boolean;
+  readonly storeShortExcerpt: boolean;
+  readonly storeFullText: boolean;
+  readonly createEmbeddings: boolean;
+  readonly fineTune: boolean;
+  readonly redistribute: boolean;
+  readonly commercialInternalUse: boolean;
+}
+
+export const conservativeSourcePermissions: SourcePermissions = {
+  storeMetadata: true,
+  storeOriginalSummary: true,
+  storeShortExcerpt: false,
+  storeFullText: false,
+  createEmbeddings: false,
+  fineTune: false,
+  redistribute: false,
+  commercialInternalUse: false,
+};
 
 export type {
   EvidenceQuality,

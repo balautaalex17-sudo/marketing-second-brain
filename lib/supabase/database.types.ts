@@ -1119,20 +1119,28 @@ export type Database = {
           author_name: string | null;
           business_id: string | null;
           canonical_url: string | null;
+          commercial_internal_use: boolean;
+          create_embeddings: boolean;
           created_at: string;
           created_by: string;
           external_reference: string | null;
+          fine_tune: boolean;
           id: string;
           metadata: Json;
           permitted_use: string | null;
           published_at: string | null;
           publisher: string | null;
           review_status: Database["public"]["Enums"]["review_status"];
+          redistribute: boolean;
           rights_expires_at: string | null;
           rights_notes: string | null;
           rights_status: Database["public"]["Enums"]["rights_status"];
           scope: Database["public"]["Enums"]["knowledge_scope"];
           source_type: Database["public"]["Enums"]["source_type"];
+          store_full_text: boolean;
+          store_metadata: boolean;
+          store_original_summary: boolean;
+          store_short_excerpt: boolean;
           summary: string | null;
           tenant_id: string | null;
           title: string;
@@ -1146,20 +1154,28 @@ export type Database = {
           author_name?: string | null;
           business_id?: string | null;
           canonical_url?: string | null;
+          commercial_internal_use?: boolean;
+          create_embeddings?: boolean;
           created_at?: string;
           created_by: string;
           external_reference?: string | null;
+          fine_tune?: boolean;
           id?: string;
           metadata?: Json;
           permitted_use?: string | null;
           published_at?: string | null;
           publisher?: string | null;
           review_status?: Database["public"]["Enums"]["review_status"];
+          redistribute?: boolean;
           rights_expires_at?: string | null;
           rights_notes?: string | null;
           rights_status?: Database["public"]["Enums"]["rights_status"];
           scope?: Database["public"]["Enums"]["knowledge_scope"];
           source_type: Database["public"]["Enums"]["source_type"];
+          store_full_text?: boolean;
+          store_metadata?: boolean;
+          store_original_summary?: boolean;
+          store_short_excerpt?: boolean;
           summary?: string | null;
           tenant_id?: string | null;
           title: string;
@@ -1173,20 +1189,28 @@ export type Database = {
           author_name?: string | null;
           business_id?: string | null;
           canonical_url?: string | null;
+          commercial_internal_use?: boolean;
+          create_embeddings?: boolean;
           created_at?: string;
           created_by?: string;
           external_reference?: string | null;
+          fine_tune?: boolean;
           id?: string;
           metadata?: Json;
           permitted_use?: string | null;
           published_at?: string | null;
           publisher?: string | null;
           review_status?: Database["public"]["Enums"]["review_status"];
+          redistribute?: boolean;
           rights_expires_at?: string | null;
           rights_notes?: string | null;
           rights_status?: Database["public"]["Enums"]["rights_status"];
           scope?: Database["public"]["Enums"]["knowledge_scope"];
           source_type?: Database["public"]["Enums"]["source_type"];
+          store_full_text?: boolean;
+          store_metadata?: boolean;
+          store_original_summary?: boolean;
+          store_short_excerpt?: boolean;
           summary?: string | null;
           tenant_id?: string | null;
           title?: string;
@@ -1377,6 +1401,8 @@ export type Database = {
       review_status: "DRAFT" | "IN_REVIEW" | "APPROVED" | "REJECTED" | "ARCHIVED";
       rights_status:
         | "UNKNOWN"
+        | "REFERENCE_ONLY"
+        | "CREATIVE_COMMONS"
         | "USER_OWNED"
         | "PUBLIC_DOMAIN"
         | "AUTHORIZED_INTERNAL"
@@ -1547,6 +1573,8 @@ export const Constants = {
       review_status: ["DRAFT", "IN_REVIEW", "APPROVED", "REJECTED", "ARCHIVED"],
       rights_status: [
         "UNKNOWN",
+        "REFERENCE_ONLY",
+        "CREATIVE_COMMONS",
         "USER_OWNED",
         "PUBLIC_DOMAIN",
         "AUTHORIZED_INTERNAL",

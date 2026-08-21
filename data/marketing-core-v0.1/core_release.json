@@ -1,0 +1,134 @@
+{
+  "core_id": "Marketing Core v0.1 Candidate",
+  "version": "0.1.0-candidate.1",
+  "release_state": "CANDIDATE",
+  "frozen_at": "2026-08-21T12:00:00.000Z",
+  "content_hash_algorithm": "sha256",
+  "imports": [
+    {
+      "file": "research_briefs.jsonl",
+      "sha256": "9f592d0d44fdd5de68b510141ed057d03ef90756e44f00e9f4826beff7074cb6",
+      "records": 5
+    },
+    {
+      "file": "search_queries.jsonl",
+      "sha256": "2a3612a7219f085be04790d9b10449614e1a66ffea43a7095569b97d43d746bc",
+      "records": 15
+    },
+    {
+      "file": "sources.jsonl",
+      "sha256": "8df84bfd16bff1933c61a347455d8f7dfa5f003293520feb83034d9da811f84b",
+      "records": 63
+    },
+    {
+      "file": "source_notes.jsonl",
+      "sha256": "d125c9d9884b801de260c4ee25aae1b94fcb38bcb24fe36a2cb6b3588c647637",
+      "records": 63
+    },
+    {
+      "file": "screening.jsonl",
+      "sha256": "a8e1e32726a22263eb5e072a5d0e2690dab64edfdf780a29399e3798ff1ff0f5",
+      "records": 63
+    },
+    {
+      "file": "extraction_comparisons.jsonl",
+      "sha256": "b74f8eedc492c47c891872d80853bfea1de55ce880daa835af57842a4eca181e",
+      "records": 63
+    },
+    {
+      "file": "claims.jsonl",
+      "sha256": "89647e0438901fabcacb2e2ba25b0fb36a3467ea8c917a1995b3f1095cefdb1f",
+      "records": 126
+    },
+    {
+      "file": "evidence.jsonl",
+      "sha256": "186ffb86be1e4244cd0ae845e063c26c4789b153697e2f86903178e6132c7303",
+      "records": 126
+    },
+    {
+      "file": "claim_relationships.jsonl",
+      "sha256": "9a62cf6c5156f5ca52d5eeda2fb134821f589482e390fefa4bd34c8d509b6c60",
+      "records": 22
+    },
+    {
+      "file": "cases.jsonl",
+      "sha256": "25ae057498c65347256582ca9ddaa403d080c4f2be2d4ee8af664ded370dd251",
+      "records": 10
+    },
+    {
+      "file": "playbooks.jsonl",
+      "sha256": "ad57c274d90d9b8f885e1fc343c1b1a3f90d3c0404a6ae6324065fb132ea36c4",
+      "records": 10
+    },
+    {
+      "file": "anti_playbooks.jsonl",
+      "sha256": "caa3d3c640284d65d1ccee725f7df3a3f9e88fdeeef554f4f26621c04385d628",
+      "records": 10
+    },
+    {
+      "file": "expert_reviews.jsonl",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "records": 0
+    },
+    {
+      "file": "challenge_queue.jsonl",
+      "sha256": "7c45e1888e7deffda064f2fe60a5b8d69f6ceab89e049153f48211e8b8b1929d",
+      "records": 10
+    },
+    {
+      "file": "evaluation_scenarios.jsonl",
+      "sha256": "1dc6556a1a42c3d208a089f0b74d5fc2455aa76d98715c4a276c66e0a0e71071",
+      "records": 50
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "sha256": "fe065a2a88fb3316dca23007498aed634f4182ce2aa7caec630b4e6d42c8759d",
+      "records": 10
+    },
+    {
+      "file": "first_party_data_requirements.json",
+      "sha256": "6beec46acf7b99baca29d665e9b6a401071a7f1e107861a10da308b45dd0dd00",
+      "records": 1
+    },
+    {
+      "file": "evaluation_results.json",
+      "sha256": "696b8beb9268e4710cce56a4d45392a3c990720799d098e642a43d86b7b6f4d6",
+      "records": 1
+    }
+  ],
+  "content_hash": "de7919ec61eff4cff6e1e0b9e27299d491bf79ad4fa00ec2f91ab904f15fba03",
+  "manifest_boundary": {
+    "canonical_artifact_count": 18,
+    "included": "All canonical JSONL and JSON candidate artifacts, including first-party data requirements and evaluation results.",
+    "excluded": "core_release.json is excluded only from the content hash because hashing it would create a self-reference cycle. CSV files are deterministic convenience exports of the canonical JSONL records."
+  },
+  "counts": {
+    "sources": 63,
+    "candidate_claims": 126,
+    "source_supported_claims": 63,
+    "model_derived_hypotheses": 63,
+    "approved_claims": 0,
+    "evidence_links": 126,
+    "relationships": 22,
+    "candidate_qualifications": 22,
+    "sourced_qualifications": 0,
+    "playbooks": 10,
+    "anti_playbooks": 10,
+    "cases": 10,
+    "scenarios": 50,
+    "retrieval_tests": 10
+  },
+  "rollback": {
+    "target": "empty Phase 2 production knowledge tables",
+    "procedure": "Do not import this candidate; or archive the authorized imported release by manifest version after approval."
+  },
+  "blockers": [
+    "No qualified external expert review is recorded.",
+    "No human rights or legal review is recorded.",
+    "No release-owner approval is recorded.",
+    "Generic-vs-structured baseline evaluation is not executed.",
+    "Live Context Builder/database retrieval tests are not executed because the database remains empty and import is not authorized.",
+    "Ten case records preserve incomplete public evidence and are not transferable effectiveness proof."
+  ],
+  "independent_passes": "One Terra implementer performed separated planner, screener A, screener B, extractor A, extractor B, verifier, critic, and contrarian logical passes. This is not a claim that multiple agents or external experts ran."
+}

@@ -1,6 +1,7 @@
 import { EmptyKnowledgeState } from "@/components/memory/empty-knowledge-state";
 import { canCreateKnowledgeDraft, canManageKnowledge } from "@/lib/auth/permissions";
 import { requireTenantContext } from "@/lib/auth/require-user";
+import { formatUtcDateTimeLocal } from "@/lib/memory/validation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 import {
@@ -23,7 +24,7 @@ export default async function SourcesPage({ searchParams }: SourcesPageProps) {
   let query = client
     .from("sources")
     .select(
-      "id, title, source_type, rights_status, review_status, attribution, publisher, external_reference, permitted_use, rights_notes, summary, archived_at, created_at",
+      "id, title, source_type, rights_status, review_status, attribution, publisher, external_reference, permitted_use, rights_notes, rights_expires_at, store_metadata, store_original_summary, store_short_excerpt, store_full_text, create_embeddings, fine_tune, redistribute, commercial_internal_use, summary, archived_at, created_at",
     )
     .order("created_at", { ascending: false });
   if (review) query = query.eq("review_status", review as never);
@@ -79,6 +80,21 @@ export default async function SourcesPage({ searchParams }: SourcesPageProps) {
                   {source.rights_notes ? (
                     <p className="muted">Rights notes: {source.rights_notes}</p>
                   ) : null}
+                  <p className="muted">
+                    Permissions: metadata {source.store_metadata ? "yes" : "no"}; original notes{" "}
+                    {source.store_original_summary ? "yes" : "no"}; excerpt{" "}
+                    {source.store_short_excerpt ? "yes" : "no"}; full text{" "}
+                    {source.store_full_text ? "yes" : "no"}; embeddings{" "}
+                    {source.create_embeddings ? "yes" : "no"}; fine-tuning{" "}
+                    {source.fine_tune ? "yes" : "no"}; redistribution{" "}
+                    {source.redistribute ? "yes" : "no"}; internal commercial use{" "}
+                    {source.commercial_internal_use ? "yes" : "no"}.
+                  </p>
+                  {source.rights_expires_at ? (
+                    <p className="muted">
+                      Rights expire (UTC): {formatUtcDateTimeLocal(source.rights_expires_at)} UTC
+                    </p>
+                  ) : null}
                   {source.summary ? <p>{source.summary}</p> : null}
                   <p className="muted">
                     Versions:{" "}
@@ -89,6 +105,11 @@ export default async function SourcesPage({ searchParams }: SourcesPageProps) {
                       <summary>Edit draft / add version metadata</summary>
                       <form action={updateSourceAction} className="stack compact-stack">
                         <input name="sourceId" type="hidden" value={source.id} />
+                        <input
+                          name="originalRightsExpiresAt"
+                          type="hidden"
+                          value={source.rights_expires_at ?? ""}
+                        />
                         <label className="field">
                           Title <input defaultValue={source.title} name="title" />
                         </label>
@@ -106,6 +127,85 @@ export default async function SourcesPage({ searchParams }: SourcesPageProps) {
                           Rights notes{" "}
                           <textarea defaultValue={source.rights_notes ?? ""} name="rightsNotes" />
                         </label>
+                        <label className="field">
+                          Rights status
+                          <select defaultValue={source.rights_status} name="rightsStatus">
+                            <option value="UNKNOWN">Unknown</option>
+                            <option value="REFERENCE_ONLY">Reference only</option>
+                            <option value="CREATIVE_COMMONS">Creative Commons</option>
+                            <option value="USER_OWNED">User owned</option>
+                            <option value="PUBLIC_DOMAIN">Public domain</option>
+                            <option value="AUTHORIZED_INTERNAL">Authorized internal</option>
+                            <option value="LICENSED_COMMERCIAL">Licensed commercial</option>
+                            <option value="RESTRICTED">Restricted</option>
+                          </select>
+                        </label>
+                        <label className="field">
+                          Rights expiry (optional, UTC)
+                          <input
+                            defaultValue={formatUtcDateTimeLocal(source.rights_expires_at)}
+                            name="rightsExpiresAt"
+                            step="0.001"
+                            type="datetime-local"
+                          />
+                        </label>
+                        <fieldset className="stack compact-stack">
+                          <legend>Content permissions</legend>
+                          <label>
+                            <input
+                              defaultChecked={source.store_short_excerpt}
+                              name="storeShortExcerpt"
+                              type="checkbox"
+                              value="true"
+                            />{" "}
+                            Store short excerpt
+                          </label>
+                          <label>
+                            <input
+                              defaultChecked={source.store_full_text}
+                              name="storeFullText"
+                              type="checkbox"
+                              value="true"
+                            />{" "}
+                            Store full text
+                          </label>
+                          <label>
+                            <input
+                              defaultChecked={source.create_embeddings}
+                              name="createEmbeddings"
+                              type="checkbox"
+                              value="true"
+                            />{" "}
+                            Create embeddings
+                          </label>
+                          <label>
+                            <input
+                              defaultChecked={source.fine_tune}
+                              name="fineTune"
+                              type="checkbox"
+                              value="true"
+                            />{" "}
+                            Fine-tune
+                          </label>
+                          <label>
+                            <input
+                              defaultChecked={source.redistribute}
+                              name="redistribute"
+                              type="checkbox"
+                              value="true"
+                            />{" "}
+                            Redistribute
+                          </label>
+                          <label>
+                            <input
+                              defaultChecked={source.commercial_internal_use}
+                              name="commercialInternalUse"
+                              type="checkbox"
+                              value="true"
+                            />{" "}
+                            Commercial internal use
+                          </label>
+                        </fieldset>
                         <button className="text-button" type="submit">
                           Save draft metadata
                         </button>
@@ -184,6 +284,8 @@ export default async function SourcesPage({ searchParams }: SourcesPageProps) {
             Rights status
             <select defaultValue="UNKNOWN" name="rightsStatus">
               <option value="UNKNOWN">Unknown</option>
+              <option value="REFERENCE_ONLY">Reference only</option>
+              <option value="CREATIVE_COMMONS">Creative Commons</option>
               <option value="USER_OWNED">User owned</option>
               <option value="PUBLIC_DOMAIN">Public domain</option>
               <option value="AUTHORIZED_INTERNAL">Authorized internal</option>
@@ -215,6 +317,36 @@ export default async function SourcesPage({ searchParams }: SourcesPageProps) {
             Rights notes (optional)
             <textarea name="rightsNotes" />
           </label>
+          <label className="field">
+            Rights expiry (optional, UTC)
+            <input name="rightsExpiresAt" step="0.001" type="datetime-local" />
+          </label>
+          <fieldset className="stack compact-stack">
+            <legend>Content permissions</legend>
+            <p className="muted">
+              Metadata and original notes are retained. Leave the rest unchecked unless rights
+              explicitly allow it.
+            </p>
+            <label>
+              <input name="storeShortExcerpt" type="checkbox" value="true" /> Store short excerpt
+            </label>
+            <label>
+              <input name="storeFullText" type="checkbox" value="true" /> Store full text
+            </label>
+            <label>
+              <input name="createEmbeddings" type="checkbox" value="true" /> Create embeddings
+            </label>
+            <label>
+              <input name="fineTune" type="checkbox" value="true" /> Fine-tune
+            </label>
+            <label>
+              <input name="redistribute" type="checkbox" value="true" /> Redistribute
+            </label>
+            <label>
+              <input name="commercialInternalUse" type="checkbox" value="true" /> Commercial
+              internal use
+            </label>
+          </fieldset>
           <label className="field">
             Summary metadata only (optional)
             <textarea name="summary" />

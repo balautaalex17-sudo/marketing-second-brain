@@ -1,0 +1,15 @@
+{"query_id":"MC-QRY-001","lane":"A","query":"site:support.google.com/google-ads Google Ads conversion tracking help","executed_at":"2026-08-21T12:00:00.000Z","executor":"Terra implementer","actual_query":true}
+{"query_id":"MC-QRY-002","lane":"A","query":"site:developers.google.com/analytics GA4 events documentation","executed_at":"2026-08-21T12:00:00.000Z","executor":"Terra implementer","actual_query":true}
+{"query_id":"MC-QRY-003","lane":"A","query":"site:developers.google.com/search/docs Google Search Central SEO starter guide","executed_at":"2026-08-21T12:00:00.000Z","executor":"Terra implementer","actual_query":true}
+{"query_id":"MC-QRY-004","lane":"A","query":"site:business.linkedin.com LinkedIn conversion tracking official","executed_at":"2026-08-21T12:00:00.000Z","executor":"Terra implementer","actual_query":true}
+{"query_id":"MC-QRY-005","lane":"A","query":"site:ads.tiktok.com/business TikTok Academy measurement official","executed_at":"2026-08-21T12:00:00.000Z","executor":"Terra implementer","actual_query":true}
+{"query_id":"MC-QRY-006","lane":"H","query":"site:ftc.gov advertising marketing endorsements guides official","executed_at":"2026-08-21T12:00:00.000Z","executor":"Terra implementer","actual_query":true}
+{"query_id":"MC-QRY-007","lane":"H","query":"site:commission.europa.eu GDPR data protection official documentation","executed_at":"2026-08-21T12:00:00.000Z","executor":"Terra implementer","actual_query":true}
+{"query_id":"MC-QRY-008","lane":"G","query":"site:gov.uk/service-manual user research service standard","executed_at":"2026-08-21T12:00:00.000Z","executor":"Terra implementer","actual_query":true}
+{"query_id":"MC-QRY-009","lane":"J","query":"first-party event definitions activation retention attribution requirements","executed_at":"2026-08-21T12:00:00.000Z","executor":"Terra implementer","actual_query":true}
+{"query_id":"MC-QRY-010","lane":"I","query":"official email marketing analytics campaign reports documentation","executed_at":"2026-08-21T12:00:00.000Z","executor":"Terra implementer","actual_query":true}
+{"query_id":"MC-QRY-011","lane":"B","query":"site:journals.sagepub.com marketing field experiment advertising causal measurement","executed_at":"2026-08-21T12:00:00.000Z","executor":"Terra implementer","actual_query":true}
+{"query_id":"MC-QRY-012","lane":"C","query":"site:academy.hubspot.com/courses digital advertising success story Texada Software","executed_at":"2026-08-21T12:00:00.000Z","executor":"Terra implementer","actual_query":true}
+{"query_id":"MC-QRY-013","lane":"D","query":"site:academy.hubspot.com/courses digital marketing course HubSpot Academy","executed_at":"2026-08-21T12:00:00.000Z","executor":"Terra implementer","actual_query":true}
+{"query_id":"MC-QRY-014","lane":"E","query":"site:howbrandsgrow.com How Brands Grow official book","executed_at":"2026-08-21T12:00:00.000Z","executor":"Terra implementer","actual_query":true}
+{"query_id":"MC-QRY-015","lane":"F","query":"site:ads.tiktok.com/business/creativecenter TikTok Creative Center official","executed_at":"2026-08-21T12:00:00.000Z","executor":"Terra implementer","actual_query":true}
