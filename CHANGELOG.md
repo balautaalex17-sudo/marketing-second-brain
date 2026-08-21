@@ -2,6 +2,15 @@
 
 All meaningful changes to the permanent project workspace are recorded here. Dates use ISO 8601.
 
+## 2026-08-21
+
+### Phase 3 Marketing Core candidate
+
+- Added a schema-only rights-control migration with `REFERENCE_ONLY` and `CREATIVE_COMMONS`, granular source permissions, a write-time expiry guard, least-privilege function privileges, and pgTAP coverage. Hosted migrations `20260821182816` and `20260821204125` are applied; the first compact transaction-rolled-back safeguards passed 8/8. Parent then executed the full 10-assertion Phase 3 pgTAP assertion body through a temporary result-capture wrapper in one rollback-only transaction: 10 `ok`, 0 `not ok`, and no failures. Post-apply compact checks confirmed all eight permission columns are granted to `authenticated`, the trigger function is not client-callable, and corpus rows remain 0. Post-DDL advisors found 0 Phase-3-specific security/performance findings; 10 pre-existing security warnings remain. Local Docker parity is still pending. The runtime expiry helper is not yet wired into future reuse pipelines, and post-expiry cleanup/revalidation remains future operational work.
+- Added an offline, hashed 63-source reference-only structural source-control candidate with 63 narrow source-supported source-description claims, 63 `UNVERIFIED` model-derived procedural hypotheses, 126 exact-locator evidence rows, 22 unsourced model-derived candidate qualifications, `UNVERIFIED` candidate playbooks, anti-playbooks, incomplete cases, held-out scenarios, retrieval specifications, and CSV exports. Source-supported claim exact-locator coverage is 100%; all-claim source-support coverage is 50%. Challenge queue coverage is 100%; no traceable challenge searches have run.
+- Added deterministic validation, negative tests, source-management type/action/UI support, a rights-aware manual-ingestion workbook, candidate documentation, and Phase 3 reports. The frozen canonical artifact manifest now hashes 16 JSONL records plus `first_party_data_requirements.json` and `evaluation_results.json`; `core_release.json` is excluded from its own hash to avoid a cycle.
+- Kept all production knowledge tables unchanged and empty. The core remains `CANDIDATE`: no expert, rights/legal, release-owner, baseline, or live retrieval result is claimed.
+
 ## 2026-08-20
 
 ### Phase 0 workspace verification

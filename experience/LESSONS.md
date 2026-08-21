@@ -50,6 +50,16 @@
 **Applicability:** Database authorization tests whose fixtures evolve over time.
 **Next action:** Keep exact-count assertion labels synchronized with the fixtures they prove.
 
+## Lesson — 2026-08-21
+
+**Context:** Phase 3 needed real public sources while preserving a strict copyright boundary.
+**Observation:** Canonical URL, access date, exact heading, original paraphrase, and atomic evidence link were enough to create a reviewable candidate without retaining a source body.
+**Lesson:** Separate provenance and original analysis from the copyrighted expression. Public availability is not permission for embeddings, training, or redistribution.
+**Evidence:** The 63-source reference-only bundle and deterministic rights-completeness validation.
+**Confidence:** LOCAL_LESSON.
+**Applicability:** Every future source intake, especially course, book, video, and research material.
+**Next action:** Require a reviewed rights record before enabling any permission beyond metadata and original notes.
+
 ## Lesson — YYYY-MM-DD
 
 **Context:**  

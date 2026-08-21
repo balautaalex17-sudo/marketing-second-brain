@@ -1,5 +1,14 @@
 # Failures
 
+## Failure — 2026-08-21
+
+**What was attempted:** Build the Phase 3 ingestion workbook from a temporary artifact-tool script.
+**What failed:** The first build resolved the data directory relative to the temporary script; later retries exposed an empty-table and checklist matrix-shape issue.
+**Root cause:** Artifact authoring was intentionally isolated in a temporary directory, but the script initially assumed its own folder was the project root and had two untested edge cases.
+**Detection:** The artifact tool reported a missing temporary `data` path, then a mismatched `A2:C15` matrix range.
+**Prevention:** Accept an explicit project-root environment value; give empty worksheets default headers; keep matrix dimensions aligned; scan formula errors after export.
+**Reusable lesson:** A successful `.xlsx` write is not enough. Inspect formulas and render every sheet before reporting a workbook as usable.
+
 ## Failure — 2026-08-20
 
 **What was attempted:** Start the local Supabase database test workflow.
