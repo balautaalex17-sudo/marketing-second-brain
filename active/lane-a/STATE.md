@@ -16,7 +16,7 @@ completed_subpacks:
   - A10
   - A11
 candidate_version: 0.2.0-candidate.1
-last_verified_commit: 0051f1e4275c8362453a1ecd8b509fd8ce8ed1ee
+last_verified_commit: 4e18aa8d1faafa9245ee3eb85093af85efc8c065
 open_blockers:
   - LOCAL_DATABASE_UNAVAILABLE
 next_action: Build A12 playbooks and anti-playbooks from accepted A0-A11 mechanics while keeping specialist judgment pending real expert review
@@ -57,10 +57,10 @@ Lane A is building a separate official-platform candidate. It does not modify or
 ### A1 — Google ecosystem
 
 - Status: `PASSED`
-- Implementation commit: `7b207341a242e81bca8bd2593f067968a7b52478`
-- Frozen content hash: `5585bba3233242e3ac63e70c3a3ce01289207f41c1f0c28adae0f9cb25f4c116`
-- Verified counts: 84 official sources, 197 claims/evidence/qualification chains, 31 challenge records, 20 held-out scenarios, eight retrieval tests, and a 160-topic coverage matrix.
-- Parent checks: A0 and A1 validation, frozen-v0.1 validation, docs, format, lint, typecheck, 118 tests, production build, manifest reproducibility, and diff checks passed. The final blocker correction passed focused A1 validation and 37/37 focused tests before the complete suite was rerun.
+- Implementation commits: initial `7b207341a242e81bca8bd2593f067968a7b52478`; metric-provenance repair `043935c714e19d636b638575c8b73a63c851de48`.
+- Frozen content hash: `49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733`
+- Verified counts: 87 official sources, 201 claims/evidence/qualification chains, 35 challenge records, 20 held-out scenarios, eight retrieval tests, and a 164-topic coverage matrix.
+- Parent checks: A0 and A1 validation, frozen-v0.1 validation, docs, format, lint, typecheck, production build, manifest reproducibility, and diff checks passed. The release-blocking metric repair passed 46/46 focused A1 tests and added exact semantic pins for all eight mappings.
 - External source sampling confirmed the current content-suitability, Maps/local, conversion-goal, Experiments, and certainty-of-lift locators.
 - Fresh reviewer sequence: `FIX_FIRST` for reused-A0 platform labels, then `SHIP` after the bounded correction.
 - External blocked check: local database execution remains unavailable; no production import or live retrieval evaluation is claimed.
@@ -82,19 +82,19 @@ Lane A is building a separate official-platform candidate. It does not modify or
 - A6 hash: `7b490e584df226f62110102ef7600149aee9ee8c2240e5b8bf9f2e97e919d076`.
 - A7 hash: `6415d07d01f424a610997c68bb8ea18d76684bd56eee99ef74f253cdc5a06168`.
 - A8 hash: `3db3e19f3b26ca55d65ea8f26043493cdb13aaec4f02ceb885d1628992074104`.
-- A9 hash: `40190a5b24d07ee1657e64a1f7874f904316bc932ed793db6730ab12c8f7c833`.
+- A9 hash: `36fc1eef193b4ea977f91961875592b258b696e659aa22728147272f587998e0`; checkout-provenance repair commit `3d9148bfd47e0521b5d6d7c30023e49300a62128`.
 - A10 hash: `8c4afb194560357868f937ea8715598a6655b3c72b5a75b2fe13c7bf84a92ccd`.
 - Milestone commit: `4d89f150094d20b45479f80b1c109b001fda8b15`.
 - Parent checks passed in dependency order: every A6–A10 builder and validator, 89 focused tests, repository formatting, lint, and TypeScript.
-- The accepted A0–A10 snapshot contains 270 exact canonical source URLs and 461 useful source-supported claims. This exceeds the practical 150–220 source and 300–450 claim ceilings because evidence-specific pages were retained instead of cross-wiring unrelated mechanics; it remains a candidate exception, not release approval.
+- The accepted A0–A10 snapshot contains 273 exact canonical source URLs and 465 useful source-supported claims. This exceeds the practical 150–220 source and 300–450 claim ceilings because evidence-specific pages were retained instead of cross-wiring unrelated mechanics; it remains a candidate exception, not release approval.
 
 ### A11 — Cross-platform normalization
 
 - Status: `PASSED` after parent structural and semantic review.
-- Frozen hash: `1527027a81bea24400aafce3f68278e08669d253479eaf102a42bad0a9f22c92`.
-- Implementation commit: `0051f1e4275c8362453a1ecd8b509fd8ce8ed1ee`.
-- A11 pins all accepted A0–A10 manifests, preserves 85 accepted mapping inputs, exposes all 28 A0 event and attribution anchors, and retains conditional business-evidence and lifecycle boundaries.
-- Parent checks passed the deterministic builder, validator, 16 focused tests, formatting, lint, TypeScript, diff checks, and a direct semantic review of every held-out scenario-to-guardrail link.
+- Frozen hash: `7d93037178ee605ba456ca876f1ed8e9e035f0be114fa5c62cbc6515742ae20e`.
+- Implementation commits: initial `0051f1e4275c8362453a1ecd8b509fd8ce8ed1ee`; provenance repair `4e18aa8d1faafa9245ee3eb85093af85efc8c065`.
+- A11 pins all accepted A0–A10 manifests, preserves 85 accepted mapping inputs, exposes all 28 A0 event and attribution anchors, and retains conditional business-evidence and lifecycle boundaries with exact nested provenance for normalization claims.
+- Parent checks passed the deterministic builder, validator, 22 focused tests, formatting, lint, TypeScript, diff checks, direct semantic review of every held-out scenario-to-guardrail link, and explicit rejection of the superseded A1 and A9 cross-wires.
 
 ## Release boundary
 

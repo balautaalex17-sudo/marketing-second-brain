@@ -23,7 +23,8 @@
     {
       "id": "A1",
       "status": "PASSED",
-      "manifest_hash": "5585bba3233242e3ac63e70c3a3ce01289207f41c1f0c28adae0f9cb25f4c116"
+      "manifest_hash": "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
+      "implementation_commit": "043935c714e19d636b638575c8b73a63c851de48"
     },
     {
       "id": "A2",
@@ -70,8 +71,8 @@
     {
       "id": "A9",
       "status": "PASSED",
-      "manifest_hash": "40190a5b24d07ee1657e64a1f7874f904316bc932ed793db6730ab12c8f7c833",
-      "implementation_commit": "4d89f150094d20b45479f80b1c109b001fda8b15"
+      "manifest_hash": "36fc1eef193b4ea977f91961875592b258b696e659aa22728147272f587998e0",
+      "implementation_commit": "3d9148bfd47e0521b5d6d7c30023e49300a62128"
     },
     {
       "id": "A10",
@@ -82,8 +83,8 @@
     {
       "id": "A11",
       "status": "PASSED",
-      "manifest_hash": "1527027a81bea24400aafce3f68278e08669d253479eaf102a42bad0a9f22c92",
-      "implementation_commit": "0051f1e4275c8362453a1ecd8b509fd8ce8ed1ee"
+      "manifest_hash": "7d93037178ee605ba456ca876f1ed8e9e035f0be114fa5c62cbc6515742ae20e",
+      "implementation_commit": "4e18aa8d1faafa9245ee3eb85093af85efc8c065"
     },
     { "id": "A12", "status": "PENDING", "manifest_hash": null },
     { "id": "A13", "status": "PENDING", "manifest_hash": null }
@@ -98,8 +99,8 @@
     {
       "subpack": "A1",
       "path": "data/marketing-core-v0.2-candidate/lane-a/a1/subpack_manifest.json",
-      "content_hash": "5585bba3233242e3ac63e70c3a3ce01289207f41c1f0c28adae0f9cb25f4c116",
-      "implementation_commit": "7b207341a242e81bca8bd2593f067968a7b52478"
+      "content_hash": "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
+      "implementation_commit": "043935c714e19d636b638575c8b73a63c851de48"
     },
     {
       "subpack": "A2",
@@ -146,8 +147,8 @@
     {
       "subpack": "A9",
       "path": "data/marketing-core-v0.2-candidate/lane-a/a9/subpack_manifest.json",
-      "content_hash": "40190a5b24d07ee1657e64a1f7874f904316bc932ed793db6730ab12c8f7c833",
-      "implementation_commit": "4d89f150094d20b45479f80b1c109b001fda8b15"
+      "content_hash": "36fc1eef193b4ea977f91961875592b258b696e659aa22728147272f587998e0",
+      "implementation_commit": "3d9148bfd47e0521b5d6d7c30023e49300a62128"
     },
     {
       "subpack": "A10",
@@ -158,8 +159,8 @@
     {
       "subpack": "A11",
       "path": "data/marketing-core-v0.2-candidate/lane-a/a11/subpack_manifest.json",
-      "content_hash": "1527027a81bea24400aafce3f68278e08669d253479eaf102a42bad0a9f22c92",
-      "implementation_commit": "0051f1e4275c8362453a1ecd8b509fd8ce8ed1ee"
+      "content_hash": "7d93037178ee605ba456ca876f1ed8e9e035f0be114fa5c62cbc6515742ae20e",
+      "implementation_commit": "4e18aa8d1faafa9245ee3eb85093af85efc8c065"
     }
   ],
   "content_hash_algorithm": "sha256",

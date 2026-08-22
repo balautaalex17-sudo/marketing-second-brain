@@ -107,14 +107,21 @@
 - A6 organic publishing, A7 email/deliverability, A8 SEO/GEO, A9 CMS/commerce, and A10 Pinterest/Reddit were built as deterministic JSONL-only candidates.
 - Parent semantic audits corrected stale canonicals and dates, generic qualification cross-wires, monotonic SEO state assumptions, unsupported commerce settlement mappings, fabricated challenge completion, Pinterest Checkout semantics, missing experiments/reporting/targeting/format evidence, and overbroad policy coverage.
 - Final dependency-ordered checks passed: five builders, five validators, 89 focused tests, repository formatting, lint, and TypeScript.
-- Frozen hashes: A6 `7b490e58…19d076`, A7 `6415d07d…06168`, A8 `3db3e19f…074104`, A9 `40190a5b…f7c833`, A10 `8c4afb19…a92ccd`.
+- Frozen hashes: A6 `7b490e58…19d076`, A7 `6415d07d…06168`, A8 `3db3e19f…074104`, A9 `36fc1eef…998e0`, A10 `8c4afb19…a92ccd`.
 - Milestone commit: `4d89f150094d20b45479f80b1c109b001fda8b15`.
-- The accepted A0–A10 snapshot contains 270 exact canonical source URLs and 461 useful source-supported claims. The source and claim ceiling overages are explicit evidence-quality exceptions; they do not close any human, live-integration, import, or release gate.
+- The accepted A0–A10 snapshot contains 273 exact canonical source URLs and 465 useful source-supported claims. The source and claim ceiling overages are explicit evidence-quality exceptions; they do not close any human, live-integration, import, or release gate.
 
 ## 2026-08-22 — A11 normalization acceptance
 
 - Built a deterministic JSONL-only projection over accepted A0–A10 records with zero new vendor sources or claims.
 - Parent review found and corrected positional retrieval-guardrail cross-wiring, duplicate mechanics-evidence IDs, and omitted Microsoft attribution-window and view-through boundaries.
 - Final A11 preserves all 85 accepted mapping inputs, all 28 A0 measurement anchors, provider-specific authentication semantics, independent A8 search states, conditional A9/A10 commerce outcomes, and the unresolved Reddit objective-date contradiction.
-- Final checks passed: builder, validator, 16 focused tests, formatting, lint, TypeScript, diff checks, and direct semantic inspection of all 12 scenario-to-guardrail links.
-- Frozen hash: `1527027a81bea24400aafce3f68278e08669d253479eaf102a42bad0a9f22c92`; implementation commit: `0051f1e4275c8362453a1ecd8b509fd8ce8ed1ee`.
+- Final checks passed: builder, validator, 22 focused tests, formatting, lint, TypeScript, diff checks, and direct semantic inspection of all 12 scenario-to-guardrail links.
+- Frozen hash: `7d93037178ee605ba456ca876f1ed8e9e035f0be114fa5c62cbc6515742ae20e`; current implementation commit: `4e18aa8d1faafa9245ee3eb85093af85efc8c065`.
+
+## 2026-08-22 — Release-blocking mapping provenance repair
+
+- A12 review exposed valid-ID but semantically unrelated A1 click/conversion evidence and a Shopify checkout-stage row whose supporting normalization claims were not preserved as provenance in A11.
+- A1 now uses dedicated Google Ads, Search Console, and TrueView metric claims and exact semantic pins; A9 now names the pre-Order checkout lifecycle without presenting it as a direct vendor purchase event.
+- A11 was repinned to both repaired manifests and now records every nested normalization claim with its exact upstream manifest, artifact, statement, evidence, and source-version chain.
+- Repairs: A1 commit `043935c714e19d636b638575c8b73a63c851de48`; A9 commit `3d9148bfd47e0521b5d6d7c30023e49300a62128`; A11 commit `4e18aa8d1faafa9245ee3eb85093af85efc8c065`.
