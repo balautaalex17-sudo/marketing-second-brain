@@ -20,9 +20,9 @@ const validatorPath = path.join(projectRoot, "scripts", "validate-lane-a-a1-goog
 const bundlePath = path.join(projectRoot, "data", "marketing-core-v0.2-candidate", "lane-a", "a1");
 const temporaryDirectories: string[] = [];
 const expectedCoverageContract = {
-  version: "A1_GOOGLE_COVERAGE_V2",
-  count: 160,
-  sha256: "2f223bf94ddb4c57aeb1902fd95452682637e2a2ce8f2b9617358618b38c23f2",
+  version: "A1_GOOGLE_COVERAGE_V3",
+  count: 164,
+  sha256: "a2f111af3ae7a5ccbe39262688ea7ed3c2bd8b814fa36cf1629c4d83b77fd18f",
 };
 
 async function coverageContractSnapshot() {
@@ -333,6 +333,39 @@ describe("Lane A A1 Google ecosystem", () => {
     await rehashManifest(directory);
     expect(await validationFailure(directory)).toContain(
       "A1 must map GA4 attribution credit only to A0 analytics attribution, not purchase.",
+    );
+  });
+
+  it.each([
+    ["MC-A1-MAP-001", "MC-A1-CLM-002"],
+    ["MC-A1-MAP-002", "MC-A1-CLM-003"],
+    ["MC-A1-MAP-003", "MC-A1-CLM-015"],
+    ["MC-A1-MAP-004", "MC-A1-CLM-014"],
+    ["MC-A1-MAP-005", "MC-A1-CLM-034"],
+    ["MC-A1-MAP-006", "MC-A1-CLM-029"],
+    ["MC-A1-MAP-007", "MC-A1-CLM-005"],
+    ["MC-A1-MAP-008", "MC-A1-CLM-014"],
+  ])("rejects a semantic metric-claim swap for %s", async (mappingId, unrelatedClaimId) => {
+    const directory = await fixtureDirectory();
+    await updateJsonl(directory, "platform_metric_mappings.jsonl", (record) =>
+      record.mapping_id === mappingId ? { ...record, related_claim_id: unrelatedClaimId } : record,
+    );
+    await rehashManifest(directory);
+    expect(await validationFailure(directory)).toContain(
+      `${mappingId} must retain its exact reviewed metric definition claim, source, evidence locator, non-equivalence boundary, and mapping rule.`,
+    );
+  });
+
+  it("rejects a metric-mapping evidence locator that no longer matches its reviewed metric source", async () => {
+    const directory = await fixtureDirectory();
+    await updateJsonl(directory, "evidence.jsonl", (record) =>
+      record.evidence_id === "MC-A1-EVD-199"
+        ? { ...record, exact_locator: "Fields: unrelated metric." }
+        : record,
+    );
+    await rehashManifest(directory);
+    expect(await validationFailure(directory)).toContain(
+      "MC-A1-MAP-001 must retain its exact reviewed metric definition claim, source, evidence locator, non-equivalence boundary, and mapping rule.",
     );
   });
 

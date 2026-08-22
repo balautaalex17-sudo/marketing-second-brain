@@ -57,9 +57,9 @@ const expectedPermissions = {
   commercial_internal_use: false,
 };
 const expectedCoverageContract = {
-  version: "A1_GOOGLE_COVERAGE_V2",
-  topicCount: 160,
-  sha256: "2f223bf94ddb4c57aeb1902fd95452682637e2a2ce8f2b9617358618b38c23f2",
+  version: "A1_GOOGLE_COVERAGE_V3",
+  topicCount: 164,
+  sha256: "a2f111af3ae7a5ccbe39262688ea7ed3c2bd8b814fa36cf1629c4d83b77fd18f",
 };
 const requiredA0SourceReferences = new Map([
   ["MC-A0-SRC-001", "MC-A0-SRC-001:2026-08-22"],
@@ -76,6 +76,7 @@ const establishedDates = new Map([
   ["MC-A1-SRC-064", "2026-08-19"],
   ["MC-A1-SRC-065", "2026-08-19"],
   ["MC-A1-SRC-069", "2025-12-10"],
+  ["MC-A1-SRC-085", "2026-08-17"],
 ]);
 const expectedSourceTitles = new Map([
   ["MC-A1-SRC-001", "Choose the right campaign type"],
@@ -162,6 +163,9 @@ const expectedSourceTitles = new Map([
   ["MC-A1-SRC-082", "About account-default conversion goals"],
   ["MC-A1-SRC-083", "About campaign-specific conversion goals"],
   ["MC-A1-SRC-084", "About certainty of lift"],
+  ["MC-A1-SRC-085", "Metrics"],
+  ["MC-A1-SRC-086", "What are impressions, position, and clicks?"],
+  ["MC-A1-SRC-087", "About YouTube ads and view metrics"],
 ]);
 const expectedMutableHelpCenterUrls = new Map([
   ["MC-A1-SRC-014", "https://support.google.com/analytics/answer/9267568?hl=en"],
@@ -171,6 +175,166 @@ const expectedMutableHelpCenterUrls = new Map([
 const requiredExperimentSourceChains = new Map([
   ["MC-A1-CLM-127", "MC-A1-SRC-003"],
   ["MC-A1-CLM-133", "MC-A1-SRC-084"],
+]);
+const requiredMetricMappingChains = new Map([
+  [
+    "MC-A1-MAP-001",
+    {
+      platform: "Google Ads",
+      platformMetric: "clicks",
+      targetKind: "CANONICAL_EVENT",
+      canonicalEventId: "MC-A0-EVT-CLICK",
+      canonicalAttributionId: null,
+      claimId: "MC-A1-CLM-199",
+      claimType: "GOOGLE_ADS_API_CLICKS_METRIC_DEFINITION",
+      evidenceId: "MC-A1-EVD-199",
+      sourceId: "MC-A1-SRC-085",
+      locator:
+        "Fields: `clicks` (The number of clicks); `all_conversions` (all conversions regardless of include_in_conversions_metric); `conversions` (only conversion actions with include_in_conversions_metric set to true); Footer: Last updated 2026-08-17 UTC.",
+      mappingRuleTerms: ["metrics.clicks", "not an owned-site landing-page visit"],
+      nonEquivalentTo: ["MC-A0-EVT-LANDING_PAGE_VISIT"],
+    },
+  ],
+  [
+    "MC-A1-MAP-002",
+    {
+      platform: "Google Ads",
+      platformMetric: "reported conversions",
+      targetKind: "NONE",
+      canonicalEventId: null,
+      canonicalAttributionId: null,
+      claimId: "MC-A1-CLM-200",
+      claimType: "GOOGLE_ADS_API_REPORTED_CONVERSIONS_METRIC_DEFINITION",
+      evidenceId: "MC-A1-EVD-200",
+      sourceId: "MC-A1-SRC-085",
+      locator:
+        "Fields: `clicks` (The number of clicks); `all_conversions` (all conversions regardless of include_in_conversions_metric); `conversions` (only conversion actions with include_in_conversions_metric set to true); Footer: Last updated 2026-08-17 UTC.",
+      mappingRuleTerms: [
+        "metrics.conversions and metrics.all_conversions",
+        "included conversion actions",
+        "business definition",
+      ],
+      nonEquivalentTo: [
+        "MC-A0-EVT-PURCHASE",
+        "MC-A0-EVT-CONTRIBUTION_MARGIN",
+        "MC-A0-EVT-RETAINED_CUSTOMER",
+      ],
+    },
+  ],
+  [
+    "MC-A1-MAP-003",
+    {
+      platform: "Google Analytics 4",
+      platformMetric: "purchase event",
+      targetKind: "CANONICAL_EVENT",
+      canonicalEventId: "MC-A0-EVT-PURCHASE",
+      canonicalAttributionId: null,
+      claimId: "MC-A1-CLM-014",
+      claimType: "GA4_ECOMMERCE_MECHANICS",
+      evidenceId: "MC-A1-EVD-014",
+      sourceId: "MC-A1-SRC-013",
+      locator:
+        "Sections: Make a purchase or refund; ecommerce event reference; purchase parameters; items array.",
+      mappingRuleTerms: ["property-specific purchase definition", "accounting reconciliation"],
+      nonEquivalentTo: ["MC-A0-EVT-CONTRIBUTION_MARGIN", "MC-A0-EVT-OFFLINE_CONVERSION"],
+    },
+  ],
+  [
+    "MC-A1-MAP-004",
+    {
+      platform: "Google Analytics 4",
+      platformMetric: "key event",
+      targetKind: "NONE",
+      canonicalEventId: null,
+      canonicalAttributionId: null,
+      claimId: "MC-A1-CLM-015",
+      claimType: "GA4_KEY_EVENT_MECHANICS",
+      evidenceId: "MC-A1-EVD-015",
+      sourceId: "MC-A1-SRC-014",
+      locator:
+        "Sections: What is a key event?; Event → Key Event; Report on key events; Attribute credit to touchpoints; Create conversions with Google Analytics key events.",
+      mappingRuleTerms: ["configuration state", "versioned business definition"],
+      nonEquivalentTo: ["MC-A0-EVT-QUALIFIED_LEAD", "MC-A0-EVT-PURCHASE", "MC-A0-EVT-ACTIVATION"],
+    },
+  ],
+  [
+    "MC-A1-MAP-005",
+    {
+      platform: "YouTube Ads",
+      platformMetric: "TrueView views",
+      targetKind: "CANONICAL_EVENT",
+      canonicalEventId: "MC-A0-EVT-VIEW",
+      canonicalAttributionId: null,
+      claimId: "MC-A1-CLM-201",
+      claimType: "YOUTUBE_TRUEVIEW_VIEW_METRIC_DEFINITION",
+      evidenceId: "MC-A1-EVD-201",
+      sourceId: "MC-A1-SRC-087",
+      locator:
+        "Heading: About YouTube ads and view metrics; notice: Views renamed TrueView views as of October 2025; section Understanding fundamental video metrics > TrueView views; format-specific counting bullets for skippable in-stream, in-feed, and YouTube Shorts; note that bumper and non-skippable in-stream do not count TrueView views.",
+      mappingRuleTerms: ["format-specific counting threshold", "platform-defined view concept"],
+      nonEquivalentTo: ["MC-A0-EVT-IMPRESSION", "MC-A0-EVT-PURCHASE"],
+    },
+  ],
+  [
+    "MC-A1-MAP-006",
+    {
+      platform: "Google Search Console",
+      platformMetric: "Search result clicks",
+      targetKind: "CANONICAL_EVENT",
+      canonicalEventId: "MC-A0-EVT-CLICK",
+      canonicalAttributionId: null,
+      claimId: "MC-A1-CLM-202",
+      claimType: "SEARCH_CONSOLE_CLICKS_METRIC_DEFINITION",
+      evidenceId: "MC-A1-EVD-202",
+      sourceId: "MC-A1-SRC-086",
+      locator:
+        "Sections: What is a click?; click to a page outside Google Search, Discover, or News; repeated same-link and different-link counting; What URL is data assigned to?; canonical-URL assignment for click data.",
+      mappingRuleTerms: ["result-type-specific counting", "not Google Ads clicks"],
+      nonEquivalentTo: ["MC-A0-EVT-LANDING_PAGE_VISIT"],
+    },
+  ],
+  [
+    "MC-A1-MAP-007",
+    {
+      platform: "Google Ads API",
+      platformMetric: "offline conversion upload",
+      targetKind: "CANONICAL_EVENT",
+      canonicalEventId: "MC-A0-EVT-OFFLINE_CONVERSION",
+      canonicalAttributionId: null,
+      claimId: "MC-A1-CLM-012",
+      claimType: "OFFLINE_CONVERSION_ACCESS_LIMIT",
+      evidenceId: "MC-A1-EVD-012",
+      sourceId: "MC-A0-SRC-009",
+      locator:
+        "Warning: Starting June 15, 2026; Section: Populate ClickConversion objects > order_id; Section: Troubleshooting > Debug common errors > DUPLICATE_ORDER_ID; Footer: Last updated 2026-08-19 UTC.",
+      mappingRuleTerms: [
+        "offline-conversion transport context",
+        "not automatically a customer-value outcome",
+      ],
+      nonEquivalentTo: ["MC-A0-EVT-PURCHASE", "MC-A0-EVT-CONTRIBUTION_MARGIN"],
+    },
+  ],
+  [
+    "MC-A1-MAP-008",
+    {
+      platform: "Google Analytics 4",
+      platformMetric: "attribution credit",
+      targetKind: "CANONICAL_ATTRIBUTION",
+      canonicalEventId: null,
+      canonicalAttributionId: "MC-A0-ATT-ANALYTICS_ATTRIBUTION",
+      claimId: "MC-A1-CLM-021",
+      claimType: "ATTRIBUTION_NON_INCREMENTALITY",
+      evidenceId: "MC-A1-EVD-021",
+      sourceId: "MC-A0-SRC-004",
+      locator: "Sections: Overview; Data-driven attribution; Paid and organic last click.",
+      mappingRuleTerms: ["Analytics attribution reporting concept", "not an event target"],
+      nonEquivalentTo: [
+        "MC-A0-ATT-INCREMENTALITY",
+        "MC-A0-EVT-PURCHASE",
+        "MC-A0-EVT-CONTRIBUTION_MARGIN",
+      ],
+    },
+  ],
 ]);
 const requiredAtomicCoverage = new Map(
   atomicCoverageDefinitions.map(([claimSuffix, suffix, area, sourceId, atomicRequirement]) => [
@@ -894,6 +1058,8 @@ function validateLifecycleAndMappings(
   a0Events,
   a0AttributionTerms,
   claimById,
+  evidenceById,
+  a0,
 ) {
   const lifecycles = datasets["lifecycle_records.jsonl"].rows;
   const lifecycleIds = new Set(lifecycles.map((item) => item.lifecycle_id));
@@ -995,6 +1161,42 @@ function validateLifecycleAndMappings(
       }
     } else {
       addError(errors, `${mapping.mapping_id} has an unsupported mapping target kind.`);
+    }
+  }
+  const mappings = datasets["platform_metric_mappings.jsonl"].rows;
+  if (mappings.length !== requiredMetricMappingChains.size) {
+    addError(
+      errors,
+      `A1 must retain exactly ${requiredMetricMappingChains.size} reviewed platform metric mappings.`,
+    );
+  }
+  for (const [mappingId, expected] of requiredMetricMappingChains) {
+    const mapping = mappings.find((item) => item.mapping_id === mappingId);
+    const claim = claimById.get(mapping?.related_claim_id);
+    const evidence = evidenceById.get(expected.evidenceId);
+    const source = sourceById.get(expected.sourceId) ?? a0.sources.get(expected.sourceId);
+    const hasExactChain =
+      mapping?.platform === expected.platform &&
+      mapping?.platform_metric === expected.platformMetric &&
+      mapping?.target_kind === expected.targetKind &&
+      mapping?.canonical_event_id === expected.canonicalEventId &&
+      mapping?.canonical_attribution_id === expected.canonicalAttributionId &&
+      mapping?.related_claim_id === expected.claimId &&
+      claim?.claim_type === expected.claimType &&
+      claim?.supporting_evidence_ids?.length === 1 &&
+      claim.supporting_evidence_ids[0] === expected.evidenceId &&
+      evidence?.claim_id === expected.claimId &&
+      evidence?.source_id === expected.sourceId &&
+      evidence?.exact_locator === expected.locator &&
+      source?.exact_locator === expected.locator &&
+      Array.isArray(mapping?.non_equivalent_to) &&
+      JSON.stringify(mapping.non_equivalent_to) === JSON.stringify(expected.nonEquivalentTo) &&
+      expected.mappingRuleTerms.every((term) => mapping?.mapping_rule?.includes(term));
+    if (!hasExactChain) {
+      addError(
+        errors,
+        `${mappingId} must retain its exact reviewed metric definition claim, source, evidence locator, non-equivalence boundary, and mapping rule.`,
+      );
     }
   }
   const adClick = datasets["platform_metric_mappings.jsonl"].rows.find(
@@ -1159,10 +1361,10 @@ function validateManifest(errors, manifest, datasets) {
   ) {
     addError(errors, "A1 manifest must retain the pinned coverage contract version/count/hash.");
   }
-  if (manifest.qualified_unique_official_source_count !== 84)
+  if (manifest.qualified_unique_official_source_count !== 87)
     addError(
       errors,
-      "A1 manifest must report 84 qualified direct official sources for the documented evidence-quality exception.",
+      "A1 manifest must report 87 qualified direct official sources for the documented evidence-quality exception.",
     );
   if (
     manifest.source_count_target !== "25_TO_35" ||
@@ -1260,6 +1462,8 @@ export async function validateLaneAA1Google(directory = defaultDirectory) {
     a0.events,
     a0.attributionTerms,
     claimById,
+    evidenceById,
+    a0,
   );
   validateChallengesAndEvaluation(errors, datasets, claimById);
   const manifest = await parseManifest(directory, errors);

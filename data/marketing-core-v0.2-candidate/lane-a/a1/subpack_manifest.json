@@ -6,13 +6,13 @@
   "generated_at": "2026-08-22T00:00:00.000Z",
   "hash_algorithm": "sha256",
   "coverage_contract": {
-    "version": "A1_GOOGLE_COVERAGE_V2",
-    "topic_count": 160,
-    "sha256": "2f223bf94ddb4c57aeb1902fd95452682637e2a2ce8f2b9617358618b38c23f2"
+    "version": "A1_GOOGLE_COVERAGE_V3",
+    "topic_count": 164,
+    "sha256": "a2f111af3ae7a5ccbe39262688ea7ed3c2bd8b814fa36cf1629c4d83b77fd18f"
   },
-  "qualified_unique_official_source_count": 84,
+  "qualified_unique_official_source_count": 87,
   "source_count_target": "25_TO_35",
-  "source_count_exception": "DOCUMENTED_EVIDENCE_QUALITY_EXCEPTION: 84 direct official sources are retained because 160 independently verifiable mandatory A1 mechanics require current first-party pages with exact locators. Consolidating to 35 would collapse distinct API, bidding, conversion, targeting, Search, Merchant, and YouTube mechanics into unsupported aggregate claims.",
+  "source_count_exception": "DOCUMENTED_EVIDENCE_QUALITY_EXCEPTION: 87 direct official sources are retained because 164 independently verifiable mandatory A1 mechanics require current first-party pages with exact locators. Consolidating to 35 would collapse distinct API, bidding, conversion, targeting, Search, Merchant, and YouTube mechanics into unsupported aggregate claims.",
   "reused_a0_source_versions": [
     "MC-A0-SRC-001:2026-08-22",
     "MC-A0-SRC-002:2026-08-22",
@@ -22,13 +22,13 @@
   "canonical_artifacts": [
     {
       "file": "search_queries.jsonl",
-      "records": 27,
-      "sha256": "cb42ad7482dc16ce556e45b490196cf7ddc8b8bc05af7c6ee9b8e0ad0a41d6d5"
+      "records": 29,
+      "sha256": "90c69f79a18dddbed5201ff41422018b1d52cdadcca71ea61d971dba625773dd"
     },
     {
       "file": "sources.jsonl",
-      "records": 84,
-      "sha256": "7b5095d4e153b17c9416ec3cc58f1455c58b02498e6eac2e4f6c7e1fa087369a"
+      "records": 87,
+      "sha256": "b61452ae4648a02c2a13f55583204aef84e46b7e81cce63039ade903a31b3f51"
     },
     {
       "file": "cross_pack_references.jsonl",
@@ -38,12 +38,12 @@
     {
       "file": "platform_metric_mappings.jsonl",
       "records": 8,
-      "sha256": "600dbc61a01bbb26f0d82da4d2c9a969bcbe2797342f898c02ce2f80693cff37"
+      "sha256": "3c7925df2c2d45580250df7eca5c02b9c803275fa679887c39ec305165e160e0"
     },
     {
       "file": "coverage_matrix.jsonl",
-      "records": 160,
-      "sha256": "977b61135f293ae61ab2b93208bc61c7c6ffab274d71e3ebdcf8a1ab6dbfbf55"
+      "records": 164,
+      "sha256": "cd54e5842e64a29a190c97ba51d303ce360cee5fafb529247e3f906b4743f0c3"
     },
     {
       "file": "lifecycle_records.jsonl",
@@ -52,23 +52,23 @@
     },
     {
       "file": "claims.jsonl",
-      "records": 197,
-      "sha256": "21a887e48ce00dcac6946f5450c4b8a382c47295f0bd4f4f900168175c5a1b61"
+      "records": 201,
+      "sha256": "7565225dfbdde25a6b367c6355df6fd61e47c395cd6fa55987da0aeffd206432"
     },
     {
       "file": "evidence.jsonl",
-      "records": 197,
-      "sha256": "508ce33be2d0ac603f8abfd1946eba76f590eb3daa975db856983638907a9b69"
+      "records": 201,
+      "sha256": "0a6e7efe81a67a8dd84fcfbbfe0c2a22f643fc53a1c9f3325829f9281e8a5bef"
     },
     {
       "file": "qualifications.jsonl",
-      "records": 197,
-      "sha256": "dd4adaf8c53a977c2831619a599fe0739aceb8fd1769fd7abab262b41553f1a6"
+      "records": 201,
+      "sha256": "e667c05d0b0b20c4e0004a19c07373fc3ada7c7051e1dbe12c6e5d3a664b28a1"
     },
     {
       "file": "challenge_records.jsonl",
-      "records": 31,
-      "sha256": "b5e7174000e912c0909b2ac0ba4a4bbbb133d933961391f0e4e9c1e4eac60d5d"
+      "records": 35,
+      "sha256": "000d6527cbb55bbd3f247b767b58fbc9a6e81670810b4b3d16cda164f26fb02b"
     },
     {
       "file": "held_out_scenarios.jsonl",
@@ -81,22 +81,22 @@
       "sha256": "341137d00e730d5e0eaefdf3070febaa8e6cd8431fb42a28415d6dac1050cb00"
     }
   ],
-  "content_hash": "5585bba3233242e3ac63e70c3a3ce01289207f41c1f0c28adae0f9cb25f4c116",
+  "content_hash": "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
   "manifest_boundary": {
     "included": "Canonical JSONL artifacts only. CSV files are deterministic convenience exports.",
     "excluded": "subpack_manifest.json is excluded from its own content hash to avoid a self-reference cycle."
   },
   "counts": {
-    "search_queries": 27,
-    "sources": 84,
+    "search_queries": 29,
+    "sources": 87,
     "cross_pack_references": 13,
     "platform_metric_mappings": 8,
-    "coverage_matrix": 160,
+    "coverage_matrix": 164,
     "lifecycle_records": 4,
-    "claims": 197,
-    "evidence": 197,
-    "qualifications": 197,
-    "challenge_records": 31,
+    "claims": 201,
+    "evidence": 201,
+    "qualifications": 201,
+    "challenge_records": 35,
     "held_out_scenarios": 20,
     "retrieval_tests": 8
   },
