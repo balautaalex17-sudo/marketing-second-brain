@@ -8,7 +8,7 @@
   "coverage_contract": {
     "version": "A9_CMS_COMMERCE_V1",
     "topic_count": 36,
-    "sha256": "d5bc72bb0723fc94e2f91a16a6c5d37740f44afab1f2b77015182a6e9c107642"
+    "sha256": "0a01e2239d0c029584fd626b1b0d146f8336d1c40ee9c943f56cf295fd4d38b5"
   },
   "priority_systems_covered": [
     "Shopify",
@@ -26,11 +26,11 @@
   "source_target_snapshot": {
     "total_lane": {
       "target": "150-220 unique official source URLs across A0-A10",
-      "prior_source_rows": 223,
-      "prior_unique_urls": 223,
+      "prior_source_rows": 226,
+      "prior_unique_urls": 225,
       "a9_source_rows": 25,
-      "post_a9_unique_urls": 248,
-      "upper_bound_overage": 28
+      "post_a9_unique_urls": 250,
+      "upper_bound_overage": 30
     },
     "supporting_batch": {
       "source_target": "35-55 source rows across A6-A10",
@@ -45,9 +45,9 @@
       "claim_upper_bound_overage": 0
     }
   },
-  "source_ceiling_exception": "Lane A contains 223 unique official URLs before A9, already above the original 220-URL target. A9 adds 25 exact first-party pages needed to keep product/feed, order/payment, refund/settlement, webhook, privacy, rate-limit, CMS, and user-resource mechanics semantically pinned. The post-fix candidate retains separate provider-mechanics and internal-normalization evidence instead of cross-wiring unrelated pages.",
+  "source_ceiling_exception": "Lane A contains 225 unique official URLs before A9, already above the original 220-URL target. A9 adds 25 exact first-party pages needed to keep product/feed, order/payment, refund/settlement, webhook, privacy, rate-limit, CMS, and user-resource mechanics semantically pinned. The post-fix candidate retains separate provider-mechanics and internal-normalization evidence instead of cross-wiring unrelated pages.",
   "supporting_batch_target_exception": "A6-A8 contain 45 source rows and 64 claims. A9 adds 25 sources and 36 atomic claims, bringing A6-A9 to 70 sources and 100 claims before A10. This is 15 sources above the A6-A10 source target upper bound of 55; exact first-party evidence was retained and unrelated mechanics were not merged.",
-  "total_lane_target_exception": "A0-A8 contain 223 unique official URLs; A9 brings the Lane A total to 248 before A10, 28 above the original upper bound in the 150-220 target. This is a transparent evidence-quality candidate exception and does not authorize release or import.",
+  "total_lane_target_exception": "A0-A8 contain 225 unique official URLs; A9 brings the Lane A total to 250 before A10, 30 above the original upper bound in the 150-220 target. This is a transparent evidence-quality candidate exception and does not authorize release or import.",
   "canonical_artifacts": [
     {
       "file": "search_queries.jsonl",
@@ -82,7 +82,7 @@
     {
       "file": "event_mappings.jsonl",
       "records": 12,
-      "sha256": "69fe57a9dd6d729f88b2eda5059ad51bc1186e28dda95e2e4aed4554d8ed7cef"
+      "sha256": "21e2e4139d2c158979935cf64060bcd0198924b91dd0c4da3c294c76af68a143"
     },
     {
       "file": "coverage_matrix.jsonl",
@@ -97,7 +97,7 @@
     {
       "file": "claims.jsonl",
       "records": 36,
-      "sha256": "fa95a8c6e05a2b90d95f45f53f5671f96d3262fc8ae023887cb4e005d230075b"
+      "sha256": "e8d063160e08d509b6ed03597aaeb042bf7652fa73937a22ee8756161a9806ae"
     },
     {
       "file": "evidence.jsonl",
@@ -130,7 +130,7 @@
       "sha256": "948e74e3e47f2c03273cd4a392b29e0f4867be75d886d3addb48037c962352d7"
     }
   ],
-  "content_hash": "40190a5b24d07ee1657e64a1f7874f904316bc932ed793db6730ab12c8f7c833",
+  "content_hash": "36fc1eef193b4ea977f91961875592b258b696e659aa22728147272f587998e0",
   "manifest_boundary": {
     "included": "Canonical JSONL artifacts only.",
     "excluded": "subpack_manifest.json is excluded from its own content hash to avoid a self-reference cycle; no CSV, workbook, report, or preview artifact is generated."

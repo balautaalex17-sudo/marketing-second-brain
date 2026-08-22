@@ -153,6 +153,48 @@ describe("Lane A A9 CMS and commerce", () => {
       "order objects must not map directly to purchase",
     );
   });
+  it("rejects restoring Shopify checkout_started as an Order-only provider event", async () => {
+    const directory = await fixtureDirectory();
+    await updateJsonl(directory, "event_mappings.jsonl", (record) =>
+      record.event_mapping_id === "MC-A9-MAP-001"
+        ? { ...record, provider_state: "checkout_started" }
+        : record,
+    );
+    await rehashManifest(directory);
+    expect(await validationFailure(directory)).toContain(
+      "MC-A9-MAP-001 violates its semantic provider-state/mechanics-claim pin",
+    );
+  });
+  it("rejects unrelated mapping claim swaps even when source and evidence are swapped together", async () => {
+    const directory = await fixtureDirectory();
+    await updateJsonl(directory, "event_mappings.jsonl", (record) => {
+      if (record.event_mapping_id === "MC-A9-MAP-003")
+        return {
+          ...record,
+          source_id: "MC-A9-SRC-021",
+          source_version_id: "MC-A9-SRC-021:2026-08-22",
+          mechanics_claim_id: "MC-A9-CLM-033",
+          mechanics_evidence_id: "MC-A9-EVD-033",
+        };
+      if (record.event_mapping_id === "MC-A9-MAP-011")
+        return {
+          ...record,
+          source_id: "MC-A9-SRC-021",
+          source_version_id: "MC-A9-SRC-021:2026-08-22",
+          mechanics_claim_id: "MC-A9-CLM-033",
+          mechanics_evidence_id: "MC-A9-EVD-033",
+        };
+      return record;
+    });
+    await rehashManifest(directory);
+    const failure = await validationFailure(directory);
+    expect(failure).toContain(
+      "MC-A9-MAP-003 violates its semantic provider-state/mechanics-claim pin",
+    );
+    expect(failure).toContain(
+      "MC-A9-MAP-011 violates its semantic provider-state/mechanics-claim pin",
+    );
+  });
   it("rejects a refund object mapped directly to settled refund", async () => {
     const directory = await fixtureDirectory();
     await updateJsonl(directory, "event_mappings.jsonl", (record) =>

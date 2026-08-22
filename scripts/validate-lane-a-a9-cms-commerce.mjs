@@ -6,6 +6,7 @@ import {
   A9_CMS_COMMERCE_CONTRACT_COUNT,
   A9_CMS_COMMERCE_CONTRACT_SHA256,
   A9_CMS_COMMERCE_CONTRACT_VERSION,
+  A9_EVENT_MAPPING_SEMANTIC_PINS,
   atomicCoverageDefinitions,
 } from "../lib/marketing-core/lane-a/a9-cms-commerce-contract.mjs";
 
@@ -664,6 +665,11 @@ function validateSchemaAndMappings(errors, schemaRows, mappings, sourceMap, clai
     addError(errors, "Commerce schema fails to preserve withdrawal-aware consent.");
   uniqueIds(errors, mappings, "event_mapping_id", "event_mappings.jsonl");
   const evidenceMap = new Map(evidence.map((row) => [row.evidence_id, row]));
+  const semanticPins = new Map(
+    A9_EVENT_MAPPING_SEMANTIC_PINS.map((pin) => [pin.event_mapping_id, pin]),
+  );
+  if (mappings.length !== semanticPins.size)
+    addError(errors, "A9 event mappings must have one semantic pin per mapping.");
   for (const row of mappings) {
     requiredFields(errors, row, row.event_mapping_id ?? "mapping", [
       "source_id",
@@ -684,6 +690,24 @@ function validateSchemaAndMappings(errors, schemaRows, mappings, sourceMap, clai
       !row.normalization_claim_ids?.every((id) => claimMap.has(id))
     )
       addError(errors, `${row.event_mapping_id} has missing or cross-wired mapping evidence.`);
+    const pin = semanticPins.get(row.event_mapping_id);
+    if (!pin) {
+      addError(errors, `${row.event_mapping_id} has no semantic provider-state pin.`);
+    } else if (
+      row.system !== pin.system ||
+      row.provider_state !== pin.provider_state ||
+      row.commerce_state !== pin.commerce_state ||
+      row.canonical_event_id !== pin.canonical_event_id ||
+      row.source_id !== pin.source_id ||
+      row.mechanics_claim_id !== pin.mechanics_claim_id ||
+      row.mechanics_evidence_id !== pin.mechanics_evidence_id ||
+      row.mapping_status !== pin.mapping_status ||
+      JSON.stringify(row.normalization_claim_ids) !== JSON.stringify(pin.normalization_claim_ids)
+    )
+      addError(
+        errors,
+        `${row.event_mapping_id} violates its semantic provider-state/mechanics-claim pin.`,
+      );
   }
   const guard = (system, state) =>
     mappings.find((row) => row.system === system && row.provider_state === state);
