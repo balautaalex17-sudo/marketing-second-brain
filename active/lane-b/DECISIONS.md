@@ -23,3 +23,15 @@
 - Do not translate recall, persuasion, or stated intent directly into purchases or contribution margin.
 - Do not translate a positive elasticity directly into positive ROI.
 - Preserve the apparent conflict between positive historical elasticity estimates and mostly negative marginal TV ROI, with design and estimand boundaries attached.
+
+## 2026-08-22: separate risk, response, and customer value
+
+- A churn-risk score forecasts who may leave; it does not estimate who changes behavior because of a retention treatment.
+- Keep referral-customer value as an adjusted longitudinal association, not the causal value of a referral program.
+- Keep direct randomized trial-arm effects separate from off-policy estimates that add modeling assumptions.
+
+## 2026-08-22: apply monetization safety guardrails
+
+- Do not approve automatic commercial enrollment from an education-alert default experiment.
+- Do not use partitioned-price demand evidence to justify fee obfuscation.
+- Require total-price comprehension, trust, fairness, complaints, margin, retention, and legal review where price presentation could reduce attention to mandatory cost.

@@ -16,12 +16,12 @@
     "data/marketing-core-v0.2-candidate/lane-b/retrieval_tests.jsonl"
   ],
   "counts": {
-    "sources": 23,
-    "claims": 36,
-    "relationships": 25,
-    "counterevidence": 18,
-    "evaluation_scenarios": 21,
-    "retrieval_tests": 8
+    "sources": 29,
+    "claims": 51,
+    "relationships": 35,
+    "counterevidence": 24,
+    "evaluation_scenarios": 27,
+    "retrieval_tests": 10
   },
   "content_hash_algorithm": "sha256",
   "content_hash": null
