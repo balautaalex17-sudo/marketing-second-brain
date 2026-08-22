@@ -4,7 +4,7 @@
 
 | Blocker | Scope | Evidence | Effect |
 | --- | --- | --- | --- |
-| `LOCAL_DATABASE_UNAVAILABLE` | Local database parity and live Context Builder tests | `npm run db:test` failed on 2026-08-22 with `ECONNREFUSED 127.0.0.1:54322` | Static/offline work may continue. Database execution must remain `BLOCKED`, not passed. |
+| `LOCAL_DATABASE_UNAVAILABLE` | Local database parity and live Context Builder tests | `npm run db:test` failed again after A0 on 2026-08-22 with `ECONNREFUSED 127.0.0.1:54322` | Static/offline work may continue. Database execution must remain `BLOCKED`, not passed. |
 
 ## Resolved technical blocker
 

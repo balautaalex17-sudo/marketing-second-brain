@@ -4,7 +4,7 @@
   "candidate_version": "0.2.0-candidate.1",
   "release_state": "IN_PROGRESS",
   "active_lane": "A",
-  "active_subpack": "A0",
+  "active_subpack": "A1",
   "created_at": "2026-08-22T10:02:48.9409354Z",
   "base_commit": "96ece858274ca49dd5ffe6ee9e11d6455f433ccb",
   "base_candidate": {
@@ -14,8 +14,13 @@
     "mutation_allowed": false
   },
   "subpacks": [
-    { "id": "A0", "status": "IN_PROGRESS", "manifest_hash": null },
-    { "id": "A1", "status": "PENDING", "manifest_hash": null },
+    {
+      "id": "A0",
+      "status": "PASSED",
+      "manifest_hash": "be5106d50c720143527fa11892c0223fbbdee4bcf081efe7e3753d1e406114fd",
+      "implementation_commit": "250e1127a75b6495173cc431f8b421afc267f5fd"
+    },
+    { "id": "A1", "status": "IN_PROGRESS", "manifest_hash": null },
     { "id": "A2", "status": "PENDING", "manifest_hash": null },
     { "id": "A3", "status": "PENDING", "manifest_hash": null },
     { "id": "A4", "status": "PENDING", "manifest_hash": null },
@@ -29,7 +34,14 @@
     { "id": "A12", "status": "PENDING", "manifest_hash": null },
     { "id": "A13", "status": "PENDING", "manifest_hash": null }
   ],
-  "canonical_artifacts": [],
+  "canonical_artifacts": [
+    {
+      "subpack": "A0",
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a0/subpack_manifest.json",
+      "content_hash": "be5106d50c720143527fa11892c0223fbbdee4bcf081efe7e3753d1e406114fd",
+      "implementation_commit": "250e1127a75b6495173cc431f8b421afc267f5fd"
+    }
+  ],
   "content_hash_algorithm": "sha256",
   "content_hash": null,
   "production_import": "NOT_AUTHORIZED",

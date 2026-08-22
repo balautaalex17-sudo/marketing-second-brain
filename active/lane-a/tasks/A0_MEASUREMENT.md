@@ -1,6 +1,6 @@
 # A0 — Cross-platform measurement foundation
 
-Status: `IN_PROGRESS`
+Status: `PASSED`
 
 Runtime: Fresh worker `01a028ff-c244-7281-8dcf-ae20393c7b17` is attested as `sol_advisor_terra_implementer`, `gpt-5.6-terra`, `xhigh`.
 
@@ -31,3 +31,57 @@ Create the canonical measurement vocabulary that every later platform mapping ca
 - Duplicate-conversion risks and measurement limitations are retrievable.
 - Non-equivalence tests pass.
 - Parent verification and fresh Sol review return `ship`.
+
+## Completion packet
+
+```yaml
+subpack: A0
+status: PASSED
+sources_added: 10
+claims_added: 11
+qualifications_added: 8
+playbooks_added: 0
+scenarios_added: 25
+retrieval_tests_added: 8
+files_changed:
+  - data/marketing-core-v0.2-candidate/lane-a/a0/**
+  - data/marketing-core-v0.2-candidate/lane-a/README.md
+  - lib/marketing-core/lane-a/build-a0-measurement.mjs
+  - scripts/validate-lane-a.mjs
+  - tests/unit/lane-a-marketing-core.test.ts
+  - docs/LANE_A_MEASUREMENT_DICTIONARY.md
+  - docs/LANE_A_IMPLEMENTATION.md
+  - docs/INDEX.md
+  - reports/lane-a/**
+  - package.json
+tests_executed:
+  - npm run lane-a:a0:build
+  - npm run lane-a:validate
+  - npm run docs:check
+  - npm run format:check
+  - npm run lint
+  - npm run typecheck
+  - npm run test
+  - npm run marketing-core:validate
+  - npm run build
+tests_blocked:
+  - npm run db:test: LOCAL_DATABASE_UNAVAILABLE at 127.0.0.1:54322
+exit_criteria_passed:
+  - canonical dictionary and stable IDs exist
+  - attribution terms are normalized
+  - duplicate-conversion risks are documented
+  - limitations and safe responses are retrievable
+  - reciprocal non-equivalence and false-merge tests pass
+  - parent verification passed
+  - fresh post-fix Sol verdict was ship
+human_review_required:
+  - qualified measurement-domain review
+  - rights/legal review
+  - release-owner review
+  - production-import authorization
+open_blockers:
+  - LOCAL_DATABASE_UNAVAILABLE
+  - NO_LIVE_RETRIEVAL_EVALUATION
+commit_sha: 250e1127a75b6495173cc431f8b421afc267f5fd
+next_subpack: A1
+```

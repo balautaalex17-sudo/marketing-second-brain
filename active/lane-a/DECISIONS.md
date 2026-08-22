@@ -15,3 +15,10 @@
 
 - Decision: Keep Lane A as `CANDIDATE` until real specialist, rights/legal, evaluation, import, and release-owner gates are recorded.
 - Consequence: Automated review may improve structure but cannot satisfy a human gate.
+
+## 2026-08-22 — A0 measurement model
+
+- Decision: Represent contribution margin as a `DERIVED_MEASURE`, not an atomic behavioral event, while preserving its stable canonical ID.
+- Decision: Preserve event non-equivalence as reciprocal references and reject unknown or self-referential targets.
+- Decision: Record a current unversioned product status when an official page has no fixed API/product version; never use `UNKNOWN` when the product generation is established.
+- Consequence: A0 can be referenced by later platform mappings without implying that clicks equal visits, attribution equals incrementality, or revenue equals contribution margin.

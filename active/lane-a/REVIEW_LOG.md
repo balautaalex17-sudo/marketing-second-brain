@@ -31,3 +31,30 @@
 - Spawned fresh A0 worker `/root/a0_measurement_implementation`.
 - Runtime evidence: thread `01a028ff-c244-7281-8dcf-ae20393c7b17`, role `sol_advisor_terra_implementer`, model `gpt-5.6-terra`, effort `xhigh`.
 - A0 status returned to `IN_PROGRESS`.
+
+## 2026-08-22 — A0 implementation and parent audit
+
+- Terra implementation runtime: thread `01a028ff-c244-7281-8dcf-ae20393c7b17`, role `sol_advisor_terra_implementer`, model `gpt-5.6-terra`, effort `xhigh`.
+- Parent direct-source audit corrected the GA data-deletion locator and replaced a legacy Google Ads offline-conversion guide with the current guide and its post-`2026-06-15` developer-token restriction.
+- Parent code audit added a fixed-output deletion guard and removed `UNKNOWN` product/version values.
+- Initial parent checks passed before fresh review; local database testing remained blocked by `ECONNREFUSED 127.0.0.1:54322`.
+
+## 2026-08-22 — First fresh A0 review: revise
+
+- Reviewer runtime: thread `01a0291e-3078-7651-99f1-8f764ef46c45`, role `sol_advisor_sol_reviewer`, model `gpt-5.6-sol`, effort `xhigh`.
+- Reviewer verdict: `fix-first` / `REVISE`.
+- Accepted findings: visible official update dates were incomplete; validator did not enforce source-date snapshots, all cross-file references, or manifest counts.
+- Parent correction to reviewer evidence: current official footers showed `2026-08-19` for both GA4 sending-events and Google Ads offline conversions, not the stale dates suggested in the review.
+- Terra correction added current footer provenance, explicit unavailable-date notes, reciprocal non-equivalence, complete bounded reference checks, manifest-count validation, and rehashed negative fixtures.
+- Read-only review fingerprint before and after: `2c772466a30c99dff5882df4a53720cbd0f285049b77efa037a1d04811e52939`.
+
+## 2026-08-22 — Final fresh A0 review: ship
+
+- Reviewer runtime: thread `01a0292b-d45b-7f32-9f91-2883b0ac641c`, role `sol_advisor_sol_reviewer`, model `gpt-5.6-sol`, effort `xhigh`.
+- Reviewer verdict: `ship`; no material post-fix findings.
+- Reviewer confirmed current official footer dates, deterministic hash, cross-file validation, A0 exit-gate coverage, and frozen-v0.1 isolation.
+- Read-only review fingerprint before and after: `ef8befd98c0c62a3f005cb29e22019ffd7aa883276505dc709b91dddc093ca98`.
+- Parent final checks passed: deterministic A0 build/validation, documentation, formatting, lint, TypeScript, 81 tests, frozen-v0.1 validation, and production build.
+- Final A0 content hash: `be5106d50c720143527fa11892c0223fbbdee4bcf081efe7e3753d1e406114fd`.
+- Implementation commit: `250e1127a75b6495173cc431f8b421afc267f5fd`.
+- A0 status: `PASSED`. A1 may begin; final Lane A and production import remain unapproved.

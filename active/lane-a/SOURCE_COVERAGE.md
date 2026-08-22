@@ -4,8 +4,8 @@ Counts include only qualified first-party sources in the Lane A v0.2 candidate. 
 
 | Sub-pack | Status | Qualified sources | Supported claims | Qualifications | Notes |
 | --- | --- | ---: | ---: | ---: | --- |
-| A0 | IN_PROGRESS | 0 | 0 | 0 | Canonical measurement foundation executing with attested Terra / XHigh. |
-| A1 | PENDING | 0 | 0 | 0 | Google ecosystem. |
+| A0 | PASSED | 10 | 11 | 8 | Canonical measurement foundation frozen at `be5106d5…114fd`. |
+| A1 | IN_PROGRESS | 0 | 0 | 0 | Google ecosystem task packet active; research not yet accepted. |
 | A2 | PENDING | 0 | 0 | 0 | Meta ecosystem. |
 | A3 | PENDING | 0 | 0 | 0 | TikTok ecosystem. |
 | A4 | PENDING | 0 | 0 | 0 | LinkedIn ecosystem. |
