@@ -22,4 +22,4 @@
 
 ## Next action
 
-Use one Level 1 worker for the bounded A2 Meta official-source discovery and extraction batch. Parent must verify actual files, representative locators, rights, generated artifacts, and the Git diff. Do not run a standalone Sol review after A2; the next planned review gate is combined A2–A5 acceptance.
+Worker `/root/a2_meta_implementation` owns only the bounded A2 files listed in `active/lane-a/tasks/A2_META.md`. Parent must verify actual files, representative locators, rights, generated artifacts, and the Git diff. Do not run a standalone Sol review after A2; the next planned review gate is combined A2–A5 acceptance.

@@ -9,7 +9,7 @@ candidate_version: 0.2.0-candidate.1
 last_verified_commit: 7b207341a242e81bca8bd2593f067968a7b52478
 open_blockers:
   - LOCAL_DATABASE_UNAVAILABLE
-next_action: Execute the bounded A2 Meta official-source and extraction batch with one Level 1 worker
+next_action: Verify the bounded A2 Meta worker output, then continue to A3 without a standalone Sol review
 ---
 
 # Lane A state

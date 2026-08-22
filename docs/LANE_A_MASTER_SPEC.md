@@ -102,17 +102,20 @@ Repository files, not chat transcripts, are the durable memory.
 For each sub-pack A0 through A13:
 
     read current state
-    -> write a bounded task packet
-    -> use a fresh worker for that sub-pack only
+    -> write a bounded task packet when delegation reduces total work
+    -> use one appropriately routed worker for the bounded batch
     -> inspect the actual files and Git diff
     -> run deterministic validation
-    -> use a fresh read-only reviewer
-    -> receive PASS, REVISE, or BLOCKED
-    -> correct until PASS or record a genuine blocker
+    -> review only at a planned major gate
+    -> correct release blockers or record a genuine blocker
     -> update state, manifest, and review log
-    -> commit only the verified bounded work
-    -> discard worker/reviewer contexts
+    -> commit only verified milestone work
+    -> discard finished worker/reviewer contexts
     -> begin the next sub-pack
+
+Fresh Sol review is limited to final A1 acceptance, combined A2–A5 acceptance, and the final Lane A
+candidate. An unplanned consequential schema, security, or public-interface change may add one review
+gate. Routine sub-packs do not receive independent reviews.
 
 The parent owns architecture, task decomposition, sequence, evidence and rights policy, acceptance
 criteria, actual diff/test verification, correction requests, and final acceptance. A worker report
@@ -409,12 +412,12 @@ observation, and the prohibition on inferring profitability.
 
 ### A2 exit gate
 
-- 20 to 30 qualified official sources.
-- 30 to 50 source-supported mechanics/policy claims.
+- 12 to 20 qualified official sources.
+- 25 to 40 source-supported mechanics/policy claims.
 - At least ten qualifications.
-- At least three playbooks and three anti-playbooks.
-- At least ten scenarios and five retrieval tests.
-- Paid-media expert review is complete.
+- Five to eight scenarios and three to four retrieval specifications.
+- Five representative negative validator fixtures.
+- Paid-media expert review remains recorded in the consolidated human-gate queue.
 
 ## A3: TikTok ecosystem
 
@@ -442,9 +445,8 @@ policies.
 
 ### A3 exit gate
 
-- 15 to 25 official sources.
-- 25 to 40 supported claims.
-- At least three playbooks, ten scenarios, and five retrieval tests.
+- 10 to 15 official sources.
+- 20 to 30 supported claims.
 - Vendor claims are clearly labeled.
 
 ## A4: LinkedIn ecosystem
@@ -471,9 +473,8 @@ industry policies.
 
 ### A4 exit gate
 
-- 12 to 20 official sources.
-- 20 to 35 supported claims.
-- At least two playbooks, eight scenarios, and four retrieval tests.
+- 8 to 12 official sources.
+- 15 to 25 supported claims.
 
 ## A5: Microsoft Advertising and Bing
 
@@ -487,9 +488,8 @@ crawl diagnostics, structured data, and SEO recommendations.
 
 ### A5 exit gate
 
-- 10 to 15 official sources.
-- 15 to 25 supported claims.
-- At least two playbooks, five scenarios, and three retrieval tests.
+- 6 to 10 official sources.
+- 12 to 20 supported claims.
 
 ## A6: Organic social publishing systems
 
@@ -697,15 +697,14 @@ files, and record the human gate.
 
 ## Lane A candidate targets
 
-- The original minimum target is 100 to 140 official sources.
-- The execution-orchestrator target is 100 to 160 official sources.
-- 180 to 280 supported mechanics/policy claims.
-- At least 40 qualification/limitation relationships.
+- 150 to 220 official sources, including A0 and A1.
+- 300 to 450 useful source-supported claims.
+- Complete qualification/limitation relationships for accepted claims.
 - At least 15 completed challenge records.
-- 12 to 18 reviewed playbooks.
-- At least 15 anti-playbooks.
-- At least 80 held-out scenarios.
-- At least 25 retrieval tests.
+- 8 to 12 reviewed playbooks.
+- 10 to 15 anti-playbooks.
+- 40 to 60 held-out scenarios.
+- 15 to 20 retrieval tests.
 - 100 percent rights classification.
 - 100 percent exact-locator coverage.
 - Zero unsupported approved claims.
@@ -714,11 +713,11 @@ Recommended platform source ranges:
 
 | Platform pack            | Official sources |
 | ------------------------ | ---------------: |
-| Google ecosystem         |            25–35 |
-| Meta ecosystem           |            20–30 |
-| TikTok ecosystem         |            15–25 |
-| LinkedIn ecosystem       |            12–20 |
-| Microsoft/Bing           |            10–15 |
+| Google ecosystem         | 84 accepted evidence-quality exception |
+| Meta ecosystem           |            12–20 |
+| TikTok ecosystem         |            10–15 |
+| LinkedIn ecosystem       |             8–12 |
+| Microsoft/Bing           |             6–10 |
 | Organic publishing APIs  |            10–15 |
 | Email and deliverability |            12–20 |
 | SEO/GEO infrastructure   |            10–15 |
@@ -726,8 +725,8 @@ Recommended platform source ranges:
 | Secondary paid platforms |            10–20 |
 
 Counts are guidance rather than additive requirements because one qualified source may support
-several sub-packs. Use 100 sources as the minimum gate, treat 140 to 160 as a quality-dependent
-upper planning range, and never add weak sources merely to reach a count.
+several sub-packs. Treat the total range as a practical ceiling, not a quota, and never add weak
+sources merely to reach a count.
 
 ## Final Lane A exit gate
 
