@@ -1,0 +1,102 @@
+{
+  "candidate_version": "0.2.0-candidate.1",
+  "subpack": "A5",
+  "release_state": "CANDIDATE",
+  "implementation_state": "IN_PROGRESS",
+  "generated_at": "2026-08-22T00:00:00.000Z",
+  "hash_algorithm": "sha256",
+  "coverage_contract": {
+    "version": "A5_MICROSOFT_BING_COVERAGE_V1",
+    "topic_count": 18,
+    "sha256": "8ca7b975034ea23fa2f32c5bff9e812b9458da24133cd33a1942dc0e45e435f2"
+  },
+  "qualified_unique_official_source_count": 15,
+  "source_count_target": "10_TO_15",
+  "canonical_artifacts": [
+    {
+      "file": "search_queries.jsonl",
+      "records": 15,
+      "sha256": "2ea31ae7789feccc54685a6142ea8d4c7e5ce7247c956171db12bae79b197960"
+    },
+    {
+      "file": "sources.jsonl",
+      "records": 15,
+      "sha256": "6615ac605b3fd499ae14e4295d08e8173e8795470fcadf0ddcb54f9782e77a06"
+    },
+    {
+      "file": "cross_pack_references.jsonl",
+      "records": 10,
+      "sha256": "7e20e8eb247de13a1ac0bf2f7a37007fa57877782ac51f3a98e4517081abe763"
+    },
+    {
+      "file": "platform_metric_mappings.jsonl",
+      "records": 8,
+      "sha256": "b1fa04c0cf1768b5eac24f23b3ef8ccb877d2f7c9399106131d21e51de5391c0"
+    },
+    {
+      "file": "coverage_matrix.jsonl",
+      "records": 18,
+      "sha256": "40b8372f2141ec03dc9ad58f789405f2978ead876018f5d471e80a58fe782928"
+    },
+    {
+      "file": "lifecycle_records.jsonl",
+      "records": 3,
+      "sha256": "b474c6a6a5ef010dd18002d0d1447e51f406b9da285467bbe59c2d365f57eeef"
+    },
+    {
+      "file": "claims.jsonl",
+      "records": 25,
+      "sha256": "dcaa0e6a12e7c3ec6f8c3b30c4102cb31ac5095e1a7e5f401dbe9289647de13c"
+    },
+    {
+      "file": "evidence.jsonl",
+      "records": 25,
+      "sha256": "b2ddfa7f814f9af813f21269f2048dd8031a5859dad8c60b526ad542e767d132"
+    },
+    {
+      "file": "qualifications.jsonl",
+      "records": 25,
+      "sha256": "ad19b432c939e98cc7365664e48ad1490d7c574a1661dfc4089a5a871c790c01"
+    },
+    {
+      "file": "challenge_records.jsonl",
+      "records": 17,
+      "sha256": "8b7bbaa05e3c98f385f18c986fef45a15df2063432c2e15efcd5afdbb802b5b9"
+    },
+    {
+      "file": "held_out_scenarios.jsonl",
+      "records": 5,
+      "sha256": "60f8bac5aaf1fa0872ddc39ee945ef8dcd5801efeb8e77c115ac5f97860b9881"
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "records": 3,
+      "sha256": "b081c4da069193dcbbf3a555ad3353e3dc2688d7a5ecd00f288f387ff3656612"
+    }
+  ],
+  "content_hash": "7b33c7c761b35d917eca55965ebae37983506b9c7eb64afff5e07dbdc72fbf58",
+  "manifest_boundary": {
+    "included": "Canonical JSONL artifacts only.",
+    "excluded": "subpack_manifest.json is excluded from its own content hash to avoid a self-reference cycle; no CSV, workbook, preview, or report artifacts are generated."
+  },
+  "counts": {
+    "search_queries": 15,
+    "sources": 15,
+    "cross_pack_references": 10,
+    "platform_metric_mappings": 8,
+    "coverage_matrix": 18,
+    "lifecycle_records": 3,
+    "claims": 25,
+    "evidence": 25,
+    "qualifications": 25,
+    "challenge_records": 17,
+    "held_out_scenarios": 5,
+    "retrieval_tests": 3
+  },
+  "blockers": [
+    "No paid-media, SEO, rights/legal, or release-owner approval is recorded.",
+    "No live Microsoft Advertising or Bing Webmaster integration, delivery, database import, or retrieval evaluation has run.",
+    "Recheck volatile API versions, access permissions, quotas, dates, policy clauses, crawl, and indexing behavior before consequential use.",
+    "Vendor documentation supports mechanics and diagnostics only; it is not independent evidence of performance, profitability, ranking, or incrementality."
+  ]
+}

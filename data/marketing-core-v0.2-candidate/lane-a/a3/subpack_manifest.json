@@ -1,0 +1,106 @@
+{
+  "candidate_version": "0.2.0-candidate.1",
+  "subpack": "A3",
+  "release_state": "CANDIDATE",
+  "implementation_state": "IN_PROGRESS",
+  "generated_at": "2026-08-22T00:00:00.000Z",
+  "hash_algorithm": "sha256",
+  "coverage_contract": {
+    "version": "A3_TIKTOK_COVERAGE_V1",
+    "topic_count": 28,
+    "sha256": "1b897e00bf3e8c375152ddb20ce756517e16ff123bf09c41cf5a2485213827e0"
+  },
+  "qualified_unique_official_source_count": 25,
+  "source_count_target": "15_TO_25",
+  "evaluation_targets": {
+    "held_out_scenarios": 10,
+    "retrieval_tests": 5
+  },
+  "canonical_artifacts": [
+    {
+      "file": "search_queries.jsonl",
+      "records": 23,
+      "sha256": "ff64a6a9fd89480246ee4d85b707fd7d9fd1e72f829362e726ac81f72800afdb"
+    },
+    {
+      "file": "sources.jsonl",
+      "records": 25,
+      "sha256": "63b0ab8fcb6bc6d75e7d63e64da49294e60a74f4e6e5025714976bb8bf54682e"
+    },
+    {
+      "file": "cross_pack_references.jsonl",
+      "records": 10,
+      "sha256": "3574c001715dfc17af41ab3a167a591638aaf8f698959601ad91f2b0a3e0aeb6"
+    },
+    {
+      "file": "platform_metric_mappings.jsonl",
+      "records": 6,
+      "sha256": "62728aa99b66fd1aa42b617ceeffc70a44c09cb130fcd618c3bd98e5bdc2bbc7"
+    },
+    {
+      "file": "coverage_matrix.jsonl",
+      "records": 28,
+      "sha256": "14b2da1f570776df87aea069f10be895fa82818f4b5a783f53cada579ffd8dd2"
+    },
+    {
+      "file": "lifecycle_records.jsonl",
+      "records": 2,
+      "sha256": "fb67ed602327fc689dc9ebcf73146ad0cb94ffa7d16c44f2a4d327f22e857b3e"
+    },
+    {
+      "file": "claims.jsonl",
+      "records": 34,
+      "sha256": "aef60ff6c530da80e33c255d03cd16e33dd0dd13a1ecab9348909f72a4f97741"
+    },
+    {
+      "file": "evidence.jsonl",
+      "records": 35,
+      "sha256": "504561cf8b525a6d2d5241deddb5ae2866eb42fe5dd658c213aa3193ad589857"
+    },
+    {
+      "file": "qualifications.jsonl",
+      "records": 34,
+      "sha256": "9207d9864d7b06fb66c71b230808d6f2f46e42d5372fb6ab0e6da39b1ac26a35"
+    },
+    {
+      "file": "challenge_records.jsonl",
+      "records": 14,
+      "sha256": "df6114495a90e9370a5e9ac433ff30634152bd8ee354568fcaa2df92711add5a"
+    },
+    {
+      "file": "held_out_scenarios.jsonl",
+      "records": 10,
+      "sha256": "c763ef5bd2bf056c199d2df40f3c7ade53d9042dab49d32cced0e77a80f03158"
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "records": 5,
+      "sha256": "d50c3ac68a474f22472f830559329cefec6f7075c95f6ba63fdb3947576a808c"
+    }
+  ],
+  "content_hash": "057ed328cb557dbee321257494ce6b37d34e5d435292e1c68f98d2dba8c22a8d",
+  "manifest_boundary": {
+    "included": "Canonical JSONL artifacts only.",
+    "excluded": "subpack_manifest.json is excluded from its own content hash to avoid a self-reference cycle; no CSV, workbook, preview, or report artifacts are generated."
+  },
+  "counts": {
+    "search_queries": 23,
+    "sources": 25,
+    "cross_pack_references": 10,
+    "platform_metric_mappings": 6,
+    "coverage_matrix": 28,
+    "lifecycle_records": 2,
+    "claims": 34,
+    "evidence": 35,
+    "qualifications": 34,
+    "challenge_records": 14,
+    "held_out_scenarios": 10,
+    "retrieval_tests": 5
+  },
+  "blockers": [
+    "No paid-media expert, rights/legal, API, or release-owner approval is recorded.",
+    "No live TikTok integration, delivery, database import, or retrieval evaluation has run.",
+    "Recheck volatile TikTok product/API versions, access permissions, dates, attribution windows, and policies before consequential use.",
+    "Vendor mechanics and recommendations remain vendor-sourced and are not independent causal evidence."
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "candidate_version": "0.2.0-candidate.1",
+  "subpack": "A4",
+  "release_state": "CANDIDATE",
+  "implementation_state": "IN_PROGRESS",
+  "generated_at": "2026-08-22T00:00:00.000Z",
+  "hash_algorithm": "sha256",
+  "coverage_contract": {
+    "version": "A4-LINKEDIN-2026-08-22.v1",
+    "topic_count": 24,
+    "sha256": "8ace7c20c582867f6c67e8a18f5306058ada4719acd484acfb9c790e4cf342dd"
+  },
+  "qualified_unique_official_source_count": 17,
+  "source_count_target": "12_TO_20",
+  "canonical_artifacts": [
+    {
+      "file": "search_queries.jsonl",
+      "records": 17,
+      "sha256": "9296f77016868febcf445067972f12d48932d834d5133aaaa78623923ce7f742"
+    },
+    {
+      "file": "sources.jsonl",
+      "records": 17,
+      "sha256": "f5da2d305a6fc3ec0978e6291872724d79ad50969a95956991772b796cc8e189"
+    },
+    {
+      "file": "cross_pack_references.jsonl",
+      "records": 11,
+      "sha256": "65da9a8503fac0181ccc8a8697d939597e8426d594d28a809f6a1aaa0e83b4ce"
+    },
+    {
+      "file": "platform_metric_mappings.jsonl",
+      "records": 8,
+      "sha256": "bc58b37ae17a2e6b23230026ccaea57aa1f97d4a571a66a236520b83aa3f54ca"
+    },
+    {
+      "file": "coverage_matrix.jsonl",
+      "records": 24,
+      "sha256": "a2ad90e4eaa8ce472a69796395b84b89324234e2b0def5feac4aa0418bd3b783"
+    },
+    {
+      "file": "lifecycle_records.jsonl",
+      "records": 2,
+      "sha256": "4e73f280ff27df0eb4260735d776ec0325e73a5b9bd3790d2ff901078b8faa94"
+    },
+    {
+      "file": "claims.jsonl",
+      "records": 24,
+      "sha256": "98efc15f6e03b6f68c73ea473a0fb5a309b93aa8a3dede3958fb42ad55fa0f4a"
+    },
+    {
+      "file": "evidence.jsonl",
+      "records": 26,
+      "sha256": "b1839ee0cfb8d6967f922296631b4187b43ddaa836c947111f6291424e628ea3"
+    },
+    {
+      "file": "qualifications.jsonl",
+      "records": 24,
+      "sha256": "a5fae4aa5d2d39d9f5ca3d5f2d26a9f6d1b7fc77191ffb76177daf8b2da3cb77"
+    },
+    {
+      "file": "challenge_records.jsonl",
+      "records": 11,
+      "sha256": "8cbff82c3ef21f3c072d3e49de83f6339b7943e33c9f44832bc1a26a9734dd20"
+    },
+    {
+      "file": "held_out_scenarios.jsonl",
+      "records": 8,
+      "sha256": "565c35ae85c6a86025c7b20c0a3daab47668f96c7b43247b175273fcdaba3873"
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "records": 4,
+      "sha256": "2d65ebd00d5523653f5990c611aabfcd301a0a8500b96e23766c3a092719fc2f"
+    }
+  ],
+  "content_hash": "8d7e19cd2b8648a56f75b25c90a9cc8b811dea124a89a3ffe44d6bb3641aed18",
+  "manifest_boundary": {
+    "included": "Canonical JSONL artifacts only.",
+    "excluded": "subpack_manifest.json is excluded from its own content hash to avoid a self-reference cycle; no CSV, workbook, preview, or report artifacts are generated."
+  },
+  "counts": {
+    "search_queries": 17,
+    "sources": 17,
+    "cross_pack_references": 11,
+    "platform_metric_mappings": 8,
+    "coverage_matrix": 24,
+    "lifecycle_records": 2,
+    "claims": 24,
+    "evidence": 26,
+    "qualifications": 24,
+    "challenge_records": 11,
+    "held_out_scenarios": 8,
+    "retrieval_tests": 4
+  },
+  "blockers": [
+    "No paid-media expert, rights/legal, or release-owner approval is recorded.",
+    "No live LinkedIn integration, delivery, database import, or retrieval evaluation has run.",
+    "Recheck volatile LinkedIn product versions, access permissions, dates, rate limits, and policies before consequential use.",
+    "Vendor-sourced mechanics are not independent evidence of performance, profitability, or incrementality."
+  ]
+}
