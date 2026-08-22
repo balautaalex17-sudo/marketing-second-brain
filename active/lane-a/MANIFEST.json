@@ -2,7 +2,7 @@
   "schema_version": 1,
   "candidate_id": "Lane A Official Platform Core",
   "candidate_version": "0.2.0-candidate.1",
-  "release_state": "BLOCKED",
+  "release_state": "IN_PROGRESS",
   "active_lane": "A",
   "active_subpack": "A0",
   "created_at": "2026-08-22T10:02:48.9409354Z",
@@ -14,7 +14,7 @@
     "mutation_allowed": false
   },
   "subpacks": [
-    { "id": "A0", "status": "BLOCKED_WITH_RECORDED_REASON", "manifest_hash": null },
+    { "id": "A0", "status": "IN_PROGRESS", "manifest_hash": null },
     { "id": "A1", "status": "PENDING", "manifest_hash": null },
     { "id": "A2", "status": "PENDING", "manifest_hash": null },
     { "id": "A3", "status": "PENDING", "manifest_hash": null },
@@ -33,10 +33,7 @@
   "content_hash_algorithm": "sha256",
   "content_hash": null,
   "production_import": "NOT_AUTHORIZED",
-  "blocking_conditions": [
-    "SOL_ADVISOR_RUNTIME_METADATA_UNOBSERVABLE",
-    "LOCAL_DATABASE_UNAVAILABLE"
-  ],
+  "blocking_conditions": ["LOCAL_DATABASE_UNAVAILABLE"],
   "rollback": {
     "target": "empty Phase 2 production knowledge tables and frozen Marketing Core v0.1 Candidate",
     "procedure": "Do not import Lane A candidate data without explicit production-import and release-owner approval."

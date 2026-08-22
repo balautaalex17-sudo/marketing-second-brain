@@ -1,14 +1,13 @@
 ---
 active_lane: A
 active_subpack: A0
-status: BLOCKED
+status: IN_PROGRESS
 completed_subpacks: []
 candidate_version: 0.2.0-candidate.1
 last_verified_commit: null
 open_blockers:
   - LOCAL_DATABASE_UNAVAILABLE
-  - SOL_ADVISOR_RUNTIME_METADATA_UNOBSERVABLE
-next_action: Restore observable Terra runtime metadata, then restart A0 from its task packet
+next_action: Execute A0 with the attested Terra worker
 ---
 
 # Lane A state
@@ -24,11 +23,12 @@ Lane A is building a separate official-platform candidate. It does not modify or
 - Pre-existing blocked check: `npm run db:test` could not connect to `127.0.0.1:54322`; the local Supabase/Docker stack is unavailable.
 - Preserved unrelated file: untracked `PHASE_3_MASTER_EXECUTION_PROMPT.md`.
 
-## Active orchestration blocker
+## Resolved orchestration blocker
 
-- The selected Terra implementer was spawned for A0, but the Sol Advisor runtime inspector could not verify its role/model/effort metadata.
-- The inspector failed twice with the same fail-closed error, so the worker was interrupted before it created files.
-- A0 remains `BLOCKED_WITH_RECORDED_REASON`; no A1 work may begin.
+- Root cause: the Sol Advisor runtime inspector depends on `jq`, which was absent from Git Bash and hidden behind the helper's generic fail-closed error.
+- Resolution: installed official `jq` 1.8.2 through WinGet and refreshed the pinned agent profiles.
+- Verified worker: thread `01a028ff-c244-7281-8dcf-ae20393c7b17`, role `sol_advisor_terra_implementer`, model `gpt-5.6-terra`, effort `xhigh`.
+- A0 resumed with a fresh worker. A1 remains prohibited until A0 passes or is formally blocked for another reason.
 
 ## Release boundary
 

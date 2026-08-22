@@ -4,7 +4,7 @@ Counts include only qualified first-party sources in the Lane A v0.2 candidate. 
 
 | Sub-pack | Status | Qualified sources | Supported claims | Qualifications | Notes |
 | --- | --- | ---: | ---: | ---: | --- |
-| A0 | BLOCKED | 0 | 0 | 0 | Worker runtime metadata could not be attested; no research records created. |
+| A0 | IN_PROGRESS | 0 | 0 | 0 | Canonical measurement foundation executing with attested Terra / XHigh. |
 | A1 | PENDING | 0 | 0 | 0 | Google ecosystem. |
 | A2 | PENDING | 0 | 0 | 0 | Meta ecosystem. |
 | A3 | PENDING | 0 | 0 | 0 | TikTok ecosystem. |

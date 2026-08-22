@@ -20,3 +20,14 @@
 - Action: interrupted the running Terra worker in accordance with the repository two-failure rule and Sol Advisor fail-closed routing policy.
 - Mutation check: no A0 worker files or working-tree changes were created.
 - Verdict: `BLOCKED_WITH_RECORDED_REASON`; no reviewer spawned because there was no implementation to verify.
+
+## 2026-08-22 — Agent runtime attestation repaired
+
+- Diagnosed the generic inspector failure without exposing prompts or session content.
+- Root cause: `inspect-agent-runtime.sh` invokes `jq`, but Git Bash returned `jq: command not found`.
+- Installed official `jq` 1.8.2 through WinGet.
+- Re-ran the inspector against the prior rollout and verified Terra / XHigh metadata.
+- Refreshed and rechecked Luna, Terra, and Sol pinned profiles; all matched exactly.
+- Spawned fresh A0 worker `/root/a0_measurement_implementation`.
+- Runtime evidence: thread `01a028ff-c244-7281-8dcf-ae20393c7b17`, role `sol_advisor_terra_implementer`, model `gpt-5.6-terra`, effort `xhigh`.
+- A0 status returned to `IN_PROGRESS`.
