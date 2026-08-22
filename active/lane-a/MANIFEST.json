@@ -4,7 +4,7 @@
   "candidate_version": "0.2.0-candidate.1",
   "release_state": "IN_PROGRESS",
   "active_lane": "A",
-  "active_subpack": "A2",
+  "active_subpack": "A12",
   "created_at": "2026-08-22T10:02:48.9409354Z",
   "base_commit": "96ece858274ca49dd5ffe6ee9e11d6455f433ccb",
   "base_candidate": {
@@ -79,7 +79,12 @@
       "manifest_hash": "8c4afb194560357868f937ea8715598a6655b3c72b5a75b2fe13c7bf84a92ccd",
       "implementation_commit": "4d89f150094d20b45479f80b1c109b001fda8b15"
     },
-    { "id": "A11", "status": "PENDING", "manifest_hash": null },
+    {
+      "id": "A11",
+      "status": "PASSED",
+      "manifest_hash": "1527027a81bea24400aafce3f68278e08669d253479eaf102a42bad0a9f22c92",
+      "implementation_commit": "0051f1e4275c8362453a1ecd8b509fd8ce8ed1ee"
+    },
     { "id": "A12", "status": "PENDING", "manifest_hash": null },
     { "id": "A13", "status": "PENDING", "manifest_hash": null }
   ],
@@ -149,6 +154,12 @@
       "path": "data/marketing-core-v0.2-candidate/lane-a/a10/subpack_manifest.json",
       "content_hash": "8c4afb194560357868f937ea8715598a6655b3c72b5a75b2fe13c7bf84a92ccd",
       "implementation_commit": "4d89f150094d20b45479f80b1c109b001fda8b15"
+    },
+    {
+      "subpack": "A11",
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a11/subpack_manifest.json",
+      "content_hash": "1527027a81bea24400aafce3f68278e08669d253479eaf102a42bad0a9f22c92",
+      "implementation_commit": "0051f1e4275c8362453a1ecd8b509fd8ce8ed1ee"
     }
   ],
   "content_hash_algorithm": "sha256",

@@ -1,6 +1,6 @@
 ---
 active_lane: A
-active_subpack: A11
+active_subpack: A12
 status: IN_PROGRESS
 completed_subpacks:
   - A0
@@ -14,11 +14,12 @@ completed_subpacks:
   - A8
   - A9
   - A10
+  - A11
 candidate_version: 0.2.0-candidate.1
-last_verified_commit: 4d89f150094d20b45479f80b1c109b001fda8b15
+last_verified_commit: 0051f1e4275c8362453a1ecd8b509fd8ce8ed1ee
 open_blockers:
   - LOCAL_DATABASE_UNAVAILABLE
-next_action: Build A11 cross-platform normalization from accepted A0-A10 records without merging non-equivalent metrics or attribution definitions
+next_action: Build A12 playbooks and anti-playbooks from accepted A0-A11 mechanics while keeping specialist judgment pending real expert review
 ---
 
 # Lane A state
@@ -86,6 +87,14 @@ Lane A is building a separate official-platform candidate. It does not modify or
 - Milestone commit: `4d89f150094d20b45479f80b1c109b001fda8b15`.
 - Parent checks passed in dependency order: every A6–A10 builder and validator, 89 focused tests, repository formatting, lint, and TypeScript.
 - The accepted A0–A10 snapshot contains 270 exact canonical source URLs and 461 useful source-supported claims. This exceeds the practical 150–220 source and 300–450 claim ceilings because evidence-specific pages were retained instead of cross-wiring unrelated mechanics; it remains a candidate exception, not release approval.
+
+### A11 — Cross-platform normalization
+
+- Status: `PASSED` after parent structural and semantic review.
+- Frozen hash: `1527027a81bea24400aafce3f68278e08669d253479eaf102a42bad0a9f22c92`.
+- Implementation commit: `0051f1e4275c8362453a1ecd8b509fd8ce8ed1ee`.
+- A11 pins all accepted A0–A10 manifests, preserves 85 accepted mapping inputs, exposes all 28 A0 event and attribution anchors, and retains conditional business-evidence and lifecycle boundaries.
+- Parent checks passed the deterministic builder, validator, 16 focused tests, formatting, lint, TypeScript, diff checks, and a direct semantic review of every held-out scenario-to-guardrail link.
 
 ## Release boundary
 

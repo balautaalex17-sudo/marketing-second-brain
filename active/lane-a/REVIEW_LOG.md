@@ -110,3 +110,11 @@
 - Frozen hashes: A6 `7b490e58…19d076`, A7 `6415d07d…06168`, A8 `3db3e19f…074104`, A9 `40190a5b…f7c833`, A10 `8c4afb19…a92ccd`.
 - Milestone commit: `4d89f150094d20b45479f80b1c109b001fda8b15`.
 - The accepted A0–A10 snapshot contains 270 exact canonical source URLs and 461 useful source-supported claims. The source and claim ceiling overages are explicit evidence-quality exceptions; they do not close any human, live-integration, import, or release gate.
+
+## 2026-08-22 — A11 normalization acceptance
+
+- Built a deterministic JSONL-only projection over accepted A0–A10 records with zero new vendor sources or claims.
+- Parent review found and corrected positional retrieval-guardrail cross-wiring, duplicate mechanics-evidence IDs, and omitted Microsoft attribution-window and view-through boundaries.
+- Final A11 preserves all 85 accepted mapping inputs, all 28 A0 measurement anchors, provider-specific authentication semantics, independent A8 search states, conditional A9/A10 commerce outcomes, and the unresolved Reddit objective-date contradiction.
+- Final checks passed: builder, validator, 16 focused tests, formatting, lint, TypeScript, diff checks, and direct semantic inspection of all 12 scenario-to-guardrail links.
+- Frozen hash: `1527027a81bea24400aafce3f68278e08669d253479eaf102a42bad0a9f22c92`; implementation commit: `0051f1e4275c8362453a1ecd8b509fd8ce8ed1ee`.
