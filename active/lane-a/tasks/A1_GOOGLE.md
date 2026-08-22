@@ -4,8 +4,8 @@ Status: `PASSED`
 
 Implementation worker: `01a02935-2305-7042-bd6c-a701ed2b04fd`, attested as `sol_advisor_terra_implementer`, `gpt-5.6-terra`, `xhigh`.
 
-Accepted manifest: `5585bba3233242e3ac63e70c3a3ce01289207f41c1f0c28adae0f9cb25f4c116`
-Implementation commit: `7b207341a242e81bca8bd2593f067968a7b52478`
+Accepted manifest: `49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733`
+Implementation commits: initial `7b207341a242e81bca8bd2593f067968a7b52478`; release-blocking metric-provenance repair `043935c714e19d636b638575c8b73a63c851de48`
 Final fresh reviewer verdict: `SHIP`
 
 Execute only after A0 passes. Cover Google Ads, GA4, Tag Manager, Search, Merchant Center, and YouTube from current specific first-party documentation. Target 25–35 qualified sources and at least five retrieval tests. Freeze a Google sub-pack manifest.
@@ -44,6 +44,6 @@ Implement only A1 under `data/marketing-core-v0.2-candidate/lane-a/a1/`. Do not 
 
 ## Completion
 
-- 84 qualified direct official sources, 197 source-supported claims/evidence/qualification chains, 31 completed challenges, 20 scenarios, eight retrieval tests, and 160 atomic coverage topics.
+- 87 qualified direct official sources, 201 source-supported claims/evidence/qualification chains, 35 completed challenges, 20 scenarios, eight retrieval tests, and 164 atomic coverage topics.
 - Generic validators reject cross-wired claims/evidence/qualifications, incorrect A0 locators, wrong source/sub-pack/platform relationships, unsupported approvals, and non-reproducible manifests.
-- A1 is closed. Do not add Google coverage unless a release-blocking validator defect is found.
+- The permitted release-blocking repair added exact first-party definitions and semantic pins for all eight platform mappings. A1 is closed again unless another release-blocking validator defect is found.
