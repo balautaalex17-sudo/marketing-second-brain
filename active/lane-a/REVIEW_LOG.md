@@ -125,3 +125,12 @@
 - A1 now uses dedicated Google Ads, Search Console, and TrueView metric claims and exact semantic pins; A9 now names the pre-Order checkout lifecycle without presenting it as a direct vendor purchase event.
 - A11 was repinned to both repaired manifests and now records every nested normalization claim with its exact upstream manifest, artifact, statement, evidence, and source-version chain.
 - Repairs: A1 commit `043935c714e19d636b638575c8b73a63c851de48`; A9 commit `3d9148bfd47e0521b5d6d7c30023e49300a62128`; A11 commit `4e18aa8d1faafa9245ee3eb85093af85efc8c065`.
+
+## 2026-08-22 — A12 playbook acceptance
+
+- Built 13 procedural candidate playbooks and 15 anti-playbooks from accepted A0–A11 records with zero new sources or claims.
+- The first semantic audit returned `FIX_FIRST` for repeated step-level citations, incomplete retrieval-spec coverage, missing direct Shopify event-mapping provenance, and several scenario cross-wires.
+- The correction added exact per-step support subsets, 26 scenario-specific retrieval specifications/tests, direct `MC-A11-EMAP-042` provenance for Shopify's pre-Order checkout state with canonical `NONE`, and a dedicated lead-qualification boundary procedure.
+- Parent verification passed builder, validator, 15 focused tests, formatting, lint, TypeScript, deterministic rebuild, and direct semantic checks. The fresh corrected re-audit returned `SHIP`.
+- Frozen hash: `c8ba03eecc6cc9d562a6e02ec5d50d4c100ab922f270d046a212d732c1833623`; implementation commit: `f652ea96297d378a15f1fff2b2d716f872c72aa5`.
+- All playbooks remain `NEEDS_EXPERT_REVIEW`; all execution and evaluation states remain `NOT_EXECUTED`.

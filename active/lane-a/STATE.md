@@ -1,6 +1,6 @@
 ---
 active_lane: A
-active_subpack: A12
+active_subpack: A13
 status: IN_PROGRESS
 completed_subpacks:
   - A0
@@ -15,11 +15,12 @@ completed_subpacks:
   - A9
   - A10
   - A11
+  - A12
 candidate_version: 0.2.0-candidate.1
-last_verified_commit: 4e18aa8d1faafa9245ee3eb85093af85efc8c065
+last_verified_commit: f652ea96297d378a15f1fff2b2d716f872c72aa5
 open_blockers:
   - LOCAL_DATABASE_UNAVAILABLE
-next_action: Build A12 playbooks and anti-playbooks from accepted A0-A11 mechanics while keeping specialist judgment pending real expert review
+next_action: Build A13 held-out evaluation and release artifacts from accepted A0-A12 records, execute only available deterministic checks, and issue a truthful candidate decision
 ---
 
 # Lane A state
@@ -95,6 +96,15 @@ Lane A is building a separate official-platform candidate. It does not modify or
 - Implementation commits: initial `0051f1e4275c8362453a1ecd8b509fd8ce8ed1ee`; provenance repair `4e18aa8d1faafa9245ee3eb85093af85efc8c065`.
 - A11 pins all accepted A0–A10 manifests, preserves 85 accepted mapping inputs, exposes all 28 A0 event and attribution anchors, and retains conditional business-evidence and lifecycle boundaries with exact nested provenance for normalization claims.
 - Parent checks passed the deterministic builder, validator, 22 focused tests, formatting, lint, TypeScript, diff checks, direct semantic review of every held-out scenario-to-guardrail link, and explicit rejection of the superseded A1 and A9 cross-wires.
+
+### A12 — Procedural playbooks and anti-playbooks
+
+- Status: `PASSED` as a candidate synthesis; all playbooks remain `NEEDS_EXPERT_REVIEW`.
+- Frozen hash: `c8ba03eecc6cc9d562a6e02ec5d50d4c100ab922f270d046a212d732c1833623`.
+- Implementation commit: `f652ea96297d378a15f1fff2b2d716f872c72aa5`.
+- Verified counts: 13 playbooks, 15 anti-playbooks, 26 held-out scenarios, 26 retrieval specifications, and 26 retrieval tests with zero new sources or claims.
+- Parent checks passed the deterministic builder, validator, 15 focused tests, formatting, lint, TypeScript, diff checks, complete retrieval-spec/test equality, exact per-step support subsets, and direct Shopify `MC-A11-EMAP-042` provenance.
+- A fresh read-only semantic re-audit returned `SHIP`; no expert review, execution result, production import, or release approval is claimed.
 
 ## Release boundary
 

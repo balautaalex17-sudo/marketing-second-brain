@@ -16,5 +16,5 @@ Counts include only qualified first-party sources in the Lane A v0.2 candidate. 
 | A9       | PASSED  |                25 |               36 |             36 | CMS/commerce frozen at `36fc1eef…998e0`; Shopify checkout mapping narrowed.                      |
 | A10      | PASSED  |                22 |               31 |             31 | Pinterest/Reddit frozen at `8c4afb19…a92ccd`; other secondary platforms deferred.                |
 | A11      | PASSED  |                 0 |                0 |              0 | Normalization adds no sources or claims; frozen at `7d930371…e20e` with nested claim provenance. |
-| A12      | PENDING |                 0 |                0 |              0 | Playbooks use accepted mechanics only.                                                           |
+| A12      | PASSED  |                 0 |                0 |              0 | 13 candidate playbooks and 15 anti-playbooks frozen at `c8ba03ee…33623`; no new claims.          |
 | A13      | PENDING |                 0 |                0 |              0 | Evaluation and release.                                                                          |

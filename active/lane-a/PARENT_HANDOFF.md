@@ -20,10 +20,11 @@
 - A3, A4, and A5 passed the planned combined review gate and are committed together at `50cc3f6c2951219caaaf821c310a03378beec708`.
 - A6–A10 passed parent implementation and bounded semantic checks and were committed together at `4d89f150094d20b45479f80b1c109b001fda8b15`; A9's later checkout-provenance repair is `3d9148bfd47e0521b5d6d7c30023e49300a62128`.
 - A11 passed its post-repair verification and is committed at `4e18aa8d1faafa9245ee3eb85093af85efc8c065`; its frozen content hash is `7d93037178ee605ba456ca876f1ed8e9e035f0be114fa5c62cbc6515742ae20e`.
-- A12 is active. It must synthesize procedures only from accepted A0–A11 mechanics, keep specialist judgment `NEEDS_EXPERT_REVIEW`, and avoid outcome guarantees.
+- A12 passed and is committed at `f652ea96297d378a15f1fff2b2d716f872c72aa5`; its frozen content hash is `c8ba03eecc6cc9d562a6e02ec5d50d4c100ab922f270d046a212d732c1833623`. All specialist review and execution fields remain unresolved.
+- A13 is active. It must freeze at least 80 held-out scenarios and 25 retrieval tests, execute only authorized available paths, and issue a truthful candidate decision without invented scores or human approvals.
 - Local database execution is a known pre-existing blocker. All other baseline checks pass.
 - The untracked user file `PHASE_3_MASTER_EXECUTION_PROMPT.md` must remain untouched and uncommitted.
 
 ## Next action
 
-Complete A12 playbooks and anti-playbooks, then A13 evaluation/release. Run the complete deterministic suite and only then obtain the planned final Lane A Sol review.
+Complete A13 evaluation/release, run the complete deterministic suite, and only then obtain the planned final Lane A Sol review.
