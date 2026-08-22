@@ -1,0 +1,110 @@
+{
+  "candidate_version": "0.2.0-candidate.1",
+  "subpack": "A2",
+  "release_state": "CANDIDATE",
+  "implementation_state": "IN_PROGRESS",
+  "generated_at": "2026-08-22T00:00:00.000Z",
+  "hash_algorithm": "sha256",
+  "coverage_contract": {
+    "version": "A2_META_COVERAGE_V1",
+    "topic_count": 36,
+    "sha256": "b9eaad900bb80fe5ed2dc7177ab94e497e2372b50785a3c8a89ed8a958fd92d0"
+  },
+  "qualified_unique_official_source_count": 27,
+  "source_count_target": "20_TO_28",
+  "source_count_exception": {
+    "applies": true,
+    "baseline_target": "12_TO_20",
+    "actual_source_count": 27,
+    "reason": "Exact page-level first-party locators are retained for volatile Meta mechanics whose overview pages link to separate implementation, diagnostic, policy, and reporting-limit pages; each exception source is claim-linked and materially supports a distinct atomic requirement.",
+    "evidence_quality_status": "EXACT_PAGE_LEVEL_SUPPORT_REVIEWED",
+    "human_gate": "PENDING_HUMAN_REVIEW"
+  },
+  "canonical_artifacts": [
+    {
+      "file": "search_queries.jsonl",
+      "records": 25,
+      "sha256": "e2fd5b058e56310faad7bc92ab168fba5c6f8853fc73d3b9824ff72761b4ff48"
+    },
+    {
+      "file": "sources.jsonl",
+      "records": 27,
+      "sha256": "65d7f429bf72a79682e4c1007f62b564d520ecf26c4910ceeb84bc8d333fe4e0"
+    },
+    {
+      "file": "cross_pack_references.jsonl",
+      "records": 12,
+      "sha256": "108ba67b7174bcdddf1868163446e233141d54de2f7baf1b0aa233f238634784"
+    },
+    {
+      "file": "platform_metric_mappings.jsonl",
+      "records": 6,
+      "sha256": "7e794876f350efe8099770ec724d475914dfd22784ee717f78c12c3a7a3ecee9"
+    },
+    {
+      "file": "coverage_matrix.jsonl",
+      "records": 36,
+      "sha256": "29cfdbea3f5735344dac4019d5d2f8a329b730498ff02851f5048e5b4edd098b"
+    },
+    {
+      "file": "lifecycle_records.jsonl",
+      "records": 2,
+      "sha256": "4e0b59da010480ee29f93f5f32b21de813bc11a3222e13fb9eae90d00e4fdaf2"
+    },
+    {
+      "file": "claims.jsonl",
+      "records": 39,
+      "sha256": "3c12e8ca4cf688251c0882a9bfc2e69e757e9790d82fd969a6817e25fe36f6d2"
+    },
+    {
+      "file": "evidence.jsonl",
+      "records": 39,
+      "sha256": "4ad29ed9eac0bb33e275ef5640fa1993cf2423bc7593d408ca25d1ff5f4ce5a2"
+    },
+    {
+      "file": "qualifications.jsonl",
+      "records": 39,
+      "sha256": "a0aeae7390429e469633c1cd07ef594913a7da40720fee0ecf537b8b88a3fc8c"
+    },
+    {
+      "file": "challenge_records.jsonl",
+      "records": 14,
+      "sha256": "4b722bd9b14807bcaaea2e22a4c48fcce08770a677bc72057fc50d7c216a9d96"
+    },
+    {
+      "file": "held_out_scenarios.jsonl",
+      "records": 8,
+      "sha256": "3f42873885550491dbe8064ffb2d9b6aeaa90636ad3441debd4692b211305811"
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "records": 4,
+      "sha256": "2b9a334fc34ec969cef8d6aaae6d7e42774d6beabce4c0b3bb70caf8238cf7bb"
+    }
+  ],
+  "content_hash": "717caa70c3f1449351bcd0884a32c5e136413abfa49dc79fdaa9cbe4fe35f077",
+  "manifest_boundary": {
+    "included": "Canonical JSONL artifacts only.",
+    "excluded": "subpack_manifest.json is excluded from its own content hash to avoid a self-reference cycle; no CSV, workbook, preview, or report artifacts are generated."
+  },
+  "counts": {
+    "search_queries": 25,
+    "sources": 27,
+    "cross_pack_references": 12,
+    "platform_metric_mappings": 6,
+    "coverage_matrix": 36,
+    "lifecycle_records": 2,
+    "claims": 39,
+    "evidence": 39,
+    "qualifications": 39,
+    "challenge_records": 14,
+    "held_out_scenarios": 8,
+    "retrieval_tests": 4
+  },
+  "blockers": [
+    "No paid-media expert, rights/legal, or release-owner approval is recorded.",
+    "No live Meta integration, delivery, database import, or retrieval evaluation has run.",
+    "Recheck volatile Meta product versions, access permissions, dates, and policies before consequential use.",
+    "Vendor performance examples remain vendor-sourced and are not independent causal evidence."
+  ]
+}
