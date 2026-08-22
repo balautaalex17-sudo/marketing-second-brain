@@ -1,6 +1,8 @@
 # A0 — Cross-platform measurement foundation
 
-Status: `IN_PROGRESS`
+Status: `BLOCKED_WITH_RECORDED_REASON`
+
+Blocker: The required Terra runtime role/model/effort metadata was not observable through the Sol Advisor inspector after two attempts. The worker was interrupted before any file mutation. Resume only with a fresh, verifiably routed Terra worker or an explicit user decision that changes the orchestration requirement.
 
 ## Objective
 

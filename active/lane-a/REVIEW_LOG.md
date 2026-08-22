@@ -9,3 +9,14 @@
 - Baseline checks passed: docs, format, lint, typecheck, 66 tests, v0.1 validator, build.
 - Baseline database check: blocked by the known unavailable local Supabase stack.
 - Repository diff before Lane A files: only the preserved untracked user file `PHASE_3_MASTER_EXECUTION_PROMPT.md`.
+
+## 2026-08-22 — A0 Terra runtime preflight blocked
+
+- Spawned task: `/root/a0_measurement` using `sol_advisor_terra_implementer` with fresh context.
+- Installed-role exactness check: passed for Terra and Sol.
+- Runtime rollout inspected: `01a028ef-6e2b-7ad0-8885-84639896f1db`.
+- Inspector result, attempt 1: failed because required routing metadata was missing, ambiguous, invalid, or inconsistent.
+- Inspector result, attempt 2: identical failure.
+- Action: interrupted the running Terra worker in accordance with the repository two-failure rule and Sol Advisor fail-closed routing policy.
+- Mutation check: no A0 worker files or working-tree changes were created.
+- Verdict: `BLOCKED_WITH_RECORDED_REASON`; no reviewer spawned because there was no implementation to verify.
