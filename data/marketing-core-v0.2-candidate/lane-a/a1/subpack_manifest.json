@@ -1,0 +1,110 @@
+{
+  "candidate_version": "0.2.0-candidate.1",
+  "subpack": "A1",
+  "release_state": "CANDIDATE",
+  "implementation_state": "IN_PROGRESS",
+  "generated_at": "2026-08-22T00:00:00.000Z",
+  "hash_algorithm": "sha256",
+  "coverage_contract": {
+    "version": "A1_GOOGLE_COVERAGE_V2",
+    "topic_count": 160,
+    "sha256": "2f223bf94ddb4c57aeb1902fd95452682637e2a2ce8f2b9617358618b38c23f2"
+  },
+  "qualified_unique_official_source_count": 84,
+  "source_count_target": "25_TO_35",
+  "source_count_exception": "DOCUMENTED_EVIDENCE_QUALITY_EXCEPTION: 84 direct official sources are retained because 160 independently verifiable mandatory A1 mechanics require current first-party pages with exact locators. Consolidating to 35 would collapse distinct API, bidding, conversion, targeting, Search, Merchant, and YouTube mechanics into unsupported aggregate claims.",
+  "reused_a0_source_versions": [
+    "MC-A0-SRC-001:2026-08-22",
+    "MC-A0-SRC-002:2026-08-22",
+    "MC-A0-SRC-004:2026-08-22",
+    "MC-A0-SRC-009:2026-08-22"
+  ],
+  "canonical_artifacts": [
+    {
+      "file": "search_queries.jsonl",
+      "records": 27,
+      "sha256": "cb42ad7482dc16ce556e45b490196cf7ddc8b8bc05af7c6ee9b8e0ad0a41d6d5"
+    },
+    {
+      "file": "sources.jsonl",
+      "records": 84,
+      "sha256": "7b5095d4e153b17c9416ec3cc58f1455c58b02498e6eac2e4f6c7e1fa087369a"
+    },
+    {
+      "file": "cross_pack_references.jsonl",
+      "records": 13,
+      "sha256": "7341b81f8d43212c2ccfcbb89af76912371df9a37643bcc08f22098cb8b12dca"
+    },
+    {
+      "file": "platform_metric_mappings.jsonl",
+      "records": 8,
+      "sha256": "600dbc61a01bbb26f0d82da4d2c9a969bcbe2797342f898c02ce2f80693cff37"
+    },
+    {
+      "file": "coverage_matrix.jsonl",
+      "records": 160,
+      "sha256": "977b61135f293ae61ab2b93208bc61c7c6ffab274d71e3ebdcf8a1ab6dbfbf55"
+    },
+    {
+      "file": "lifecycle_records.jsonl",
+      "records": 4,
+      "sha256": "2cf801d29dae6d38dbf7d3ef8e2ace514ead3a76651798637201ba6d33998b8f"
+    },
+    {
+      "file": "claims.jsonl",
+      "records": 197,
+      "sha256": "21a887e48ce00dcac6946f5450c4b8a382c47295f0bd4f4f900168175c5a1b61"
+    },
+    {
+      "file": "evidence.jsonl",
+      "records": 197,
+      "sha256": "508ce33be2d0ac603f8abfd1946eba76f590eb3daa975db856983638907a9b69"
+    },
+    {
+      "file": "qualifications.jsonl",
+      "records": 197,
+      "sha256": "dd4adaf8c53a977c2831619a599fe0739aceb8fd1769fd7abab262b41553f1a6"
+    },
+    {
+      "file": "challenge_records.jsonl",
+      "records": 31,
+      "sha256": "b5e7174000e912c0909b2ac0ba4a4bbbb133d933961391f0e4e9c1e4eac60d5d"
+    },
+    {
+      "file": "held_out_scenarios.jsonl",
+      "records": 20,
+      "sha256": "7629453f60c5ff6cac5fc129b82db2a65997b2d4be3fa2bbba53efcacef1f0d8"
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "records": 8,
+      "sha256": "341137d00e730d5e0eaefdf3070febaa8e6cd8431fb42a28415d6dac1050cb00"
+    }
+  ],
+  "content_hash": "5585bba3233242e3ac63e70c3a3ce01289207f41c1f0c28adae0f9cb25f4c116",
+  "manifest_boundary": {
+    "included": "Canonical JSONL artifacts only. CSV files are deterministic convenience exports.",
+    "excluded": "subpack_manifest.json is excluded from its own content hash to avoid a self-reference cycle."
+  },
+  "counts": {
+    "search_queries": 27,
+    "sources": 84,
+    "cross_pack_references": 13,
+    "platform_metric_mappings": 8,
+    "coverage_matrix": 160,
+    "lifecycle_records": 4,
+    "claims": 197,
+    "evidence": 197,
+    "qualifications": 197,
+    "challenge_records": 31,
+    "held_out_scenarios": 20,
+    "retrieval_tests": 8
+  },
+  "blockers": [
+    "No human rights or legal review is recorded.",
+    "No qualified Google-platform, paid-media, SEO, ecommerce, or YouTube-domain review is recorded.",
+    "No release-owner approval or production import is authorized.",
+    "No live platform integration, delivery, database import, or retrieval evaluation has run.",
+    "Recheck volatile source versions, eligibility, access, dates, and policies before consequential use."
+  ]
+}

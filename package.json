@@ -20,6 +20,8 @@
     "marketing-core:validate": "node scripts/validate-marketing-core.mjs data/marketing-core-v0.1",
     "lane-a:a0:build": "node lib/marketing-core/lane-a/build-a0-measurement.mjs",
     "lane-a:validate": "node scripts/validate-lane-a.mjs",
+    "lane-a:a1:build": "node lib/marketing-core/lane-a/build-a1-google.mjs",
+    "lane-a:a1:validate": "node scripts/validate-lane-a-a1-google.mjs",
     "format": "prettier --write \"{app,components,lib,workers,tests,scripts}/**/*.{js,mjs,ts,tsx}\" \"*.{js,mjs,ts,json}\"",
     "format:check": "prettier --check \"{app,components,lib,workers,tests,scripts}/**/*.{js,mjs,ts,tsx}\" \"*.{js,mjs,ts,json}\"",
     "check": "npm run docs:check && npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",

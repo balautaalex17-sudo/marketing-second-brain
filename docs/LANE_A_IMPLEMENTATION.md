@@ -1,4 +1,4 @@
-# Lane A A0 Implementation Record
+# Lane A A0/A1 Implementation Record
 
 ## Scope and state
 
@@ -66,3 +66,43 @@ or a release state outside the candidate boundary.
 - No platform mapping, live delivery, database import, or live retrieval evaluation has run.
 - Later platform packs must preserve this vocabulary's non-equivalence links and must add current
   source-specific implementation evidence before any use.
+
+## A1 — Google ecosystem
+
+`A1` adds a separate Google-platform candidate under
+[`data/marketing-core-v0.2-candidate/lane-a/a1/`](../data/marketing-core-v0.2-candidate/lane-a/a1/).
+It contains 84 current official Google/YouTube source records, 197 narrow mechanics or policy claims,
+matching evidence and qualification records, 31 completed traceable high-impact challenges, 20 held-out
+scenarios, eight retrieval-test specifications, and a 160-topic atomic mandatory coverage matrix. It covers
+Google Ads and Ads API, GA4, Tag Manager, Search/Search Console, Merchant Center/Merchant API, and
+YouTube Ads/Data/Analytics.
+
+The A1 builder writes deterministic JSONL/CSV artifacts and a separate SHA-256 manifest. The A1
+coverage taxonomy is independently versioned as `A1_GOOGLE_COVERAGE_V2` with 160 ordered topics and
+SHA-256 `2f223bf94ddb4c57aeb1902fd95452682637e2a2ce8f2b9617358618b38c23f2`; the manifest records
+that pin. The A1 validator checks source rights, title/URL snapshots for mutable Help Center records, exact locators,
+version/access status, visible-date snapshots or explicit unavailable notes, official query constraints,
+deprecation/supersession links, A0 cross-pack event and attribution references, typed mapping targets,
+the fixed atomic coverage taxonomy, reciprocal claim/evidence/source/locator chains, vendor labels,
+generic A1 namespace/sub-pack ownership, full claim/evidence/qualification reciprocity, A0 locator
+integrity, A1 and reused-A0 source/claim platform consistency, metric non-equivalence, safe-response coverage, counts,
+and hashes. It references A0 source versions for enhanced conversions for web, GA4 Measurement Protocol
+and attribution, and Google Ads offline-conversion limits instead of duplicating those records.
+
+The 25–35 source range is a planning target. A1 records a bounded 84-source evidence-quality exception:
+160 independently checkable mechanics require current first-party pages with exact locators, including
+separate named bid strategies, conversion types, targeting controls, Search policy/technical mechanics,
+Merchant local/pickup records, and YouTube audience dimensions. The alternative would have weakened
+locators or falsely claimed aggregate coverage.
+
+```powershell
+npm run lane-a:a1:build
+npm run lane-a:a1:validate
+npm run test -- tests/unit/lane-a-a1-google.test.ts
+```
+
+All A1 claims remain `PENDING_HUMAN_REVIEW` and `REFERENCE_ONLY`. Vendor documentation supports
+product mechanics and policies, not platform performance, profitability, strategic suitability, or
+causal impact. Google Ads/GA4/YouTube/Search Console measures remain separately defined until an
+explicit, reviewed mapping says otherwise. No live API call, platform upload, production import, or
+evaluation is claimed.
