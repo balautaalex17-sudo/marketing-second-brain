@@ -31,6 +31,6 @@
 
 ## 2026-08-22 — A1 evidence-quality exception
 
-- Decision: Accept 84 direct Google/YouTube sources for 160 atomic coverage topics instead of forcing the 25–35 planning range.
+- Decision: Accept 87 direct Google/YouTube sources for 164 atomic coverage topics instead of forcing the 25–35 planning range.
 - Reason: The retained sources contribute distinct operational mechanics, API boundaries, policies, or exact locators; consolidating them would create unsupported aggregate coverage.
-- Consequence: A1 is closed at manifest `5585bba3…4c116`; do not reopen Google coverage unless a release-blocking validator defect is found.
+- Consequence: After the permitted release-blocking metric-provenance repair, A1 is closed at manifest `49052726…9733`; do not reopen Google coverage unless another release-blocking validator defect is found.
