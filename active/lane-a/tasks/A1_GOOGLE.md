@@ -2,6 +2,8 @@
 
 Status: `IN_PROGRESS`
 
+Runtime: Fresh worker `01a02935-2305-7042-bd6c-a701ed2b04fd` is attested as `sol_advisor_terra_implementer`, `gpt-5.6-terra`, `xhigh`.
+
 Execute only after A0 passes. Cover Google Ads, GA4, Tag Manager, Search, Merchant Center, and YouTube from current specific first-party documentation. Target 25–35 qualified sources and at least five retrieval tests. Freeze a Google sub-pack manifest.
 
 ## Bounded worker objective
