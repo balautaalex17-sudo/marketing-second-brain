@@ -11,6 +11,7 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 - Updated root and lane status documentation to record source-control integration while keeping production import, human review, live-model and Context Builder evaluation, cross-lane reconciliation, and release approval unresolved.
 - Added Lane A and Lane B validation to the normal `npm run check` quality gate, then reverified documentation, formatting, lint, TypeScript, candidate validation, tests, and the production build. The hosted production knowledge tables were not changed.
 - Added a repository `LF` line-ending policy so frozen byte manifests and SQL contract tests are deterministic on Windows. The previously blocked v0.1 validator now passes at its accepted hash and is included in the shared candidate gate.
+- Repaired the dependency lockfile's transitive `@emnapi` entries and verified that a clean `npm ci` dependency resolution now succeeds in dry-run mode.
 
 ### Lane A A1 Google platform pack
 
