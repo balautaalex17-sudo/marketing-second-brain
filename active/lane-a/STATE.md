@@ -1,15 +1,19 @@
 ---
 active_lane: A
-active_subpack: A2
+active_subpack: A8
 status: IN_PROGRESS
 completed_subpacks:
   - A0
   - A1
+  - A2
+  - A3
+  - A4
+  - A5
 candidate_version: 0.2.0-candidate.1
-last_verified_commit: 7b207341a242e81bca8bd2593f067968a7b52478
+last_verified_commit: 50cc3f6c2951219caaaf821c310a03378beec708
 open_blockers:
   - LOCAL_DATABASE_UNAVAILABLE
-next_action: Verify the bounded A2 Meta worker output, then continue to A3 without a standalone Sol review
+next_action: Finish the A8 semantic audit and A9 implementation, then continue the supporting-pack sequence through A10
 ---
 
 # Lane A state
@@ -54,6 +58,17 @@ Lane A is building a separate official-platform candidate. It does not modify or
 - External source sampling confirmed the current content-suitability, Maps/local, conversion-goal, Experiments, and certainty-of-lift locators.
 - Fresh reviewer sequence: `FIX_FIRST` for reused-A0 platform labels, then `SHIP` after the bounded correction.
 - External blocked check: local database execution remains unavailable; no production import or live retrieval evaluation is claimed.
+
+### A2–A5 — Meta, TikTok, LinkedIn, Microsoft Advertising and Bing
+
+- Status: `PASSED` after the planned combined review gate returned `SHIP`.
+- A2 hash: `717caa70c3f1449351bcd0884a32c5e136413abfa49dc79fdaa9cbe4fe35f077`; commit `b8cadad97e0ba44ae466879704bdbab35d8fa0ba`.
+- A3 hash: `057ed328cb557dbee321257494ce6b37d34e5d435292e1c68f98d2dba8c22a8d`.
+- A4 hash: `8d7e19cd2b8648a56f75b25c90a9cc8b811dea124a89a3ffe44d6bb3641aed18`.
+- A5 hash: `7b33c7c761b35d917eca55965ebae37983506b9c7eb64afff5e07dbdc72fbf58`.
+- A3–A5 commit: `50cc3f6c2951219caaaf821c310a03378beec708`.
+- Parent checks and the final confirmation covered semantic metric wiring, current official locators, source/platform ownership, lifecycle drift, cross-pack references, rights boundaries, deterministic manifests, and 81 focused tests.
+- A2 retains a documented evidence-quality source-count exception. All four packs remain candidate-only and pending the consolidated human gates.
 
 ## Release boundary
 

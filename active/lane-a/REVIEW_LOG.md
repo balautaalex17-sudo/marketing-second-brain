@@ -92,3 +92,12 @@
 - Ownership is limited to the A2 data directory, A2 builder/coverage contract, A2 validator, and focused A2 tests.
 - A0, A1, active state, package scripts, reports, frozen v0.1, A3, and Lane B remain prohibited.
 - No standalone Sol review follows A2; the next planned review is combined A2–A5 acceptance.
+
+## 2026-08-22 — Combined A2–A5 review and acceptance
+
+- Parent implementation and live-source audits found and corrected semantic cross-wires that the first structural validators did not catch, including metric-to-claim wiring, broad API locators, current canonical URLs, lifecycle drift, and unrelated cross-pack references.
+- The bounded final fixes gave A3 separate Direct Post and upload-to-draft evidence, A4 dedicated impressions/clicks schema claims, and A5 current ViewThroughConversions lifecycle semantics plus a direct URL Inspection claim boundary.
+- Parent reran the affected builders, validators, and focused tests. The one allowed final confirmation returned `SHIP` and confirmed 81/81 focused tests.
+- Frozen hashes: A2 `717caa70…5f077`, A3 `057ed328…22a8d`, A4 `8d7e19cd…aed18`, A5 `7b33c7c7…bf58`.
+- Commits: A2 `b8cadad97e0ba44ae466879704bdbab35d8fa0ba`; A3–A5 `50cc3f6c2951219caaaf821c310a03378beec708`.
+- Remaining gates are consolidated, not duplicated per pack: paid-media/domain review, rights/legal review, authenticated live-platform checks, production-import authorization, and release-owner approval.
