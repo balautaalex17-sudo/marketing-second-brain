@@ -1,0 +1,73 @@
+{
+  "candidate_id": "Marketing Core Lane B v0.2 Candidate",
+  "candidate_version": "0.2.0-candidate.1",
+  "lane": "B",
+  "release_state": "LANE_B_CANDIDATE",
+  "frozen_at": "2026-08-22T00:00:00.000+03:00",
+  "content_hash_algorithm": "sha256",
+  "normalization": "UTF8_LF_FINAL_NEWLINE",
+  "files": [
+    {
+      "file": "sources.jsonl",
+      "sha256": "9eb9a5ef2fa6ef0c128a155b58ccf950ddbb995018714e643458ad878e438ca7",
+      "records": 29
+    },
+    {
+      "file": "source_notes.jsonl",
+      "sha256": "841d1d2bee8262e65d2fc9ff0eb49e2483f3286a0c5131ea38399c19e7fb78d5",
+      "records": 29
+    },
+    {
+      "file": "claims.jsonl",
+      "sha256": "af82f2e5222a917bc7364084c483aa8257b855017fdfe3471e14fbb33681741b",
+      "records": 55
+    },
+    {
+      "file": "evidence.jsonl",
+      "sha256": "91fedc2bd9145fb56d6308b2ff6bcc5d4c01a469ce0a0bb27d222f1a5f2c32a1",
+      "records": 61
+    },
+    {
+      "file": "relationships.jsonl",
+      "sha256": "b436e790345c4ba97b0dcb22f76f25ccd4cf6b43d7bb7b6885ce454fa2b0a768",
+      "records": 37
+    },
+    {
+      "file": "counterevidence.jsonl",
+      "sha256": "a9b8920badb00d7051fbfc28146e8d8da3b37baa0008727ff1db1a801ca29738",
+      "records": 28
+    },
+    {
+      "file": "evaluation_scenarios.jsonl",
+      "sha256": "196327656b339ce1f0ba6596611964fea427e7355421125cffb75cc957cfbc08",
+      "records": 27
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "sha256": "917c38777eedd6b2e1e6275624089a260eed3c146f1984a0d165f125dce33204",
+      "records": 10
+    }
+  ],
+  "content_hash": "bc1df40863ca1a980dcdbae20fa2d449bb98d2a020b84c34028474712b574227",
+  "manifest_boundary": {
+    "canonical_artifact_count": 8,
+    "included": "All eight canonical Lane B JSONL candidate artifacts.",
+    "excluded": "manifest.json is excluded from its own content hash to prevent a self-reference cycle; active and report files are governance records, not canonical research data."
+  },
+  "counts": {
+    "sources": 29,
+    "source_notes": 29,
+    "claims": 55,
+    "evidence": 61,
+    "relationships": 37,
+    "contradictions": 2,
+    "counterevidence": 28,
+    "evaluation_scenarios": 27,
+    "retrieval_tests": 10
+  },
+  "approval": {
+    "state": "NEEDS_HUMAN_EXPERT_REVIEW",
+    "shared_release_updated": false,
+    "production_import_authorized": false
+  }
+}
