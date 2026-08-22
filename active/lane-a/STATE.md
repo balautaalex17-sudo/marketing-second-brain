@@ -1,6 +1,6 @@
 ---
 active_lane: A
-active_subpack: A8
+active_subpack: A11
 status: IN_PROGRESS
 completed_subpacks:
   - A0
@@ -9,11 +9,16 @@ completed_subpacks:
   - A3
   - A4
   - A5
+  - A6
+  - A7
+  - A8
+  - A9
+  - A10
 candidate_version: 0.2.0-candidate.1
-last_verified_commit: 50cc3f6c2951219caaaf821c310a03378beec708
+last_verified_commit: 4d89f150094d20b45479f80b1c109b001fda8b15
 open_blockers:
   - LOCAL_DATABASE_UNAVAILABLE
-next_action: Finish the A8 semantic audit and A9 implementation, then continue the supporting-pack sequence through A10
+next_action: Build A11 cross-platform normalization from accepted A0-A10 records without merging non-equivalent metrics or attribution definitions
 ---
 
 # Lane A state
@@ -69,6 +74,18 @@ Lane A is building a separate official-platform candidate. It does not modify or
 - A3–A5 commit: `50cc3f6c2951219caaaf821c310a03378beec708`.
 - Parent checks and the final confirmation covered semantic metric wiring, current official locators, source/platform ownership, lifecycle drift, cross-pack references, rights boundaries, deterministic manifests, and 81 focused tests.
 - A2 retains a documented evidence-quality source-count exception. All four packs remain candidate-only and pending the consolidated human gates.
+
+### A6–A10 — Supporting official systems
+
+- Status: `PASSED` after parent implementation checks and bounded live-source semantic audits; no individual Sol review was required.
+- A6 hash: `7b490e584df226f62110102ef7600149aee9ee8c2240e5b8bf9f2e97e919d076`.
+- A7 hash: `6415d07d01f424a610997c68bb8ea18d76684bd56eee99ef74f253cdc5a06168`.
+- A8 hash: `3db3e19f3b26ca55d65ea8f26043493cdb13aaec4f02ceb885d1628992074104`.
+- A9 hash: `40190a5b24d07ee1657e64a1f7874f904316bc932ed793db6730ab12c8f7c833`.
+- A10 hash: `8c4afb194560357868f937ea8715598a6655b3c72b5a75b2fe13c7bf84a92ccd`.
+- Milestone commit: `4d89f150094d20b45479f80b1c109b001fda8b15`.
+- Parent checks passed in dependency order: every A6–A10 builder and validator, 89 focused tests, repository formatting, lint, and TypeScript.
+- The accepted A0–A10 snapshot contains 270 exact canonical source URLs and 461 useful source-supported claims. This exceeds the practical 150–220 source and 300–450 claim ceilings because evidence-specific pages were retained instead of cross-wiring unrelated mechanics; it remains a candidate exception, not release approval.
 
 ## Release boundary
 

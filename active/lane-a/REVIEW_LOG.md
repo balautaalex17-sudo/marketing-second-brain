@@ -101,3 +101,12 @@
 - Frozen hashes: A2 `717caa70…5f077`, A3 `057ed328…22a8d`, A4 `8d7e19cd…aed18`, A5 `7b33c7c7…bf58`.
 - Commits: A2 `b8cadad97e0ba44ae466879704bdbab35d8fa0ba`; A3–A5 `50cc3f6c2951219caaaf821c310a03378beec708`.
 - Remaining gates are consolidated, not duplicated per pack: paid-media/domain review, rights/legal review, authenticated live-platform checks, production-import authorization, and release-owner approval.
+
+## 2026-08-22 — Supporting A6–A10 acceptance
+
+- A6 organic publishing, A7 email/deliverability, A8 SEO/GEO, A9 CMS/commerce, and A10 Pinterest/Reddit were built as deterministic JSONL-only candidates.
+- Parent semantic audits corrected stale canonicals and dates, generic qualification cross-wires, monotonic SEO state assumptions, unsupported commerce settlement mappings, fabricated challenge completion, Pinterest Checkout semantics, missing experiments/reporting/targeting/format evidence, and overbroad policy coverage.
+- Final dependency-ordered checks passed: five builders, five validators, 89 focused tests, repository formatting, lint, and TypeScript.
+- Frozen hashes: A6 `7b490e58…19d076`, A7 `6415d07d…06168`, A8 `3db3e19f…074104`, A9 `40190a5b…f7c833`, A10 `8c4afb19…a92ccd`.
+- Milestone commit: `4d89f150094d20b45479f80b1c109b001fda8b15`.
+- The accepted A0–A10 snapshot contains 270 exact canonical source URLs and 461 useful source-supported claims. The source and claim ceiling overages are explicit evidence-quality exceptions; they do not close any human, live-integration, import, or release gate.
