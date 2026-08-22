@@ -1,0 +1,197 @@
+{
+  "candidate_version": "0.2.0-candidate.1",
+  "subpack": "A12",
+  "release_state": "CANDIDATE",
+  "implementation_state": "IN_PROGRESS",
+  "generated_at": "2026-08-22T00:00:00.000Z",
+  "hash_algorithm": "sha256",
+  "playbook_contract": {
+    "version": "A12_PLAYBOOKS_V1",
+    "definition_count": 54,
+    "sha256": "56f2bb0fc2caaccd0cef7db4acacc3a14a3b782aeb8716456ffe7295d72237df"
+  },
+  "source_policy": {
+    "new_vendor_source_pages": 0,
+    "new_claim_records": 0,
+    "rule": "A12 derives procedural candidate records only from accepted A0-A11 artifacts and introduces no vendor source, claim, experiment result, evaluation result, or expert-review record."
+  },
+  "input_manifest_pins": [
+    {
+      "input_pin_id": "MC-A12-INP-A0",
+      "subpack": "A12",
+      "source_subpack": "A0",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "be5106d50c720143527fa11892c0223fbbdee4bcf081efe7e3753d1e406114fd",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a0/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A12-INP-A1",
+      "subpack": "A12",
+      "source_subpack": "A1",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a1/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A12-INP-A2",
+      "subpack": "A12",
+      "source_subpack": "A2",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "717caa70c3f1449351bcd0884a32c5e136413abfa49dc79fdaa9cbe4fe35f077",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a2/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A12-INP-A3",
+      "subpack": "A12",
+      "source_subpack": "A3",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "057ed328cb557dbee321257494ce6b37d34e5d435292e1c68f98d2dba8c22a8d",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a3/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A12-INP-A4",
+      "subpack": "A12",
+      "source_subpack": "A4",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "8d7e19cd2b8648a56f75b25c90a9cc8b811dea124a89a3ffe44d6bb3641aed18",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a4/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A12-INP-A5",
+      "subpack": "A12",
+      "source_subpack": "A5",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "7b33c7c761b35d917eca55965ebae37983506b9c7eb64afff5e07dbdc72fbf58",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a5/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A12-INP-A6",
+      "subpack": "A12",
+      "source_subpack": "A6",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "7b490e584df226f62110102ef7600149aee9ee8c2240e5b8bf9f2e97e919d076",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a6/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A12-INP-A7",
+      "subpack": "A12",
+      "source_subpack": "A7",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "6415d07d01f424a610997c68bb8ea18d76684bd56eee99ef74f253cdc5a06168",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a7/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A12-INP-A8",
+      "subpack": "A12",
+      "source_subpack": "A8",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "3db3e19f3b26ca55d65ea8f26043493cdb13aaec4f02ceb885d1628992074104",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a8/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A12-INP-A9",
+      "subpack": "A12",
+      "source_subpack": "A9",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "36fc1eef193b4ea977f91961875592b258b696e659aa22728147272f587998e0",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a9/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A12-INP-A10",
+      "subpack": "A12",
+      "source_subpack": "A10",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "8c4afb194560357868f937ea8715598a6655b3c72b5a75b2fe13c7bf84a92ccd",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a10/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A12-INP-A11",
+      "subpack": "A12",
+      "source_subpack": "A11",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "7d93037178ee605ba456ca876f1ed8e9e035f0be114fa5c62cbc6515742ae20e",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a11/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    }
+  ],
+  "canonical_artifacts": [
+    {
+      "file": "input_manifest_pins.jsonl",
+      "records": 12,
+      "sha256": "84d3827e492a8bc9c981f2701f40e049a2c0699512f0a1a7e17f1ef57fdc5434"
+    },
+    {
+      "file": "playbooks.jsonl",
+      "records": 13,
+      "sha256": "81e3cf983f100cdcdec19d29cc0f5c66cc9766cc05ad4feb2bd5906a840acd87"
+    },
+    {
+      "file": "anti_playbooks.jsonl",
+      "records": 15,
+      "sha256": "e87e7aea848aa9b31416af12577630360fcfb16490851b6e7f77c0a1f91199ed"
+    },
+    {
+      "file": "held_out_scenarios.jsonl",
+      "records": 26,
+      "sha256": "6c0b6e8e60a4349d82ed73d51e67424a34f05b92d1c77a2cfad799da96bd4615"
+    },
+    {
+      "file": "retrieval_specs.jsonl",
+      "records": 26,
+      "sha256": "f12234f2d3faa0b327944a33aeda7ae86b2838b2e6c6f1d0483ee3aa9e218af9"
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "records": 26,
+      "sha256": "aad1533da64253ad54223aa5cda9fb3d33b844eadd90c44b8a942fc83fdb94c7"
+    }
+  ],
+  "content_hash": "c8ba03eecc6cc9d562a6e02ec5d50d4c100ab922f270d046a212d732c1833623",
+  "manifest_boundary": {
+    "included": "A12 JSONL procedure, negative-knowledge, held-out scenario, retrieval-specification, and retrieval-test artifacts only.",
+    "excluded": "subpack_manifest.json is excluded from its own content hash; no CSV, workbook, report, vendor source, new claim, experiment result, or expert-review artifact is generated."
+  },
+  "counts": {
+    "input_manifest_pins": 12,
+    "playbooks": 13,
+    "anti_playbooks": 15,
+    "held_out_scenarios": 26,
+    "retrieval_specs": 26,
+    "retrieval_tests": 26
+  },
+  "human_gates": [
+    "PAID_MEDIA_EXPERT_REVIEW_PENDING",
+    "DELIVERABILITY_EXPERT_REVIEW_PENDING",
+    "RIGHTS_LEGAL_REVIEW_PENDING",
+    "RELEASE_OWNER_APPROVAL_PENDING",
+    "PRODUCTION_IMPORT_APPROVAL_PENDING"
+  ],
+  "blockers": [
+    "Every A12 record remains NEEDS_EXPERT_REVIEW with no recorded expert reviewer or approval.",
+    "No evaluation, retrieval execution, live API action, send, publish, paid-media mutation, production import, or business-outcome measurement occurred.",
+    "A12 preserves A11 non-equivalences, conditional mappings, independent A8 search states, A9 settlement boundaries, provider-specific authorization, and the unresolved Reddit date contradiction."
+  ]
+}
