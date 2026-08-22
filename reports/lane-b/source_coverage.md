@@ -6,8 +6,8 @@
 | --- | ---: | --- | --- |
 | B0 | 6 | Methods handbooks, peer-reviewed methods reviews, consensus guidance | Evidence grading, causal language, uncertainty, integrity checks |
 | B1 | 8 | 25- and 663-experiment syntheses, randomized field experiments, geo experiments, sequential-inference method | Incrementality, attribution error, power, stopping rules, offline outcomes, paid-search heterogeneity |
-| B2 | 0 | Pending | Demand, segmentation, positioning |
-| B3 | 0 | Pending | Advertising and creative effects |
+| B2 | 5 | Replicated behavioral panels, migration quasi-experiment, conceptual article, randomized display campaigns, design-aware meta-analysis | Demand patterns, preference persistence, salience definition, targeting interaction, psychological personalization |
+| B3 | 4 | Split-cable experiment synthesis, econometric meta-analysis, multi-brand quasi-experiment, randomized retargeting experiment | TV weight, creative proxies, elasticity, ROI, retargeting specificity |
 | B4 | 0 | Pending | Activation, retention, pricing, monetization |
 
 ## B1 acceptance notes
@@ -16,6 +16,14 @@ Seven mechanically extracted candidates were accepted after parent review. One d
 
 All academic DOI records were checked against Crossref metadata and exact-DOI notice searches on 2026-08-22. `NO_NOTICE_FOUND` is a recorded search result, not a guarantee that no undiscovered correction exists.
 
+## B2 and B3 acceptance notes
+
+B2 retains double jeopardy as descriptive, migration evidence as assumption-bound, and brand salience as conceptual. The recent psychological-targeting meta-analysis is accepted with a small-clean-subset downgrade, while the display targeting result is limited to stated purchase intent.
+
+B3 preserves two apparent conflicts: randomized TV weight tests versus positive historical elasticity averages, and contextual display matching versus product-specific retargeting. Each relationship records the different design, comparator, outcome, and channel rather than averaging incompatible results.
+
+The 2015 temporal-spacing paper by Sahni was reviewed but not included. Crossref links it to erratum DOI `10.1007/s11129-015-9162-1`; the erratum corrects one figure without changing its stated statistical inference, but the accessible research record did not expose an aggregate sample size suitable for this candidate pack.
+
 ## Coverage limits
 
-B1 evidence is strongest for large digital-ad platforms, U.S. retail, and paid search. It is a scientific prior for measurement design, not a platform-specific performance forecast. Long-term retention, contribution margin, and cross-platform interaction evidence remain thinner and should be measured locally.
+B1 evidence is strongest for large digital-ad platforms, U.S. retail, and paid search. B2 is strongest for packaged goods and digital targeting design. B3 is strongest for historical packaged-goods television and two narrow display contexts. These are scientific priors, not platform or campaign forecasts. Long-term retention, contribution margin, and cross-platform interaction evidence remain thinner and should be measured locally.

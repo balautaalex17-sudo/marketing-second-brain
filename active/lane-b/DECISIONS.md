@@ -11,3 +11,15 @@
 - Include a source only when its methods, result, limitations, and applicability can be traced.
 - Preserve nulls, conflicts, heterogeneous effects, and transfer limits.
 - Use `INSUFFICIENT_EVIDENCE` whenever the evidence cannot justify a stronger conclusion.
+
+## 2026-08-22: separate brand regularities from intervention effects
+
+- Keep double jeopardy as a replicated descriptive diagnostic, not proof that a penetration program causes growth.
+- Keep brand salience as a conceptual definition until a local measure is linked to behavior.
+- Require a trait-by-treatment interaction before interpreting a psychological-targeting result as personalization increment.
+
+## 2026-08-22: keep response, profit, and proxy outcomes distinct
+
+- Do not translate recall, persuasion, or stated intent directly into purchases or contribution margin.
+- Do not translate a positive elasticity directly into positive ROI.
+- Preserve the apparent conflict between positive historical elasticity estimates and mostly negative marginal TV ROI, with design and estimand boundaries attached.
