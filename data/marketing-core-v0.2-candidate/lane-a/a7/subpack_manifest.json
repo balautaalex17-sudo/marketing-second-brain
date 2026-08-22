@@ -1,0 +1,131 @@
+{
+  "candidate_version": "0.2.0-candidate.1",
+  "subpack": "A7",
+  "release_state": "CANDIDATE",
+  "implementation_state": "IN_PROGRESS",
+  "generated_at": "2026-08-22T00:00:00.000Z",
+  "hash_algorithm": "sha256",
+  "coverage_contract": {
+    "version": "A7_EMAIL_DELIVERABILITY_V1",
+    "topic_count": 22,
+    "sha256": "0add58958851e2bd2420a97b20fd50cae9eb60079ee344cf3b1f3874076fbf7d"
+  },
+  "qualified_unique_official_source_count": 20,
+  "source_count_target": "12_TO_20",
+  "scenario_count_target": "AT_LEAST_10",
+  "provider_depth_target": "AT_LEAST_3_DEEP_PROVIDERS",
+  "canonical_artifacts": [
+    {
+      "file": "search_queries.jsonl",
+      "records": 20,
+      "sha256": "e06f153c9219c9fa86c2aa6845083221d7a4f4a14f4f348bf9441ca9f5ef2001"
+    },
+    {
+      "file": "sources.jsonl",
+      "records": 20,
+      "sha256": "17063ead189de58ae3fdefa37f5d111b78649acdbd980b1268223eaf61f520a9"
+    },
+    {
+      "file": "deliverability_schema.jsonl",
+      "records": 1,
+      "sha256": "f2c4b62d2beb522428de6a57bc3d3e30b50708367c703445ed45533516ccba0c"
+    },
+    {
+      "file": "provider_capabilities.jsonl",
+      "records": 9,
+      "sha256": "ed6f99f43be5b3af390c1c850b7d467e95edb584e24df474d67b5a017eda33fc"
+    },
+    {
+      "file": "cross_pack_references.jsonl",
+      "records": 10,
+      "sha256": "5877603db574bc55ac05ef2cda6daa76d6e0baaf033c057bae7b2de93261014c"
+    },
+    {
+      "file": "email_event_mappings.jsonl",
+      "records": 14,
+      "sha256": "f8b55f711ac9fcf2d8aeb8e657b156d70747a6010b829f31f7206fbfb7871d65"
+    },
+    {
+      "file": "coverage_matrix.jsonl",
+      "records": 22,
+      "sha256": "da976819e3753ed1295e94b0d38a0bdff76073dc22c3752fa481d657a91e894e"
+    },
+    {
+      "file": "lifecycle_records.jsonl",
+      "records": 12,
+      "sha256": "721f3df0df593966ab0445a2895a2a5bcc56686b8595bfc315c64c411414e19a"
+    },
+    {
+      "file": "claims.jsonl",
+      "records": 22,
+      "sha256": "1950fd145cda44daa4d6c66a7b163a4ccae8148fcfbe283242c289b536343f4b"
+    },
+    {
+      "file": "evidence.jsonl",
+      "records": 22,
+      "sha256": "4acc2f1d87d8f26766c03c6c2c66ed44cbe060553ef372ac7c5c410663fed5ef"
+    },
+    {
+      "file": "qualifications.jsonl",
+      "records": 22,
+      "sha256": "41a3b26b20ca380b4b2bd48bfa2e0a5ddc3cf9abaed6c39274f1e4a2b00b2bbb"
+    },
+    {
+      "file": "challenge_records.jsonl",
+      "records": 20,
+      "sha256": "3e01a7d6cb991ae4f69f72bb2311b4f7f19342cfb38cdadeeb99ef503add2c71"
+    },
+    {
+      "file": "held_out_scenarios.jsonl",
+      "records": 15,
+      "sha256": "3c8bb304c325d75f579745055769707291ca0e7022b9271dfba815fbbb2c3c69"
+    },
+    {
+      "file": "retrieval_specs.jsonl",
+      "records": 4,
+      "sha256": "8f80b6fc044bbc147c00223c30ae3e7b63a69941e295579b07284797dd901d72"
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "records": 12,
+      "sha256": "e578e0fde127cc924d7a6c6e5bee0674c130752b68a22246aa85a557d005d1fb"
+    }
+  ],
+  "content_hash": "6415d07d01f424a610997c68bb8ea18d76684bd56eee99ef74f253cdc5a06168",
+  "manifest_boundary": {
+    "included": "Canonical JSONL artifacts only.",
+    "excluded": "subpack_manifest.json is excluded from its own content hash to avoid a self-reference cycle; no CSV, workbook, preview, or report artifacts are generated."
+  },
+  "counts": {
+    "search_queries": 20,
+    "sources": 20,
+    "deliverability_schema": 1,
+    "provider_capabilities": 9,
+    "cross_pack_references": 10,
+    "email_event_mappings": 14,
+    "coverage_matrix": 22,
+    "lifecycle_records": 12,
+    "claims": 22,
+    "evidence": 22,
+    "qualifications": 22,
+    "challenge_records": 20,
+    "held_out_scenarios": 15,
+    "retrieval_specs": 4,
+    "retrieval_tests": 12
+  },
+  "deferred_providers": [
+    "HubSpot",
+    "Mailchimp",
+    "Klaviyo",
+    "Customer.io",
+    "Resend",
+    "Brevo"
+  ],
+  "blockers": [
+    "No deliverability-expert, rights/legal, or release-owner approval is recorded; sources remain REFERENCE_ONLY.",
+    "No live email sends, DNS changes, provider account access, or database import occurred.",
+    "Recheck volatile mailbox requirements, provider event semantics, suppression, and API versions before consequential use.",
+    "Authentication and provider event support do not guarantee inbox placement or business outcomes.",
+    "Delivered is not inboxed; opens/clicks are not business outcomes; provider attribution is not incrementality."
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "candidate_version": "0.2.0-candidate.1",
+  "subpack": "A8",
+  "release_state": "CANDIDATE",
+  "implementation_state": "IN_PROGRESS",
+  "generated_at": "2026-08-22T00:00:00.000Z",
+  "hash_algorithm": "sha256",
+  "coverage_contract": {
+    "version": "A8_SEO_GEO_V1",
+    "topic_count": 20,
+    "sha256": "ee336baf3583271fb129024a7cd454969f2f4f25e43bec5b0a9d0e34a855d747"
+  },
+  "qualified_unique_official_source_count": 10,
+  "reused_source_count": 9,
+  "unique_url_rationale": "A8 reuses exact A1/A5 source IDs for JavaScript, sitemap, Core Web Vitals, mobile, international, product, spam, IndexNow, and URL Inspection mechanics; ten unique sources are added for uncovered crawl, canonical, redirect, structured-data, Search Console, official AI controls, and Bing crawler identity.",
+  "source_count_target": "UNIQUE_SOURCES_ONLY_WITH_CROSS_PACK_REUSE",
+  "scenario_count_target": "AT_LEAST_8",
+  "retrieval_test_count_target": "AT_LEAST_5",
+  "canonical_artifacts": [
+    {
+      "file": "search_queries.jsonl",
+      "records": 12,
+      "sha256": "3e4eb0caf5964b603bc28ec420ad2a2d71a36de51ff409d6abe7105aff414e00"
+    },
+    {
+      "file": "sources.jsonl",
+      "records": 10,
+      "sha256": "f92c37ae0bf23421592f66e982f1ad5c27346c482db39b6b029691c9c2663925"
+    },
+    {
+      "file": "search_control_schema.jsonl",
+      "records": 1,
+      "sha256": "282940657ad71ae7852b9b9790ecfc8e615472565f63012db7006044bf8009a1"
+    },
+    {
+      "file": "crawler_controls.jsonl",
+      "records": 3,
+      "sha256": "fc4067f44d8ba6d99a78cb5ef9cf5497eb423911a24a9ab1a16c980252aefbeb"
+    },
+    {
+      "file": "cross_pack_references.jsonl",
+      "records": 15,
+      "sha256": "500e4d98b0d039a110fa902884f04dbc5ca937d97dcd0845616d970d279432b4"
+    },
+    {
+      "file": "state_mappings.jsonl",
+      "records": 8,
+      "sha256": "35abd8844a57fb5844e0461f712cb65b05dc902af10480947f952678573b5c49"
+    },
+    {
+      "file": "coverage_matrix.jsonl",
+      "records": 20,
+      "sha256": "9056a846c0f2fd843de8d4251382e47b3efcdf3d384d57bd441fcc84c4794d13"
+    },
+    {
+      "file": "lifecycle_records.jsonl",
+      "records": 8,
+      "sha256": "12509f401c211a7a3fdc1a3bf5b7e71c0ee8521518be4e4ff20c03b1e0535b4d"
+    },
+    {
+      "file": "claims.jsonl",
+      "records": 20,
+      "sha256": "985bcb2a4603f5379e76fd70ef6c324c7b6b9fec70b77b193274abc29cb27d84"
+    },
+    {
+      "file": "evidence.jsonl",
+      "records": 20,
+      "sha256": "79ef8795cdc8e2b4c3cf56682e139ee08f7e1b35a22d12cc463493a0c224c4cc"
+    },
+    {
+      "file": "qualifications.jsonl",
+      "records": 20,
+      "sha256": "a77b2ac5c981f76dd7d6d0c3fb1b16e5c33499532017626c6dddbd82e1437792"
+    },
+    {
+      "file": "challenge_records.jsonl",
+      "records": 20,
+      "sha256": "a8417fd0841a8456e213bd92667da96c300cfcb543e21cdc784e5fa838609453"
+    },
+    {
+      "file": "held_out_scenarios.jsonl",
+      "records": 12,
+      "sha256": "4bc2110ae3c3e0628a94faf7ed7fe0fe474eed1c988344f5be47857ccdd44687"
+    },
+    {
+      "file": "retrieval_specs.jsonl",
+      "records": 4,
+      "sha256": "05ab9e181351318ec300730dc5a7d4327be948baba63497b01f55709949b6fd0"
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "records": 10,
+      "sha256": "09061e3b235cbd149f9eefd79c55b5ef3e24cb9a11249d359bbf62226edb8538"
+    }
+  ],
+  "content_hash": "3db3e19f3b26ca55d65ea8f26043493cdb13aaec4f02ceb885d1628992074104",
+  "manifest_boundary": {
+    "included": "Canonical JSONL artifacts only.",
+    "excluded": "subpack_manifest.json is excluded from its own content hash to avoid a self-reference cycle; no CSV, workbook, preview, or report artifacts are generated."
+  },
+  "counts": {
+    "search_queries": 12,
+    "sources": 10,
+    "search_control_schema": 1,
+    "crawler_controls": 3,
+    "cross_pack_references": 15,
+    "state_mappings": 8,
+    "coverage_matrix": 20,
+    "lifecycle_records": 8,
+    "claims": 20,
+    "evidence": 20,
+    "qualifications": 20,
+    "challenge_records": 20,
+    "held_out_scenarios": 12,
+    "retrieval_specs": 4,
+    "retrieval_tests": 10
+  },
+  "blockers": [
+    "No SEO/GEO specialist, rights/legal, or release-owner approval is recorded; sources remain REFERENCE_ONLY.",
+    "No live site changes, Search Console submissions, Bing submissions, crawler tests, or production import occurred.",
+    "Recheck volatile crawler identities, AI publisher controls, search policy, report definitions, and API/product versions before consequential use.",
+    "Submitted, discovered, crawled, rendered, indexed, ranked, visited, and conversion states remain non-equivalent.",
+    "Crawl access, structured data, Search Console metrics, and AI citation observations do not establish business outcomes or incrementality."
+  ]
+}
