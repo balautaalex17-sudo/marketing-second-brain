@@ -26,7 +26,7 @@
   "source_target_snapshot": {
     "total_lane": {
       "target": "150-220 unique official source URLs across A0-A10",
-      "prior_source_rows": 226,
+      "prior_source_rows": 225,
       "prior_unique_urls": 225,
       "a9_source_rows": 25,
       "post_a9_unique_urls": 250,
@@ -35,18 +35,18 @@
     "supporting_batch": {
       "source_target": "35-55 source rows across A6-A10",
       "claim_target": "60-100 claims across A6-A10",
-      "prior_source_rows": 45,
+      "prior_source_rows": 44,
       "prior_claim_rows": 64,
       "a9_source_rows": 25,
       "a9_claim_rows": 36,
-      "post_a9_source_rows": 70,
+      "post_a9_source_rows": 69,
       "post_a9_claim_rows": 100,
-      "source_upper_bound_overage": 15,
+      "source_upper_bound_overage": 14,
       "claim_upper_bound_overage": 0
     }
   },
   "source_ceiling_exception": "Lane A contains 225 unique official URLs before A9, already above the original 220-URL target. A9 adds 25 exact first-party pages needed to keep product/feed, order/payment, refund/settlement, webhook, privacy, rate-limit, CMS, and user-resource mechanics semantically pinned. The post-fix candidate retains separate provider-mechanics and internal-normalization evidence instead of cross-wiring unrelated pages.",
-  "supporting_batch_target_exception": "A6-A8 contain 45 source rows and 64 claims. A9 adds 25 sources and 36 atomic claims, bringing A6-A9 to 70 sources and 100 claims before A10. This is 15 sources above the A6-A10 source target upper bound of 55; exact first-party evidence was retained and unrelated mechanics were not merged.",
+  "supporting_batch_target_exception": "A6-A8 contain 44 source rows and 64 claims. A9 adds 25 sources and 36 atomic claims, bringing A6-A9 to 69 sources and 100 claims before A10. This is 14 sources above the A6-A10 source target upper bound of 55; exact first-party evidence was retained and unrelated mechanics were not merged.",
   "total_lane_target_exception": "A0-A8 contain 225 unique official URLs; A9 brings the Lane A total to 250 before A10, 30 above the original upper bound in the 150-220 target. This is a transparent evidence-quality candidate exception and does not authorize release or import.",
   "canonical_artifacts": [
     {

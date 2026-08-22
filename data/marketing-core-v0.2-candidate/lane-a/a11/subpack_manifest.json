@@ -8,7 +8,7 @@
   "normalization_contract": {
     "version": "A11_NORMALIZATION_V1",
     "definition_count": 57,
-    "sha256": "c79be5bae8bdfc8ab3211033a11a16955473b662936a82403c1aabf199fc111d",
+    "sha256": "2a0feffe31600c4c844b1356f796dbf88f7d08fc08a5221314128f18006cc2b2",
     "canonical_hierarchy": [
       "BUSINESS",
       "ACCOUNT",
@@ -128,7 +128,7 @@
       "source_subpack": "A8",
       "source_record_id": "subpack_manifest",
       "source_candidate_version": "0.2.0-candidate.1",
-      "source_manifest_hash": "3db3e19f3b26ca55d65ea8f26043493cdb13aaec4f02ceb885d1628992074104",
+      "source_manifest_hash": "32a757ebbe8846f050eda6594b63634c7c812835112d6d62bd56bcefd5e8c485",
       "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a8/subpack_manifest.json",
       "accepted_status": "PASSED"
     },
@@ -161,7 +161,7 @@
     {
       "file": "input_manifest_pins.jsonl",
       "records": 11,
-      "sha256": "4775792ade9e9e6cc320fab1a3ca0c7f3c034cdc706c296d4085192fdf3f7a4e"
+      "sha256": "97178e1ad22e5e379db199f48bf791db97af1ecbd4ed42b3755dab43ce5bc759"
     },
     {
       "file": "canonical_measurement_anchors.jsonl",
@@ -211,30 +211,30 @@
     {
       "file": "lifecycle_and_state_mappings.jsonl",
       "records": 60,
-      "sha256": "36ff01ac1fcb5aa7bfc90627640009a27d56ecfc318fc1b4c6de7c9980472aaa"
+      "sha256": "889f5b5613e1a06dff9e6920219348e5ddcf6d66d727d67c501d7ae1f14f670e"
     },
     {
       "file": "normalization_guardrails.jsonl",
       "records": 14,
-      "sha256": "b4351e069222ead9c7cfa70c29cf123ce91828316fa59717d377cdc131744810"
+      "sha256": "530c66016e93cfa040dbb580bde360fe6d87a8d221092108260a5ae39c2eed79"
     },
     {
       "file": "held_out_scenarios.jsonl",
       "records": 12,
-      "sha256": "14ac08fc5af35836203ac5bc0a1e66c2b036fe0bab5622f1bbd15202662064aa"
+      "sha256": "f4e7ebbebb095ee7636eac1aee5815a170e9d517b22d87fa3c867881ac3ed2c2"
     },
     {
       "file": "retrieval_specs.jsonl",
       "records": 5,
-      "sha256": "7805bd5b398b4a42ff639118f89821f094b6064839f4669d32fd1de66d57fe08"
+      "sha256": "ff4e76f7fb229ff5532ee29e244c6cf16aac668b09336f43155b54d80dc9f3e2"
     },
     {
       "file": "retrieval_tests.jsonl",
       "records": 12,
-      "sha256": "55e2d3e2890d6667f19f2f5122cf08b5556bf8f7ee28a7fb7bb5ba0d9c53bb83"
+      "sha256": "300f653f6f24357c198071feaade393d142d7cd2f9e401f8912fa6325ed2b342"
     }
   ],
-  "content_hash": "7d93037178ee605ba456ca876f1ed8e9e035f0be114fa5c62cbc6515742ae20e",
+  "content_hash": "2ababdfa876d56d58c24dfae84bd2fbf54b44ff8b33cb49aaa4e44794436a3cc",
   "manifest_boundary": {
     "included": "Canonical A11 JSONL artifacts only.",
     "excluded": "subpack_manifest.json is excluded from its own content hash; no CSV, workbook, report, vendor source, or new claim artifact is generated."

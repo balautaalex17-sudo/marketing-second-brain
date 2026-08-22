@@ -8,11 +8,11 @@
   "coverage_contract": {
     "version": "A8_SEO_GEO_V1",
     "topic_count": 20,
-    "sha256": "ee336baf3583271fb129024a7cd454969f2f4f25e43bec5b0a9d0e34a855d747"
+    "sha256": "6410d25fe23602c8d027221309c8f85347b0496327036f89333ea0f2353b902f"
   },
-  "qualified_unique_official_source_count": 10,
-  "reused_source_count": 9,
-  "unique_url_rationale": "A8 reuses exact A1/A5 source IDs for JavaScript, sitemap, Core Web Vitals, mobile, international, product, spam, IndexNow, and URL Inspection mechanics; ten unique sources are added for uncovered crawl, canonical, redirect, structured-data, Search Console, official AI controls, and Bing crawler identity.",
+  "qualified_unique_official_source_count": 9,
+  "reused_source_count": 10,
+  "unique_url_rationale": "A8 reuses exact A1/A5 source IDs for JavaScript, sitemap, Core Web Vitals, mobile, international, product, spam, Search Console clicks, IndexNow, and URL Inspection mechanics; nine unique sources are added for uncovered crawl, canonical, redirect, structured-data, official AI controls, and Bing crawler identity.",
   "source_count_target": "UNIQUE_SOURCES_ONLY_WITH_CROSS_PACK_REUSE",
   "scenario_count_target": "AT_LEAST_8",
   "retrieval_test_count_target": "AT_LEAST_5",
@@ -20,12 +20,12 @@
     {
       "file": "search_queries.jsonl",
       "records": 12,
-      "sha256": "3e4eb0caf5964b603bc28ec420ad2a2d71a36de51ff409d6abe7105aff414e00"
+      "sha256": "256b9e842d443bae01e645b291b3a1acbf1e6822ce4f534d1c74b58b4c1a34b4"
     },
     {
       "file": "sources.jsonl",
-      "records": 10,
-      "sha256": "f92c37ae0bf23421592f66e982f1ad5c27346c482db39b6b029691c9c2663925"
+      "records": 9,
+      "sha256": "05fa216a001682986d7e3fce25717ff6e2836fb14494cc018a34659053c11ad9"
     },
     {
       "file": "search_control_schema.jsonl",
@@ -39,8 +39,8 @@
     },
     {
       "file": "cross_pack_references.jsonl",
-      "records": 15,
-      "sha256": "500e4d98b0d039a110fa902884f04dbc5ca937d97dcd0845616d970d279432b4"
+      "records": 16,
+      "sha256": "38c0067cf8666edc5a874795443f32eabf52253bac0d7adf9cc654578c7332bb"
     },
     {
       "file": "state_mappings.jsonl",
@@ -50,7 +50,7 @@
     {
       "file": "coverage_matrix.jsonl",
       "records": 20,
-      "sha256": "9056a846c0f2fd843de8d4251382e47b3efcdf3d384d57bd441fcc84c4794d13"
+      "sha256": "8b21034fb0f083f2aca6333a7eb3fd6e00590eec07227b3b01aaf995b34e808b"
     },
     {
       "file": "lifecycle_records.jsonl",
@@ -60,17 +60,17 @@
     {
       "file": "claims.jsonl",
       "records": 20,
-      "sha256": "985bcb2a4603f5379e76fd70ef6c324c7b6b9fec70b77b193274abc29cb27d84"
+      "sha256": "b055f0482dc6011d48bf69392a073e2cf2e7a3f5ad4c0cd62f2cca88fc3569cf"
     },
     {
       "file": "evidence.jsonl",
       "records": 20,
-      "sha256": "79ef8795cdc8e2b4c3cf56682e139ee08f7e1b35a22d12cc463493a0c224c4cc"
+      "sha256": "898424ffd2d41ab7e7dd9e979ceb08e86d6b136168f5ca151bcffebe26673194"
     },
     {
       "file": "qualifications.jsonl",
       "records": 20,
-      "sha256": "a77b2ac5c981f76dd7d6d0c3fb1b16e5c33499532017626c6dddbd82e1437792"
+      "sha256": "6b6fcfa798049c8bc933249b9a00177cf92db12be2ae9c471c8f52449c048a56"
     },
     {
       "file": "challenge_records.jsonl",
@@ -93,17 +93,17 @@
       "sha256": "09061e3b235cbd149f9eefd79c55b5ef3e24cb9a11249d359bbf62226edb8538"
     }
   ],
-  "content_hash": "3db3e19f3b26ca55d65ea8f26043493cdb13aaec4f02ceb885d1628992074104",
+  "content_hash": "32a757ebbe8846f050eda6594b63634c7c812835112d6d62bd56bcefd5e8c485",
   "manifest_boundary": {
     "included": "Canonical JSONL artifacts only.",
     "excluded": "subpack_manifest.json is excluded from its own content hash to avoid a self-reference cycle; no CSV, workbook, preview, or report artifacts are generated."
   },
   "counts": {
     "search_queries": 12,
-    "sources": 10,
+    "sources": 9,
     "search_control_schema": 1,
     "crawler_controls": 3,
-    "cross_pack_references": 15,
+    "cross_pack_references": 16,
     "state_mappings": 8,
     "coverage_matrix": 20,
     "lifecycle_records": 8,

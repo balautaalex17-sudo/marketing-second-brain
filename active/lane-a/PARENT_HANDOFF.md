@@ -21,10 +21,13 @@
 - A6–A10 passed parent implementation and bounded semantic checks and were committed together at `4d89f150094d20b45479f80b1c109b001fda8b15`; A9's later checkout-provenance repair is `3d9148bfd47e0521b5d6d7c30023e49300a62128`.
 - A11 passed its post-repair verification and is committed at `4e18aa8d1faafa9245ee3eb85093af85efc8c065`; its frozen content hash is `7d93037178ee605ba456ca876f1ed8e9e035f0be114fa5c62cbc6515742ae20e`.
 - A12 passed and is committed at `f652ea96297d378a15f1fff2b2d716f872c72aa5`; its frozen content hash is `c8ba03eecc6cc9d562a6e02ec5d50d4c100ab922f270d046a212d732c1833623`. All specialist review and execution fields remain unresolved.
-- A13 is active. It must freeze at least 80 held-out scenarios and 25 retrieval tests, execute only authorized available paths, and issue a truthful candidate decision without invented scores or human approvals.
+- A13 passed as an offline artifact at hash `c288d48cdf34b12d3b1fa4f2ddd7538530cab5cc6be460c7b6d82aa154924c59`: 104 held-out variants, 26 exact-ID/provenance retrieval tests, two passed local integrity runs, and a truthful `CANDIDATE` decision with null unexecuted metrics.
+- Final fresh engineering review verdict: `SHIP`. Human, model, live-retrieval, leakage, import, release-owner, shadow, and canary gates remain unresolved.
+- The working tree also contains the accepted A8 deduplication and downstream repins: A8 `32a757eb…8c485`, A11 `2ababdfa…6a3cc`, and A12 `02bb7613…f3866`.
+- Final Git staging/commit is blocked by Windows process initialization exit code `-1073741502`; no A13 implementation commit exists yet.
 - Local database execution is a known pre-existing blocker. All other baseline checks pass.
 - The untracked user file `PHASE_3_MASTER_EXECUTION_PROMPT.md` must remain untouched and uncommitted.
 
 ## Next action
 
-Complete A13 evaluation/release, run the complete deterministic suite, and only then obtain the planned final Lane A Sol review.
+Restart the Windows/Codex process environment, verify the documented working tree, commit all reviewed changes except `PHASE_3_MASTER_EXECUTION_PROMPT.md`, then pursue the unresolved human and live release gates. Do not begin Lane B or import production data.

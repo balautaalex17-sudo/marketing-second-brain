@@ -12,9 +12,11 @@ Counts include only qualified first-party sources in the Lane A v0.2 candidate. 
 | A5       | PASSED  |                15 |               25 |             25 | Microsoft/Bing frozen at `7b33c7c7…bf58`.                                                        |
 | A6       | PASSED  |                15 |               22 |             22 | Organic publishing frozen at `7b490e58…19d076`.                                                  |
 | A7       | PASSED  |                20 |               22 |             22 | Email/deliverability frozen at `6415d07d…06168`.                                                 |
-| A8       | PASSED  |                10 |               20 |             20 | SEO/GEO frozen at `3db3e19f…074104`.                                                             |
+| A8       | PASSED  |                 9 |               20 |             20 | SEO/GEO repinned at `32a757eb…8c485`; Search Console source is reused from A1.                    |
 | A9       | PASSED  |                25 |               36 |             36 | CMS/commerce frozen at `36fc1eef…998e0`; Shopify checkout mapping narrowed.                      |
 | A10      | PASSED  |                22 |               31 |             31 | Pinterest/Reddit frozen at `8c4afb19…a92ccd`; other secondary platforms deferred.                |
-| A11      | PASSED  |                 0 |                0 |              0 | Normalization adds no sources or claims; frozen at `7d930371…e20e` with nested claim provenance. |
-| A12      | PASSED  |                 0 |                0 |              0 | 13 candidate playbooks and 15 anti-playbooks frozen at `c8ba03ee…33623`; no new claims.          |
-| A13      | PENDING |                 0 |                0 |              0 | Evaluation and release.                                                                          |
+| A11      | PASSED  |                 0 |                0 |              0 | Normalization adds no sources or claims; repinned at `2ababdfa…6a3cc`.                            |
+| A12      | PASSED  |                 0 |                0 |              0 | 13 playbooks and 15 anti-playbooks repinned at `02bb7613…f3866`; no new claims.                  |
+| A13      | PASSED  |                 0 |                0 |              0 | 104 scenario variants and 26 retrieval tests frozen at `c288d48c…24c59`; release is CANDIDATE.  |
+
+Total: 272 unique official source records and 465 source-supported claims across A0–A10. A11–A13 add normalized projections, procedures, and evaluation fixtures without new vendor sources or claims.

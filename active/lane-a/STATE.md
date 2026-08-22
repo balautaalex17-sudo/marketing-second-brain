@@ -1,7 +1,7 @@
 ---
 active_lane: A
 active_subpack: A13
-status: IN_PROGRESS
+status: CANDIDATE_COMPLETE_COMMIT_BLOCKED
 completed_subpacks:
   - A0
   - A1
@@ -16,11 +16,16 @@ completed_subpacks:
   - A10
   - A11
   - A12
+  - A13
 candidate_version: 0.2.0-candidate.1
-last_verified_commit: f652ea96297d378a15f1fff2b2d716f872c72aa5
+last_verified_commit: 87b6a2b
+working_tree_candidate_hash: c288d48cdf34b12d3b1fa4f2ddd7538530cab5cc6be460c7b6d82aa154924c59
 open_blockers:
   - LOCAL_DATABASE_UNAVAILABLE
-next_action: Build A13 held-out evaluation and release artifacts from accepted A0-A12 records, execute only available deterministic checks, and issue a truthful candidate decision
+  - WINDOWS_PROCESS_INITIALIZATION_FAILURE_BLOCKS_FREEZE_COMMIT
+  - MODEL_AND_LIVE_EVALUATION_NOT_EXECUTED
+  - HUMAN_AND_PRODUCTION_GATES_PENDING
+next_action: Restart the Windows/Codex process environment, commit the already-reviewed working tree without PHASE_3_MASTER_EXECUTION_PROMPT.md, then complete human, model, live-retrieval, import, shadow, and canary gates before release
 ---
 
 # Lane A state
@@ -105,6 +110,16 @@ Lane A is building a separate official-platform candidate. It does not modify or
 - Verified counts: 13 playbooks, 15 anti-playbooks, 26 held-out scenarios, 26 retrieval specifications, and 26 retrieval tests with zero new sources or claims.
 - Parent checks passed the deterministic builder, validator, 15 focused tests, formatting, lint, TypeScript, diff checks, complete retrieval-spec/test equality, exact per-step support subsets, and direct Shopify `MC-A11-EMAP-042` provenance.
 - A fresh read-only semantic re-audit returned `SHIP`; no expert review, execution result, production import, or release approval is claimed.
+
+### A13 — Evaluation and release candidate
+
+- Artifact status: `PASSED`; Lane release state: `CANDIDATE`.
+- Frozen working-tree hash: `c288d48cdf34b12d3b1fa4f2ddd7538530cab5cc6be460c7b6d82aa154924c59`.
+- Verified counts: 104 held-out scenario variants, 26 exact-ID/provenance retrieval tests, 13 evaluation-run records, 15 release gates, one rollback record, and one candidate decision.
+- Two local deterministic integrity runs passed. Model baselines, ranked/live retrieval, human scoring, Lane A leakage measurement, production import, shadow mode, and canary remain unexecuted or blocked with null metrics.
+- A8 now reuses the repaired A1 Search Console source instead of duplicating it. The accepted dependent hashes are A8 `32a757eb…8c485`, A11 `2ababdfa…6a3cc`, and A12 `02bb7613…f3866`.
+- The final fresh read-only engineering review returned `SHIP` and found no remaining semantic cross-wire or unsafe approval. This verdict does not close any human, rights, live-evaluation, import, or release-owner gate.
+- The final freeze commit is blocked because new Windows processes fail at initialization with exit code `-1073741502`. The reviewed files remain uncommitted; the preserved user prompt remains untouched and must not be staged.
 
 ## Release boundary
 

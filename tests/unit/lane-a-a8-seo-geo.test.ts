@@ -109,7 +109,7 @@ describe("Lane A A8 SEO and official GEO mechanics", () => {
   it("validates the unique-source and cross-pack candidate", async () => {
     const result = await execFile(process.execPath, [validatorPath]);
     expect(result.stdout).toContain("Lane A A8 SEO/GEO validation passed.");
-    expect(result.stdout).toContain("sources=10");
+    expect(result.stdout).toContain("sources=9");
     expect(result.stdout).toContain("claims=20");
     expect(result.stdout).toContain("held_out_scenarios=12");
     expect(result.stdout).toContain("retrieval_tests=10");

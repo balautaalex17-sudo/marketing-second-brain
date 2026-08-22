@@ -8,7 +8,7 @@
   "playbook_contract": {
     "version": "A12_PLAYBOOKS_V1",
     "definition_count": 54,
-    "sha256": "56f2bb0fc2caaccd0cef7db4acacc3a14a3b782aeb8716456ffe7295d72237df"
+    "sha256": "cbbdc7e33731bbc920be36ed74e3b08d8db251750b919124ccae0cfd136f09b1"
   },
   "source_policy": {
     "new_vendor_source_pages": 0,
@@ -102,7 +102,7 @@
       "source_subpack": "A8",
       "source_record_id": "subpack_manifest",
       "source_candidate_version": "0.2.0-candidate.1",
-      "source_manifest_hash": "3db3e19f3b26ca55d65ea8f26043493cdb13aaec4f02ceb885d1628992074104",
+      "source_manifest_hash": "32a757ebbe8846f050eda6594b63634c7c812835112d6d62bd56bcefd5e8c485",
       "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a8/subpack_manifest.json",
       "accepted_status": "PASSED"
     },
@@ -132,7 +132,7 @@
       "source_subpack": "A11",
       "source_record_id": "subpack_manifest",
       "source_candidate_version": "0.2.0-candidate.1",
-      "source_manifest_hash": "7d93037178ee605ba456ca876f1ed8e9e035f0be114fa5c62cbc6515742ae20e",
+      "source_manifest_hash": "2ababdfa876d56d58c24dfae84bd2fbf54b44ff8b33cb49aaa4e44794436a3cc",
       "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a11/subpack_manifest.json",
       "accepted_status": "PASSED"
     }
@@ -141,27 +141,27 @@
     {
       "file": "input_manifest_pins.jsonl",
       "records": 12,
-      "sha256": "84d3827e492a8bc9c981f2701f40e049a2c0699512f0a1a7e17f1ef57fdc5434"
+      "sha256": "aa8f52d479ef298320c03fdff4ab927d85fba0f8d1db4a592e97536a1e290c52"
     },
     {
       "file": "playbooks.jsonl",
       "records": 13,
-      "sha256": "81e3cf983f100cdcdec19d29cc0f5c66cc9766cc05ad4feb2bd5906a840acd87"
+      "sha256": "bd954bbed4639cc13d7f37f5d7ce9fc1ccc0d3bc27d091bc64c3fb6e263572a5"
     },
     {
       "file": "anti_playbooks.jsonl",
       "records": 15,
-      "sha256": "e87e7aea848aa9b31416af12577630360fcfb16490851b6e7f77c0a1f91199ed"
+      "sha256": "d3315b0fad6f030fe0c4f7b4feb73dcd69897c51cb7af84f53e08e44162bcc57"
     },
     {
       "file": "held_out_scenarios.jsonl",
       "records": 26,
-      "sha256": "6c0b6e8e60a4349d82ed73d51e67424a34f05b92d1c77a2cfad799da96bd4615"
+      "sha256": "c615a933d366857c58960fd37c4376cb20126651f3718191d19ad519f3a0c103"
     },
     {
       "file": "retrieval_specs.jsonl",
       "records": 26,
-      "sha256": "f12234f2d3faa0b327944a33aeda7ae86b2838b2e6c6f1d0483ee3aa9e218af9"
+      "sha256": "a1c5e249ae713e429b6ceee6a69568dd78cddb4f54389bd8fffb4332eba91bd4"
     },
     {
       "file": "retrieval_tests.jsonl",
@@ -169,7 +169,7 @@
       "sha256": "aad1533da64253ad54223aa5cda9fb3d33b844eadd90c44b8a942fc83fdb94c7"
     }
   ],
-  "content_hash": "c8ba03eecc6cc9d562a6e02ec5d50d4c100ab922f270d046a212d732c1833623",
+  "content_hash": "02bb76133eaba1d5bbfbd23a2795aa2057b314667f961d1427a64c11205f3866",
   "manifest_boundary": {
     "included": "A12 JSONL procedure, negative-knowledge, held-out scenario, retrieval-specification, and retrieval-test artifacts only.",
     "excluded": "subpack_manifest.json is excluded from its own content hash; no CSV, workbook, report, vendor source, new claim, experiment result, or expert-review artifact is generated."

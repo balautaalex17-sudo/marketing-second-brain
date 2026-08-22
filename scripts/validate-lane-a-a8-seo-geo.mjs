@@ -84,13 +84,6 @@ const expectedSourcePins = new Map([
     ],
   ],
   [
-    "MC-A8-SRC-007",
-    [
-      "https://support.google.com/webmasters/answer/7042828?hl=en",
-      ["impressions", "clicks", "position", "canonical"],
-    ],
-  ],
-  [
     "MC-A8-SRC-008",
     [
       "https://developers.google.com/search/docs/appearance/ai-features",
@@ -135,7 +128,7 @@ const expectedCrossPacks = new Map([
       "A1",
       "A1:MC-A1-SRC-020:2026-08-22",
       "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics",
-      "5585bba3233242e3ac63e70c3a3ce01289207f41c1f0c28adae0f9cb25f4c116",
+      "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
     ],
   ],
   [
@@ -144,7 +137,7 @@ const expectedCrossPacks = new Map([
       "A1",
       "A1:MC-A1-SRC-021:2026-08-22",
       "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap?hl=en",
-      "5585bba3233242e3ac63e70c3a3ce01289207f41c1f0c28adae0f9cb25f4c116",
+      "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
     ],
   ],
   [
@@ -153,7 +146,7 @@ const expectedCrossPacks = new Map([
       "A1",
       "A1:MC-A1-SRC-023:2026-08-22",
       "https://developers.google.com/search/docs/appearance/core-web-vitals",
-      "5585bba3233242e3ac63e70c3a3ce01289207f41c1f0c28adae0f9cb25f4c116",
+      "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
     ],
   ],
   [
@@ -162,7 +155,7 @@ const expectedCrossPacks = new Map([
       "A1",
       "A1:MC-A1-SRC-025:2026-08-22",
       "https://developers.google.com/search/docs/specialty/international/localized-versions",
-      "5585bba3233242e3ac63e70c3a3ce01289207f41c1f0c28adae0f9cb25f4c116",
+      "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
     ],
   ],
   [
@@ -171,7 +164,7 @@ const expectedCrossPacks = new Map([
       "A1",
       "A1:MC-A1-SRC-068:2026-08-22",
       "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing",
-      "5585bba3233242e3ac63e70c3a3ce01289207f41c1f0c28adae0f9cb25f4c116",
+      "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
     ],
   ],
   [
@@ -180,7 +173,7 @@ const expectedCrossPacks = new Map([
       "A1",
       "A1:MC-A1-SRC-069:2026-08-22",
       "https://developers.google.com/search/docs/specialty/ecommerce/share-your-product-data-with-google",
-      "5585bba3233242e3ac63e70c3a3ce01289207f41c1f0c28adae0f9cb25f4c116",
+      "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
     ],
   ],
   [
@@ -189,7 +182,16 @@ const expectedCrossPacks = new Map([
       "A1",
       "A1:MC-A1-SRC-070:2026-08-22",
       "https://developers.google.com/search/docs/essentials/spam-policies",
-      "5585bba3233242e3ac63e70c3a3ce01289207f41c1f0c28adae0f9cb25f4c116",
+      "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
+    ],
+  ],
+  [
+    "MC-A1-SRC-086",
+    [
+      "A1",
+      "A1:MC-A1-SRC-086:2026-08-22",
+      "https://support.google.com/webmasters/answer/7042828?hl=en",
+      "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
     ],
   ],
   [

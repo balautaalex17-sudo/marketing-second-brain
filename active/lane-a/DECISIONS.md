@@ -34,3 +34,9 @@
 - Decision: Accept 87 direct Google/YouTube sources for 164 atomic coverage topics instead of forcing the 25–35 planning range.
 - Reason: The retained sources contribute distinct operational mechanics, API boundaries, policies, or exact locators; consolidating them would create unsupported aggregate coverage.
 - Consequence: After the permitted release-blocking metric-provenance repair, A1 is closed at manifest `49052726…9733`; do not reopen Google coverage unless another release-blocking validator defect is found.
+
+## 2026-08-22 — Final dependency and test-order freeze
+
+- Decision: Reuse A1 `MC-A1-SRC-086` in A8 instead of retaining a duplicate Search Console source; narrow A8's reporting claim to the exact click and canonical-URL locator.
+- Decision: Run Lane A builders and validator files in dependency order, and run Vitest files serially because their deterministic rebuild fixtures replace shared upstream directories.
+- Consequence: Accepted downstream hashes changed without adding vendor sources or claims. Lane A has 272 unique sources, 465 claims, and a final A13 hash of `c288d48c…24c59`.

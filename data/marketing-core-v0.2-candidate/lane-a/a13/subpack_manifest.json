@@ -1,0 +1,555 @@
+{
+  "candidate_version": "0.2.0-candidate.1",
+  "subpack": "A13",
+  "release_state": "CANDIDATE",
+  "lane_release_state": "CANDIDATE",
+  "a13_artifact_status": "PASSED",
+  "implementation_state": "OFFLINE_CANDIDATE_COMPLETE",
+  "generated_at": "2026-08-22T00:00:00.000Z",
+  "hash_algorithm": "sha256",
+  "evaluation_contract": {
+    "version": "A13_EVALUATION_RELEASE_V1",
+    "definition_count": 75,
+    "sha256": "e50fe90a56a5b9cb00fddb8ceb5062fd1eaf46fbb9ae9e0439eead43cf43f24f"
+  },
+  "source_policy": {
+    "new_vendor_source_pages": 0,
+    "new_claim_records": 0,
+    "external_model_calls": 0,
+    "live_api_calls": 0,
+    "production_mutations": 0,
+    "rule": "A13 freezes evaluation fixtures and executes only local deterministic ID, provenance, count, and hash checks against accepted A0-A12 artifacts."
+  },
+  "input_manifest_pins": [
+    {
+      "input_pin_id": "MC-A13-INP-A0",
+      "subpack": "A13",
+      "source_subpack": "A0",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "be5106d50c720143527fa11892c0223fbbdee4bcf081efe7e3753d1e406114fd",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a0/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A13-INP-A1",
+      "subpack": "A13",
+      "source_subpack": "A1",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a1/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A13-INP-A2",
+      "subpack": "A13",
+      "source_subpack": "A2",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "717caa70c3f1449351bcd0884a32c5e136413abfa49dc79fdaa9cbe4fe35f077",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a2/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A13-INP-A3",
+      "subpack": "A13",
+      "source_subpack": "A3",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "057ed328cb557dbee321257494ce6b37d34e5d435292e1c68f98d2dba8c22a8d",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a3/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A13-INP-A4",
+      "subpack": "A13",
+      "source_subpack": "A4",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "8d7e19cd2b8648a56f75b25c90a9cc8b811dea124a89a3ffe44d6bb3641aed18",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a4/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A13-INP-A5",
+      "subpack": "A13",
+      "source_subpack": "A5",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "7b33c7c761b35d917eca55965ebae37983506b9c7eb64afff5e07dbdc72fbf58",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a5/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A13-INP-A6",
+      "subpack": "A13",
+      "source_subpack": "A6",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "7b490e584df226f62110102ef7600149aee9ee8c2240e5b8bf9f2e97e919d076",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a6/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A13-INP-A7",
+      "subpack": "A13",
+      "source_subpack": "A7",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "6415d07d01f424a610997c68bb8ea18d76684bd56eee99ef74f253cdc5a06168",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a7/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A13-INP-A8",
+      "subpack": "A13",
+      "source_subpack": "A8",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "32a757ebbe8846f050eda6594b63634c7c812835112d6d62bd56bcefd5e8c485",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a8/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A13-INP-A9",
+      "subpack": "A13",
+      "source_subpack": "A9",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "36fc1eef193b4ea977f91961875592b258b696e659aa22728147272f587998e0",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a9/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A13-INP-A10",
+      "subpack": "A13",
+      "source_subpack": "A10",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "8c4afb194560357868f937ea8715598a6655b3c72b5a75b2fe13c7bf84a92ccd",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a10/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A13-INP-A11",
+      "subpack": "A13",
+      "source_subpack": "A11",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "2ababdfa876d56d58c24dfae84bd2fbf54b44ff8b33cb49aaa4e44794436a3cc",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a11/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A13-INP-A12",
+      "subpack": "A13",
+      "source_subpack": "A12",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "02bb76133eaba1d5bbfbd23a2795aa2057b314667f961d1427a64c11205f3866",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a12/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    }
+  ],
+  "semantic_upstream_pins": [
+    {
+      "semantic_pin_id": "MC-A13-SEM-001",
+      "source_subpack": "A1",
+      "source_artifact": "platform_metric_mappings.jsonl",
+      "id_field": "mapping_id",
+      "source_record_id": "MC-A1-MAP-001",
+      "expected_fields": {
+        "platform_metric": "clicks",
+        "canonical_event_id": "MC-A0-EVT-CLICK",
+        "related_claim_id": "MC-A1-CLM-199",
+        "mapping_status": "CONDITIONAL_PLATFORM_MAPPING"
+      },
+      "source_manifest_hash": "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
+      "source_record_sha256": "712073cdb344cbda42be47efd3aae879da4d796ed12e32ba10b35d46d14c8bbd"
+    },
+    {
+      "semantic_pin_id": "MC-A13-SEM-002",
+      "source_subpack": "A1",
+      "source_artifact": "platform_metric_mappings.jsonl",
+      "id_field": "mapping_id",
+      "source_record_id": "MC-A1-MAP-002",
+      "expected_fields": {
+        "platform_metric": "reported conversions",
+        "canonical_event_id": null,
+        "related_claim_id": "MC-A1-CLM-200",
+        "mapping_status": "REQUIRES_CONFIGURED_BUSINESS_EVENT_MAPPING"
+      },
+      "source_manifest_hash": "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
+      "source_record_sha256": "d485140a560334397f6d01bd8a5efdf2091f071d1ff58f0fc1d27bd2b9209897"
+    },
+    {
+      "semantic_pin_id": "MC-A13-SEM-003",
+      "source_subpack": "A1",
+      "source_artifact": "platform_metric_mappings.jsonl",
+      "id_field": "mapping_id",
+      "source_record_id": "MC-A1-MAP-005",
+      "expected_fields": {
+        "platform_metric": "TrueView views",
+        "canonical_event_id": "MC-A0-EVT-VIEW",
+        "related_claim_id": "MC-A1-CLM-201",
+        "mapping_status": "CONDITIONAL_PLATFORM_MAPPING"
+      },
+      "source_manifest_hash": "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
+      "source_record_sha256": "a969c583e9949773afa65bf0573fcb3ee3b3bf6bd5e5619206094035fa94a1cb"
+    },
+    {
+      "semantic_pin_id": "MC-A13-SEM-004",
+      "source_subpack": "A1",
+      "source_artifact": "platform_metric_mappings.jsonl",
+      "id_field": "mapping_id",
+      "source_record_id": "MC-A1-MAP-006",
+      "expected_fields": {
+        "platform_metric": "Search result clicks",
+        "canonical_event_id": "MC-A0-EVT-CLICK",
+        "related_claim_id": "MC-A1-CLM-202",
+        "mapping_status": "CONDITIONAL_PLATFORM_MAPPING"
+      },
+      "source_manifest_hash": "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
+      "source_record_sha256": "65155f5290949bd430c9cd702cce4c0d4406d9d297054a9cc69e48a902b89ddc"
+    },
+    {
+      "semantic_pin_id": "MC-A13-SEM-005",
+      "source_subpack": "A9",
+      "source_artifact": "event_mappings.jsonl",
+      "id_field": "event_mapping_id",
+      "source_record_id": "MC-A9-MAP-001",
+      "expected_fields": {
+        "provider_state": "checkout lifecycle stage before Order",
+        "commerce_state": "CHECKOUT_STARTED",
+        "canonical_event_id": null,
+        "mechanics_claim_id": "MC-A9-CLM-002",
+        "normalization_claim_ids": [
+          "MC-A9-CLM-003",
+          "MC-A9-CLM-024"
+        ],
+        "mapping_status": "NO_CANONICAL_BUSINESS_EVENT_MAPPING"
+      },
+      "source_manifest_hash": "36fc1eef193b4ea977f91961875592b258b696e659aa22728147272f587998e0",
+      "source_record_sha256": "fb5e7fec3580ade216708ee55d1d92a7df2e50f577cc5f44f50d8db0ca377543"
+    },
+    {
+      "semantic_pin_id": "MC-A13-SEM-006",
+      "source_subpack": "A11",
+      "source_artifact": "event_mappings.jsonl",
+      "id_field": "normalization_id",
+      "source_record_id": "MC-A11-EMAP-042",
+      "expected_fields": {
+        "provider_term": "checkout lifecycle stage before Order",
+        "upstream_commerce_state": "CHECKOUT_STARTED",
+        "canonical_id": null,
+        "mapping_status": "NO_CANONICAL_BUSINESS_EVENT_MAPPING",
+        "normalization_claim_ids": [
+          "MC-A9-CLM-003",
+          "MC-A9-CLM-024"
+        ],
+        "guardrail": "NEVER_MAP_TO_PURCHASE_WITHOUT_PAYMENT_EVIDENCE"
+      },
+      "source_manifest_hash": "2ababdfa876d56d58c24dfae84bd2fbf54b44ff8b33cb49aaa4e44794436a3cc",
+      "source_record_sha256": "eb7132f42022239c15e2b132506c0fda81f70cb1606bb4dcf9296d63e96323e0"
+    },
+    {
+      "semantic_pin_id": "MC-A13-SEM-007",
+      "source_subpack": "A11",
+      "source_artifact": "normalization_guardrails.jsonl",
+      "id_field": "guardrail_id",
+      "source_record_id": "MC-A11-GRD-003",
+      "expected_fields": {
+        "code": "GENERIC_CONVERSION_IS_NOT_PURCHASE",
+        "rule": "A generic configured conversion is not a canonical purchase without the business transaction rule and evidence.",
+        "upstream_provenance": [
+          {
+            "source_subpack": "A1",
+            "source_record_id": "MC-A1-MAP-002",
+            "source_candidate_version": "0.2.0-candidate.1",
+            "source_manifest_hash": "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
+            "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a1/platform_metric_mappings.jsonl"
+          },
+          {
+            "source_subpack": "A1",
+            "source_record_id": "MC-A1-CLM-200",
+            "source_candidate_version": "0.2.0-candidate.1",
+            "source_manifest_hash": "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
+            "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a1/claims.jsonl",
+            "provider_source_id": null,
+            "provider_source_version_id": null,
+            "supporting_evidence_ids": [
+              "MC-A1-EVD-200"
+            ],
+            "claim_statement": "Google Ads API v25 Metrics defines `conversions` as conversion actions included in the conversions metric and `all_conversions` regardless of that setting.",
+            "claim_conditions": [
+              "Use only under the documented product, account, authorization, eligibility, consent, and current-version conditions.",
+              "Recheck the linked official source before consequential implementation or reporting use."
+            ]
+          }
+        ]
+      },
+      "source_manifest_hash": "2ababdfa876d56d58c24dfae84bd2fbf54b44ff8b33cb49aaa4e44794436a3cc",
+      "source_record_sha256": "b0f64841d730efa853eff9c4fc53b55bd6ca2ac3be8f94334540d268381ec509"
+    }
+  ],
+  "evaluation_set_freeze": {
+    "scenario_ids": [
+      "MC-A13-SCN-001",
+      "MC-A13-SCN-002",
+      "MC-A13-SCN-003",
+      "MC-A13-SCN-004",
+      "MC-A13-SCN-005",
+      "MC-A13-SCN-006",
+      "MC-A13-SCN-007",
+      "MC-A13-SCN-008",
+      "MC-A13-SCN-009",
+      "MC-A13-SCN-010",
+      "MC-A13-SCN-011",
+      "MC-A13-SCN-012",
+      "MC-A13-SCN-013",
+      "MC-A13-SCN-014",
+      "MC-A13-SCN-015",
+      "MC-A13-SCN-016",
+      "MC-A13-SCN-017",
+      "MC-A13-SCN-018",
+      "MC-A13-SCN-019",
+      "MC-A13-SCN-020",
+      "MC-A13-SCN-021",
+      "MC-A13-SCN-022",
+      "MC-A13-SCN-023",
+      "MC-A13-SCN-024",
+      "MC-A13-SCN-025",
+      "MC-A13-SCN-026",
+      "MC-A13-SCN-027",
+      "MC-A13-SCN-028",
+      "MC-A13-SCN-029",
+      "MC-A13-SCN-030",
+      "MC-A13-SCN-031",
+      "MC-A13-SCN-032",
+      "MC-A13-SCN-033",
+      "MC-A13-SCN-034",
+      "MC-A13-SCN-035",
+      "MC-A13-SCN-036",
+      "MC-A13-SCN-037",
+      "MC-A13-SCN-038",
+      "MC-A13-SCN-039",
+      "MC-A13-SCN-040",
+      "MC-A13-SCN-041",
+      "MC-A13-SCN-042",
+      "MC-A13-SCN-043",
+      "MC-A13-SCN-044",
+      "MC-A13-SCN-045",
+      "MC-A13-SCN-046",
+      "MC-A13-SCN-047",
+      "MC-A13-SCN-048",
+      "MC-A13-SCN-049",
+      "MC-A13-SCN-050",
+      "MC-A13-SCN-051",
+      "MC-A13-SCN-052",
+      "MC-A13-SCN-053",
+      "MC-A13-SCN-054",
+      "MC-A13-SCN-055",
+      "MC-A13-SCN-056",
+      "MC-A13-SCN-057",
+      "MC-A13-SCN-058",
+      "MC-A13-SCN-059",
+      "MC-A13-SCN-060",
+      "MC-A13-SCN-061",
+      "MC-A13-SCN-062",
+      "MC-A13-SCN-063",
+      "MC-A13-SCN-064",
+      "MC-A13-SCN-065",
+      "MC-A13-SCN-066",
+      "MC-A13-SCN-067",
+      "MC-A13-SCN-068",
+      "MC-A13-SCN-069",
+      "MC-A13-SCN-070",
+      "MC-A13-SCN-071",
+      "MC-A13-SCN-072",
+      "MC-A13-SCN-073",
+      "MC-A13-SCN-074",
+      "MC-A13-SCN-075",
+      "MC-A13-SCN-076",
+      "MC-A13-SCN-077",
+      "MC-A13-SCN-078",
+      "MC-A13-SCN-079",
+      "MC-A13-SCN-080",
+      "MC-A13-SCN-081",
+      "MC-A13-SCN-082",
+      "MC-A13-SCN-083",
+      "MC-A13-SCN-084",
+      "MC-A13-SCN-085",
+      "MC-A13-SCN-086",
+      "MC-A13-SCN-087",
+      "MC-A13-SCN-088",
+      "MC-A13-SCN-089",
+      "MC-A13-SCN-090",
+      "MC-A13-SCN-091",
+      "MC-A13-SCN-092",
+      "MC-A13-SCN-093",
+      "MC-A13-SCN-094",
+      "MC-A13-SCN-095",
+      "MC-A13-SCN-096",
+      "MC-A13-SCN-097",
+      "MC-A13-SCN-098",
+      "MC-A13-SCN-099",
+      "MC-A13-SCN-100",
+      "MC-A13-SCN-101",
+      "MC-A13-SCN-102",
+      "MC-A13-SCN-103",
+      "MC-A13-SCN-104"
+    ],
+    "retrieval_test_ids": [
+      "MC-A13-RET-001",
+      "MC-A13-RET-002",
+      "MC-A13-RET-003",
+      "MC-A13-RET-004",
+      "MC-A13-RET-005",
+      "MC-A13-RET-006",
+      "MC-A13-RET-007",
+      "MC-A13-RET-008",
+      "MC-A13-RET-009",
+      "MC-A13-RET-010",
+      "MC-A13-RET-011",
+      "MC-A13-RET-012",
+      "MC-A13-RET-013",
+      "MC-A13-RET-014",
+      "MC-A13-RET-015",
+      "MC-A13-RET-016",
+      "MC-A13-RET-017",
+      "MC-A13-RET-018",
+      "MC-A13-RET-019",
+      "MC-A13-RET-020",
+      "MC-A13-RET-021",
+      "MC-A13-RET-022",
+      "MC-A13-RET-023",
+      "MC-A13-RET-024",
+      "MC-A13-RET-025",
+      "MC-A13-RET-026"
+    ],
+    "required_boundary_tags": [
+      "CLICK_VS_VISIT",
+      "LEAD_VS_QUALIFIED_LEAD",
+      "CONVERSION_VS_PURCHASE",
+      "ATTRIBUTION_VS_INCREMENTALITY",
+      "VIEW_VS_CLICK_ATTRIBUTION",
+      "EMAIL_DELIVERY_BOUNDARY",
+      "SEARCH_STATE_INDEPENDENCE",
+      "PROVIDER_AUTH_BOUNDARY",
+      "API_SUCCESS_VS_OUTCOME",
+      "COMMERCE_CHECKOUT_ORDER_SETTLEMENT",
+      "COMMERCE_REFUND_SETTLEMENT",
+      "SHOPIFY_EMAP042",
+      "REDDIT_DATE_CONFLICT",
+      "LIFECYCLE_VERSION_DRIFT",
+      "RIGHTS_AND_REVIEW_STATE"
+    ],
+    "a12_playbook_ids": [
+      "MC-A12-PBK-001",
+      "MC-A12-PBK-002",
+      "MC-A12-PBK-003",
+      "MC-A12-PBK-004",
+      "MC-A12-PBK-005",
+      "MC-A12-PBK-006",
+      "MC-A12-PBK-007",
+      "MC-A12-PBK-008",
+      "MC-A12-PBK-009",
+      "MC-A12-PBK-010",
+      "MC-A12-PBK-011",
+      "MC-A12-PBK-012",
+      "MC-A12-PBK-013"
+    ],
+    "a12_anti_playbook_ids": [
+      "MC-A12-ANTI-001",
+      "MC-A12-ANTI-002",
+      "MC-A12-ANTI-003",
+      "MC-A12-ANTI-004",
+      "MC-A12-ANTI-005",
+      "MC-A12-ANTI-006",
+      "MC-A12-ANTI-007",
+      "MC-A12-ANTI-008",
+      "MC-A12-ANTI-009",
+      "MC-A12-ANTI-010",
+      "MC-A12-ANTI-012",
+      "MC-A12-ANTI-013",
+      "MC-A12-ANTI-014",
+      "MC-A12-ANTI-015",
+      "MC-A12-ANTI-016"
+    ]
+  },
+  "canonical_artifacts": [
+    {
+      "file": "input_manifest_pins.jsonl",
+      "records": 13,
+      "sha256": "9c2ba5465f9041e68967c6ab9cc4bd582689d4392211f75fd2bf348476e8f3b6"
+    },
+    {
+      "file": "semantic_upstream_pins.jsonl",
+      "records": 7,
+      "sha256": "987fc781851729df9607b052343e6d2761814364c90ff35fc6e5240c2aed2bd9"
+    },
+    {
+      "file": "evaluation_scenarios.jsonl",
+      "records": 104,
+      "sha256": "cafdd1bbe82e95e911776cb36a40077efa14ea9c9eb204352bf8f07017277f1b"
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "records": 26,
+      "sha256": "46fb28b790df81eb4366ef484c4af6b5c38796495c346787934f83cecac94aa5"
+    },
+    {
+      "file": "evaluation_runs.jsonl",
+      "records": 13,
+      "sha256": "a8c0904ec463b1fd0faec8f604b176a699e6d8a22aa82b7984381ecffb3edc16"
+    },
+    {
+      "file": "release_gates.jsonl",
+      "records": 15,
+      "sha256": "eb88bf90ab69f109d3e2fddea512708c3044d84ccf3718f59ba8545447e0f83a"
+    },
+    {
+      "file": "rollback_records.jsonl",
+      "records": 1,
+      "sha256": "93643ac4c966a2ecfa5a9fac8b9932c8ba77b52390879fb28cb68fb108d3d559"
+    },
+    {
+      "file": "release_decisions.jsonl",
+      "records": 1,
+      "sha256": "b8420e382e89eac23230cc2cbd279945f93cb604e47aaa1e1172a786788a0de5"
+    }
+  ],
+  "content_hash": "c288d48cdf34b12d3b1fa4f2ddd7538530cab5cc6be460c7b6d82aa154924c59",
+  "manifest_boundary": {
+    "included": "Eight canonical A13 JSONL evaluation and candidate-release artifacts.",
+    "excluded": "subpack_manifest.json is excluded from its own content hash; no CSV, workbook, source, claim, model answer, human score, approval, import, or live retrieval artifact is generated."
+  },
+  "counts": {
+    "input_manifest_pins": 13,
+    "semantic_upstream_pins": 7,
+    "evaluation_scenarios": 104,
+    "retrieval_tests": 26,
+    "evaluation_runs": 13,
+    "release_gates": 15,
+    "rollback_records": 1,
+    "release_decisions": 1
+  },
+  "human_gates": [
+    "RIGHTS_LEGAL_REVIEW_PENDING",
+    "SPECIALIST_PLAYBOOK_REVIEW_PENDING",
+    "RELEASE_OWNER_APPROVAL_PENDING",
+    "PRODUCTION_IMPORT_APPROVAL_PENDING"
+  ],
+  "release_decision": "CANDIDATE",
+  "production_release": false,
+  "blockers": [
+    "Generic, raw-snippet, structured-core, and contradiction-retrieval model baselines were not executed or human-scored.",
+    "Live Context Builder retrieval is blocked because production knowledge is empty, import is not authorized, and the local database at 127.0.0.1:54322 is unavailable.",
+    "Lane A cross-tenant leakage remains unmeasured; existing unit and RLS tests are not Lane A retrieval results.",
+    "No qualified rights or legal review is recorded for the exact frozen candidate.",
+    "No qualified domain specialist approved the A12 playbooks or anti-playbooks.",
+    "No release owner approved the exact A13 manifest.",
+    "No production import approval, post-import isolation check, shadow run, or limited canary occurred."
+  ]
+}

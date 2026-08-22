@@ -123,7 +123,7 @@ describe("Lane A A10 secondary paid platforms", () => {
     expect(result.stdout).toContain("claims=31");
     expect(result.stdout).toContain("evidence=44");
     expect(result.stdout).toContain("mappings=10");
-    expect(result.stdout).toContain("supporting_batch_sources=92");
+    expect(result.stdout).toContain("supporting_batch_sources=91");
     expect(result.stdout).toContain("supporting_batch_claims=131");
   });
 

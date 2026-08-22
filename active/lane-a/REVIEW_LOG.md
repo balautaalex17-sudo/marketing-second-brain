@@ -134,3 +134,13 @@
 - Parent verification passed builder, validator, 15 focused tests, formatting, lint, TypeScript, deterministic rebuild, and direct semantic checks. The fresh corrected re-audit returned `SHIP`.
 - Frozen hash: `c8ba03eecc6cc9d562a6e02ec5d50d4c100ab922f270d046a212d732c1833623`; implementation commit: `f652ea96297d378a15f1fff2b2d716f872c72aa5`.
 - All playbooks remain `NEEDS_EXPERT_REVIEW`; all execution and evaluation states remain `NOT_EXECUTED`.
+
+## 2026-08-22 — A13 evaluation candidate and final Lane A review
+
+- Built 104 held-out scenario variants from the 26 accepted A12 scenarios and four controlled challenge variants, plus 26 exact-ID/provenance retrieval tests.
+- A13 records two passed local integrity runs and leaves model scores, ranked/live retrieval metrics, leakage, human reviewers, approvals, import, shadow, and canary values null, false, not executed, or blocked as appropriate.
+- The dependency-ordered aggregate build exposed a stale A8-to-A1 pin and a duplicate Search Console source. A8 now reuses `MC-A1-SRC-086` and narrows its claim to clicks/canonical assignment; A11, A12, and A13 were repinned and rebuilt.
+- Final hashes: A8 `32a757ebbe8846f050eda6594b63634c7c812835112d6d62bd56bcefd5e8c485`; A11 `2ababdfa876d56d58c24dfae84bd2fbf54b44ff8b33cb49aaa4e44794436a3cc`; A12 `02bb76133eaba1d5bbfbd23a2795aa2057b314667f961d1427a64c11205f3866`; A13 `c288d48cdf34b12d3b1fa4f2ddd7538530cab5cc6be460c7b6d82aa154924c59`.
+- Final fresh read-only review verdict: `SHIP` for the engineering source-control candidate. The reviewer confirmed exact pins, semantic mappings, 104/26 evaluation fixtures, rights restrictions, rollback, JSONL-only A2–A13 boundaries, and no unsafe approval.
+- Repository checks passed for direct A0–A13 validation, frozen v0.1, docs, formatting, lint, TypeScript, production build, and 113 focused dependent tests. The full test command was stopped after its second failure; the final failure was one corrected stale count expectation, with focused A10 passing 25/25 afterward.
+- Freeze commit remains blocked by Windows process initialization exit code `-1073741502`. No commit or clean Git status is claimed.

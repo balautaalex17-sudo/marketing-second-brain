@@ -31,29 +31,29 @@
     "supporting_batch": {
       "source_target": "35-55 source rows across A6-A10",
       "claim_target": "60-100 claims across A6-A10",
-      "prior_source_rows": 70,
+      "prior_source_rows": 69,
       "prior_claim_rows": 100,
       "a10_source_rows": 22,
       "a10_claim_rows": 31,
-      "post_a10_source_rows": 92,
-      "post_a10_unique_exact_canonical_urls": 92,
+      "post_a10_source_rows": 91,
+      "post_a10_unique_exact_canonical_urls": 91,
       "post_a10_claim_rows": 131,
-      "source_upper_bound_overage": 37,
+      "source_upper_bound_overage": 36,
       "claim_upper_bound_overage": 31,
       "canonical_url_identity_rule": "Exact canonical_url strings are compared without removing or sorting query strings."
     },
     "total_lane": {
       "target": "150-220 unique official source URLs across A0-A10",
-      "prior_source_rows": 248,
-      "prior_unique_exact_canonical_urls": 248,
+      "prior_source_rows": 250,
+      "prior_unique_exact_canonical_urls": 250,
       "a10_source_rows": 22,
-      "post_a10_unique_exact_canonical_urls": 270,
-      "upper_bound_overage": 50,
+      "post_a10_unique_exact_canonical_urls": 272,
+      "upper_bound_overage": 52,
       "canonical_url_identity_rule": "Exact canonical_url strings are compared without removing or sorting query strings."
     }
   },
-  "supporting_batch_target_exception": "A6-A9 contain 70 source rows and 100 claims. A10 adds 22 exact first-party sources and 31 atomic claims, bringing A6-A10 to 92 source rows (92 unique exact canonical URLs) and 131 claims. This is 37 sources and 31 claims above the planning upper bounds; the candidate preserves evidence-specific chains rather than cross-wiring unrelated mechanics. This exception is not release approval.",
-  "total_lane_target_exception": "A0-A9 contain 248 unique exact official canonical URLs. A10 brings the total to 270, 50 above the original 220 planning ceiling. Exact URLs, including query strings, remain distinct. This candidate evidence-quality exception does not authorize release or import.",
+  "supporting_batch_target_exception": "A6-A9 contain 69 source rows and 100 claims. A10 adds 22 exact first-party sources and 31 atomic claims, bringing A6-A10 to 91 source rows (91 unique exact canonical URLs) and 131 claims. This is 36 sources and 31 claims above the planning upper bounds; the candidate preserves evidence-specific chains rather than cross-wiring unrelated mechanics. This exception is not release approval.",
+  "total_lane_target_exception": "A0-A9 contain 250 unique exact official canonical URLs. A10 brings the total to 272, 52 above the original 220 planning ceiling. Exact URLs, including query strings, remain distinct. This candidate evidence-quality exception does not authorize release or import.",
   "canonical_artifacts": [
     {
       "file": "search_queries.jsonl",
