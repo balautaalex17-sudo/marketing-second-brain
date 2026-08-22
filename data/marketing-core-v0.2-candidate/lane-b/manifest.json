@@ -1,0 +1,11 @@
+{
+  "lane": "B",
+  "candidate_version": "0.2.0-candidate.1",
+  "release_state": "RESEARCHING",
+  "generated_at": null,
+  "artifacts": [],
+  "counts": {},
+  "content_hash_algorithm": "sha256",
+  "content_hash": null,
+  "manifest_boundary": "All eight canonical JSONL artifacts in this Lane B directory; manifest.json is excluded from its own hash."
+}
