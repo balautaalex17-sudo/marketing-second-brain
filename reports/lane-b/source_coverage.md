@@ -18,7 +18,7 @@ All academic DOI records were checked against Crossref metadata and exact-DOI no
 
 ## B2 and B3 acceptance notes
 
-B2 retains double jeopardy as descriptive, migration evidence as assumption-bound, and brand salience as conceptual. The recent psychological-targeting meta-analysis is accepted with a small-clean-subset downgrade, while the display targeting result is limited to stated purchase intent.
+B2 retains double jeopardy as descriptive, migration evidence as assumption-bound, and brand salience as conceptual. The recent psychological-targeting meta-analysis is retained only as an assumption-bound observation with reduced confidence because three independent studies and 11 clean-design estimates sit at the lower boundary for synthesis. The display targeting result is limited to stated purchase intent.
 
 B3 preserves two apparent conflicts: randomized TV weight tests versus positive historical elasticity averages, and contextual display matching versus product-specific retargeting. Each relationship records the different design, comparator, outcome, and channel rather than averaging incompatible results.
 

@@ -97,12 +97,10 @@ const requiredFields = {
 const gradeCeilings = new Map([
   ["A1_SYNTHESIZED_CAUSAL", 0.9],
   ["A2_REPLICATED_FIELD", 0.88],
-  ["A2_REPLICATED_FIELD_EXPERIMENT", 0.85],
   ["B1_STRONG_FIELD_EXPERIMENT", 0.8],
   ["B1_STRONG_CONTROLLED_EXPERIMENT", 0.8],
   ["B2_STRONG_QUASI_EXPERIMENT", 0.7],
   ["C1_LONGITUDINAL", 0.6],
-  ["C1_LONGITUDINAL_OBSERVATIONAL", 0.6],
   ["C2_OBSERVATIONAL", 0.45],
   ["D1_SURVEY", 0.35],
   ["E1_CONCEPTUAL_OPINION", 0.25],
@@ -529,7 +527,7 @@ export async function validateBundle(bundlePath, { requireManifest = true } = {}
     }
   }
 
-  const counterSources = new Set(counterevidence.map((item) => item.source_id));
+  const counterClaims = new Set(counterevidence.map((item) => item.claim_id));
   for (const claim of claims) {
     const highImpact =
       claim.confidence >= 0.7 &&
@@ -538,10 +536,7 @@ export async function validateBundle(bundlePath, { requireManifest = true } = {}
         claim.causal_strength,
       );
     if (!highImpact) continue;
-    const sourcesForClaim = (claim.supporting_evidence_ids ?? [])
-      .map((id) => evidenceById.get(id)?.source_id)
-      .filter(Boolean);
-    if (!sourcesForClaim.some((sourceId) => counterSources.has(sourceId))) {
+    if (!counterClaims.has(claim.claim_id)) {
       addError(errors, `High-impact claim ${claim.claim_id} lacks counterevidence coverage.`);
     }
   }
@@ -579,6 +574,12 @@ export async function validateBundle(bundlePath, { requireManifest = true } = {}
     }
     if (!/^NOT_EXECUTED/.test(test.execution_status ?? "")) {
       addError(errors, `Retrieval test ${test.retrieval_test_id} reports unsupported execution.`);
+    }
+    if (test.offline_validation_status !== "PASSED_REFERENCE_AND_LABEL_VALIDATION") {
+      addError(
+        errors,
+        `Retrieval test ${test.retrieval_test_id} lacks completed offline validation.`,
+      );
     }
   }
 

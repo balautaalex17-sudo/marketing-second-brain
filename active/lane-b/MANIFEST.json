@@ -1,11 +1,17 @@
 {
   "lane": "B",
   "candidate_version": "0.2.0-candidate.1",
-  "release_state": "RESEARCHING",
+  "release_state": "LANE_B_CANDIDATE",
   "artifacts": [
     "docs/LANE_B_MARKETING_SCIENCE.md",
     "docs/LANE_B_EVALUATION.md",
     "reports/lane-b/methodology_report.md",
+    "reports/lane-b/source_coverage.md",
+    "reports/lane-b/contradiction_report.md",
+    "reports/lane-b/retraction_check_report.md",
+    "reports/lane-b/evaluation_report.md",
+    "reports/lane-b/open_gaps.md",
+    "reports/lane-b/final_review.md",
     "data/marketing-core-v0.2-candidate/lane-b/sources.jsonl",
     "data/marketing-core-v0.2-candidate/lane-b/source_notes.jsonl",
     "data/marketing-core-v0.2-candidate/lane-b/claims.jsonl",
@@ -17,12 +23,15 @@
   ],
   "counts": {
     "sources": 29,
-    "claims": 51,
-    "relationships": 35,
-    "counterevidence": 24,
+    "source_notes": 29,
+    "claims": 55,
+    "evidence": 61,
+    "relationships": 37,
+    "contradictions": 2,
+    "counterevidence": 28,
     "evaluation_scenarios": 27,
     "retrieval_tests": 10
   },
   "content_hash_algorithm": "sha256",
-  "content_hash": null
+  "content_hash": "bc1df40863ca1a980dcdbae20fa2d449bb98d2a020b84c34028474712b574227"
 }

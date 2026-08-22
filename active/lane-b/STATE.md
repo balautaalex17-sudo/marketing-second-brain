@@ -1,10 +1,10 @@
 ---
 active_lane: B
-status: VALIDATING
+status: LANE_B_CANDIDATE
 candidate_version: 0.2.0-candidate.1
-completed_packs: [B0, B1, B2, B3, B4]
+completed_packs: [B0, B1, B2, B3, B4, B5]
 open_blockers: [baseline_v0.1_manifest_line_endings]
-next_action: Complete B5 deterministic validation, reports, and final review
+next_action: Later cross-lane reconciliation, human expert review, and authorized merged evaluation
 ---
 
 # Lane B State
@@ -20,3 +20,7 @@ B2 is complete with five included sources covering replicated brand-demand patte
 B3 is complete with four included sources covering field-tested television effects, historical elasticity priors, marginal and total-schedule ROI, creative proxies, and retargeting specificity. Apparent contradictions are preserved and scoped by design, channel, comparator, outcome, and economic estimand.
 
 B4 is complete with six included sources covering defaults, registration timing, free-trial length, referral-customer value, response-sensitive retention targeting, and partitioned-price mechanisms. Adoption, short-run conversion, local longer-run value, retention response, and customer-safety outcomes remain separate estimands.
+
+B5 is complete with contradiction synthesis, correction and retraction reporting, 27 held-out scenarios, 10 retrieval specifications, deterministic validation, negative fixtures, and a reproducible normalized manifest. The scenarios and live retrieval remain unexecuted until an authorized merged evaluation.
+
+The mandatory fresh read-only review returned `FIX_FIRST`. All six release-blocking findings were remediated once, the stricter validation gate passed, and the parent accepted the corrected Lane B candidate as `SHIP`. Human review and cross-lane integration remain required.

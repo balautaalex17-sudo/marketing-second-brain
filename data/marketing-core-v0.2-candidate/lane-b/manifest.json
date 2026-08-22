@@ -19,36 +19,36 @@
     },
     {
       "file": "claims.jsonl",
-      "sha256": "62458d2f772d1ad4da12ae59abdfae81b7d8ddf2bd9f0cb1aec8190c1389153e",
-      "records": 51
+      "sha256": "af82f2e5222a917bc7364084c483aa8257b855017fdfe3471e14fbb33681741b",
+      "records": 55
     },
     {
       "file": "evidence.jsonl",
-      "sha256": "28829c993af0b82582f2511fc089a9949b7f5abf0a863908ef73c3165907088f",
-      "records": 57
+      "sha256": "91fedc2bd9145fb56d6308b2ff6bcc5d4c01a469ce0a0bb27d222f1a5f2c32a1",
+      "records": 61
     },
     {
       "file": "relationships.jsonl",
-      "sha256": "5ad4ee270baabb7e6cc9fce3110d2e714aaed1e034483234baa261b0c000ce98",
-      "records": 35
+      "sha256": "b436e790345c4ba97b0dcb22f76f25ccd4cf6b43d7bb7b6885ce454fa2b0a768",
+      "records": 37
     },
     {
       "file": "counterevidence.jsonl",
-      "sha256": "2100f20ff477c1a99848d17b71c4eef0187fb737ba9bffdfd2a79df6d6dadeca",
-      "records": 24
+      "sha256": "a9b8920badb00d7051fbfc28146e8d8da3b37baa0008727ff1db1a801ca29738",
+      "records": 28
     },
     {
       "file": "evaluation_scenarios.jsonl",
-      "sha256": "5b315c892570e5b9273d7bbdbb3aed18350a7cdd7e5f7790c8ab7ca4b48d6cb2",
+      "sha256": "196327656b339ce1f0ba6596611964fea427e7355421125cffb75cc957cfbc08",
       "records": 27
     },
     {
       "file": "retrieval_tests.jsonl",
-      "sha256": "86fbac695df1539f15cc1023fb20436b6eaa828f84c44fed3fb0ea62e63ec971",
+      "sha256": "917c38777eedd6b2e1e6275624089a260eed3c146f1984a0d165f125dce33204",
       "records": 10
     }
   ],
-  "content_hash": "eab3c68ee9e640a74382672da2c9a37a31e6b7408c603bf15a51a827b3ac8f67",
+  "content_hash": "bc1df40863ca1a980dcdbae20fa2d449bb98d2a020b84c34028474712b574227",
   "manifest_boundary": {
     "canonical_artifact_count": 8,
     "included": "All eight canonical Lane B JSONL candidate artifacts.",
@@ -57,11 +57,11 @@
   "counts": {
     "sources": 29,
     "source_notes": 29,
-    "claims": 51,
-    "evidence": 57,
-    "relationships": 35,
-    "contradictions": 5,
-    "counterevidence": 24,
+    "claims": 55,
+    "evidence": 61,
+    "relationships": 37,
+    "contradictions": 2,
+    "counterevidence": 28,
     "evaluation_scenarios": 27,
     "retrieval_tests": 10
   },

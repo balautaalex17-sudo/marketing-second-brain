@@ -7,6 +7,6 @@
 | B2 | What evidence supports demand, segmentation, positioning, and availability decisions? | 5 | COMPLETE |
 | B3 | What advertising and creative effects are credible, and where do they fail? | 4 | COMPLETE |
 | B4 | When is growth constrained by activation, retention, pricing, or monetization? | 6 | COMPLETE |
-| B5 | Can the system retrieve conflicts, boundaries, and insufficient-evidence conclusions? | 0 | VALIDATING |
+| B5 | Can the system retrieve conflicts, boundaries, and insufficient-evidence conclusions? | N/A | COMPLETE |
 
 Targets are quality guides, not quotas: 20–35 strong sources and 35–60 decision-relevant claims.

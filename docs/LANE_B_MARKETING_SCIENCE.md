@@ -30,6 +30,7 @@ A meta-analysis does not inherit high confidence from its label. Record the incl
 | `A1_SYNTHESIZED_CAUSAL` | High-quality systematic review or meta-analysis of credible causal designs | 0.90 | Causal only for the synthesized populations, interventions, comparators, and outcomes. |
 | `A2_REPLICATED_FIELD` | Consistent independent or multi-setting field experiments | 0.88 | Causal within tested settings; transfer still needs a context match. |
 | `B1_STRONG_FIELD_EXPERIMENT` | Well-powered randomized field experiment with stable instrumentation | 0.80 | Contextual causal conclusion with uncertainty and outcome window. |
+| `B1_STRONG_CONTROLLED_EXPERIMENT` | Randomized controlled consumer experiment outside a natural field setting | 0.80 | Contextual mechanism conclusion only; reduce actual confidence sharply for behavioral, market, channel, and time-period transfer. |
 | `B2_STRONG_QUASI_EXPERIMENT` | Credible natural experiment, regression discontinuity, difference-in-differences, instrumental variable, or synthetic control | 0.70 | “Estimated causal effect” only when identification assumptions and diagnostics are recorded. |
 | `C1_LONGITUDINAL` | Repeated measurements with temporal ordering but no credible intervention assignment | 0.60 | Directional or predictive; residual confounding remains. |
 | `C2_OBSERVATIONAL` | Cross-sectional, cohort, panel, or large behavioral association | 0.45 | Associational language only. |

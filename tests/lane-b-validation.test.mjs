@@ -113,6 +113,21 @@ test("rejects confidence, effect-unit, rights, and approval violations", async (
   await expectFailure(runValidator(approval), "unsupported approval state");
 });
 
+test("requires direct claim-level counterevidence coverage", async () => {
+  const temporary = await copyBundle();
+  const file = path.join(temporary, "counterevidence.jsonl");
+  const records = (await readFile(file, "utf8"))
+    .trim()
+    .split(/\r?\n/)
+    .map((line) => JSON.parse(line))
+    .filter((record) => record.counterevidence_id !== "LB-CTR-B4-007");
+  await writeFile(file, `${records.map((record) => JSON.stringify(record)).join("\n")}\n`, "utf8");
+  await expectFailure(
+    runValidator(temporary),
+    "High-impact claim LB-CLM-B4-002 lacks counterevidence coverage",
+  );
+});
+
 test("rejects a stale or altered manifest", async () => {
   const temporary = await copyBundle();
   await mutateJsonlRecord(temporary, "claims.jsonl", 0, (claim) => {
