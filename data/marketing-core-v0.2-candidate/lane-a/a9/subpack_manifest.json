@@ -1,0 +1,164 @@
+{
+  "candidate_version": "0.2.0-candidate.1",
+  "subpack": "A9",
+  "release_state": "CANDIDATE",
+  "implementation_state": "IN_PROGRESS",
+  "generated_at": "2026-08-22T00:00:00.000Z",
+  "hash_algorithm": "sha256",
+  "coverage_contract": {
+    "version": "A9_CMS_COMMERCE_V1",
+    "topic_count": 36,
+    "sha256": "0a01e2239d0c029584fd626b1b0d146f8336d1c40ee9c943f56cf295fd4d38b5"
+  },
+  "priority_systems_covered": [
+    "Shopify",
+    "WooCommerce",
+    "WordPress"
+  ],
+  "deferred_systems": [
+    "Webflow",
+    "HubSpot CMS",
+    "Contentful",
+    "BigCommerce"
+  ],
+  "qualified_unique_official_source_count": 25,
+  "reused_internal_schema_record_count": 8,
+  "source_target_snapshot": {
+    "total_lane": {
+      "target": "150-220 unique official source URLs across A0-A10",
+      "prior_source_rows": 225,
+      "prior_unique_urls": 225,
+      "a9_source_rows": 25,
+      "post_a9_unique_urls": 250,
+      "upper_bound_overage": 30
+    },
+    "supporting_batch": {
+      "source_target": "35-55 source rows across A6-A10",
+      "claim_target": "60-100 claims across A6-A10",
+      "prior_source_rows": 44,
+      "prior_claim_rows": 64,
+      "a9_source_rows": 25,
+      "a9_claim_rows": 36,
+      "post_a9_source_rows": 69,
+      "post_a9_claim_rows": 100,
+      "source_upper_bound_overage": 14,
+      "claim_upper_bound_overage": 0
+    }
+  },
+  "source_ceiling_exception": "Lane A contains 225 unique official URLs before A9, already above the original 220-URL target. A9 adds 25 exact first-party pages needed to keep product/feed, order/payment, refund/settlement, webhook, privacy, rate-limit, CMS, and user-resource mechanics semantically pinned. The post-fix candidate retains separate provider-mechanics and internal-normalization evidence instead of cross-wiring unrelated pages.",
+  "supporting_batch_target_exception": "A6-A8 contain 44 source rows and 64 claims. A9 adds 25 sources and 36 atomic claims, bringing A6-A9 to 69 sources and 100 claims before A10. This is 14 sources above the A6-A10 source target upper bound of 55; exact first-party evidence was retained and unrelated mechanics were not merged.",
+  "total_lane_target_exception": "A0-A8 contain 225 unique official URLs; A9 brings the Lane A total to 250 before A10, 30 above the original upper bound in the 150-220 target. This is a transparent evidence-quality candidate exception and does not authorize release or import.",
+  "canonical_artifacts": [
+    {
+      "file": "search_queries.jsonl",
+      "records": 25,
+      "sha256": "9a9f5f37bd2cf398fd1804a1ca1398932f5ce49182a9cfdb914c16387202332f"
+    },
+    {
+      "file": "sources.jsonl",
+      "records": 25,
+      "sha256": "3e8345577da4dabd3326927743c7300f2abfae1308d53febf4a0c6b91ff3c302"
+    },
+    {
+      "file": "system_profiles.jsonl",
+      "records": 7,
+      "sha256": "4d8413b8529929253199c6d105d0082652c93d8834890401eb587da7b2311eb3"
+    },
+    {
+      "file": "commerce_event_schema.jsonl",
+      "records": 1,
+      "sha256": "4e4d9377181cd8679f52a3fe459256e584639ea488528abea8d92a7b55e33531"
+    },
+    {
+      "file": "capability_matrix.jsonl",
+      "records": 51,
+      "sha256": "bcd3dea819975c3e6d826410f9f2b1deccf42e6483aeb3e2f96dc3a169a757f8"
+    },
+    {
+      "file": "cross_pack_references.jsonl",
+      "records": 8,
+      "sha256": "979429de362a8752ee86f703dea8544fdb2cb24a539264f4d6f0ef4baab63099"
+    },
+    {
+      "file": "event_mappings.jsonl",
+      "records": 12,
+      "sha256": "21e2e4139d2c158979935cf64060bcd0198924b91dd0c4da3c294c76af68a143"
+    },
+    {
+      "file": "coverage_matrix.jsonl",
+      "records": 36,
+      "sha256": "09121a2b34b5d7eef910a3d12bb9d999a21901de8b2d2ff008b455e99c94faa7"
+    },
+    {
+      "file": "lifecycle_records.jsonl",
+      "records": 8,
+      "sha256": "2f7836c59c0c149539673a06a11b7cec308b536b0e07db8470384a04271f49b4"
+    },
+    {
+      "file": "claims.jsonl",
+      "records": 36,
+      "sha256": "e8d063160e08d509b6ed03597aaeb042bf7652fa73937a22ee8756161a9806ae"
+    },
+    {
+      "file": "evidence.jsonl",
+      "records": 36,
+      "sha256": "6c38b53730fcc6957d89e2632074515145b1f2960cac24780f5f354b098ce6a8"
+    },
+    {
+      "file": "qualifications.jsonl",
+      "records": 36,
+      "sha256": "03e3b7822cc65dd086f48970bb56fe50640ee5de459db5d9c71e532922619063"
+    },
+    {
+      "file": "challenge_records.jsonl",
+      "records": 36,
+      "sha256": "87f06a0e5285ab3ca6f68af52d10416d6bf631734a0b68c71474f744189e92f0"
+    },
+    {
+      "file": "held_out_scenarios.jsonl",
+      "records": 12,
+      "sha256": "7c63ff02d0e9eab33e0826a58edb91de40b5d14f381f3b9b49aca06a8ef6575d"
+    },
+    {
+      "file": "retrieval_specs.jsonl",
+      "records": 4,
+      "sha256": "1ee7cf62a2d1afd2e857a03775b75008e4b1ab21f71374f553169f9a71531cf9"
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "records": 12,
+      "sha256": "948e74e3e47f2c03273cd4a392b29e0f4867be75d886d3addb48037c962352d7"
+    }
+  ],
+  "content_hash": "36fc1eef193b4ea977f91961875592b258b696e659aa22728147272f587998e0",
+  "manifest_boundary": {
+    "included": "Canonical JSONL artifacts only.",
+    "excluded": "subpack_manifest.json is excluded from its own content hash to avoid a self-reference cycle; no CSV, workbook, report, or preview artifact is generated."
+  },
+  "counts": {
+    "search_queries": 25,
+    "sources": 25,
+    "system_profiles": 7,
+    "commerce_event_schema": 1,
+    "capability_matrix": 51,
+    "cross_pack_references": 8,
+    "event_mappings": 12,
+    "coverage_matrix": 36,
+    "lifecycle_records": 8,
+    "claims": 36,
+    "evidence": 36,
+    "qualifications": 36,
+    "challenge_records": 36,
+    "held_out_scenarios": 12,
+    "retrieval_specs": 4,
+    "retrieval_tests": 12
+  },
+  "blockers": [
+    "No commerce/CMS domain expert, rights/legal reviewer, privacy reviewer, or release owner has approved this candidate.",
+    "No live API call, webhook delivery, consent flow, deletion request, catalog submission, or production import occurred.",
+    "Webflow, HubSpot CMS, Contentful, and BigCommerce remain DEFERRED_WITH_RATIONALE and have no mechanics claims.",
+    "Provider versions, installed WooCommerce/WordPress extensions, access scopes, rate limits, consent rules, and deletion obligations require revalidation before consequential use.",
+    "Checkout, order, payment, refund record, refund settlement, webhook delivery, CMS publication, provider attribution, and business outcome states remain non-equivalent.",
+    "Claim-specific challenge searches were not executed with traceable challenge-query evidence; every challenge record remains pending."
+  ]
+}

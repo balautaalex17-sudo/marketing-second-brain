@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "candidate_id": "Lane A Official Platform Core",
+  "candidate_version": "0.2.0-candidate.1",
+  "release_state": "CANDIDATE",
+  "active_lane": "A",
+  "active_subpack": "A13",
+  "created_at": "2026-08-22T10:02:48.9409354Z",
+  "base_commit": "96ece858274ca49dd5ffe6ee9e11d6455f433ccb",
+  "base_candidate": {
+    "id": "Marketing Core v0.1 Candidate",
+    "version": "0.1.0-candidate.1",
+    "content_hash": "de7919ec61eff4cff6e1e0b9e27299d491bf79ad4fa00ec2f91ab904f15fba03",
+    "mutation_allowed": false
+  },
+  "subpacks": [
+    {
+      "id": "A0",
+      "status": "PASSED",
+      "manifest_hash": "be5106d50c720143527fa11892c0223fbbdee4bcf081efe7e3753d1e406114fd",
+      "implementation_commit": "250e1127a75b6495173cc431f8b421afc267f5fd"
+    },
+    {
+      "id": "A1",
+      "status": "PASSED",
+      "manifest_hash": "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
+      "implementation_commit": "043935c714e19d636b638575c8b73a63c851de48"
+    },
+    {
+      "id": "A2",
+      "status": "PASSED",
+      "manifest_hash": "717caa70c3f1449351bcd0884a32c5e136413abfa49dc79fdaa9cbe4fe35f077",
+      "implementation_commit": "b8cadad97e0ba44ae466879704bdbab35d8fa0ba"
+    },
+    {
+      "id": "A3",
+      "status": "PASSED",
+      "manifest_hash": "057ed328cb557dbee321257494ce6b37d34e5d435292e1c68f98d2dba8c22a8d",
+      "implementation_commit": "50cc3f6c2951219caaaf821c310a03378beec708"
+    },
+    {
+      "id": "A4",
+      "status": "PASSED",
+      "manifest_hash": "8d7e19cd2b8648a56f75b25c90a9cc8b811dea124a89a3ffe44d6bb3641aed18",
+      "implementation_commit": "50cc3f6c2951219caaaf821c310a03378beec708"
+    },
+    {
+      "id": "A5",
+      "status": "PASSED",
+      "manifest_hash": "7b33c7c761b35d917eca55965ebae37983506b9c7eb64afff5e07dbdc72fbf58",
+      "implementation_commit": "50cc3f6c2951219caaaf821c310a03378beec708"
+    },
+    {
+      "id": "A6",
+      "status": "PASSED",
+      "manifest_hash": "7b490e584df226f62110102ef7600149aee9ee8c2240e5b8bf9f2e97e919d076",
+      "implementation_commit": "4d89f150094d20b45479f80b1c109b001fda8b15"
+    },
+    {
+      "id": "A7",
+      "status": "PASSED",
+      "manifest_hash": "6415d07d01f424a610997c68bb8ea18d76684bd56eee99ef74f253cdc5a06168",
+      "implementation_commit": "4d89f150094d20b45479f80b1c109b001fda8b15"
+    },
+    {
+      "id": "A8",
+      "status": "PASSED",
+      "manifest_hash": "32a757ebbe8846f050eda6594b63634c7c812835112d6d62bd56bcefd5e8c485",
+      "implementation_commit": null
+    },
+    {
+      "id": "A9",
+      "status": "PASSED",
+      "manifest_hash": "36fc1eef193b4ea977f91961875592b258b696e659aa22728147272f587998e0",
+      "implementation_commit": "3d9148bfd47e0521b5d6d7c30023e49300a62128"
+    },
+    {
+      "id": "A10",
+      "status": "PASSED",
+      "manifest_hash": "8c4afb194560357868f937ea8715598a6655b3c72b5a75b2fe13c7bf84a92ccd",
+      "implementation_commit": "4d89f150094d20b45479f80b1c109b001fda8b15"
+    },
+    {
+      "id": "A11",
+      "status": "PASSED",
+      "manifest_hash": "2ababdfa876d56d58c24dfae84bd2fbf54b44ff8b33cb49aaa4e44794436a3cc",
+      "implementation_commit": null
+    },
+    {
+      "id": "A12",
+      "status": "PASSED",
+      "manifest_hash": "02bb76133eaba1d5bbfbd23a2795aa2057b314667f961d1427a64c11205f3866",
+      "implementation_commit": null
+    },
+    {
+      "id": "A13",
+      "status": "PASSED_ARTIFACT_CANDIDATE_RELEASE",
+      "manifest_hash": "c288d48cdf34b12d3b1fa4f2ddd7538530cab5cc6be460c7b6d82aa154924c59",
+      "implementation_commit": null
+    }
+  ],
+  "canonical_artifacts": [
+    {
+      "subpack": "A0",
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a0/subpack_manifest.json",
+      "content_hash": "be5106d50c720143527fa11892c0223fbbdee4bcf081efe7e3753d1e406114fd",
+      "implementation_commit": "250e1127a75b6495173cc431f8b421afc267f5fd"
+    },
+    {
+      "subpack": "A1",
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a1/subpack_manifest.json",
+      "content_hash": "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
+      "implementation_commit": "043935c714e19d636b638575c8b73a63c851de48"
+    },
+    {
+      "subpack": "A2",
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a2/subpack_manifest.json",
+      "content_hash": "717caa70c3f1449351bcd0884a32c5e136413abfa49dc79fdaa9cbe4fe35f077",
+      "implementation_commit": "b8cadad97e0ba44ae466879704bdbab35d8fa0ba"
+    },
+    {
+      "subpack": "A3",
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a3/subpack_manifest.json",
+      "content_hash": "057ed328cb557dbee321257494ce6b37d34e5d435292e1c68f98d2dba8c22a8d",
+      "implementation_commit": "50cc3f6c2951219caaaf821c310a03378beec708"
+    },
+    {
+      "subpack": "A4",
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a4/subpack_manifest.json",
+      "content_hash": "8d7e19cd2b8648a56f75b25c90a9cc8b811dea124a89a3ffe44d6bb3641aed18",
+      "implementation_commit": "50cc3f6c2951219caaaf821c310a03378beec708"
+    },
+    {
+      "subpack": "A5",
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a5/subpack_manifest.json",
+      "content_hash": "7b33c7c761b35d917eca55965ebae37983506b9c7eb64afff5e07dbdc72fbf58",
+      "implementation_commit": "50cc3f6c2951219caaaf821c310a03378beec708"
+    },
+    {
+      "subpack": "A6",
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a6/subpack_manifest.json",
+      "content_hash": "7b490e584df226f62110102ef7600149aee9ee8c2240e5b8bf9f2e97e919d076",
+      "implementation_commit": "4d89f150094d20b45479f80b1c109b001fda8b15"
+    },
+    {
+      "subpack": "A7",
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a7/subpack_manifest.json",
+      "content_hash": "6415d07d01f424a610997c68bb8ea18d76684bd56eee99ef74f253cdc5a06168",
+      "implementation_commit": "4d89f150094d20b45479f80b1c109b001fda8b15"
+    },
+    {
+      "subpack": "A8",
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a8/subpack_manifest.json",
+      "content_hash": "32a757ebbe8846f050eda6594b63634c7c812835112d6d62bd56bcefd5e8c485",
+      "implementation_commit": null
+    },
+    {
+      "subpack": "A9",
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a9/subpack_manifest.json",
+      "content_hash": "36fc1eef193b4ea977f91961875592b258b696e659aa22728147272f587998e0",
+      "implementation_commit": "3d9148bfd47e0521b5d6d7c30023e49300a62128"
+    },
+    {
+      "subpack": "A10",
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a10/subpack_manifest.json",
+      "content_hash": "8c4afb194560357868f937ea8715598a6655b3c72b5a75b2fe13c7bf84a92ccd",
+      "implementation_commit": "4d89f150094d20b45479f80b1c109b001fda8b15"
+    },
+    {
+      "subpack": "A11",
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a11/subpack_manifest.json",
+      "content_hash": "2ababdfa876d56d58c24dfae84bd2fbf54b44ff8b33cb49aaa4e44794436a3cc",
+      "implementation_commit": null
+    },
+    {
+      "subpack": "A12",
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a12/subpack_manifest.json",
+      "content_hash": "02bb76133eaba1d5bbfbd23a2795aa2057b314667f961d1427a64c11205f3866",
+      "implementation_commit": null
+    },
+    {
+      "subpack": "A13",
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a13/subpack_manifest.json",
+      "content_hash": "c288d48cdf34b12d3b1fa4f2ddd7538530cab5cc6be460c7b6d82aa154924c59",
+      "implementation_commit": null
+    }
+  ],
+  "content_hash_algorithm": "sha256",
+  "content_hash": "c288d48cdf34b12d3b1fa4f2ddd7538530cab5cc6be460c7b6d82aa154924c59",
+  "content_hash_scope": "A13 pins the exact accepted A0-A12 manifests and is the Lane A aggregate candidate anchor.",
+  "production_import": "NOT_AUTHORIZED",
+  "blocking_conditions": [
+    "LOCAL_DATABASE_UNAVAILABLE",
+    "WINDOWS_PROCESS_INITIALIZATION_FAILURE_BLOCKS_FREEZE_COMMIT",
+    "MODEL_AND_LIVE_EVALUATION_NOT_EXECUTED",
+    "HUMAN_AND_PRODUCTION_GATES_PENDING"
+  ],
+  "rollback": {
+    "target": "empty Phase 2 production knowledge tables and frozen Marketing Core v0.1 Candidate",
+    "procedure": "Do not import Lane A candidate data without explicit production-import and release-owner approval."
+  }
+}

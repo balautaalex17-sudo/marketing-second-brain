@@ -43,6 +43,9 @@ This index is the navigation map for the permanent project workspace. Read `AGEN
 | [22_MARKETING_LICENSE_EXAM.md](22_MARKETING_LICENSE_EXAM.md) | Held-out scenario contract and truthful evaluation states. |
 | [23_PHASE_3_RESEARCH_WORKFLOW.md](23_PHASE_3_RESEARCH_WORKFLOW.md) | Separated logical research passes, source discipline, and reproducible artifacts. |
 | [24_MARKETING_CORE_V0_1_RELEASE.md](24_MARKETING_CORE_V0_1_RELEASE.md) | Frozen candidate manifest, blockers, and rollback record. |
+| [LANE_A_MEASUREMENT_DICTIONARY.md](LANE_A_MEASUREMENT_DICTIONARY.md) | Candidate A0 canonical events, transports, attribution, and privacy boundaries. |
+| [LANE_A_IMPLEMENTATION.md](LANE_A_IMPLEMENTATION.md) | Candidate A0 measurement and A1 Google ecosystem artifact contracts, validation, rights boundaries, and release blockers. |
+| [LANE_A_MASTER_SPEC.md](LANE_A_MASTER_SPEC.md) | Governing Lane A platform-coverage, evidence, rights, evaluation, and release specification. |
 | [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md) | Beginner-friendly local setup, Supabase, verification, and deployment configuration. |
 
 ## Schemas

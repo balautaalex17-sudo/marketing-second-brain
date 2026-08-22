@@ -1,0 +1,127 @@
+{
+  "candidate_version": "0.2.0-candidate.1",
+  "subpack": "A6",
+  "release_state": "CANDIDATE",
+  "implementation_state": "IN_PROGRESS",
+  "generated_at": "2026-08-22T00:00:00.000Z",
+  "hash_algorithm": "sha256",
+  "coverage_contract": {
+    "version": "A6_ORGANIC_PUBLISHING_V1",
+    "topic_count": 22,
+    "sha256": "f0a9e3edc11230a269d47c4c98ce9c8c055994bc588c1de44303546994e1a104"
+  },
+  "qualified_unique_official_source_count": 15,
+  "source_count_target": "10_TO_15",
+  "canonical_artifacts": [
+    {
+      "file": "search_queries.jsonl",
+      "records": 14,
+      "sha256": "c7ccfe9d9b2301313a4fda4ae9eaecf3b53b4db504abf1b670adca039d75acaf"
+    },
+    {
+      "file": "sources.jsonl",
+      "records": 15,
+      "sha256": "adce4763a6b0f56639d1bef46931df58d48559e9697af9f7be505da972bdada7"
+    },
+    {
+      "file": "publishing_schema.jsonl",
+      "records": 1,
+      "sha256": "eeae4bd200bd7890105737a65be611ae4dc3529c25551dc58c808bfcde9b645b"
+    },
+    {
+      "file": "platform_capabilities.jsonl",
+      "records": 9,
+      "sha256": "950968e5ae12f2a3414737ac122c0de131bd32d27215e970cfa2e98723e91027"
+    },
+    {
+      "file": "cross_pack_references.jsonl",
+      "records": 10,
+      "sha256": "02d77167ce6a255f00e80ff504aceb027902b8cb5996c15417e599b7d89c6137"
+    },
+    {
+      "file": "platform_metric_mappings.jsonl",
+      "records": 13,
+      "sha256": "039332e2a7bb29688dc91ce678ba920714247c9e37639d76a70cfd769ba48fbd"
+    },
+    {
+      "file": "coverage_matrix.jsonl",
+      "records": 22,
+      "sha256": "6b60466299461d9da5bde17ced7665220c1aa0ac46a55940df085fdb081d44a0"
+    },
+    {
+      "file": "lifecycle_records.jsonl",
+      "records": 6,
+      "sha256": "a30e17acd76365adbd72cc2b678b0599be67aeb0b8520bd3cd852e209fd5e4a0"
+    },
+    {
+      "file": "claims.jsonl",
+      "records": 22,
+      "sha256": "5321dcb8c4a7cf263e0522ae3c10207fa8aaed75cc4998488cff91b45fd0c454"
+    },
+    {
+      "file": "evidence.jsonl",
+      "records": 22,
+      "sha256": "776442f546b0f944fc81e2b984958b6d0aba97c020d5f746f5fc79e6d8c8ee2a"
+    },
+    {
+      "file": "qualifications.jsonl",
+      "records": 22,
+      "sha256": "48abc19be419c56eceb4f49586c7ef12ea32a400ef1707374ea7ccd59ad45cde"
+    },
+    {
+      "file": "challenge_records.jsonl",
+      "records": 19,
+      "sha256": "00fdb5189ffed1d8e0b3c079c63847467375ba1bfcb5240a0155f36ae8e2fc79"
+    },
+    {
+      "file": "held_out_scenarios.jsonl",
+      "records": 6,
+      "sha256": "e83d6541b3c13f785b4d10f9c247bbe59e0ee444b909bf78656447fa59f965b7"
+    },
+    {
+      "file": "retrieval_specs.jsonl",
+      "records": 4,
+      "sha256": "61ec324a88cce816b30ef980803cf78f42000e19cfc69c02a84b77695623ba52"
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "records": 14,
+      "sha256": "e49aa1eba0d66f24e25aebe6f18558a2830c14c9815b18f7896f4519c8c57485"
+    }
+  ],
+  "content_hash": "7b490e584df226f62110102ef7600149aee9ee8c2240e5b8bf9f2e97e919d076",
+  "manifest_boundary": {
+    "included": "Canonical JSONL artifacts only.",
+    "excluded": "subpack_manifest.json is excluded from its own content hash to avoid a self-reference cycle; no CSV, workbook, preview, or report artifacts are generated."
+  },
+  "counts": {
+    "search_queries": 14,
+    "sources": 15,
+    "publishing_schema": 1,
+    "platform_capabilities": 9,
+    "cross_pack_references": 10,
+    "platform_metric_mappings": 13,
+    "coverage_matrix": 22,
+    "lifecycle_records": 6,
+    "claims": 22,
+    "evidence": 22,
+    "qualifications": 22,
+    "challenge_records": 19,
+    "held_out_scenarios": 6,
+    "retrieval_specs": 4,
+    "retrieval_tests": 14
+  },
+  "deferred_platforms": [
+    "Reddit",
+    "Pinterest",
+    "X",
+    "Snapchat"
+  ],
+  "blockers": [
+    "No rights/legal or release-owner approval is recorded; all official sources remain REFERENCE_ONLY.",
+    "No live platform integrations, delivery, database import, or retrieval evaluation has run.",
+    "Recheck volatile API versions, permissions, dates, limits, policies, and account eligibility before consequential use.",
+    "Secondary platforms Reddit, Pinterest, X, and Snapchat are explicitly deferred with rationale.",
+    "Vendor documentation establishes mechanics and limits, not engagement quality, profitability, or incrementality."
+  ]
+}

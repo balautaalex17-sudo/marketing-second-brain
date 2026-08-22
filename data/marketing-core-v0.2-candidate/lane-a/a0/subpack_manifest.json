@@ -1,0 +1,101 @@
+{
+  "candidate_version": "0.2.0-candidate.1",
+  "subpack": "A0",
+  "release_state": "CANDIDATE",
+  "implementation_state": "IN_PROGRESS",
+  "generated_at": "2026-08-22T00:00:00.000Z",
+  "hash_algorithm": "sha256",
+  "canonical_artifacts": [
+    {
+      "file": "search_queries.jsonl",
+      "records": 8,
+      "sha256": "4ea8c0150f1257293e80a5bae3b818d30af2e8f68d8ef433035e6da85f9dfb10"
+    },
+    {
+      "file": "sources.jsonl",
+      "records": 10,
+      "sha256": "989ce0ebf04d30528e6c82fa3886be33ee53955c301dabe1e16f623b185ce1b3"
+    },
+    {
+      "file": "canonical_events.jsonl",
+      "records": 15,
+      "sha256": "79341a1cae63716e932bb026083f9b61eefd9842da7bbdba974aacb32a173d7a"
+    },
+    {
+      "file": "conversion_transports.jsonl",
+      "records": 7,
+      "sha256": "3a8148da98712e93990e91b71cf936b7214fa8160f068bd7996560ae49ef0c8e"
+    },
+    {
+      "file": "attribution_terms.jsonl",
+      "records": 13,
+      "sha256": "8259eb30aa8115bbbc13399ae8ff289773cf2334a1ebb19bb572c58b34d419a7"
+    },
+    {
+      "file": "privacy_controls.jsonl",
+      "records": 9,
+      "sha256": "4c43959657420c63cc02be528c75021b4c5f5bc431337f9547bc3b13035ed2bb"
+    },
+    {
+      "file": "claims.jsonl",
+      "records": 11,
+      "sha256": "fa0b8077f95574b12e3bad7d7aff90f7914c5e41a1314e9673f7fb0658caccd3"
+    },
+    {
+      "file": "evidence.jsonl",
+      "records": 11,
+      "sha256": "8d0f16cde835ffbe940008adf53473bf30a3fd6ac2cacfd5f015150579225094"
+    },
+    {
+      "file": "qualifications.jsonl",
+      "records": 8,
+      "sha256": "acda43232870fb20085c673fae8de86e392f649793bfbc9de76709e934b718dc"
+    },
+    {
+      "file": "challenge_records.jsonl",
+      "records": 5,
+      "sha256": "6ba3e9e837268f98dfc8a4da9315c5e4049da40f0a4864200ae49f24eacb85d6"
+    },
+    {
+      "file": "held_out_measurement_scenarios.jsonl",
+      "records": 15,
+      "sha256": "ce3548715dce746496bdfc69bf8300153c22a94d7a13b3290ea6912618f91f8e"
+    },
+    {
+      "file": "attribution_scenarios.jsonl",
+      "records": 10,
+      "sha256": "de94748d06fdfd88d573021cbc8f421a62c2d87b556f59b143fbe44dc9b62a28"
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "records": 8,
+      "sha256": "67dfb1a1df9cfb24facb0a70e29c84f4c70ab91a471c60d0b989670b8ce88cca"
+    }
+  ],
+  "content_hash": "be5106d50c720143527fa11892c0223fbbdee4bcf081efe7e3753d1e406114fd",
+  "manifest_boundary": {
+    "included": "Canonical JSONL artifacts only. CSV files are deterministic convenience exports.",
+    "excluded": "subpack_manifest.json is excluded from its own content hash to avoid a self-reference cycle."
+  },
+  "counts": {
+    "sources": 10,
+    "canonical_events": 15,
+    "conversion_transports": 7,
+    "attribution_terms": 13,
+    "privacy_controls": 9,
+    "claims": 11,
+    "evidence": 11,
+    "qualifications": 8,
+    "challenge_records": 5,
+    "held_out_measurement_scenarios": 15,
+    "attribution_scenarios": 10,
+    "retrieval_tests": 8
+  },
+  "blockers": [
+    "No human rights or legal review is recorded.",
+    "No qualified measurement-domain review is recorded.",
+    "No release-owner approval or production import is authorized.",
+    "No live platform implementation or retrieval evaluation has run.",
+    "Later platform packs must add current source-specific mappings without merging non-equivalent canonical IDs."
+  ]
+}

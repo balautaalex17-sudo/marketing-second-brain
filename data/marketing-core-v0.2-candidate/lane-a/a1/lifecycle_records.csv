@@ -1,0 +1,5 @@
+lifecycle_id,subpack,product,version_or_policy,status,effective_or_sunset_date,source_id,source_version_id,superseded_by_lifecycle_id,notes
+"MC-A1-LCY-001","A1","Google Ads API","v24","DEPRECATED","2027-05","MC-A1-SRC-010","MC-A1-SRC-010:2026-08-22","MC-A1-LCY-002","The source labels this sunset timing tentative; recheck before release."
+"MC-A1-LCY-002","A1","Google Ads API","v25","CURRENT","2026-07-22","MC-A1-SRC-010","MC-A1-SRC-010:2026-08-22","","Current status is a candidate snapshot, not an evergreen deployment assertion."
+"MC-A1-LCY-003","A1","Google Ads API","UploadClickConversion developer-token eligibility","EFFECTIVE_LIMITATION","2026-06-15","MC-A0-SRC-009","MC-A0-SRC-009:2026-08-22","","Current upload access is token-history-dependent; the source directs affected integrations to Data Manager API."
+"MC-A1-LCY-004","A1","Google Ads / YouTube","Views metric naming","SUPERSEDED","2025-10-01","MC-A1-SRC-031","MC-A1-SRC-031:2026-08-22","","Views naming changed to TrueView views; billing and counted paid views were documented as unaffected."

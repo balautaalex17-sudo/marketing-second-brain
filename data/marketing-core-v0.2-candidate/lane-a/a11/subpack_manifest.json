@@ -1,0 +1,272 @@
+{
+  "candidate_version": "0.2.0-candidate.1",
+  "subpack": "A11",
+  "release_state": "CANDIDATE",
+  "implementation_state": "IN_PROGRESS",
+  "generated_at": "2026-08-22T00:00:00.000Z",
+  "hash_algorithm": "sha256",
+  "normalization_contract": {
+    "version": "A11_NORMALIZATION_V1",
+    "definition_count": 57,
+    "sha256": "2a0feffe31600c4c844b1356f796dbf88f7d08fc08a5221314128f18006cc2b2",
+    "canonical_hierarchy": [
+      "BUSINESS",
+      "ACCOUNT",
+      "CAMPAIGN",
+      "AD_GROUP_OR_AD_SET",
+      "AD",
+      "CREATIVE"
+    ],
+    "canonical_objective_classes": [
+      "AWARENESS",
+      "REACH",
+      "TRAFFIC",
+      "ENGAGEMENT",
+      "LEADS",
+      "SALES",
+      "APP_INSTALLS_ACTIONS",
+      "OFFLINE_STORE_OUTCOMES",
+      "VIDEO_VIEWS"
+    ],
+    "canonical_api_concepts": [
+      "OAUTH_OR_ACCESS_TOKEN",
+      "PERMISSIONS_OR_SCOPES",
+      "RATE_LIMITS",
+      "PAGINATION",
+      "WEBHOOKS",
+      "BATCH_REQUESTS",
+      "IDEMPOTENCY_OR_RETRY",
+      "VERSIONING",
+      "DEPRECATION",
+      "ERRORS"
+    ]
+  },
+  "input_manifest_pins": [
+    {
+      "input_pin_id": "MC-A11-INP-A0",
+      "subpack": "A11",
+      "source_subpack": "A0",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "be5106d50c720143527fa11892c0223fbbdee4bcf081efe7e3753d1e406114fd",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a0/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A11-INP-A1",
+      "subpack": "A11",
+      "source_subpack": "A1",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a1/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A11-INP-A2",
+      "subpack": "A11",
+      "source_subpack": "A2",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "717caa70c3f1449351bcd0884a32c5e136413abfa49dc79fdaa9cbe4fe35f077",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a2/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A11-INP-A3",
+      "subpack": "A11",
+      "source_subpack": "A3",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "057ed328cb557dbee321257494ce6b37d34e5d435292e1c68f98d2dba8c22a8d",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a3/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A11-INP-A4",
+      "subpack": "A11",
+      "source_subpack": "A4",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "8d7e19cd2b8648a56f75b25c90a9cc8b811dea124a89a3ffe44d6bb3641aed18",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a4/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A11-INP-A5",
+      "subpack": "A11",
+      "source_subpack": "A5",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "7b33c7c761b35d917eca55965ebae37983506b9c7eb64afff5e07dbdc72fbf58",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a5/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A11-INP-A6",
+      "subpack": "A11",
+      "source_subpack": "A6",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "7b490e584df226f62110102ef7600149aee9ee8c2240e5b8bf9f2e97e919d076",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a6/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A11-INP-A7",
+      "subpack": "A11",
+      "source_subpack": "A7",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "6415d07d01f424a610997c68bb8ea18d76684bd56eee99ef74f253cdc5a06168",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a7/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A11-INP-A8",
+      "subpack": "A11",
+      "source_subpack": "A8",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "32a757ebbe8846f050eda6594b63634c7c812835112d6d62bd56bcefd5e8c485",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a8/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A11-INP-A9",
+      "subpack": "A11",
+      "source_subpack": "A9",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "36fc1eef193b4ea977f91961875592b258b696e659aa22728147272f587998e0",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a9/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    },
+    {
+      "input_pin_id": "MC-A11-INP-A10",
+      "subpack": "A11",
+      "source_subpack": "A10",
+      "source_record_id": "subpack_manifest",
+      "source_candidate_version": "0.2.0-candidate.1",
+      "source_manifest_hash": "8c4afb194560357868f937ea8715598a6655b3c72b5a75b2fe13c7bf84a92ccd",
+      "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a10/subpack_manifest.json",
+      "accepted_status": "PASSED"
+    }
+  ],
+  "source_policy": {
+    "new_vendor_source_pages": 0,
+    "rule": "A11 derives only from accepted A0-A10 candidate records and introduces no vendor-source, claim, challenge, or evaluation-execution record."
+  },
+  "canonical_artifacts": [
+    {
+      "file": "input_manifest_pins.jsonl",
+      "records": 11,
+      "sha256": "97178e1ad22e5e379db199f48bf791db97af1ecbd4ed42b3755dab43ce5bc759"
+    },
+    {
+      "file": "canonical_measurement_anchors.jsonl",
+      "records": 28,
+      "sha256": "f1bf80a00136b8afc0c0b0b039418ca9bbd125e374f1c4dd9fc4d4fe515fdff8"
+    },
+    {
+      "file": "canonical_platform_hierarchy.jsonl",
+      "records": 6,
+      "sha256": "00d3718f6240f4e38520033e8e14337c887e968630f74daae2fc29d0a8685900"
+    },
+    {
+      "file": "platform_hierarchy_mappings.jsonl",
+      "records": 30,
+      "sha256": "63865ed87516c82ba8554e84b33e2df8c74256e8b3a68bc472a8c66ab7d7acd8"
+    },
+    {
+      "file": "objective_mappings.jsonl",
+      "records": 15,
+      "sha256": "973cf148c8f4fc236d43543eb323f31f7554e8a241f5f767255e1955303ee832"
+    },
+    {
+      "file": "event_mappings.jsonl",
+      "records": 53,
+      "sha256": "6a3e4eff776a5b0830ac49e8f5e30daa51432f7239a1d21f69ba2e1595bc2574"
+    },
+    {
+      "file": "metric_mappings.jsonl",
+      "records": 59,
+      "sha256": "47f0de49c700bb28e84ef309fd1d31239f84fed61578af3238f31351ea97ca3b"
+    },
+    {
+      "file": "attribution_mappings.jsonl",
+      "records": 11,
+      "sha256": "7719ce9cd842b0c330c2841125e4c2f58f4f5f8b3bc64c52318efe797bacc40e"
+    },
+    {
+      "file": "attribution_boundary_records.jsonl",
+      "records": 2,
+      "sha256": "331471a0372c0af8a452b73a8498778ecc9e8aeb363baf2f63cbd05b487d49a5"
+    },
+    {
+      "file": "api_authentication_mappings.jsonl",
+      "records": 106,
+      "sha256": "95102891c5af1262ae6621581f5e5a19456898b1bde9de61d18771d03ea8be6d"
+    },
+    {
+      "file": "lifecycle_and_state_mappings.jsonl",
+      "records": 60,
+      "sha256": "889f5b5613e1a06dff9e6920219348e5ddcf6d66d727d67c501d7ae1f14f670e"
+    },
+    {
+      "file": "normalization_guardrails.jsonl",
+      "records": 14,
+      "sha256": "530c66016e93cfa040dbb580bde360fe6d87a8d221092108260a5ae39c2eed79"
+    },
+    {
+      "file": "held_out_scenarios.jsonl",
+      "records": 12,
+      "sha256": "f4e7ebbebb095ee7636eac1aee5815a170e9d517b22d87fa3c867881ac3ed2c2"
+    },
+    {
+      "file": "retrieval_specs.jsonl",
+      "records": 5,
+      "sha256": "ff4e76f7fb229ff5532ee29e244c6cf16aac668b09336f43155b54d80dc9f3e2"
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "records": 12,
+      "sha256": "300f653f6f24357c198071feaade393d142d7cd2f9e401f8912fa6325ed2b342"
+    }
+  ],
+  "content_hash": "2ababdfa876d56d58c24dfae84bd2fbf54b44ff8b33cb49aaa4e44794436a3cc",
+  "manifest_boundary": {
+    "included": "Canonical A11 JSONL artifacts only.",
+    "excluded": "subpack_manifest.json is excluded from its own content hash; no CSV, workbook, report, vendor source, or new claim artifact is generated."
+  },
+  "counts": {
+    "input_manifest_pins": 11,
+    "canonical_measurement_anchors": 28,
+    "canonical_platform_hierarchy": 6,
+    "platform_hierarchy_mappings": 30,
+    "objective_mappings": 15,
+    "event_mappings": 53,
+    "metric_mappings": 59,
+    "attribution_mappings": 11,
+    "attribution_boundary_records": 2,
+    "api_authentication_mappings": 106,
+    "lifecycle_and_state_mappings": 60,
+    "normalization_guardrails": 14,
+    "held_out_scenarios": 12,
+    "retrieval_specs": 5,
+    "retrieval_tests": 12
+  },
+  "human_gates": [
+    "PAID_MEDIA_EXPERT_REVIEW_PENDING",
+    "DELIVERABILITY_EXPERT_REVIEW_PENDING",
+    "RIGHTS_LEGAL_REVIEW_PENDING",
+    "RELEASE_OWNER_APPROVAL_PENDING",
+    "PRODUCTION_IMPORT_APPROVAL_PENDING"
+  ],
+  "blockers": [
+    "No human approval, production import, live API action, paid-media mutation, email send, or evaluation execution occurred.",
+    "A11 preserves all upstream PENDING_HUMAN_REVIEW status and lifecycle contradictions; it does not make them current or approved.",
+    "Canonical hierarchy and objective enums are A11 schema vocabulary, not vendor facts; only provider-specific mappings carry source provenance.",
+    "Provider labels, delivery telemetry, API success, and platform attribution remain non-equivalent to business outcomes or incrementality unless exact upstream conditions are met."
+  ]
+}

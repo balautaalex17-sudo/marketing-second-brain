@@ -1,0 +1,171 @@
+{
+  "candidate_version": "0.2.0-candidate.1",
+  "subpack": "A10",
+  "release_state": "CANDIDATE",
+  "implementation_state": "IN_PROGRESS",
+  "generated_at": "2026-08-22T00:00:00.000Z",
+  "hash_algorithm": "sha256",
+  "coverage_contract": {
+    "version": "A10_SECONDARY_PLATFORMS_V1",
+    "topic_count": 31,
+    "sha256": "d5a85b37fccea309721a1368f122201cca4f1e869ed9af764de95c2d1ae899a2"
+  },
+  "included_platforms": [
+    "Pinterest",
+    "Reddit"
+  ],
+  "deferred_platforms": [
+    "X",
+    "Snapchat",
+    "Apple Search Ads",
+    "Amazon Ads"
+  ],
+  "qualified_unique_official_source_count": 22,
+  "reused_internal_schema_record_count": 9,
+  "challenge_execution": {
+    "source_discovery_queries_completed": 22,
+    "traceable_challenge_searches_completed": 0,
+    "challenge_records_pending": 31
+  },
+  "source_target_snapshot": {
+    "supporting_batch": {
+      "source_target": "35-55 source rows across A6-A10",
+      "claim_target": "60-100 claims across A6-A10",
+      "prior_source_rows": 69,
+      "prior_claim_rows": 100,
+      "a10_source_rows": 22,
+      "a10_claim_rows": 31,
+      "post_a10_source_rows": 91,
+      "post_a10_unique_exact_canonical_urls": 91,
+      "post_a10_claim_rows": 131,
+      "source_upper_bound_overage": 36,
+      "claim_upper_bound_overage": 31,
+      "canonical_url_identity_rule": "Exact canonical_url strings are compared without removing or sorting query strings."
+    },
+    "total_lane": {
+      "target": "150-220 unique official source URLs across A0-A10",
+      "prior_source_rows": 250,
+      "prior_unique_exact_canonical_urls": 250,
+      "a10_source_rows": 22,
+      "post_a10_unique_exact_canonical_urls": 272,
+      "upper_bound_overage": 52,
+      "canonical_url_identity_rule": "Exact canonical_url strings are compared without removing or sorting query strings."
+    }
+  },
+  "supporting_batch_target_exception": "A6-A9 contain 69 source rows and 100 claims. A10 adds 22 exact first-party sources and 31 atomic claims, bringing A6-A10 to 91 source rows (91 unique exact canonical URLs) and 131 claims. This is 36 sources and 31 claims above the planning upper bounds; the candidate preserves evidence-specific chains rather than cross-wiring unrelated mechanics. This exception is not release approval.",
+  "total_lane_target_exception": "A0-A9 contain 250 unique exact official canonical URLs. A10 brings the total to 272, 52 above the original 220 planning ceiling. Exact URLs, including query strings, remain distinct. This candidate evidence-quality exception does not authorize release or import.",
+  "canonical_artifacts": [
+    {
+      "file": "search_queries.jsonl",
+      "records": 22,
+      "sha256": "f9f5260052d8026e36ada27761c1dbe53d5a71a115af954f5d67e371bf2180fb"
+    },
+    {
+      "file": "sources.jsonl",
+      "records": 22,
+      "sha256": "47b104642da425beb610373d9aef1dcac82022fb8c917866c94a98d78036db25"
+    },
+    {
+      "file": "platform_profiles.jsonl",
+      "records": 6,
+      "sha256": "7c0899b80f3b9141b47a27957a9c338d93c8ffe714a34ed0bd6615f40c4ccf4e"
+    },
+    {
+      "file": "capability_matrix.jsonl",
+      "records": 26,
+      "sha256": "e3c782c00723f0f8eea740091b8f9baeb2136c5d86ecdeb87265edbb4c9c683d"
+    },
+    {
+      "file": "cross_pack_references.jsonl",
+      "records": 9,
+      "sha256": "ca287718fe04bd1aa4627b5a2a9ff19efe3db3a52f3027e246e516651b142ecb"
+    },
+    {
+      "file": "platform_metric_mappings.jsonl",
+      "records": 10,
+      "sha256": "f73d2a5ef2750280cf6262641defb07d2e40ca6493908a8f1d5852de56eeb203"
+    },
+    {
+      "file": "coverage_matrix.jsonl",
+      "records": 31,
+      "sha256": "75304deb6facf91447fea1f01323d803fd75557fc3ce503ed8ea223c66bd810d"
+    },
+    {
+      "file": "lifecycle_records.jsonl",
+      "records": 5,
+      "sha256": "bced310f4516c0a55b5710c3c1520469907a15cdc927d2299516adf9c5677be3"
+    },
+    {
+      "file": "claims.jsonl",
+      "records": 31,
+      "sha256": "92a96e8159fdc9c7e42cc62e548ada064df8dbfafe34efd1f1315d1c971ca244"
+    },
+    {
+      "file": "evidence.jsonl",
+      "records": 44,
+      "sha256": "790c4600fa09cdafd793838e810953e9d012b5040e9b29760d578687a12a780e"
+    },
+    {
+      "file": "qualifications.jsonl",
+      "records": 31,
+      "sha256": "a030536a64b1b1d4e9597429222f64ad0ad670ba053a17017f4f8bc7eafb19d7"
+    },
+    {
+      "file": "challenge_records.jsonl",
+      "records": 31,
+      "sha256": "455e2eafa6643c1c9f5bdedaaf531995694b6ad8892edcb849e67cef8dd51595"
+    },
+    {
+      "file": "held_out_scenarios.jsonl",
+      "records": 10,
+      "sha256": "4b4e8cfe821c96d6fa75ba2a6014b45b0a5ceec68c98c45ab6812d9dabd401f6"
+    },
+    {
+      "file": "retrieval_specs.jsonl",
+      "records": 4,
+      "sha256": "04c6fa94ec1bb06b6d48e52207b9054f258ea1ec895f180ec00bb3f3790137d5"
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "records": 10,
+      "sha256": "d0db8af63ace5b5185a62f2189a7cc824acf42d80d821899a92681242dcf7d13"
+    }
+  ],
+  "content_hash": "8c4afb194560357868f937ea8715598a6655b3c72b5a75b2fe13c7bf84a92ccd",
+  "manifest_boundary": {
+    "included": "Canonical JSONL artifacts only.",
+    "excluded": "subpack_manifest.json is excluded from its own content hash to avoid a self-reference cycle; no CSV, workbook, report, or preview artifact is generated."
+  },
+  "counts": {
+    "search_queries": 22,
+    "sources": 22,
+    "platform_profiles": 6,
+    "capability_matrix": 26,
+    "cross_pack_references": 9,
+    "platform_metric_mappings": 10,
+    "coverage_matrix": 31,
+    "lifecycle_records": 5,
+    "claims": 31,
+    "evidence": 44,
+    "qualifications": 31,
+    "challenge_records": 31,
+    "held_out_scenarios": 10,
+    "retrieval_specs": 4,
+    "retrieval_tests": 10
+  },
+  "human_gates": [
+    "PAID_MEDIA_EXPERT_REVIEW_PENDING",
+    "RIGHTS_LEGAL_REVIEW_PENDING",
+    "REDDIT_OBJECTIVE_DATE_REVALIDATION_PENDING",
+    "RELEASE_OWNER_APPROVAL_PENDING",
+    "PRODUCTION_IMPORT_APPROVAL_PENDING"
+  ],
+  "blockers": [
+    "No paid-media expert, rights/legal reviewer, release owner, or production-import approver has approved this candidate.",
+    "No live API call, campaign mutation, spend, pixel delivery, conversion delivery, report request, or production import occurred.",
+    "Reddit's objective-migration page says September 30 while current global notices say September 21, 2026; the effective date remains unresolved pending revalidation.",
+    "X, Snapchat, Apple Search Ads, and Amazon Ads remain DEFERRED_WITH_RATIONALE and have no mechanics claims.",
+    "Current objectives, formats, access tiers, scopes, rate limits, attribution windows, policies, and announced lifecycle changes require revalidation before consequential use.",
+    "Source-discovery queries were executed, but claim-specific traceable challenge searches were not; every challenge record remains pending."
+  ]
+}
