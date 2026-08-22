@@ -8,7 +8,7 @@ import, live platform integration, evaluation result, or release approval.
 | Sub-pack | Scope | Canonical location | State |
 | --- | --- | --- | --- |
 | A0 | Cross-platform measurement vocabulary and safety boundaries | [a0](./a0/) | Passed candidate sub-pack. |
-| A1 | Google Ads, Ads API, GA4, Tag Manager, Search, Merchant, and YouTube mechanics | [a1](./a1/) | Candidate / human review pending. |
+| A1 | Google Ads, Ads API, GA4, Tag Manager, Search, Merchant, and YouTube mechanics | [a1](./a1/) | Passed candidate sub-pack; human release gates remain. |
 
 Each sub-pack has deterministic JSONL, matching CSV exports, and its own hashed manifest.
 Artifacts are separately validated because a platform mapping must retain A0's stable vocabulary

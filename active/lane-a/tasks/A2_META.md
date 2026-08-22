@@ -1,5 +1,5 @@
 # A2 — Meta ecosystem
 
-Status: `PENDING`
+Status: `READY`
 
-Execute only after A1 passes or is formally blocked. Cover measurement, campaign architecture, budgets, Advantage+, audiences, creative, attribution, experiments, APIs, policies, and Ad Library. Target 20–30 official sources, 30–50 supported claims, 10 qualifications, 10 scenarios, and five retrieval tests. Paid-media human review remains a real gate.
+Execute after accepted A1. Cover measurement, campaign architecture, budgets, Advantage+, audiences, creative, attribution, experiments, APIs, policies, and Ad Library. Lean target: 12–20 official sources, 25–40 supported claims, five representative negative fixtures, 5–8 scenarios, and 3–4 retrieval specifications. Paid-media human review remains in the consolidated human-gate queue. No standalone Sol review follows A2; A2–A5 share one combined review gate.

@@ -22,3 +22,15 @@
 - Decision: Preserve event non-equivalence as reciprocal references and reject unknown or self-referential targets.
 - Decision: Record a current unversioned product status when an official page has no fixed API/product version; never use `UNKNOWN` when the product generation is established.
 - Consequence: A0 can be referenced by later platform mappings without implying that clicks equal visits, attribution equals incrementality, or revenue equals contribution margin.
+
+## 2026-08-22 — Efficient Lane A review gates
+
+- Decision: Use fresh Sol review only for final A1 acceptance, combined A2–A5 acceptance, and the final Lane A candidate, unless a consequential schema, security, or public-interface change requires an extra gate.
+- Reason: Deterministic checks and parent sampling cover routine sub-pack acceptance more efficiently than repeated full reviews.
+- Consequence: A2 has no standalone Sol review. A2–A5 receive one combined review after parent verification.
+
+## 2026-08-22 — A1 evidence-quality exception
+
+- Decision: Accept 84 direct Google/YouTube sources for 160 atomic coverage topics instead of forcing the 25–35 planning range.
+- Reason: The retained sources contribute distinct operational mechanics, API boundaries, policies, or exact locators; consolidating them would create unsupported aggregate coverage.
+- Consequence: A1 is closed at manifest `5585bba3…4c116`; do not reopen Google coverage unless a release-blocking validator defect is found.

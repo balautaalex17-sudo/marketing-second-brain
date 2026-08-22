@@ -64,3 +64,23 @@
 - Spawned fresh task `/root/a1_google_implementation` from the committed A1 packet.
 - Runtime evidence: thread `01a02935-2305-7042-bd6c-a701ed2b04fd`, role `sol_advisor_terra_implementer`, model `gpt-5.6-terra`, effort `xhigh`.
 - Worker scope is A1 only. A2, active orchestration state, frozen v0.1, production import, and the unrelated user prompt remain prohibited.
+
+## 2026-08-22 — A1 parent audit and validation hardening
+
+- Parent preserved the worker's bounded A1 implementation and added generic A1 namespace/sub-pack checks, reciprocal claim/evidence/qualification integrity, exact A0 locator checks, A1 and reused-A0 source/platform checks, and full canonical-artifact reproducibility coverage.
+- Added negative fixtures for incorrect A0 locators, cross-wired claim/evidence and qualification/evidence links, wrong sub-pack ownership, A1 and A0 platform cross-wiring, unsupported approval, and manifest drift.
+- Representative sampling found and corrected swapped sources for experiment types versus certainty-of-lift interpretation; a regression pin now protects both chains.
+- Live official-page sampling confirmed the corrected content-suitability URL, Maps/local formats, account-default goals, campaign-specific goals, Experiments page, and certainty-of-lift locators. The current Experiments page title snapshot was corrected.
+- Parent checks passed before review: A0 and A1 validators, frozen-v0.1 validator, documentation, formatting, lint, TypeScript, 117 tests, production build, and diff checks. Frozen v0.1 and A0 had no diff.
+
+## 2026-08-22 — Fresh A1 review and final confirmation
+
+- Fresh read-only reviewer: `/root/a1_final_review`, role `sol_advisor_sol_reviewer`.
+- Initial verdict: `FIX_FIRST` for seven reused-A0 claims carrying a placeholder platform instead of the actual frozen A0 source platform.
+- Bounded correction: builder now emits the actual Google Ads API or Google Analytics 4 platform; validator compares A0-origin evidence to the frozen A0 platform; one negative fixture covers the failure.
+- Affected checks passed: A1 validation and 37/37 focused A1 tests.
+- Complete post-fix acceptance passed: A0 and A1 validators, frozen-v0.1 validation, docs, format, lint, typecheck, 118 tests, production build, and diff checks.
+- Final confirmation verdict: `SHIP`.
+- Frozen A1 content hash: `5585bba3233242e3ac63e70c3a3ce01289207f41c1f0c28adae0f9cb25f4c116`.
+- Implementation commit: `7b207341a242e81bca8bd2593f067968a7b52478`.
+- A1 status: `PASSED`. A2 may begin; Google coverage must remain closed unless a release-blocking validator defect appears.

@@ -3,8 +3,8 @@
 ## Scope and state
 
 Candidate version: `0.2.0-candidate.1`
-Sub-pack: `A0`
-State: `CANDIDATE/IN_PROGRESS`
+Sub-packs: `A0`, `A1`
+State: `A0 PASSED`, `A1 PASSED`, `LANE A CANDIDATE/IN_PROGRESS`
 
 A0 is a deterministic offline measurement foundation. It is deliberately not a platform connector,
 database import, release approval, performance claim, or profitability model.

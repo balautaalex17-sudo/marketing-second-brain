@@ -60,6 +60,16 @@
 **Applicability:** Every future source intake, especially course, book, video, and research material.
 **Next action:** Require a reviewed rights record before enabling any permission beyond metadata and original notes.
 
+## Lesson — 2026-08-22
+
+**Context:** A1 deterministic references were structurally reciprocal, but representative sampling found two semantically swapped experiment sources and review found placeholder platform labels on reused A0 sources.
+**Observation:** ID existence, matching versions, and matching locators can all pass while the wrong source-to-claim meaning or platform label is retained.
+**Lesson:** Combine reusable referential-integrity validators with representative high-risk chain sampling and independently pinned critical source mappings.
+**Evidence:** The corrected A1 experiment-type/lift chains, reused-A0 platform validator, negative fixtures, and final `SHIP` confirmation.
+**Confidence:** LOCAL_LESSON.
+**Applicability:** Future platform packs and any generated claim/evidence bundle.
+**Next action:** Apply the same generic validators and sampled semantic review to A2–A5 before their combined review gate.
+
 ## Lesson — YYYY-MM-DD
 
 **Context:**  

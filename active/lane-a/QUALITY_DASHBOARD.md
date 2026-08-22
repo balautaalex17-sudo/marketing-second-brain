@@ -2,14 +2,14 @@
 
 | Measure | Current | Target | State |
 | --- | ---: | ---: | --- |
-| Unique qualified official sources | 10 | 100–160 | IN_PROGRESS |
-| Source-supported mechanics/policy claims | 11 | 180–280 | IN_PROGRESS |
-| Qualifications/limitations | 8 | 40+ | IN_PROGRESS |
-| Completed challenge records | 5 | 15+ | IN_PROGRESS |
-| Candidate playbooks | 0 | 12–18 | IN_PROGRESS |
-| Anti-playbooks | 0 | 15+ | IN_PROGRESS |
-| Held-out scenarios | 25 | 80+ | IN_PROGRESS |
-| Retrieval tests | 8 | 25+ | IN_PROGRESS |
+| Unique qualified official sources | 94 | 150–220 practical ceiling | IN_PROGRESS |
+| Source-supported mechanics/policy claims | 208 | 300–450 practical ceiling | IN_PROGRESS |
+| Qualifications/limitations | 205 | Complete for accepted claims | PASS_TO_DATE |
+| Completed challenge records | 36 | 15+ | PASS_TO_DATE |
+| Candidate playbooks | 0 | 8–12 | IN_PROGRESS |
+| Anti-playbooks | 0 | 10–15 | IN_PROGRESS |
+| Held-out scenarios | 45 | 40–60 | IN_PROGRESS |
+| Retrieval tests | 16 | 15–20 | IN_PROGRESS |
 | Rights classification | 100% | 100% | PASS_TO_DATE |
 | Exact-locator coverage | 100% | 100% | PASS_TO_DATE |
 | Unsupported approved claims | 0 | 0 | PASS |

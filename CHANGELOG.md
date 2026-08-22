@@ -2,6 +2,15 @@
 
 All meaningful changes to the permanent project workspace are recorded here. Dates use ISO 8601.
 
+## 2026-08-22
+
+### Lane A A1 Google platform pack
+
+- Added and accepted the deterministic A1 Google ecosystem candidate with 84 direct official sources, 197 source-supported claims/evidence/qualification chains, 31 challenge records, 20 held-out scenarios, eight retrieval specifications, and 160 atomic coverage topics.
+- Added reusable validation for reciprocal claim/evidence/qualification links, A0 source/version/locator integrity, sub-pack and platform ownership, metric non-equivalence, unsupported approvals, and full manifest reproducibility, with representative negative fixtures.
+- Corrected current Google content-suitability, Maps/local, conversion-goal, Experiments, and lift-interpretation evidence chains. The final fresh reviewer returned `SHIP`; A1 is frozen at `5585bba3…4c116` and A2 is next.
+- Kept frozen Marketing Core v0.1 and accepted A0 unchanged. Production import, live evaluation, local database parity, and human release gates remain unresolved.
+
 ## 2026-08-21
 
 ### Phase 3 Marketing Core candidate

@@ -1,14 +1,15 @@
 ---
 active_lane: A
-active_subpack: A1
+active_subpack: A2
 status: IN_PROGRESS
 completed_subpacks:
   - A0
+  - A1
 candidate_version: 0.2.0-candidate.1
-last_verified_commit: 250e1127a75b6495173cc431f8b421afc267f5fd
+last_verified_commit: 7b207341a242e81bca8bd2593f067968a7b52478
 open_blockers:
   - LOCAL_DATABASE_UNAVAILABLE
-next_action: Execute A1 Google ecosystem with a fresh attested Terra worker
+next_action: Execute the bounded A2 Meta official-source and extraction batch with one Level 1 worker
 ---
 
 # Lane A state
@@ -42,6 +43,17 @@ Lane A is building a separate official-platform candidate. It does not modify or
 - Parent checks: A0 build/validation, docs, format, lint, typecheck, 81 tests, frozen-v0.1 validation, and production build passed.
 - External blocked check: local database suite could not connect to `127.0.0.1:54322`.
 - Final fresh reviewer verdict: `ship`; A0 may be committed and A1 may begin.
+
+### A1 — Google ecosystem
+
+- Status: `PASSED`
+- Implementation commit: `7b207341a242e81bca8bd2593f067968a7b52478`
+- Frozen content hash: `5585bba3233242e3ac63e70c3a3ce01289207f41c1f0c28adae0f9cb25f4c116`
+- Verified counts: 84 official sources, 197 claims/evidence/qualification chains, 31 challenge records, 20 held-out scenarios, eight retrieval tests, and a 160-topic coverage matrix.
+- Parent checks: A0 and A1 validation, frozen-v0.1 validation, docs, format, lint, typecheck, 118 tests, production build, manifest reproducibility, and diff checks passed. The final blocker correction passed focused A1 validation and 37/37 focused tests before the complete suite was rerun.
+- External source sampling confirmed the current content-suitability, Maps/local, conversion-goal, Experiments, and certainty-of-lift locators.
+- Fresh reviewer sequence: `FIX_FIRST` for reused-A0 platform labels, then `SHIP` after the bounded correction.
+- External blocked check: local database execution remains unavailable; no production import or live retrieval evaluation is claimed.
 
 ## Release boundary
 
