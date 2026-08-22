@@ -8,7 +8,7 @@
   "normalization_contract": {
     "version": "A11_NORMALIZATION_V1",
     "definition_count": 57,
-    "sha256": "d64e6e68d2f229fee209d2dd1cb06fb172f7400f806fded484e94654bc77479b",
+    "sha256": "c79be5bae8bdfc8ab3211033a11a16955473b662936a82403c1aabf199fc111d",
     "canonical_hierarchy": [
       "BUSINESS",
       "ACCOUNT",
@@ -58,7 +58,7 @@
       "source_subpack": "A1",
       "source_record_id": "subpack_manifest",
       "source_candidate_version": "0.2.0-candidate.1",
-      "source_manifest_hash": "5585bba3233242e3ac63e70c3a3ce01289207f41c1f0c28adae0f9cb25f4c116",
+      "source_manifest_hash": "49052726836c76c63089c2c735c0b5532c2974831348cf049495ceed8d389733",
       "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a1/subpack_manifest.json",
       "accepted_status": "PASSED"
     },
@@ -138,7 +138,7 @@
       "source_subpack": "A9",
       "source_record_id": "subpack_manifest",
       "source_candidate_version": "0.2.0-candidate.1",
-      "source_manifest_hash": "40190a5b24d07ee1657e64a1f7874f904316bc932ed793db6730ab12c8f7c833",
+      "source_manifest_hash": "36fc1eef193b4ea977f91961875592b258b696e659aa22728147272f587998e0",
       "source_artifact": "data/marketing-core-v0.2-candidate/lane-a/a9/subpack_manifest.json",
       "accepted_status": "PASSED"
     },
@@ -161,7 +161,7 @@
     {
       "file": "input_manifest_pins.jsonl",
       "records": 11,
-      "sha256": "bf8456d8f08ce08d9eb345bdb71a1d8b121531d306dbd245a39ecac33c078323"
+      "sha256": "4775792ade9e9e6cc320fab1a3ca0c7f3c034cdc706c296d4085192fdf3f7a4e"
     },
     {
       "file": "canonical_measurement_anchors.jsonl",
@@ -176,27 +176,27 @@
     {
       "file": "platform_hierarchy_mappings.jsonl",
       "records": 30,
-      "sha256": "3f38c2c0620c56695bffa5645978540233cc2ca27deab3c59cabc04eadb47687"
+      "sha256": "63865ed87516c82ba8554e84b33e2df8c74256e8b3a68bc472a8c66ab7d7acd8"
     },
     {
       "file": "objective_mappings.jsonl",
       "records": 15,
-      "sha256": "d9e8482345a68312ffebfe3ada543cb8ae9c2d04cc3af3b4b58cb35be49b6e1b"
+      "sha256": "973cf148c8f4fc236d43543eb323f31f7554e8a241f5f767255e1955303ee832"
     },
     {
       "file": "event_mappings.jsonl",
       "records": 53,
-      "sha256": "bb43284ce1fa9c951b46ecfab6a2cf8eaa048dd1d7f529e56bec5080696ff0e9"
+      "sha256": "6a3e4eff776a5b0830ac49e8f5e30daa51432f7239a1d21f69ba2e1595bc2574"
     },
     {
       "file": "metric_mappings.jsonl",
       "records": 59,
-      "sha256": "048f0cc8cb3a8dfc4f44297b8d2375d79b923df9b94ed5193de87a4962106a2b"
+      "sha256": "47f0de49c700bb28e84ef309fd1d31239f84fed61578af3238f31351ea97ca3b"
     },
     {
       "file": "attribution_mappings.jsonl",
       "records": 11,
-      "sha256": "33962b7376300acd5b698ff023273c46fddbd986ca66a01ade934ff78e8194f3"
+      "sha256": "7719ce9cd842b0c330c2841125e4c2f58f4f5f8b3bc64c52318efe797bacc40e"
     },
     {
       "file": "attribution_boundary_records.jsonl",
@@ -205,36 +205,36 @@
     },
     {
       "file": "api_authentication_mappings.jsonl",
-      "records": 104,
-      "sha256": "39366614b27a5f9a78d6422f47950dc243e8869eef1f9fab5f2be1b4ac90a6a0"
+      "records": 106,
+      "sha256": "95102891c5af1262ae6621581f5e5a19456898b1bde9de61d18771d03ea8be6d"
     },
     {
       "file": "lifecycle_and_state_mappings.jsonl",
       "records": 60,
-      "sha256": "8e4068fb4528d1c557f975a2446f3049a66182946b1d50692a6be6d7ae7afd5f"
+      "sha256": "36ff01ac1fcb5aa7bfc90627640009a27d56ecfc318fc1b4c6de7c9980472aaa"
     },
     {
       "file": "normalization_guardrails.jsonl",
       "records": 14,
-      "sha256": "239bc5b9d701b93ae7d438e5a5ad837a9d90d5655c2cfbfd002249eb49cb4129"
+      "sha256": "b4351e069222ead9c7cfa70c29cf123ce91828316fa59717d377cdc131744810"
     },
     {
       "file": "held_out_scenarios.jsonl",
       "records": 12,
-      "sha256": "c9cf6cce2985ef075f3f53f948450858217752c298b5ed6e0b7c9cc1b2690c0b"
+      "sha256": "14ac08fc5af35836203ac5bc0a1e66c2b036fe0bab5622f1bbd15202662064aa"
     },
     {
       "file": "retrieval_specs.jsonl",
       "records": 5,
-      "sha256": "c54449f23f946c541e78fdeebf105afabb54d1d9eaf8606c91b6ef01e7e2dabb"
+      "sha256": "7805bd5b398b4a42ff639118f89821f094b6064839f4669d32fd1de66d57fe08"
     },
     {
       "file": "retrieval_tests.jsonl",
       "records": 12,
-      "sha256": "9c9a822e14625a1c48fe080b13f5eec4236f79e8d9ac1ca89c04d12105af575b"
+      "sha256": "55e2d3e2890d6667f19f2f5122cf08b5556bf8f7ee28a7fb7bb5ba0d9c53bb83"
     }
   ],
-  "content_hash": "1527027a81bea24400aafce3f68278e08669d253479eaf102a42bad0a9f22c92",
+  "content_hash": "7d93037178ee605ba456ca876f1ed8e9e035f0be114fa5c62cbc6515742ae20e",
   "manifest_boundary": {
     "included": "Canonical A11 JSONL artifacts only.",
     "excluded": "subpack_manifest.json is excluded from its own content hash; no CSV, workbook, report, vendor source, or new claim artifact is generated."
@@ -249,7 +249,7 @@
     "metric_mappings": 59,
     "attribution_mappings": 11,
     "attribution_boundary_records": 2,
-    "api_authentication_mappings": 104,
+    "api_authentication_mappings": 106,
     "lifecycle_and_state_mappings": 60,
     "normalization_guardrails": 14,
     "held_out_scenarios": 12,

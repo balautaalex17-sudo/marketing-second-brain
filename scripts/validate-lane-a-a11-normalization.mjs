@@ -164,6 +164,8 @@ function assertPreservedMapping(normalized, upstream, label) {
     fail(`${label} loses cross-pack references`);
   if (!sameArray(normalized.normalization_claim_ids, upstream.normalization_claim_ids ?? []))
     fail(`${label} loses normalization claim references`);
+  if ((normalized.upstream_commerce_state ?? null) !== (upstream.commerce_state ?? null))
+    fail(`${label} changes the upstream commerce-state boundary`);
   const inputEvidence = [
     ...(upstream.mechanics_evidence_ids ?? []),
     ...(upstream.mechanics_evidence_id ? [upstream.mechanics_evidence_id] : []),
@@ -172,6 +174,66 @@ function assertPreservedMapping(normalized, upstream, label) {
     fail(`${label} loses mechanics evidence provenance`);
   if (!unique(normalized.mechanics_evidence_ids))
     fail(`${label} duplicates mechanics evidence IDs`);
+}
+async function validateNormalizationClaimProvenance(packs, normalized, upstream, label) {
+  const expectedClaimIds = upstream.normalization_claim_ids ?? [];
+  const nested = normalized.normalization_claim_provenance;
+  if (
+    !Array.isArray(nested) ||
+    !sameArray(
+      nested.map((item) => item.source_record_id),
+      expectedClaimIds,
+    )
+  )
+    fail(`${label} is missing or cross-wires nested normalization-claim provenance`);
+  if (!expectedClaimIds.length) return;
+  const mappingPointer = normalized.upstream_provenance?.[0];
+  const subpack = mappingPointer?.source_subpack;
+  if (!subpack || !expectedPins.has(subpack))
+    fail(`${label} has no source subpack for normalization-claim provenance`);
+  const claimsPath = `data/marketing-core-v0.2-candidate/lane-a/${subpack.toLowerCase()}/claims.jsonl`;
+  const sourcesPath = `data/marketing-core-v0.2-candidate/lane-a/${subpack.toLowerCase()}/sources.jsonl`;
+  const claims = await upstreamArtifactRows(packs, subpack, claimsPath);
+  const sources = await upstreamArtifactRows(packs, subpack, sourcesPath);
+  for (const claimId of expectedClaimIds) {
+    const claim = claims.find((item) => item.claim_id === claimId);
+    const source = sources.find((item) => item.source_id === claim?.source_id);
+    const provenance = nested.find((item) => item.source_record_id === claimId);
+    const expectedConditions = [
+      ...(claim?.conditions ?? []),
+      ...(claim?.conditions_and_exceptions ?? []),
+    ];
+    if (
+      !claim ||
+      provenance.source_subpack !== subpack ||
+      provenance.source_candidate_version !== packs.get(subpack).manifest.candidate_version ||
+      provenance.source_manifest_hash !== expectedPins.get(subpack) ||
+      provenance.source_artifact !== claimsPath ||
+      provenance.provider_source_id !== (claim.source_id ?? null) ||
+      provenance.provider_source_version_id !==
+        (source?.source_version_id ?? claim.source_version_id ?? null) ||
+      !sameArray(provenance.supporting_evidence_ids, [
+        ...new Set(claim.supporting_evidence_ids ?? []),
+      ]) ||
+      !unique(provenance.supporting_evidence_ids ?? []) ||
+      provenance.claim_statement !== claim.statement ||
+      !sameArray(provenance.claim_conditions, expectedConditions)
+    )
+      fail(`${label} has missing or wrong nested normalization-claim provenance for ${claimId}`);
+  }
+}
+
+function assertExactClaimPin(record, mappingId, claimId, label) {
+  if (record.upstream_provenance?.[0]?.source_record_id !== mappingId) return;
+  const claimPointers = record.upstream_provenance.filter((item) =>
+    item.source_artifact?.endsWith("/claims.jsonl"),
+  );
+  if (
+    claimPointers.length !== 1 ||
+    claimPointers[0].source_subpack !== "A1" ||
+    claimPointers[0].source_record_id !== claimId
+  )
+    fail(`${label} uses an obsolete or cross-wired A1 claim pin for ${mappingId}`);
 }
 
 export async function validateA11Normalization(directory = defaultDirectory) {
@@ -383,7 +445,21 @@ export async function validateA11Normalization(directory = defaultDirectory) {
       expectedMetricRecords.get(record.upstream_provenance[0].source_record_id),
       `metric ${record.upstream_provenance[0].source_record_id}`,
     );
+    await validateNormalizationClaimProvenance(
+      packs,
+      record,
+      expectedMetricRecords.get(record.upstream_provenance[0].source_record_id),
+      `metric ${record.upstream_provenance[0].source_record_id}`,
+    );
   }
+  const repairedA1ClaimPins = new Map([
+    ["MC-A1-MAP-001", "MC-A1-CLM-199"],
+    ["MC-A1-MAP-002", "MC-A1-CLM-200"],
+    ["MC-A1-MAP-005", "MC-A1-CLM-201"],
+    ["MC-A1-MAP-006", "MC-A1-CLM-202"],
+  ]);
+  for (const [mappingId, claimId] of repairedA1ClaimPins)
+    for (const record of metrics) assertExactClaimPin(record, mappingId, claimId, "metric");
   const pinterestCheckout = metrics.find(
     (record) => record.provider_term === "Checkout" && record.platform_or_system === "Pinterest",
   );
@@ -439,7 +515,15 @@ export async function validateA11Normalization(directory = defaultDirectory) {
       upstream,
       `event ${record.upstream_provenance[0].source_record_id}`,
     );
+    await validateNormalizationClaimProvenance(
+      packs,
+      record,
+      upstream,
+      `event ${record.upstream_provenance[0].source_record_id}`,
+    );
   }
+  for (const [mappingId, claimId] of repairedA1ClaimPins)
+    for (const record of eventMappings) assertExactClaimPin(record, mappingId, claimId, "event");
   if (
     new Set([
       ...metricSourceIds,
@@ -455,6 +539,23 @@ export async function validateA11Normalization(directory = defaultDirectory) {
     (record) => record.platform_or_system === "SendGrid" && record.provider_term === "delivered",
   );
   if (sendGridDelivered?.canonical_id) fail("email delivery cannot become a business event");
+  const checkoutStage = eventMappings.find(
+    (record) => record.upstream_provenance?.[0]?.source_record_id === "MC-A9-MAP-001",
+  );
+  if (
+    !checkoutStage ||
+    checkoutStage.provider_term !== "checkout lifecycle stage before Order" ||
+    checkoutStage.canonical_type !== "NONE" ||
+    checkoutStage.canonical_id !== null ||
+    checkoutStage.mapping_status !== "NO_CANONICAL_BUSINESS_EVENT_MAPPING" ||
+    checkoutStage.upstream_commerce_state !== "CHECKOUT_STARTED" ||
+    !checkoutStage.upstream_provenance.some(
+      (item) => item.source_subpack === "A9" && item.source_record_id === "MC-A9-CLM-002",
+    )
+  )
+    fail(
+      "A9 checkout lifecycle stage must retain CLM-002 and remain outside direct vendor-event mapping",
+    );
 
   const attribution = loaded.get("attribution_mappings.jsonl");
   if (
@@ -625,6 +726,15 @@ export async function validateA11Normalization(directory = defaultDirectory) {
   ]) {
     if (!guardrailCodes.includes(code)) fail(`missing normalization guardrail ${code}`);
   }
+  const genericConversionGuardrail = guardrails.find(
+    (record) => record.code === "GENERIC_CONVERSION_IS_NOT_PURCHASE",
+  );
+  if (
+    !genericConversionGuardrail?.upstream_provenance.some(
+      (item) => item.source_subpack === "A1" && item.source_record_id === "MC-A1-CLM-200",
+    )
+  )
+    fail("GENERIC_CONVERSION_IS_NOT_PURCHASE must retain repaired A1 CLM-200 provenance");
   const scenarios = loaded.get("held_out_scenarios.jsonl");
   const retrievalSpecs = loaded.get("retrieval_specs.jsonl");
   const retrievalTests = loaded.get("retrieval_tests.jsonl");

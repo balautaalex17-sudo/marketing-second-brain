@@ -182,6 +182,69 @@ describe("Lane A A11 cross-platform normalization", () => {
     );
   });
 
+  it("rejects an obsolete A1 claim pin on a normalized metric", async () => {
+    const directory = await fixtureDirectory();
+    await updateJsonl(directory, "metric_mappings.jsonl", (record) =>
+      hasSourceRecord(record, "MC-A1-MAP-001")
+        ? {
+            ...record,
+            upstream_provenance: (record.upstream_provenance as Record<string, unknown>[]).map(
+              (item) =>
+                item.source_record_id === "MC-A1-CLM-199"
+                  ? { ...item, source_record_id: "MC-A1-CLM-002" }
+                  : item,
+            ),
+          }
+        : record,
+    );
+    await rehashManifest(directory);
+    expect(await validationFailure(directory)).toContain(
+      "uses an obsolete or cross-wired A1 claim pin for MC-A1-MAP-001",
+    );
+  });
+
+  it("rejects an obsolete A1 claim pin on a normalized event projection", async () => {
+    const directory = await fixtureDirectory();
+    await updateJsonl(directory, "event_mappings.jsonl", (record) =>
+      hasSourceRecord(record, "MC-A1-MAP-001")
+        ? {
+            ...record,
+            upstream_provenance: (record.upstream_provenance as Record<string, unknown>[]).map(
+              (item) =>
+                item.source_record_id === "MC-A1-CLM-199"
+                  ? { ...item, source_record_id: "MC-A1-CLM-002" }
+                  : item,
+            ),
+          }
+        : record,
+    );
+    await rehashManifest(directory);
+    expect(await validationFailure(directory)).toContain(
+      "uses an obsolete or cross-wired A1 claim pin for MC-A1-MAP-001",
+    );
+  });
+
+  it("rejects an obsolete A1 claim pin on the generic-conversion guardrail", async () => {
+    const directory = await fixtureDirectory();
+    await updateJsonl(directory, "normalization_guardrails.jsonl", (record) =>
+      record.code === "GENERIC_CONVERSION_IS_NOT_PURCHASE"
+        ? {
+            ...record,
+            upstream_provenance: (record.upstream_provenance as Record<string, unknown>[]).map(
+              (item) =>
+                item.source_record_id === "MC-A1-CLM-200"
+                  ? { ...item, source_record_id: "MC-A1-CLM-003" }
+                  : item,
+            ),
+          }
+        : record,
+    );
+    await rehashManifest(directory);
+    expect(await validationFailure(directory)).toContain(
+      "GENERIC_CONVERSION_IS_NOT_PURCHASE must retain repaired A1 CLM-200 provenance",
+    );
+  });
+
   it("rejects a Meta PageView turned into a direct owned visit", async () => {
     const directory = await fixtureDirectory();
     await updateJsonl(directory, "metric_mappings.jsonl", (record) =>
@@ -205,6 +268,54 @@ describe("Lane A A11 cross-platform normalization", () => {
     await rehashManifest(directory);
     expect(await validationFailure(directory)).toContain(
       "changes a provider term, platform, canonical target, or mapping status",
+    );
+  });
+
+  it("rejects restoring Shopify's obsolete checkout_started provider term", async () => {
+    const directory = await fixtureDirectory();
+    await updateJsonl(directory, "event_mappings.jsonl", (record) =>
+      hasSourceRecord(record, "MC-A9-MAP-001")
+        ? { ...record, provider_term: "checkout_started" }
+        : record,
+    );
+    await rehashManifest(directory);
+    expect(await validationFailure(directory)).toContain(
+      "changes a provider term, platform, canonical target, or mapping status",
+    );
+  });
+
+  it("rejects missing nested Shopify normalization-claim provenance", async () => {
+    const directory = await fixtureDirectory();
+    await updateJsonl(directory, "event_mappings.jsonl", (record) =>
+      hasSourceRecord(record, "MC-A9-MAP-001")
+        ? { ...record, normalization_claim_provenance: [] }
+        : record,
+    );
+    await rehashManifest(directory);
+    expect(await validationFailure(directory)).toContain(
+      "is missing or cross-wires nested normalization-claim provenance",
+    );
+  });
+
+  it("rejects wrong nested Shopify normalization-claim provenance", async () => {
+    const directory = await fixtureDirectory();
+    await updateJsonl(directory, "event_mappings.jsonl", (record) =>
+      hasSourceRecord(record, "MC-A9-MAP-001")
+        ? {
+            ...record,
+            normalization_claim_provenance: (
+              record.normalization_claim_provenance as Record<string, unknown>[]
+            ).map((item) =>
+              item.source_record_id === "MC-A9-CLM-024"
+                ? { ...item, source_manifest_hash: "0".repeat(64) }
+                : item,
+            ),
+          }
+        : record,
+    );
+    await rehashManifest(directory);
+    expect(await validationFailure(directory)).toContain(
+      "has missing or wrong nested normalization-claim provenance for MC-A9-CLM-024",
     );
   });
 
