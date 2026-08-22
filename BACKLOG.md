@@ -4,7 +4,7 @@ Items are ordered within each section. Moving an item requires updating `STATE.m
 
 ## VERIFIED PHASE STATUS
 
-Repository state verified against `main` on 2026-08-21.
+Repository state verified against `main` on 2026-08-22.
 
 - [x] **Phase 0 — Documentation workspace:** required project documentation, documentation checker, Git initialization, and baseline commit are present.
 - [x] **Phase 1 — Secure application foundation implementation:** Next.js modular monolith, strict TypeScript, Supabase auth foundation, tenancy/roles, RLS policy source, audit/logging infrastructure, Inngest wiring, tests, and runbooks are present.
@@ -12,6 +12,8 @@ Repository state verified against `main` on 2026-08-21.
 - [ ] **Phase 1 — Local database/RLS parity:** still pending because Docker or Podman is unavailable. Do not mark local parity complete until `db:start`, `db:reset`, and `db:test` execute successfully.
 - [x] **Phase 2 — Empty Second-Brain memory and knowledge infrastructure:** implemented with five migrations, management routes, deterministic Context Builder retrieval, documentation, and 57/57 hosted pgTAP assertions passing.
 - [x] **Phase 3 — Offline Marketing Core candidate:** prepared a 63-source, 126-claim reference-only bundle, deterministic validator, rights-control migration, workbook, and review documentation. This is not an authorized import or release.
+- [x] **Lane A — Official-platform v0.2 candidate:** integrated A0-A13, deterministic validation, normalization, candidate playbooks, and offline evaluation artifacts into `main`. This is not an authorized import or release.
+- [x] **Lane B — Marketing-science v0.2 candidate:** integrated 29 academic sources and their claim, evidence, counterevidence, scenario, retrieval-test, and review artifacts into `main`. This is not an authorized import or release.
 
 Phase 2 is **structure-only**. It does not browse for marketing sources, scrape content, ingest courses or YouTube transcripts, call research APIs, generate professional claims with an LLM, or populate production knowledge tables with invented marketing knowledge.
 
@@ -61,6 +63,14 @@ Begin only after Phase 2 passes its security, state-transition, retrieval, and e
 - [ ] Obtain qualified rights/legal and domain-expert review before any source import, embeddings, source-body retention, or approval.
 - [ ] Execute the generic-versus-structured Marketing License Exam and live Context Builder/database retrieval after an authorized import.
 - [ ] Authorize a release owner to approve or reject the exact frozen candidate manifest.
+
+### v0.2 candidate reconciliation
+
+- [x] Freeze and integrate the separate Lane A and Lane B candidates without modifying the accepted v0.1 bundle or production knowledge tables.
+- [ ] Reconcile Lane A platform mechanics with Lane B causal, uncertainty, and counterevidence guardrails.
+- [ ] Freeze and validate a separate cross-lane manifest that pins both accepted lane hashes.
+- [ ] Obtain qualified platform, marketing-science, rights/legal, and release-owner review.
+- [ ] Execute authorized model, live Context Builder, leakage, shadow, and canary evaluations before any release decision.
 
 ### Private Product Brain after the knowledge foundation
 

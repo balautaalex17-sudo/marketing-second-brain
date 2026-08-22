@@ -4,6 +4,14 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 
 ## 2026-08-22
 
+### Lane A and Lane B candidate integration
+
+- Integrated the complete Lane A A0-A13 official-platform candidate from freeze commit `549e152`, including deterministic builders and validators, normalization, candidate playbooks, 104 held-out scenario variants, 26 retrieval tests, rollback records, and the final candidate release contract.
+- Integrated the complete Lane B B0-B5 marketing-science candidate from freeze commit `8136581`, including 29 primary academic sources, 55 claims, 61 evidence records, 37 relationships, 28 counterevidence records, 27 scenarios, 10 retrieval tests, deterministic validation, and review reports.
+- Updated root and lane status documentation to record source-control integration while keeping production import, human review, live-model and Context Builder evaluation, cross-lane reconciliation, and release approval unresolved.
+- Added Lane A and Lane B validation to the normal `npm run check` quality gate, then reverified documentation, formatting, lint, TypeScript, candidate validation, tests, and the production build. The hosted production knowledge tables were not changed.
+- Added a repository `LF` line-ending policy so frozen byte manifests and SQL contract tests are deterministic on Windows. The previously blocked v0.1 validator now passes at its accepted hash and is included in the shared candidate gate.
+
 ### Lane A A1 Google platform pack
 
 - Added and accepted the deterministic A1 Google ecosystem candidate with 84 direct official sources, 197 source-supported claims/evidence/qualification chains, 31 challenge records, 20 held-out scenarios, eight retrieval specifications, and 160 atomic coverage topics.

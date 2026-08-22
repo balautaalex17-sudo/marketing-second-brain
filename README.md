@@ -43,8 +43,12 @@ The system optimizes for activated and retained customers, revenue, and contribu
 
 ## Status
 
-Phase 0 documentation validation, the Phase 1 secure application foundation, and the Phase 2 empty memory foundation are implemented. The project now includes session-aware Supabase Auth, tenant isolation and roles, RLS-protected memory/provenance tables, centralized state transitions, deterministic full-text Context Builder retrieval, audit logging, structured logging, and an Inngest health-check job.
+Phase 0 documentation validation, the Phase 1 secure application foundation, and the Phase 2 empty memory foundation are implemented. Phase 3's frozen `Marketing Core v0.1 Candidate` and the separate Lane A and Lane B `v0.2.0-candidate.1` artifacts are now present on `main`.
 
-The empty hosted development database has all current migrations and passed the 21-assertion Phase 1 suite plus the 57-assertion Phase 2 suite. See the [Phase 2 memory foundation](docs/18_PHASE_2_MEMORY_FOUNDATION.md), [Context Builder](docs/19_CONTEXT_BUILDER.md), and [local development](docs/LOCAL_DEVELOPMENT.md).
+Lane A contains the accepted A0-A13 official-platform, normalization, playbook, and offline evaluation candidate. Lane B contains 29 academic sources, 55 claims, 61 evidence records, 28 counterevidence records, 27 scenarios, and 10 retrieval tests. Both lane validators pass, and the application passes documentation, formatting, lint, type, test, and production-build checks.
+
+These are merged candidates, not a production release. The hosted production knowledge tables remain empty; cross-lane reconciliation, qualified human review, live-model and Context Builder evaluation, import authorization, and release-owner approval are still required. See [Lane A implementation](docs/LANE_A_IMPLEMENTATION.md), [Lane B marketing science](docs/LANE_B_MARKETING_SCIENCE.md), and [current state](STATE.md).
+
+Run `npm run check` to validate the application and both candidate lanes together.
 
 Start with the [documentation index](docs/INDEX.md), then read [objectives](OBJECTIVES.md) and [current state](STATE.md).

@@ -5,7 +5,6 @@
 | Blocker | Scope | Evidence | Effect |
 | --- | --- | --- | --- |
 | `LOCAL_DATABASE_UNAVAILABLE` | Local database parity and live Context Builder tests | `npm run db:test` failed again after A0 on 2026-08-22 with `ECONNREFUSED 127.0.0.1:54322` | Static/offline work may continue. Database execution must remain `BLOCKED`, not passed. |
-| `WINDOWS_PROCESS_INITIALIZATION_FAILURE_BLOCKS_FREEZE_COMMIT` | Final Git staging and commit | Parent and bounded commit worker both received exit code `-1073741502` before PowerShell, cmd, Bash, or Git could initialize. | Reviewed working-tree candidate is complete, but no final A13 or documentation commit can be claimed until the Windows/Codex process environment is restarted. |
 
 ## Unexecuted evaluation and rollout gates
 
@@ -18,6 +17,7 @@
 | Blocker | Root cause | Resolution | Verification |
 | --- | --- | --- | --- |
 | `SOL_ADVISOR_RUNTIME_METADATA_UNOBSERVABLE` | The runtime inspector requires `jq`; Git Bash had no `jq` executable, and the helper suppressed the dependency error behind a generic fail-closed message. | Installed official `jq` 1.8.2 with WinGet and refreshed the Luna, Terra, and Sol agent profiles. | Fresh A0 worker `01a028ff-c244-7281-8dcf-ae20393c7b17` attested as Terra / XHigh. |
+| `WINDOWS_PROCESS_INITIALIZATION_FAILURE_BLOCKS_FREEZE_COMMIT` | New Windows processes previously exited before the shell or Git initialized. | The process environment recovered; the already-reviewed candidate was staged with the unrelated user prompt excluded. | Lane A validation, 362 tests, production build, and freeze commit `549e152` completed before integration into `main`. |
 
 ## Required human gates
 

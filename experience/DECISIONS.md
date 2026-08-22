@@ -74,6 +74,15 @@ Accepted project decisions are append-only. If a decision changes, add a new ent
 **Consequences:** The release manifest lists explicit blockers and rollback keeps the Phase 2 production knowledge tables empty.
 **Revisit when:** All recorded blockers resolve against the exact manifest or a new frozen version.
 
+## Decision — 2026-08-22
+
+**Context:** Lane A and Lane B each completed their isolated deterministic candidate gates and needed to become available from the repository's default branch.
+**Decision:** Merge both frozen lane histories into `main` while preserving their separate manifests and keeping all production import, human review, live evaluation, and release gates open.
+**Alternatives considered:** Leave completed candidates only on feature branches; combine or rewrite their datasets during the merge; label the merged state as released.
+**Rationale:** Source-control integration makes the reviewed work durable and accessible. Keeping the lane hashes separate preserves reproducibility and prevents a Git operation from being mistaken for evidence or release approval.
+**Consequences:** `main` contains both candidate families, but production knowledge remains empty and a new cross-lane candidate must be explicitly reconciled, evaluated, reviewed, and approved.
+**Revisit when:** A frozen cross-lane manifest passes its recorded human, model, live-retrieval, rights, and release-owner gates.
+
 ## Decision — YYYY-MM-DD
 
 **Context:**  

@@ -70,6 +70,26 @@
 **Applicability:** Future platform packs and any generated claim/evidence bundle.
 **Next action:** Apply the same generic validators and sampled semantic review to A2–A5 before their combined review gate.
 
+## Lesson — 2026-08-22
+
+**Context:** Two independently validated candidate branches were integrated into the default branch while their human and live-system gates remained open.
+**Observation:** Git can prove the exact histories were combined and automated checks still pass, but it cannot prove source rights, domain correctness, live retrieval quality, or production safety.
+**Lesson:** Treat branch integration, candidate approval, database import, and production release as four separate state changes with separate evidence.
+**Evidence:** Lane A and Lane B merge commits, preserved candidate hashes, passing integrated quality checks, and unchanged `NOT_AUTHORIZED` import boundaries.
+**Confidence:** LOCAL_LESSON.
+**Applicability:** Every future knowledge-lane or release-candidate integration in this project.
+**Next action:** Require an explicit cross-lane manifest and gate record before any import or release decision.
+
+## Lesson — 2026-08-22
+
+**Context:** Candidate hashes and SQL contract tests passed in one worktree but failed after a Windows checkout of the same Git blobs.
+**Observation:** Global `core.autocrlf` converted `LF` to `CRLF` because the repository had no line-ending policy, changing raw bytes and multiline test strings without changing their meaning.
+**Lesson:** Repositories with byte-level manifests must declare canonical line endings in `.gitattributes`; validator-side normalization is useful for external inputs but is not a substitute for deterministic tracked files.
+**Evidence:** The initial v0.1 and Lane A failures, unchanged accepted hashes after `LF` normalization, and passing validators after adding `* text=auto eol=lf`.
+**Confidence:** LOCAL_LESSON.
+**Applicability:** Frozen manifests, generated CSV/JSONL pairs, SQL source contracts, and cross-platform worktrees.
+**Next action:** Keep v0.1, Lane A, and Lane B validation in the standard project gate.
+
 ## Lesson — YYYY-MM-DD
 
 **Context:**  

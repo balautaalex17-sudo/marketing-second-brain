@@ -1,7 +1,7 @@
 ---
 active_lane: A
 active_subpack: A13
-status: CANDIDATE_COMPLETE_COMMIT_BLOCKED
+status: LANE_A_CANDIDATE
 completed_subpacks:
   - A0
   - A1
@@ -18,14 +18,13 @@ completed_subpacks:
   - A12
   - A13
 candidate_version: 0.2.0-candidate.1
-last_verified_commit: 87b6a2b
+last_verified_commit: 549e152
 working_tree_candidate_hash: c288d48cdf34b12d3b1fa4f2ddd7538530cab5cc6be460c7b6d82aa154924c59
 open_blockers:
   - LOCAL_DATABASE_UNAVAILABLE
-  - WINDOWS_PROCESS_INITIALIZATION_FAILURE_BLOCKS_FREEZE_COMMIT
   - MODEL_AND_LIVE_EVALUATION_NOT_EXECUTED
   - HUMAN_AND_PRODUCTION_GATES_PENDING
-next_action: Restart the Windows/Codex process environment, commit the already-reviewed working tree without PHASE_3_MASTER_EXECUTION_PROMPT.md, then complete human, model, live-retrieval, import, shadow, and canary gates before release
+next_action: Reconcile the frozen Lane A and Lane B candidates, then complete human, model, live-retrieval, import, shadow, and canary gates before release
 ---
 
 # Lane A state
@@ -119,11 +118,11 @@ Lane A is building a separate official-platform candidate. It does not modify or
 - Two local deterministic integrity runs passed. Model baselines, ranked/live retrieval, human scoring, Lane A leakage measurement, production import, shadow mode, and canary remain unexecuted or blocked with null metrics.
 - A8 now reuses the repaired A1 Search Console source instead of duplicating it. The accepted dependent hashes are A8 `32a757eb…8c485`, A11 `2ababdfa…6a3cc`, and A12 `02bb7613…f3866`.
 - The final fresh read-only engineering review returned `SHIP` and found no remaining semantic cross-wire or unsafe approval. This verdict does not close any human, rights, live-evaluation, import, or release-owner gate.
-- The final freeze commit is blocked because new Windows processes fail at initialization with exit code `-1073741502`. The reviewed files remain uncommitted; the preserved user prompt remains untouched and must not be staged.
+- The reviewed Lane A candidate is frozen at commit `549e152` and integrated into `main`. The preserved user prompt was not staged. This source-control integration does not close human, rights, live-evaluation, import, or release-owner gates.
 
 ## Release boundary
 
 - Candidate only until all human and evaluation gates are resolved.
 - No production knowledge-table import is authorized.
 - Rollback target remains the empty Phase 2 production knowledge tables and the frozen v0.1 candidate.
-- Lane B must not begin in this workstream.
+- Cross-lane work must pin the accepted Lane A hash instead of rewriting it in place.

@@ -46,6 +46,8 @@ This index is the navigation map for the permanent project workspace. Read `AGEN
 | [LANE_A_MEASUREMENT_DICTIONARY.md](LANE_A_MEASUREMENT_DICTIONARY.md) | Candidate A0 canonical events, transports, attribution, and privacy boundaries. |
 | [LANE_A_IMPLEMENTATION.md](LANE_A_IMPLEMENTATION.md) | Candidate A0 measurement and A1 Google ecosystem artifact contracts, validation, rights boundaries, and release blockers. |
 | [LANE_A_MASTER_SPEC.md](LANE_A_MASTER_SPEC.md) | Governing Lane A platform-coverage, evidence, rights, evaluation, and release specification. |
+| [LANE_B_MARKETING_SCIENCE.md](LANE_B_MARKETING_SCIENCE.md) | Candidate marketing-science evidence hierarchy, source set, causal-language boundaries, and unresolved review gates. |
+| [LANE_B_EVALUATION.md](LANE_B_EVALUATION.md) | Lane B held-out scenarios, retrieval-test contract, deterministic checks, and evaluation limits. |
 | [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md) | Beginner-friendly local setup, Supabase, verification, and deployment configuration. |
 
 ## Schemas

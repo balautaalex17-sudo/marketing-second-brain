@@ -66,7 +66,7 @@
       "id": "A8",
       "status": "PASSED",
       "manifest_hash": "32a757ebbe8846f050eda6594b63634c7c812835112d6d62bd56bcefd5e8c485",
-      "implementation_commit": null
+      "implementation_commit": "549e152"
     },
     {
       "id": "A9",
@@ -84,19 +84,19 @@
       "id": "A11",
       "status": "PASSED",
       "manifest_hash": "2ababdfa876d56d58c24dfae84bd2fbf54b44ff8b33cb49aaa4e44794436a3cc",
-      "implementation_commit": null
+      "implementation_commit": "549e152"
     },
     {
       "id": "A12",
       "status": "PASSED",
       "manifest_hash": "02bb76133eaba1d5bbfbd23a2795aa2057b314667f961d1427a64c11205f3866",
-      "implementation_commit": null
+      "implementation_commit": "549e152"
     },
     {
       "id": "A13",
       "status": "PASSED_ARTIFACT_CANDIDATE_RELEASE",
       "manifest_hash": "c288d48cdf34b12d3b1fa4f2ddd7538530cab5cc6be460c7b6d82aa154924c59",
-      "implementation_commit": null
+      "implementation_commit": "549e152"
     }
   ],
   "canonical_artifacts": [
@@ -152,7 +152,7 @@
       "subpack": "A8",
       "path": "data/marketing-core-v0.2-candidate/lane-a/a8/subpack_manifest.json",
       "content_hash": "32a757ebbe8846f050eda6594b63634c7c812835112d6d62bd56bcefd5e8c485",
-      "implementation_commit": null
+      "implementation_commit": "549e152"
     },
     {
       "subpack": "A9",
@@ -170,19 +170,19 @@
       "subpack": "A11",
       "path": "data/marketing-core-v0.2-candidate/lane-a/a11/subpack_manifest.json",
       "content_hash": "2ababdfa876d56d58c24dfae84bd2fbf54b44ff8b33cb49aaa4e44794436a3cc",
-      "implementation_commit": null
+      "implementation_commit": "549e152"
     },
     {
       "subpack": "A12",
       "path": "data/marketing-core-v0.2-candidate/lane-a/a12/subpack_manifest.json",
       "content_hash": "02bb76133eaba1d5bbfbd23a2795aa2057b314667f961d1427a64c11205f3866",
-      "implementation_commit": null
+      "implementation_commit": "549e152"
     },
     {
       "subpack": "A13",
       "path": "data/marketing-core-v0.2-candidate/lane-a/a13/subpack_manifest.json",
       "content_hash": "c288d48cdf34b12d3b1fa4f2ddd7538530cab5cc6be460c7b6d82aa154924c59",
-      "implementation_commit": null
+      "implementation_commit": "549e152"
     }
   ],
   "content_hash_algorithm": "sha256",
@@ -191,7 +191,6 @@
   "production_import": "NOT_AUTHORIZED",
   "blocking_conditions": [
     "LOCAL_DATABASE_UNAVAILABLE",
-    "WINDOWS_PROCESS_INITIALIZATION_FAILURE_BLOCKS_FREEZE_COMMIT",
     "MODEL_AND_LIVE_EVALUATION_NOT_EXECUTED",
     "HUMAN_AND_PRODUCTION_GATES_PENDING"
   ],
