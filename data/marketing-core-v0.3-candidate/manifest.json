@@ -1,0 +1,153 @@
+{
+  "candidate_id": "MARKETING_CORE_V0.3_CANDIDATE",
+  "candidate_version": "0.3.0-candidate.1",
+  "release_state": "CANDIDATE",
+  "frozen_at": "2026-08-23T19:00:00+03:00",
+  "final_review_verdict": "SHIP_AFTER_FIX_FIRST",
+  "independent_review_verdict": "FIX_FIRST",
+  "release_engineering_disposition": "SHIP",
+  "review_remediation_status": "ALL_RELEASE_BLOCKING_FINDINGS_FIXED_AND_REVALIDATED",
+  "content_hash_algorithm": "sha256",
+  "normalization": "UTF8_LF_FINAL_NEWLINE",
+  "files": [
+    {
+      "file": "input_registry.json",
+      "records": 1,
+      "sha256": "e16e5f5f7f71da6d4919c7b9ab499276201e813e5c638b7010c1838326e782ed"
+    },
+    {
+      "file": "canonical_nodes.jsonl",
+      "records": 949,
+      "sha256": "d79ec2bc81c12392d7c988d914c6521bbca6b9b3ae3a81aa2c61e7ecc9725ee2"
+    },
+    {
+      "file": "cross_lane_relationships.jsonl",
+      "records": 412,
+      "sha256": "7b342b385546ee73a5cfae156a7a7b974115e1c92ac402c56ba14e5697cfb8ed"
+    },
+    {
+      "file": "contradictions.jsonl",
+      "records": 16,
+      "sha256": "04787f0d68d04c44b4f73bc3f9e6e576d92f2a599c2d9481be1c179082637eca"
+    },
+    {
+      "file": "decision_router.jsonl",
+      "records": 20,
+      "sha256": "b0222fb61ba545b3fa80fe095c0b5d40270364a3bb8fd4c11815c7dd89b10769"
+    },
+    {
+      "file": "diagnostic_procedures.jsonl",
+      "records": 12,
+      "sha256": "dacb1d76c247a5ab27a997680e5dd746c55bd2a26efb8f47aa83aa66d4d4a2b6"
+    },
+    {
+      "file": "playbooks.jsonl",
+      "records": 15,
+      "sha256": "029806383e6ffb3e677abc87948d07b0e8cf16d91238bb72918c49b7315405aa"
+    },
+    {
+      "file": "anti_playbooks.jsonl",
+      "records": 25,
+      "sha256": "63e5e9d1087af991270c21231bee64e58adeb2ff3af82b9a333c21a396b84770"
+    },
+    {
+      "file": "retrieval_policy.json",
+      "records": 1,
+      "sha256": "f196ff222808ec0d1603c0686c81bfb67fdec47c3be70656f9a256fdb4857494"
+    },
+    {
+      "file": "context_packet_contract.json",
+      "records": 1,
+      "sha256": "fc983017488dc25007b33ef9014d9cf0e6a188d6cbb56882e210db98ba5e964d"
+    },
+    {
+      "file": "evaluation_scenarios.jsonl",
+      "records": 89,
+      "sha256": "9f41cbb0c740e4df2c676709a07393d2938c5e9a70feb98a5de09280b6fb3b73"
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "records": 36,
+      "sha256": "15f9dc750138ed802c2f6515dd51d4665e03a93fa130b855203325865481fa02"
+    },
+    {
+      "file": "human_review_queue.jsonl",
+      "records": 7,
+      "sha256": "4f5522d58b43e67069b8e13d557a373e798d61d382d08bd3c44ef261e736dab7"
+    }
+  ],
+  "content_hash": "42c8c47de6f9e1c140d3a9706b14dfffba74615381e4030120e1e58a142addd8",
+  "counts": {
+    "input_lanes": 8,
+    "canonical_nodes": 949,
+    "relationships": 412,
+    "exact_duplicate_groups": 0,
+    "overlap_candidates_reviewed": 30,
+    "semantic_duplicate_pairs": 7,
+    "semantic_clusters": 7,
+    "contradictions": 16,
+    "decision_routes": 20,
+    "diagnostic_procedures": 12,
+    "playbooks": 15,
+    "anti_playbooks": 25,
+    "evaluation_scenarios": 89,
+    "retrieval_tests": 36,
+    "human_review_queues": 7
+  },
+  "frozen_inputs": [
+    {
+      "lane": "A",
+      "manifest_hash": "c288d48cdf34b12d3b1fa4f2ddd7538530cab5cc6be460c7b6d82aa154924c59",
+      "git_commit": "549e1527cc50ed12e14c9ee3f6969938f0d57dd1"
+    },
+    {
+      "lane": "B",
+      "manifest_hash": "bc1df40863ca1a980dcdbae20fa2d449bb98d2a020b84c34028474712b574227",
+      "git_commit": "81365816de68235083f6fc278df522166d947c08"
+    },
+    {
+      "lane": "C",
+      "manifest_hash": "13357b415f426d97abfa885b6deee2f3e7bd83c178a40074f6f56ca7e8085cd2",
+      "git_commit": "4a41ba233bf83c998670ee69f4c2c4930f782476"
+    },
+    {
+      "lane": "D",
+      "manifest_hash": "d3b8793b28fc076569f5495850b783ee9a407a06b3bfe35e4a352f4ae8b67c38",
+      "git_commit": "9cab3b98b3a2172639629b8b8f3cf864d37d6d69"
+    },
+    {
+      "lane": "E",
+      "manifest_hash": "a97baecc53f53db25ef1d934bd0c28e0874ca706ea24e8786c2b4c54e3eb1c62",
+      "git_commit": "22ebf5150860c1948ede3e08b3d3953ce2ce2e46"
+    },
+    {
+      "lane": "F",
+      "manifest_hash": "22f6690aa18525ff2d1b42b4ef651f5c9c9732b304bcbd4b6e2a91b533d3e5cf",
+      "git_commit": "acf298182456973cefb2e100a89aeab52b863f53"
+    },
+    {
+      "lane": "G",
+      "manifest_hash": "83c80d6fd87cef520c75be6c4c16e23ac1d64abc2e8127abb997a1a926f05757",
+      "git_commit": "6387788f2690e34cf79b5d2a982a287d48c7e19b"
+    },
+    {
+      "lane": "I",
+      "manifest_hash": "d6a405957c408502a93ff201cb64da4beb9c518106fbe9059620658e8751743d",
+      "git_commit": "0bb0484fd1ec63621ef94eff574ba564c8c6e4cb"
+    }
+  ],
+  "boundaries": {
+    "lane_h": "DEFERRED",
+    "lane_j": "NOT_STARTED_REQUIRES_FIRST_PARTY_EXPERIMENTS",
+    "professional_knowledge_is_first_party_proof": false,
+    "production_import_authorized": false,
+    "legally_production_ready": false,
+    "human_expert_gates_remain": true,
+    "model_evaluation_status": "NOT_EXECUTED",
+    "live_context_builder_status": "NOT_EXECUTED_NO_AUTHORIZED_IMPORT"
+  },
+  "manifest_boundary": {
+    "included": "The thirteen canonical synthesis artifacts listed in files.",
+    "excluded": "manifest.json excludes itself; active and report files are governance records; frozen lane inputs remain separate and immutable."
+  }
+}

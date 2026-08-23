@@ -83,6 +83,15 @@ Accepted project decisions are append-only. If a decision changes, add a new ent
 **Consequences:** `main` contains both candidate families, but production knowledge remains empty and a new cross-lane candidate must be explicitly reconciled, evaluated, reviewed, and approved.
 **Revisit when:** A frozen cross-lane manifest passes its recorded human, model, live-retrieval, rights, and release-owner gates.
 
+## Decision — 2026-08-23
+
+**Context:** Eight independently frozen candidate lanes needed to support cross-lane decisions without flattening platform mechanics, science, cases, procedures, frameworks, current prevalence, diagnostic research, and open-media discovery into one evidence class.
+**Decision:** Freeze `Marketing Core v0.3.0-candidate.1` as a separate, reference-only synthesis. Preserve exact originals and hashes; keep knowledge type separate from memory state; reconcile semantic duplicates through stable clusters; retrieve contradictions and qualifications; and require explicit decision contracts for candidate playbooks. Keep model/live evaluation, import, and production release unauthorized.
+**Alternatives considered:** Concatenate every lane; merge semantic duplicates by deleting originals; rank all claims with one numeric truth score; allow recent creative or open-media records to outrank stronger evidence; wait for Lane H or first-party Lane J before performing any synthesis.
+**Rationale:** Typed reconciliation makes the completed professional knowledge usable while preserving provenance, uncertainty, context, rights, and the difference between a prior and first-party proof.
+**Consequences:** The candidate can support structured offline review and future retrieval evaluation, but it remains blocked on qualified human, rights/legal, authorized live-system, import, and release-owner gates. Lane H remains deferred and Lane J remains unstarted.
+**Revisit when:** A human or live-evaluation gate resolves, evidence exposes a taxonomy or routing defect, first-party experiments begin, or an authorized import plan is approved against the exact manifest.
+
 ## Decision — YYYY-MM-DD
 
 **Context:**  

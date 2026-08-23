@@ -90,6 +90,16 @@
 **Applicability:** Frozen manifests, generated CSV/JSONL pairs, SQL source contracts, and cross-platform worktrees.
 **Next action:** Keep v0.1, Lane A, and Lane B validation in the standard project gate.
 
+## Lesson — 2026-08-23
+
+**Context:** Cross-lane validation initially passed even though creative hypotheses were retyped in playbooks, multi-topic procedures lost routing labels, and reviewed semantic duplicates had no enforceable cluster identity.
+**Observation:** Valid references and counts can preserve file integrity while still losing evidence type, operational specificity, or retrieval behavior.
+**Lesson:** A synthesis validator must compare derived use against canonical semantics: reproduce topic labels from stable record labels and text, derive playbook evidence types from canonical nodes, require operational decision contracts, and give semantic duplicates stable cluster membership.
+**Evidence:** The independent `FIX_FIRST` findings, targeted remediation, seven semantic clusters, 15 revised playbooks, and 14/14 passing negative-fixture tests.
+**Confidence:** LOCAL_LESSON.
+**Applicability:** Future knowledge-lane synthesis, retrieval policy, playbook generation, and candidate release gates.
+**Next action:** Preserve these generic negative tests and add live retrieval evaluation only after authorized import.
+
 ## Lesson — YYYY-MM-DD
 
 **Context:**  

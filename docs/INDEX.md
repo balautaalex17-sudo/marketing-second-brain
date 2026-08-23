@@ -38,7 +38,7 @@ This index is the navigation map for the permanent project workspace. Read `AGEN
 | [17_PHASE_0_1_IMPLEMENTATION.md](17_PHASE_0_1_IMPLEMENTATION.md) | Phase 0/1 implementation summary, route list, verification status, and local runbook. |
 | [18_PHASE_2_MEMORY_FOUNDATION.md](18_PHASE_2_MEMORY_FOUNDATION.md) | Empty authoritative memory schema, RLS, provenance, review, state, and management implementation. |
 | [19_CONTEXT_BUILDER.md](19_CONTEXT_BUILDER.md) | Deterministic stored full-text retrieval, ranking, exclusions, and citation contract. |
-| [20_PHASE_3_PROFESSIONAL_CORE.md](20_PHASE_3_PROFESSIONAL_CORE.md) | Candidate Marketing Core inventory, limits, release gates, and lane coverage. |
+| [20_PHASE_3_PROFESSIONAL_CORE.md](20_PHASE_3_PROFESSIONAL_CORE.md) | Legacy v0.1 and unified v0.3 candidate inventories, evidence boundaries, release gates, and lane coverage. |
 | [21_KNOWLEDGE_INGESTION_POLICY.md](21_KNOWLEDGE_INGESTION_POLICY.md) | Granular source permissions, expiry, and safe intake rules. |
 | [22_MARKETING_LICENSE_EXAM.md](22_MARKETING_LICENSE_EXAM.md) | Held-out scenario contract and truthful evaluation states. |
 | [23_PHASE_3_RESEARCH_WORKFLOW.md](23_PHASE_3_RESEARCH_WORKFLOW.md) | Separated logical research passes, source discipline, and reproducible artifacts. |

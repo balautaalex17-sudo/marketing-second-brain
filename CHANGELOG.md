@@ -2,6 +2,18 @@
 
 All meaningful changes to the permanent project workspace are recorded here. Dates use ISO 8601.
 
+## 2026-08-23
+
+### Marketing Core v0.3 unified synthesis candidate
+
+- Integrated the frozen Lane C, D, E, F, G, and I histories with the existing A and B state through one conflict-free octopus merge, preserving all eight candidate data directories and exact lane commits.
+- Added a reproducible v0.3 synthesis generator and frozen input registry; every lane artifact and aggregate manifest hash is verified before synthesis output is written.
+- Added 949 traceable canonical nodes, seven stable semantic-duplicate clusters, 412 typed cross-lane relationships, 16 explicit contradictions, 20 decision routes, a structured evidence and confidence policy, and a compact future Context Builder packet contract.
+- Added 12 cross-lane diagnostics, 15 operational candidate playbooks with explicit decision contracts, 25 anti-playbooks, 89 deduplicated scenarios, 36 retrieval tests, and seven consolidated risk-based human review queues.
+- Added deterministic manifest, reference, taxonomy, routing, evidence-promotion, stale, rights, playbook, and semantic-cluster validation plus 14 generic negative-fixture tests. All synthesis checks pass with zero unsupported promotions.
+- Ran one fresh independent read-only review. Its `FIX_FIRST` verdict identified four release blockers in playbook typing and specificity, multi-topic routing, and semantic-cluster enforcement. All four were corrected and the affected deterministic gates rerun, producing `SHIP_AFTER_FIX_FIRST` without a second reviewer run.
+- Kept Lane H deferred, Lane J not started, model and live Context Builder evaluation unexecuted, production import unauthorized, production knowledge tables unchanged, and all human, rights/legal, and release-owner gates open.
+
 ## 2026-08-22
 
 ### Lane A and Lane B candidate integration

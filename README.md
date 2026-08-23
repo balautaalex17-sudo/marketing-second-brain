@@ -43,12 +43,12 @@ The system optimizes for activated and retained customers, revenue, and contribu
 
 ## Status
 
-Phase 0 documentation validation, the Phase 1 secure application foundation, and the Phase 2 empty memory foundation are implemented. Phase 3's frozen `Marketing Core v0.1 Candidate` and the separate Lane A and Lane B `v0.2.0-candidate.1` artifacts are now present on `main`.
+Phase 0 documentation validation, the Phase 1 secure application foundation, and the Phase 2 empty memory foundation are implemented. Phase 3 now includes the legacy `Marketing Core v0.1 Candidate`, eight frozen `v0.2.0-candidate.1` lanes, and the first unified `Marketing Core v0.3.0-candidate.1` synthesis on `marketing-core-v0.3-synthesis`.
 
-Lane A contains the accepted A0-A13 official-platform, normalization, playbook, and offline evaluation candidate. Lane B contains 29 academic sources, 55 claims, 61 evidence records, 28 counterevidence records, 27 scenarios, and 10 retrieval tests. Both lane validators pass, and the application passes documentation, formatting, lint, type, test, and production-build checks.
+The v0.3 synthesis preserves exact frozen hashes for Lanes A, B, C, D, E, F, G, and I. It contains 949 traceable canonical nodes, seven semantic-duplicate clusters, 412 typed cross-lane relationships, 16 explicit contradictions, 20 decision routes, 12 diagnostics, 15 operational candidate playbooks, 25 anti-playbooks, 89 scenarios, 36 retrieval tests, and seven risk-based human review queues. Deterministic validation and 14 negative-fixture tests pass with zero unsupported evidence promotions.
 
-These are merged candidates, not a production release. The hosted production knowledge tables remain empty; cross-lane reconciliation, qualified human review, live-model and Context Builder evaluation, import authorization, and release-owner approval are still required. See [Lane A implementation](docs/LANE_A_IMPLEMENTATION.md), [Lane B marketing science](docs/LANE_B_MARKETING_SCIENCE.md), and [current state](STATE.md).
+This is still a candidate, not a production release. The independent review returned `FIX_FIRST`; its four blockers were remediated and revalidated, producing `SHIP_AFTER_FIX_FIRST`. The hosted production knowledge tables remain empty. Qualified human and rights/legal review, authorized model and live Context Builder evaluation, import authorization, and release-owner approval remain required. Lane H is deferred, and Lane J has not started because it requires first-party business experiments. See [Phase 3 Professional Marketing Core](docs/20_PHASE_3_PROFESSIONAL_CORE.md) and [current state](STATE.md).
 
-Run `npm run check` to validate the application and both candidate lanes together.
+Run `npm run marketing-core:v0.3:validate` and `npm run marketing-core:v0.3:test` to verify the unified candidate.
 
 Start with the [documentation index](docs/INDEX.md), then read [objectives](OBJECTIVES.md) and [current state](STATE.md).
