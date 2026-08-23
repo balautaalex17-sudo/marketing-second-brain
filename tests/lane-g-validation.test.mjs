@@ -20,7 +20,8 @@ const copyBundle = async () => {
   return temporary;
 };
 
-const runValidator = (target) => run(process.execPath, [validator, target], { maxBuffer: 4 * 1024 * 1024 });
+const runValidator = (target) =>
+  run(process.execPath, [validator, target], { maxBuffer: 4 * 1024 * 1024 });
 
 const expectFailure = async (promise, expectedMessage) => {
   await assert.rejects(promise, (error) => {
@@ -40,7 +41,11 @@ const mutateJsonlRecord = async (target, fileName, index, mutate) => {
 };
 
 afterEach(async () => {
-  await Promise.all(temporaryDirectories.splice(0).map((directory) => rm(directory, { recursive: true, force: true })));
+  await Promise.all(
+    temporaryDirectories
+      .splice(0)
+      .map((directory) => rm(directory, { recursive: true, force: true })),
+  );
 });
 
 test("accepts the canonical Lane G candidate and manifest", async () => {
@@ -60,6 +65,12 @@ test("rejects duplicate IDs and broken evidence references", async () => {
     claim.evidence_ids = ["LG-EVD-MISSING"];
   });
   await expectFailure(runValidator(broken), "invalid evidence reference LG-EVD-MISSING");
+
+  const crossLane = await copyBundle();
+  await mutateJsonlRecord(crossLane, "claims.jsonl", 0, (claim) => {
+    claim.possible_lane_b_support = ["LB-CLM-MISSING"];
+  });
+  await expectFailure(runValidator(crossLane), "invalid Lane B reference LB-CLM-MISSING");
 });
 
 test("rejects missing rights and exact locators", async () => {

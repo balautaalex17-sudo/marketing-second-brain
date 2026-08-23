@@ -237,6 +237,7 @@ const validProblemTypes = new Set([
   "INSUFFICIENT_EVIDENCE",
 ]);
 const validRelationships = new Set(["SUPPORTS", "QUALIFIES", "CONTRADICTS", "SEQUENCES"]);
+const validEvidenceRelationships = new Set(["SUPPORTS", "QUALIFIES", "CONTRADICTS"]);
 const mandatoryAntiPatternCodes = new Set([
   "HIGH_BOUNCE_MEANS_REDESIGN",
   "SHORTER_FORMS_ALWAYS_WIN",
@@ -254,7 +255,10 @@ const unsupportedCausalWording =
 
 const addError = (errors, message) => errors.push(message);
 const hasValue = (record, field) =>
-  Object.hasOwn(record, field) && record[field] !== undefined && record[field] !== null && record[field] !== "";
+  Object.hasOwn(record, field) &&
+  record[field] !== undefined &&
+  record[field] !== null &&
+  record[field] !== "";
 const isNonEmptyArray = (value) => Array.isArray(value) && value.length > 0;
 
 export const normalizeText = (text) => {
@@ -281,7 +285,8 @@ const validateRequiredFields = (records, fileName, errors) => {
   for (const record of records) {
     const label = record[idFields[fileName]] ?? "record-without-id";
     for (const field of requiredFields[fileName] ?? []) {
-      if (!hasValue(record, field)) addError(errors, `${fileName} ${label} lacks required field ${field}.`);
+      if (!hasValue(record, field))
+        addError(errors, `${fileName} ${label} lacks required field ${field}.`);
     }
   }
 };
@@ -300,7 +305,11 @@ const validateIds = (records, fileName, allIds, errors) => {
 };
 
 const validateStringArray = (value, label, minimum, errors) => {
-  if (!Array.isArray(value) || value.length < minimum || value.some((item) => typeof item !== "string" || !item.trim())) {
+  if (
+    !Array.isArray(value) ||
+    value.length < minimum ||
+    value.some((item) => typeof item !== "string" || !item.trim())
+  ) {
     addError(errors, `${label} must contain at least ${minimum} non-empty string value(s).`);
   }
 };
@@ -325,26 +334,40 @@ const validateManifest = async (bundlePath, fileMetadata, counts, errors) => {
     addError(errors, `Lane G manifest is missing or invalid: ${error.message}`);
     return;
   }
-  if (manifest.release_state !== "LANE_G_CANDIDATE") addError(errors, "Lane G manifest release_state must be LANE_G_CANDIDATE.");
-  if (manifest.normalization !== "UTF8_LF_FINAL_NEWLINE") addError(errors, "Lane G manifest must declare UTF8_LF_FINAL_NEWLINE normalization.");
+  if (manifest.release_state !== "LANE_G_CANDIDATE")
+    addError(errors, "Lane G manifest release_state must be LANE_G_CANDIDATE.");
+  if (manifest.normalization !== "UTF8_LF_FINAL_NEWLINE")
+    addError(errors, "Lane G manifest must declare UTF8_LF_FINAL_NEWLINE normalization.");
   if (!Array.isArray(manifest.files) || manifest.files.length !== canonicalFiles.length) {
-    addError(errors, `Lane G manifest must contain exactly ${canonicalFiles.length} canonical files.`);
+    addError(
+      errors,
+      `Lane G manifest must contain exactly ${canonicalFiles.length} canonical files.`,
+    );
     return;
   }
   for (let index = 0; index < canonicalFiles.length; index += 1) {
     const expected = fileMetadata[index];
     const actual = manifest.files[index];
-    if (actual?.file !== expected.file || actual?.sha256 !== expected.sha256 || actual?.records !== expected.records) {
+    if (
+      actual?.file !== expected.file ||
+      actual?.sha256 !== expected.sha256 ||
+      actual?.records !== expected.records
+    ) {
       addError(errors, `Lane G manifest mismatch for ${expected.file}.`);
     }
   }
-  if (manifest.content_hash !== manifestContentHash(fileMetadata)) addError(errors, "Lane G content hash does not match canonical files.");
+  if (manifest.content_hash !== manifestContentHash(fileMetadata))
+    addError(errors, "Lane G content hash does not match canonical files.");
   for (const [name, value] of Object.entries(counts)) {
-    if (manifest.counts?.[name] !== value) addError(errors, `Lane G manifest count mismatch for ${name}.`);
+    if (manifest.counts?.[name] !== value)
+      addError(errors, `Lane G manifest count mismatch for ${name}.`);
   }
-  if (manifest.manifest_boundary?.canonical_artifact_count !== canonicalFiles.length) addError(errors, "Lane G manifest boundary has the wrong canonical artifact count.");
-  if (!/self-reference/i.test(manifest.manifest_boundary?.excluded ?? "")) addError(errors, "Lane G manifest must document the manifest self-reference exclusion.");
-  if (manifest.approval?.production_import_authorized !== false) addError(errors, "Lane G manifest must keep production import unauthorized.");
+  if (manifest.manifest_boundary?.canonical_artifact_count !== canonicalFiles.length)
+    addError(errors, "Lane G manifest boundary has the wrong canonical artifact count.");
+  if (!/self-reference/i.test(manifest.manifest_boundary?.excluded ?? ""))
+    addError(errors, "Lane G manifest must document the manifest self-reference exclusion.");
+  if (manifest.approval?.production_import_authorized !== false)
+    addError(errors, "Lane G manifest must keep production import unauthorized.");
 };
 
 export async function validateBundle(bundlePath, { requireManifest = true } = {}) {
@@ -354,12 +377,20 @@ export async function validateBundle(bundlePath, { requireManifest = true } = {}
   try {
     entries = await readdir(bundlePath);
   } catch (error) {
-    return { errors: [`Cannot read Lane G bundle: ${error.message}`], counts: {}, fileMetadata: [] };
+    return {
+      errors: [`Cannot read Lane G bundle: ${error.message}`],
+      counts: {},
+      fileMetadata: [],
+    };
   }
 
   for (const fileName of canonicalFiles) {
     try {
-      const records = parseJsonl(await readFile(path.join(bundlePath, fileName), "utf8"), fileName, errors);
+      const records = parseJsonl(
+        await readFile(path.join(bundlePath, fileName), "utf8"),
+        fileName,
+        errors,
+      );
       recordsByFile.set(fileName, records);
     } catch (error) {
       addError(errors, `Lane G bundle lacks ${fileName}: ${error.message}`);
@@ -368,7 +399,9 @@ export async function validateBundle(bundlePath, { requireManifest = true } = {}
   }
 
   const allowedEntries = new Set([...canonicalFiles, "manifest.json"]);
-  for (const entry of entries) if (!allowedEntries.has(entry)) addError(errors, `Lane G bundle contains unexpected entry ${entry}.`);
+  for (const entry of entries)
+    if (!allowedEntries.has(entry))
+      addError(errors, `Lane G bundle contains unexpected entry ${entry}.`);
 
   const allIds = new Set();
   for (const fileName of canonicalFiles) {
@@ -394,12 +427,41 @@ export async function validateBundle(bundlePath, { requireManifest = true } = {}
   const evidenceById = new Map(evidence.map((record) => [record.evidence_id, record]));
   const methodById = new Map(methods.map((record) => [record.method_id, record]));
   const diagnosticById = new Map(diagnostics.map((record) => [record.diagnostic_id, record]));
+  let laneBClaimIds = new Set();
+  try {
+    const laneBClaimsPath = path.resolve(
+      path.dirname(fileURLToPath(import.meta.url)),
+      "..",
+      "data",
+      "marketing-core-v0.2-candidate",
+      "lane-b",
+      "claims.jsonl",
+    );
+    laneBClaimIds = new Set(
+      parseJsonl(await readFile(laneBClaimsPath, "utf8"), "lane-b/claims.jsonl", errors).map(
+        (claim) => claim.claim_id,
+      ),
+    );
+  } catch (error) {
+    addError(errors, `Cannot validate Lane B cross-lane references: ${error.message}`);
+  }
 
   for (const source of sources) {
     validateStringArray(source.authors, `Source ${source.source_id} authors`, 1, errors);
-    validateStringArray(source.exact_locators, `Source ${source.source_id} exact_locators`, 1, errors);
-    if (!Number.isInteger(source.source_priority) || source.source_priority < 1 || source.source_priority > 6) addError(errors, `Source ${source.source_id} has invalid source_priority.`);
-    if (source.rights_status !== "REFERENCE_ONLY") addError(errors, `Source ${source.source_id} must use REFERENCE_ONLY rights.`);
+    validateStringArray(
+      source.exact_locators,
+      `Source ${source.source_id} exact_locators`,
+      1,
+      errors,
+    );
+    if (
+      !Number.isInteger(source.source_priority) ||
+      source.source_priority < 1 ||
+      source.source_priority > 6
+    )
+      addError(errors, `Source ${source.source_id} has invalid source_priority.`);
+    if (source.rights_status !== "REFERENCE_ONLY")
+      addError(errors, `Source ${source.source_id} must use REFERENCE_ONLY rights.`);
     const permissions = source.permissions ?? {};
     if (
       permissions.store_metadata !== true ||
@@ -408,104 +470,277 @@ export async function validateBundle(bundlePath, { requireManifest = true } = {}
       permissions.store_embeddings !== false ||
       permissions.fine_tune !== false ||
       permissions.redistribute !== false
-    ) addError(errors, `Source ${source.source_id} permissions exceed reference-only rights.`);
-    if (!/^https:\/\//.test(source.canonical_url ?? "")) addError(errors, `Source ${source.source_id} lacks an HTTPS canonical URL.`);
-    if (!/^2026-08-23/.test(source.accessed_at ?? "")) addError(errors, `Source ${source.source_id} has the wrong access date.`);
+    )
+      addError(errors, `Source ${source.source_id} permissions exceed reference-only rights.`);
+    if (!/^https:\/\//.test(source.canonical_url ?? ""))
+      addError(errors, `Source ${source.source_id} lacks an HTTPS canonical URL.`);
+    if (!/^2026-08-23/.test(source.accessed_at ?? ""))
+      addError(errors, `Source ${source.source_id} has the wrong access date.`);
   }
 
   for (const note of notes) {
     const source = sourceById.get(note.source_id);
-    if (!source) addError(errors, `Source note ${note.note_id} references missing source ${note.source_id}.`);
-    if (source && note.source_version_id !== source.source_version_id) addError(errors, `Source note ${note.note_id} has a source-version mismatch.`);
-    validateStringArray(note.exact_locators, `Source note ${note.note_id} exact_locators`, 1, errors);
+    if (!source)
+      addError(errors, `Source note ${note.note_id} references missing source ${note.source_id}.`);
+    if (source && note.source_version_id !== source.source_version_id)
+      addError(errors, `Source note ${note.note_id} has a source-version mismatch.`);
+    validateStringArray(
+      note.exact_locators,
+      `Source note ${note.note_id} exact_locators`,
+      1,
+      errors,
+    );
   }
 
   for (const claim of claims) {
-    if (!validClaimTypes.has(claim.claim_type)) addError(errors, `Claim ${claim.claim_id} has invalid claim_type.`);
-    if (!validMemoryStates.has(claim.memory_state)) addError(errors, `Claim ${claim.claim_id} has invalid memory_state.`);
-    if (!validEvidenceGrades.has(claim.evidence_grade)) addError(errors, `Claim ${claim.claim_id} has invalid evidence_grade.`);
-    if (!validCausalStrengths.has(claim.causal_strength)) addError(errors, `Claim ${claim.claim_id} has invalid causal_strength.`);
-    if (!Number.isFinite(claim.confidence) || claim.confidence < 0 || claim.confidence > 0.9) addError(errors, `Claim ${claim.claim_id} has invalid confidence.`);
-    if (claim.causal_strength !== "CAUSAL_CONTEXTUAL" && unsupportedCausalWording.test(claim.statement)) addError(errors, `Claim ${claim.claim_id} uses unsupported causal wording.`);
-    if (claim.causal_strength === "CAUSAL_CONTEXTUAL" && claim.evidence_grade !== "CONTROLLED_BEHAVIORAL") addError(errors, `Claim ${claim.claim_id} has contextual causal wording without controlled behavioral evidence.`);
-    for (const [field, minimum] of [["conditions", 1], ["exceptions", 1], ["boundary_conditions", 1], ["source_ids", 1], ["evidence_ids", 1]]) {
+    if (!validClaimTypes.has(claim.claim_type))
+      addError(errors, `Claim ${claim.claim_id} has invalid claim_type.`);
+    if (!validMemoryStates.has(claim.memory_state))
+      addError(errors, `Claim ${claim.claim_id} has invalid memory_state.`);
+    if (!validEvidenceGrades.has(claim.evidence_grade))
+      addError(errors, `Claim ${claim.claim_id} has invalid evidence_grade.`);
+    if (!validCausalStrengths.has(claim.causal_strength))
+      addError(errors, `Claim ${claim.claim_id} has invalid causal_strength.`);
+    if (!Number.isFinite(claim.confidence) || claim.confidence < 0 || claim.confidence > 0.9)
+      addError(errors, `Claim ${claim.claim_id} has invalid confidence.`);
+    if (
+      claim.causal_strength !== "CAUSAL_CONTEXTUAL" &&
+      unsupportedCausalWording.test(claim.statement)
+    )
+      addError(errors, `Claim ${claim.claim_id} uses unsupported causal wording.`);
+    if (
+      claim.causal_strength === "CAUSAL_CONTEXTUAL" &&
+      claim.evidence_grade !== "CONTROLLED_BEHAVIORAL"
+    )
+      addError(
+        errors,
+        `Claim ${claim.claim_id} has contextual causal wording without controlled behavioral evidence.`,
+      );
+    for (const [field, minimum] of [
+      ["conditions", 1],
+      ["exceptions", 1],
+      ["boundary_conditions", 1],
+      ["source_ids", 1],
+      ["evidence_ids", 1],
+    ]) {
       validateStringArray(claim[field], `Claim ${claim.claim_id} ${field}`, minimum, errors);
     }
-    if (claim.review_status !== "NEEDS_HUMAN_EXPERT_REVIEW") addError(errors, `Claim ${claim.claim_id} has unsupported review status.`);
-    for (const sourceId of claim.source_ids ?? []) if (!sourceById.has(sourceId)) addError(errors, `Claim ${claim.claim_id} references missing source ${sourceId}.`);
+    if (claim.review_status !== "NEEDS_HUMAN_EXPERT_REVIEW")
+      addError(errors, `Claim ${claim.claim_id} has unsupported review status.`);
+    for (const sourceId of claim.source_ids ?? [])
+      if (!sourceById.has(sourceId))
+        addError(errors, `Claim ${claim.claim_id} references missing source ${sourceId}.`);
     for (const evidenceId of claim.evidence_ids ?? []) {
       const item = evidenceById.get(evidenceId);
-      if (!item || item.claim_id !== claim.claim_id) addError(errors, `Claim ${claim.claim_id} has invalid evidence reference ${evidenceId}.`);
+      if (!item || item.claim_id !== claim.claim_id)
+        addError(errors, `Claim ${claim.claim_id} has invalid evidence reference ${evidenceId}.`);
+    }
+    for (const field of ["possible_lane_b_support", "possible_lane_b_conflict"]) {
+      if (!Array.isArray(claim[field])) {
+        addError(errors, `Claim ${claim.claim_id} ${field} must be an array.`);
+        continue;
+      }
+      for (const laneBClaimId of claim[field]) {
+        if (!laneBClaimIds.has(laneBClaimId)) {
+          addError(errors, `Claim ${claim.claim_id} has invalid Lane B reference ${laneBClaimId}.`);
+        }
+      }
     }
   }
 
   for (const item of evidence) {
     const claim = claimById.get(item.claim_id);
     const source = sourceById.get(item.source_id);
-    if (!claim) addError(errors, `Evidence ${item.evidence_id} references missing claim ${item.claim_id}.`);
-    if (!source) addError(errors, `Evidence ${item.evidence_id} references missing source ${item.source_id}.`);
-    if (source && item.source_version_id !== source.source_version_id) addError(errors, `Evidence ${item.evidence_id} has a source-version mismatch.`);
-    if (claim && !(claim.evidence_ids ?? []).includes(item.evidence_id)) addError(errors, `Evidence ${item.evidence_id} is not reciprocally linked from claim ${item.claim_id}.`);
-    if (claim && !(claim.source_ids ?? []).includes(item.source_id)) addError(errors, `Evidence ${item.evidence_id} source is not listed on claim ${item.claim_id}.`);
-    if (typeof item.exact_locator !== "string" || item.exact_locator.trim().length < 4) addError(errors, `Evidence ${item.evidence_id} lacks an exact locator.`);
-    if (item.rights_check_passed !== true) addError(errors, `Evidence ${item.evidence_id} lacks a passed rights check.`);
-    if (!validCausalStrengths.has(item.causal_strength)) addError(errors, `Evidence ${item.evidence_id} has invalid causal_strength.`);
-    validateStringArray(item.methodological_limitations, `Evidence ${item.evidence_id} methodological_limitations`, 1, errors);
+    if (!claim)
+      addError(errors, `Evidence ${item.evidence_id} references missing claim ${item.claim_id}.`);
+    if (!source)
+      addError(errors, `Evidence ${item.evidence_id} references missing source ${item.source_id}.`);
+    if (source && item.source_version_id !== source.source_version_id)
+      addError(errors, `Evidence ${item.evidence_id} has a source-version mismatch.`);
+    if (claim && !(claim.evidence_ids ?? []).includes(item.evidence_id))
+      addError(
+        errors,
+        `Evidence ${item.evidence_id} is not reciprocally linked from claim ${item.claim_id}.`,
+      );
+    if (claim && !(claim.source_ids ?? []).includes(item.source_id))
+      addError(
+        errors,
+        `Evidence ${item.evidence_id} source is not listed on claim ${item.claim_id}.`,
+      );
+    if (typeof item.exact_locator !== "string" || item.exact_locator.trim().length < 4)
+      addError(errors, `Evidence ${item.evidence_id} lacks an exact locator.`);
+    if (item.rights_check_passed !== true)
+      addError(errors, `Evidence ${item.evidence_id} lacks a passed rights check.`);
+    if (!validEvidenceRelationships.has(item.relationship))
+      addError(
+        errors,
+        `Evidence ${item.evidence_id} has invalid relationship ${item.relationship}.`,
+      );
+    if (!validCausalStrengths.has(item.causal_strength))
+      addError(errors, `Evidence ${item.evidence_id} has invalid causal_strength.`);
+    validateStringArray(
+      item.methodological_limitations,
+      `Evidence ${item.evidence_id} methodological_limitations`,
+      1,
+      errors,
+    );
   }
 
   for (const method of methods) {
-    for (const field of ["best_for", "weak_for", "common_biases", "execution_notes", "recommended_followup"]) validateStringArray(method[field], `Research method ${method.method_id} ${field}`, 1, errors);
-    if (typeof method.sample_requirements !== "string" || method.sample_requirements.length < 10) addError(errors, `Research method ${method.method_id} has incomplete sample_requirements.`);
-    if (!new Set(["NONE", "DESCRIPTIVE_ONLY", "HYPOTHESIS_GENERATING", "CONTEXTUAL_CAUSAL"]).has(method.causal_strength)) addError(errors, `Research method ${method.method_id} has invalid causal_strength.`);
+    for (const field of [
+      "best_for",
+      "weak_for",
+      "common_biases",
+      "execution_notes",
+      "recommended_followup",
+    ])
+      validateStringArray(method[field], `Research method ${method.method_id} ${field}`, 1, errors);
+    if (typeof method.sample_requirements !== "string" || method.sample_requirements.length < 10)
+      addError(errors, `Research method ${method.method_id} has incomplete sample_requirements.`);
+    if (
+      !new Set(["NONE", "DESCRIPTIVE_ONLY", "HYPOTHESIS_GENERATING", "CONTEXTUAL_CAUSAL"]).has(
+        method.causal_strength,
+      )
+    )
+      addError(errors, `Research method ${method.method_id} has invalid causal_strength.`);
   }
 
   for (const diagnostic of diagnostics) {
-    validateStringArray(diagnostic.possible_causes, `Diagnostic ${diagnostic.diagnostic_id} possible_causes`, 2, errors);
-    validateStringArray(diagnostic.evidence_to_collect, `Diagnostic ${diagnostic.diagnostic_id} evidence_to_collect`, 2, errors);
-    validateStringArray(diagnostic.guardrail_metrics, `Diagnostic ${diagnostic.diagnostic_id} guardrail_metrics`, 1, errors);
-    if (typeof diagnostic.do_not_assume !== "string" || diagnostic.do_not_assume.length < 10) addError(errors, `Diagnostic ${diagnostic.diagnostic_id} lacks a meaningful do_not_assume boundary.`);
-    for (const id of diagnostic.claim_ids ?? []) if (!claimById.has(id)) addError(errors, `Diagnostic ${diagnostic.diagnostic_id} references missing claim ${id}.`);
-    for (const id of diagnostic.method_ids ?? []) if (!methodById.has(id)) addError(errors, `Diagnostic ${diagnostic.diagnostic_id} references missing method ${id}.`);
+    validateStringArray(
+      diagnostic.possible_causes,
+      `Diagnostic ${diagnostic.diagnostic_id} possible_causes`,
+      2,
+      errors,
+    );
+    validateStringArray(
+      diagnostic.evidence_to_collect,
+      `Diagnostic ${diagnostic.diagnostic_id} evidence_to_collect`,
+      2,
+      errors,
+    );
+    validateStringArray(
+      diagnostic.guardrail_metrics,
+      `Diagnostic ${diagnostic.diagnostic_id} guardrail_metrics`,
+      1,
+      errors,
+    );
+    if (typeof diagnostic.do_not_assume !== "string" || diagnostic.do_not_assume.length < 10)
+      addError(
+        errors,
+        `Diagnostic ${diagnostic.diagnostic_id} lacks a meaningful do_not_assume boundary.`,
+      );
+    for (const id of diagnostic.claim_ids ?? [])
+      if (!claimById.has(id))
+        addError(errors, `Diagnostic ${diagnostic.diagnostic_id} references missing claim ${id}.`);
+    for (const id of diagnostic.method_ids ?? [])
+      if (!methodById.has(id))
+        addError(errors, `Diagnostic ${diagnostic.diagnostic_id} references missing method ${id}.`);
   }
 
   const presentAntiCodes = new Set();
   for (const antiPattern of antiPatterns) {
     presentAntiCodes.add(antiPattern.anti_pattern_code);
-    for (const field of ["evidence_needed", "claim_ids", "boundary_conditions"]) validateStringArray(antiPattern[field], `Anti-pattern ${antiPattern.anti_pattern_id} ${field}`, 1, errors);
-    if (typeof antiPattern.why_it_fails !== "string" || antiPattern.why_it_fails.length < 20) addError(errors, `Anti-pattern ${antiPattern.anti_pattern_id} lacks a substantive explanation.`);
-    for (const id of antiPattern.claim_ids ?? []) if (!claimById.has(id)) addError(errors, `Anti-pattern ${antiPattern.anti_pattern_id} references missing claim ${id}.`);
+    for (const field of ["evidence_needed", "claim_ids", "boundary_conditions"])
+      validateStringArray(
+        antiPattern[field],
+        `Anti-pattern ${antiPattern.anti_pattern_id} ${field}`,
+        1,
+        errors,
+      );
+    if (typeof antiPattern.why_it_fails !== "string" || antiPattern.why_it_fails.length < 20)
+      addError(
+        errors,
+        `Anti-pattern ${antiPattern.anti_pattern_id} lacks a substantive explanation.`,
+      );
+    for (const id of antiPattern.claim_ids ?? [])
+      if (!claimById.has(id))
+        addError(
+          errors,
+          `Anti-pattern ${antiPattern.anti_pattern_id} references missing claim ${id}.`,
+        );
   }
-  for (const code of mandatoryAntiPatternCodes) if (!presentAntiCodes.has(code)) addError(errors, `Lane G lacks mandatory anti-pattern ${code}.`);
+  for (const code of mandatoryAntiPatternCodes)
+    if (!presentAntiCodes.has(code))
+      addError(errors, `Lane G lacks mandatory anti-pattern ${code}.`);
 
   for (const relationship of relationships) {
-    if (!validRelationships.has(relationship.relationship)) addError(errors, `Relationship ${relationship.relationship_id} has invalid relationship type.`);
-    if (!claimById.has(relationship.from_claim_id) || !claimById.has(relationship.to_claim_id)) addError(errors, `Relationship ${relationship.relationship_id} references a missing claim.`);
-    for (const sourceId of relationship.source_ids ?? []) if (!sourceById.has(sourceId)) addError(errors, `Relationship ${relationship.relationship_id} references missing source ${sourceId}.`);
+    if (!validRelationships.has(relationship.relationship))
+      addError(
+        errors,
+        `Relationship ${relationship.relationship_id} has invalid relationship type.`,
+      );
+    if (!claimById.has(relationship.from_claim_id) || !claimById.has(relationship.to_claim_id))
+      addError(errors, `Relationship ${relationship.relationship_id} references a missing claim.`);
+    for (const sourceId of relationship.source_ids ?? [])
+      if (!sourceById.has(sourceId))
+        addError(
+          errors,
+          `Relationship ${relationship.relationship_id} references missing source ${sourceId}.`,
+        );
   }
 
   for (const item of counterevidence) {
-    if (!claimById.has(item.claim_id) || !sourceById.has(item.source_id) || !evidenceById.has(item.evidence_id)) addError(errors, `Counterevidence ${item.counterevidence_id} has an invalid reference.`);
-    if (typeof item.boundary_condition !== "string" || item.boundary_condition.length < 10) addError(errors, `Counterevidence ${item.counterevidence_id} lacks a boundary condition.`);
+    if (
+      !claimById.has(item.claim_id) ||
+      !sourceById.has(item.source_id) ||
+      !evidenceById.has(item.evidence_id)
+    )
+      addError(errors, `Counterevidence ${item.counterevidence_id} has an invalid reference.`);
+    if (typeof item.boundary_condition !== "string" || item.boundary_condition.length < 10)
+      addError(errors, `Counterevidence ${item.counterevidence_id} lacks a boundary condition.`);
   }
 
   for (const scenario of scenarios) {
-    if (scenario.held_out !== true || scenario.execution_status !== "NOT_EXECUTED") addError(errors, `Scenario ${scenario.scenario_id} must remain held out and unexecuted.`);
-    validateStringArray(scenario.expected_problem_types, `Scenario ${scenario.scenario_id} expected_problem_types`, 1, errors);
-    for (const type of scenario.expected_problem_types ?? []) if (!validProblemTypes.has(type)) addError(errors, `Scenario ${scenario.scenario_id} has invalid problem type ${type}.`);
-    for (const id of scenario.required_claim_ids ?? []) if (!claimById.has(id)) addError(errors, `Scenario ${scenario.scenario_id} references missing claim ${id}.`);
-    for (const id of scenario.required_method_ids ?? []) if (!methodById.has(id)) addError(errors, `Scenario ${scenario.scenario_id} references missing method ${id}.`);
-    for (const id of scenario.required_diagnostic_ids ?? []) if (!diagnosticById.has(id)) addError(errors, `Scenario ${scenario.scenario_id} references missing diagnostic ${id}.`);
+    if (scenario.held_out !== true || scenario.execution_status !== "NOT_EXECUTED")
+      addError(errors, `Scenario ${scenario.scenario_id} must remain held out and unexecuted.`);
+    validateStringArray(
+      scenario.expected_problem_types,
+      `Scenario ${scenario.scenario_id} expected_problem_types`,
+      1,
+      errors,
+    );
+    for (const type of scenario.expected_problem_types ?? [])
+      if (!validProblemTypes.has(type))
+        addError(errors, `Scenario ${scenario.scenario_id} has invalid problem type ${type}.`);
+    for (const id of scenario.required_claim_ids ?? [])
+      if (!claimById.has(id))
+        addError(errors, `Scenario ${scenario.scenario_id} references missing claim ${id}.`);
+    for (const id of scenario.required_method_ids ?? [])
+      if (!methodById.has(id))
+        addError(errors, `Scenario ${scenario.scenario_id} references missing method ${id}.`);
+    for (const id of scenario.required_diagnostic_ids ?? [])
+      if (!diagnosticById.has(id))
+        addError(errors, `Scenario ${scenario.scenario_id} references missing diagnostic ${id}.`);
   }
 
   for (const test of retrievalTests) {
-    for (const id of test.expected_claim_ids ?? []) if (!claimById.has(id)) addError(errors, `Retrieval test ${test.retrieval_test_id} references missing claim ${id}.`);
-    for (const id of test.expected_method_ids ?? []) if (!methodById.has(id)) addError(errors, `Retrieval test ${test.retrieval_test_id} references missing method ${id}.`);
-    for (const id of test.expected_diagnostic_ids ?? []) if (!diagnosticById.has(id)) addError(errors, `Retrieval test ${test.retrieval_test_id} references missing diagnostic ${id}.`);
-    if (!/^NOT_EXECUTED/.test(test.execution_status ?? "")) addError(errors, `Retrieval test ${test.retrieval_test_id} reports unsupported execution.`);
-    if (test.offline_validation_status !== "PASSED_REFERENCE_AND_LABEL_VALIDATION") addError(errors, `Retrieval test ${test.retrieval_test_id} lacks offline validation status.`);
+    for (const id of test.expected_claim_ids ?? [])
+      if (!claimById.has(id))
+        addError(
+          errors,
+          `Retrieval test ${test.retrieval_test_id} references missing claim ${id}.`,
+        );
+    for (const id of test.expected_method_ids ?? [])
+      if (!methodById.has(id))
+        addError(
+          errors,
+          `Retrieval test ${test.retrieval_test_id} references missing method ${id}.`,
+        );
+    for (const id of test.expected_diagnostic_ids ?? [])
+      if (!diagnosticById.has(id))
+        addError(
+          errors,
+          `Retrieval test ${test.retrieval_test_id} references missing diagnostic ${id}.`,
+        );
+    if (!/^NOT_EXECUTED/.test(test.execution_status ?? ""))
+      addError(errors, `Retrieval test ${test.retrieval_test_id} reports unsupported execution.`);
+    if (test.offline_validation_status !== "PASSED_REFERENCE_AND_LABEL_VALIDATION")
+      addError(errors, `Retrieval test ${test.retrieval_test_id} lacks offline validation status.`);
   }
 
-  const counts = Object.fromEntries(canonicalFiles.map((file) => [countNames[file], recordsByFile.get(file)?.length ?? 0]));
+  const counts = Object.fromEntries(
+    canonicalFiles.map((file) => [countNames[file], recordsByFile.get(file)?.length ?? 0]),
+  );
   const countRules = [
     ["sources", 20, 35],
     ["claims", 35, 60],
@@ -517,10 +752,19 @@ export async function validateBundle(bundlePath, { requireManifest = true } = {}
     ["retrieval_tests", 8, 12],
   ];
   for (const [name, minimum, maximum] of countRules) {
-    if (counts[name] < minimum || counts[name] > maximum) addError(errors, `Lane G ${name} count ${counts[name]} is outside ${minimum}-${maximum}.`);
+    if (counts[name] < minimum || counts[name] > maximum)
+      addError(errors, `Lane G ${name} count ${counts[name]} is outside ${minimum}-${maximum}.`);
   }
-  if (notes.length !== sources.length) addError(errors, "Lane G requires exactly one source note per source.");
-  if (claims.some((claim) => !isNonEmptyArray(claim.boundary_conditions))) addError(errors, "Every Lane G claim must retain a boundary condition.");
+  if (notes.length !== sources.length)
+    addError(errors, "Lane G requires exactly one source note per source.");
+  if (claims.some((claim) => !isNonEmptyArray(claim.boundary_conditions)))
+    addError(errors, "Every Lane G claim must retain a boundary condition.");
+  for (const pack of ["G0", "G1", "G2", "G3", "G4", "G5", "G6"]) {
+    if (!sources.some((source) => source.research_pack === pack))
+      addError(errors, `Lane G source coverage lacks ${pack}.`);
+    if (!claims.some((claim) => claim.research_pack === pack))
+      addError(errors, `Lane G claim coverage lacks ${pack}.`);
+  }
 
   let fileMetadata = [];
   try {
@@ -528,7 +772,8 @@ export async function validateBundle(bundlePath, { requireManifest = true } = {}
   } catch (error) {
     addError(errors, `Cannot compute Lane G file metadata: ${error.message}`);
   }
-  if (requireManifest && fileMetadata.length === canonicalFiles.length) await validateManifest(bundlePath, fileMetadata, counts, errors);
+  if (requireManifest && fileMetadata.length === canonicalFiles.length)
+    await validateManifest(bundlePath, fileMetadata, counts, errors);
   return { errors, counts, fileMetadata };
 }
 
@@ -548,7 +793,8 @@ export async function writeManifest(bundlePath) {
     manifest_boundary: {
       canonical_artifact_count: canonicalFiles.length,
       included: "All eleven canonical Lane G JSONL candidate artifacts.",
-      excluded: "manifest.json is excluded from its own content hash to prevent a self-reference cycle; active and report files are governance records, not canonical research data.",
+      excluded:
+        "manifest.json is excluded from its own content hash to prevent a self-reference cycle; active and report files are governance records, not canonical research data.",
     },
     counts: preflight.counts,
     approval: {
@@ -557,14 +803,20 @@ export async function writeManifest(bundlePath) {
       production_import_authorized: false,
     },
   };
-  await writeFile(path.join(bundlePath, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+  await writeFile(
+    path.join(bundlePath, "manifest.json"),
+    `${JSON.stringify(manifest, null, 2)}\n`,
+    "utf8",
+  );
   return validateBundle(bundlePath);
 }
 
 const invokedPath = process.argv[1] ? path.resolve(process.argv[1]) : "";
 if (invokedPath === fileURLToPath(import.meta.url)) {
   const bundlePath = path.resolve(process.argv[2] ?? "data/marketing-core-v0.2-candidate/lane-g");
-  const result = process.argv.includes("--write-manifest") ? await writeManifest(bundlePath) : await validateBundle(bundlePath);
+  const result = process.argv.includes("--write-manifest")
+    ? await writeManifest(bundlePath)
+    : await validateBundle(bundlePath);
   if (result.errors.length > 0) {
     console.error("Lane G validation failed:");
     for (const error of result.errors) console.error(`- ${error}`);
