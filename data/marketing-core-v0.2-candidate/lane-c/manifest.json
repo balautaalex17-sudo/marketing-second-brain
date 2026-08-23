@@ -1,0 +1,67 @@
+{
+  "candidate_id": "Marketing Core Lane C v0.2 Candidate",
+  "candidate_version": "0.2.0-candidate.1",
+  "lane": "C",
+  "release_state": "LANE_C_CANDIDATE",
+  "frozen_at": "2026-08-23T12:00:00.000+03:00",
+  "generated_by": "scripts/build-lane-c-corpus.mjs",
+  "content_hash_algorithm": "sha256",
+  "normalization": "UTF8_LF_FINAL_NEWLINE",
+  "files": [
+    {
+      "file": "sources.jsonl",
+      "sha256": "a6ebf15ff8288ffff10fbee1e3905b8d3a145d15c48dc324ca78e5169bb5af57",
+      "records": 17
+    },
+    {
+      "file": "cases.jsonl",
+      "sha256": "9c767e560f41405d4504c37594a1bc24688360018ca585750a10264acf4ec2c1",
+      "records": 16
+    },
+    {
+      "file": "observations.jsonl",
+      "sha256": "d0344e3c16ef1d729bb476f793e623043ca97a2a8ff09492cb2f384fae4a3a03",
+      "records": 28
+    },
+    {
+      "file": "transferability.jsonl",
+      "sha256": "a469a9d2c7e46649fe0b2ebcdf6197a0eaf84ba197832fbd78d501f75907e388",
+      "records": 16
+    },
+    {
+      "file": "evaluation_scenarios.jsonl",
+      "sha256": "dd8647f0ad5e0fcc5b3570a5575b08e9333000023aa8e36290b35311997b896a",
+      "records": 10
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "sha256": "bf989c77bef1b2f5f6676a1ee832d02fba5fda025d5fb5cffce03ab9a606b5ba",
+      "records": 6
+    }
+  ],
+  "content_hash": "13357b415f426d97abfa885b6deee2f3e7bd83c178a40074f6f56ca7e8085cd2",
+  "counts": {
+    "sources": 17,
+    "cases": 16,
+    "strong_cases": 8,
+    "observations": 28,
+    "transferability_warnings": 24,
+    "evaluation_scenarios": 10,
+    "retrieval_tests": 6,
+    "access_gaps": 6
+  },
+  "principles": {
+    "survivorship_bias": "Award-winning effectiveness cases demonstrate what succeeded in selected contexts. They do not estimate the base rate of success for the tactic.",
+    "causal_boundary": "Attribution strength is recorded separately from outcome magnitude, and transferability never promotes a case to a universal rule."
+  },
+  "manifest_boundary": {
+    "canonical_artifact_count": 6,
+    "included": "The six required Lane C JSONL candidate artifacts.",
+    "excluded": "manifest.json is excluded from its own hash to avoid self-reference; active files, reports, documentation, builder, validator, and tests are governance or tooling rather than canonical case records."
+  },
+  "approval": {
+    "state": "NEEDS_HUMAN_EXPERT_AND_RIGHTS_REVIEW",
+    "shared_release_updated": false,
+    "production_import_authorized": false
+  }
+}

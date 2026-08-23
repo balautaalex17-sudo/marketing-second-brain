@@ -1,0 +1,98 @@
+{
+  "candidate_id": "Marketing Core Lane I v0.2 Candidate",
+  "candidate_version": "0.2.0-candidate.1",
+  "lane": "I",
+  "release_state": "LANE_I_CANDIDATE",
+  "frozen_at": "2026-08-23T00:00:00.000+03:00",
+  "content_hash_algorithm": "sha256",
+  "normalization": "UTF8_LF_FINAL_NEWLINE",
+  "files": [
+    {
+      "file": "sources.jsonl",
+      "sha256": "133fdc2170bfd8bcba29e8423b9ab7ec73f06445cb19a2063bf4a6bfb9a2cc6e",
+      "records": 49
+    },
+    {
+      "file": "candidate_claims.jsonl",
+      "sha256": "39b3715312e4cb4d4765c8e0ea040864091fa3d907c166841d96d493b472069a",
+      "records": 47
+    },
+    {
+      "file": "trend_signals.jsonl",
+      "sha256": "6b96751aa264d13dad0f2c5738054029d85ea9894916f24decba0026c4fe722f",
+      "records": 8
+    },
+    {
+      "file": "contradictions.jsonl",
+      "sha256": "62a74a179b9e1648c38d9fc6e1d33bccc1af9b6e077fac7495a8f10227d19f2b",
+      "records": 12
+    },
+    {
+      "file": "research_questions.jsonl",
+      "sha256": "c71b178bf91752e73d16faae107f5cb4199a34c004fccc67e3cfbab71c7f6bab",
+      "records": 22
+    },
+    {
+      "file": "escalation_queue.jsonl",
+      "sha256": "4672acb725c243cbeef5004fe0b5cc79792bdf87dcc84873b7082693a6c45101",
+      "records": 20
+    },
+    {
+      "file": "anti_patterns.jsonl",
+      "sha256": "c535a661f1577d267f5a5246c74c2b950b662078f1f933ea57cf94bc61a3a86a",
+      "records": 12
+    },
+    {
+      "file": "evaluation_scenarios.jsonl",
+      "sha256": "a773e88b2717c5d5f27e514abaec6883d0aa52d615c632d87f1a65031a06b0a6",
+      "records": 18
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "sha256": "c13f0837051dd8bef14e654342d09fc834c22022b6a01d5d503d119ac2d6c562",
+      "records": 8
+    }
+  ],
+  "content_hash": "d6a405957c408502a93ff201cb64da4beb9c518106fbe9059620658e8751743d",
+  "manifest_boundary": {
+    "canonical_artifact_count": 9,
+    "included": "All nine canonical Lane I JSONL artifacts.",
+    "excluded": "manifest.json is excluded from its own content hash to prevent a self-reference cycle; active and report files are governance records, not canonical discovery data."
+  },
+  "counts": {
+    "sources": 49,
+    "candidate_claims": 47,
+    "trend_signals": 8,
+    "contradictions": 12,
+    "research_questions": 22,
+    "escalations": 20,
+    "anti_patterns": 12,
+    "evaluation_scenarios": 18,
+    "retrieval_tests": 8,
+    "source_authors_or_organizations": 35,
+    "stale_records": 0,
+    "rights_gaps": 0,
+    "unsupported_approved_claims": 0
+  },
+  "source_deduplication": {
+    "method": "NORMALIZED_CANONICAL_URL_KEEP_LOWEST_SOURCE_ID",
+    "input_records": 49,
+    "output_records": 49
+  },
+  "rights_policy": {
+    "rights_status": "REFERENCE_ONLY",
+    "store_metadata": true,
+    "store_original_summary": true,
+    "store_full_article": false,
+    "store_full_transcript": false,
+    "store_embeddings": false,
+    "fine_tune": false,
+    "redistribute": false
+  },
+  "approval": {
+    "state": "NEEDS_HUMAN_EXPERT_REVIEW",
+    "shared_release_updated": false,
+    "production_import_authorized": false,
+    "cross_lane_synthesis_performed": false
+  }
+}
