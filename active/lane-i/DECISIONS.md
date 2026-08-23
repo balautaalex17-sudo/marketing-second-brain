@@ -9,4 +9,3 @@
 - All sources are `REFERENCE_ONLY`; original notes and metadata are stored, but no full article, transcript, embedding, fine-tuning input, or redistribution right is retained.
 - Fast-moving records are reviewed in 45 days. Broader practitioner ideas are reviewed in about 150 days.
 - `HIGH` escalation priority is reserved for material spending, measurement, positioning, channel, product, retention, or pricing decisions.
-

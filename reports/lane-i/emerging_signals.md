@@ -10,4 +10,3 @@
 8. **Brand and performance measurement are converging in discussion:** no vendor model is assumed to measure incremental brand value correctly.
 
 None of these signals establishes adoption, effectiveness, profitability, or a recommended tactic.
-

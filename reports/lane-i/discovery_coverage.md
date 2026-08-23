@@ -15,4 +15,3 @@ Cross-lane screen results:
 - 2 remain in Lane I.
 
 No existing lane was modified, and no cross-lane synthesis was performed.
-

@@ -15,4 +15,3 @@ Lane I preserves 12 contradictions. The main disagreements are:
 - B2B creator credibility and consumer creator backlash may both be context-specific.
 
 Lane I selects no winner. Each record states different assumptions, a possible explanation, and the target lane for stronger research.
-

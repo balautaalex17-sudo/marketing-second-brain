@@ -9,4 +9,3 @@ Post-candidate work remains intentionally outside Lane I:
 - live retrieval evaluation;
 - cross-lane reconciliation;
 - production import authorization.
-

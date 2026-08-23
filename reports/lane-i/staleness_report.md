@@ -8,4 +8,3 @@ Observed at: `2026-08-23T00:00:00.000+03:00`
 - Stale records at freeze: **0**
 
 The 2024 Content Marketing Institute item is explicitly marked `HISTORICAL` and retained only as an AI-adoption baseline. Partial source dates preserve the precision exposed by public pages instead of inventing a day.
-

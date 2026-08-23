@@ -11,4 +11,3 @@
 - Lane F should decide whether creator-led and relatability discussion warrants bounded creative observation.
 
 These are target-lane questions. Lane I does not perform the full research.
-
