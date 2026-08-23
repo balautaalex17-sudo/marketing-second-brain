@@ -1,0 +1,241 @@
+{
+  "candidate_version": "0.3.0-candidate.1",
+  "frozen_at": "2026-08-23T19:00:00+03:00",
+  "integrity_status": "VERIFIED",
+  "lanes": [
+    {
+      "lane": "A",
+      "candidate_version": "0.2.0-candidate.1",
+      "manifest_path": "data/marketing-core-v0.2-candidate/lane-a/a13/subpack_manifest.json",
+      "manifest_hash": "c288d48cdf34b12d3b1fa4f2ddd7538530cab5cc6be460c7b6d82aa154924c59",
+      "manifest_file_hash": "1e8595d5ee87cc539c82eebb86367e23e975a5d38157c31f6edb5a92c866bd83",
+      "git_commit": "549e1527cc50ed12e14c9ee3f6969938f0d57dd1",
+      "status": "CANDIDATE",
+      "source_count": 272,
+      "knowledge_record_counts": {
+        "input_manifest_pins": 13,
+        "semantic_upstream_pins": 7,
+        "evaluation_scenarios": 104,
+        "retrieval_tests": 26,
+        "evaluation_runs": 13,
+        "release_gates": 15,
+        "rollback_records": 1,
+        "release_decisions": 1
+      },
+      "review_verdict": "SHIP",
+      "open_gates": [
+        "RIGHTS_LEGAL_REVIEW_PENDING",
+        "PLATFORM_SPECIALIST_REVIEW_PENDING",
+        "MODEL_AND_LIVE_RETRIEVAL_EVALUATION_PENDING",
+        "RELEASE_OWNER_APPROVAL_PENDING",
+        "PRODUCTION_IMPORT_NOT_AUTHORIZED"
+      ]
+    },
+    {
+      "lane": "B",
+      "candidate_version": "0.2.0-candidate.1",
+      "manifest_path": "data/marketing-core-v0.2-candidate/lane-b/manifest.json",
+      "manifest_hash": "bc1df40863ca1a980dcdbae20fa2d449bb98d2a020b84c34028474712b574227",
+      "manifest_file_hash": "4e22572a6d71a3525eac5c64cb58ab3806f4441cbc4605e3ad2df5b8c860d51b",
+      "git_commit": "81365816de68235083f6fc278df522166d947c08",
+      "status": "LANE_B_CANDIDATE",
+      "source_count": 29,
+      "knowledge_record_counts": {
+        "sources": 29,
+        "source_notes": 29,
+        "claims": 55,
+        "evidence": 61,
+        "relationships": 37,
+        "contradictions": 2,
+        "counterevidence": 28,
+        "evaluation_scenarios": 27,
+        "retrieval_tests": 10
+      },
+      "review_verdict": "SHIP_AFTER_FIX_FIRST",
+      "open_gates": [
+        "MARKETING_SCIENCE_EXPERT_REVIEW_PENDING",
+        "SCHOLARLY_INTEGRITY_CHECKS_PENDING",
+        "MODEL_AND_LIVE_RETRIEVAL_EVALUATION_PENDING",
+        "PRODUCTION_IMPORT_NOT_AUTHORIZED"
+      ]
+    },
+    {
+      "lane": "C",
+      "candidate_version": "0.2.0-candidate.1",
+      "manifest_path": "data/marketing-core-v0.2-candidate/lane-c/manifest.json",
+      "manifest_hash": "13357b415f426d97abfa885b6deee2f3e7bd83c178a40074f6f56ca7e8085cd2",
+      "manifest_file_hash": "92f248c4705987c8554bdc810c3e011d9fb9a951e5a134b1ec248cc02ce329ea",
+      "git_commit": "4a41ba233bf83c998670ee69f4c2c4930f782476",
+      "status": "LANE_C_CANDIDATE",
+      "source_count": 17,
+      "knowledge_record_counts": {
+        "sources": 17,
+        "cases": 16,
+        "strong_cases": 8,
+        "observations": 28,
+        "transferability_warnings": 24,
+        "evaluation_scenarios": 10,
+        "retrieval_tests": 6,
+        "access_gaps": 6
+      },
+      "review_verdict": "SHIP_AFTER_FIX_FIRST",
+      "open_gates": [
+        "EFFECTIVENESS_EXPERT_REVIEW_PENDING",
+        "SIX_PAID_FULL_PAPER_ACCESS_GAPS",
+        "RIGHTS_LEGAL_REVIEW_PENDING",
+        "PRODUCTION_IMPORT_NOT_AUTHORIZED"
+      ]
+    },
+    {
+      "lane": "D",
+      "candidate_version": "0.2.0-candidate.1",
+      "manifest_path": "data/marketing-core-v0.2-candidate/lane-d/manifest.json",
+      "manifest_hash": "d3b8793b28fc076569f5495850b783ee9a407a06b3bfe35e4a352f4ae8b67c38",
+      "manifest_file_hash": "e8edc95c811287ec8b51b9ff4748e6520ee02e5ea52f55dd288e813e3ccd80ba",
+      "git_commit": "9cab3b98b3a2172639629b8b8f3cf864d37d6d69",
+      "status": "LANE_D_CANDIDATE",
+      "source_count": 34,
+      "knowledge_record_counts": {
+        "sources": 34,
+        "source_notes": 34,
+        "practitioners": 12,
+        "procedures": 36,
+        "tacit_rules": 20,
+        "relationships": 18,
+        "anti_patterns": 14,
+        "evaluation_scenarios": 24,
+        "retrieval_tests": 10,
+        "conflicts": 16,
+        "unsupported_fact_promotions": 0
+      },
+      "review_verdict": "SHIP_AFTER_FIX_FIRST",
+      "open_gates": [
+        "QUALIFIED_OPERATOR_REVIEW_PENDING",
+        "RIGHTS_LEGAL_REVIEW_PENDING",
+        "MODEL_AND_LIVE_RETRIEVAL_EVALUATION_PENDING",
+        "PRODUCTION_IMPORT_NOT_AUTHORIZED"
+      ]
+    },
+    {
+      "lane": "E",
+      "candidate_version": "0.2.0-candidate.1",
+      "manifest_path": "data/marketing-core-v0.2-candidate/lane-e/manifest.json",
+      "manifest_hash": "a97baecc53f53db25ef1d934bd0c28e0874ca706ea24e8786c2b4c54e3eb1c62",
+      "manifest_file_hash": "88a854e78f0efb2a70012e1103f7b8e509f539e51ba8624b46f005f75ef5d617",
+      "git_commit": "22ebf5150860c1948ede3e08b3d3953ce2ce2e46",
+      "status": "LANE_E_CANDIDATE",
+      "source_count": 23,
+      "knowledge_record_counts": {
+        "sources": 23,
+        "source_notes": 23,
+        "frameworks": 17,
+        "claims": 44,
+        "relationships": 26,
+        "procedural_models": 11,
+        "anti_patterns": 13,
+        "evaluation_scenarios": 18,
+        "retrieval_tests": 8,
+        "conflicts": 9,
+        "unsupported_fact_promotions": 0
+      },
+      "review_verdict": "SHIP",
+      "open_gates": [
+        "HUMAN_DOMAIN_REVIEW_PENDING",
+        "SCHOLARLY_INTEGRITY_CHECKS_PENDING",
+        "RIGHTS_LEGAL_REVIEW_PENDING",
+        "PRODUCTION_IMPORT_NOT_AUTHORIZED"
+      ]
+    },
+    {
+      "lane": "F",
+      "candidate_version": "0.2.0-candidate.1",
+      "manifest_path": "data/marketing-core-v0.2-candidate/lane-f/manifest.json",
+      "manifest_hash": "22f6690aa18525ff2d1b42b4ef651f5c9c9732b304bcbd4b6e2a91b533d3e5cf",
+      "manifest_file_hash": "6015bb23d836587ad09c8d21aaec7f57b5d726f7df9e38380434e681800ccf5f",
+      "git_commit": "acf298182456973cefb2e100a89aeab52b863f53",
+      "status": "LANE_F_CANDIDATE",
+      "source_count": 35,
+      "knowledge_record_counts": {
+        "sources.jsonl": 35,
+        "creatives.jsonl": 150,
+        "creative_patterns.jsonl": 25,
+        "messaging_patterns.jsonl": 17,
+        "offer_patterns.jsonl": 17,
+        "hypotheses.jsonl": 20,
+        "anti_patterns.jsonl": 14,
+        "evaluation_scenarios.jsonl": 24,
+        "retrieval_tests.jsonl": 10
+      },
+      "review_verdict": "SHIP_AFTER_FIX_FIRST",
+      "open_gates": [
+        "CREATIVE_STRATEGIST_REVIEW_PENDING",
+        "RIGHTS_LEGAL_REVIEW_PENDING",
+        "FIRST_PARTY_EFFECTIVENESS_TESTS_PENDING",
+        "PRODUCTION_IMPORT_NOT_AUTHORIZED"
+      ]
+    },
+    {
+      "lane": "G",
+      "candidate_version": "0.2.0-candidate.1",
+      "manifest_path": "data/marketing-core-v0.2-candidate/lane-g/manifest.json",
+      "manifest_hash": "83c80d6fd87cef520c75be6c4c16e23ac1d64abc2e8127abb997a1a926f05757",
+      "manifest_file_hash": "e6e2436d5f05640cfbc2425f5f7319752dacb8721f9f43e93cd944811379cdc0",
+      "git_commit": "6387788f2690e34cf79b5d2a982a287d48c7e19b",
+      "status": "LANE_G_CANDIDATE",
+      "source_count": 32,
+      "knowledge_record_counts": {
+        "sources": 32,
+        "source_notes": 32,
+        "claims": 48,
+        "evidence": 48,
+        "research_methods": 12,
+        "diagnostic_patterns": 14,
+        "anti_patterns": 12,
+        "relationships": 16,
+        "counterevidence": 16,
+        "evaluation_scenarios": 24,
+        "retrieval_tests": 10
+      },
+      "review_verdict": "SHIP_AFTER_FIX_FIRST",
+      "open_gates": [
+        "CRO_CUSTOMER_RESEARCH_EXPERT_REVIEW_PENDING",
+        "METHOD_AND_SCHOLARLY_CHECKS_PENDING",
+        "RIGHTS_LEGAL_REVIEW_PENDING",
+        "PRODUCTION_IMPORT_NOT_AUTHORIZED"
+      ]
+    },
+    {
+      "lane": "I",
+      "candidate_version": "0.2.0-candidate.1",
+      "manifest_path": "data/marketing-core-v0.2-candidate/lane-i/manifest.json",
+      "manifest_hash": "d6a405957c408502a93ff201cb64da4beb9c518106fbe9059620658e8751743d",
+      "manifest_file_hash": "fba9dcdcf670bc380512580925204d9739aeaba3f079433a2f37d4138d585160",
+      "git_commit": "0bb0484fd1ec63621ef94eff574ba564c8c6e4cb",
+      "status": "LANE_I_CANDIDATE",
+      "source_count": 49,
+      "knowledge_record_counts": {
+        "sources": 49,
+        "candidate_claims": 47,
+        "trend_signals": 8,
+        "contradictions": 12,
+        "research_questions": 22,
+        "escalations": 20,
+        "anti_patterns": 12,
+        "evaluation_scenarios": 18,
+        "retrieval_tests": 8,
+        "source_authors_or_organizations": 35,
+        "stale_records": 0,
+        "rights_gaps": 0,
+        "unsupported_approved_claims": 0
+      },
+      "review_verdict": "SHIP",
+      "open_gates": [
+        "HUMAN_EXPERT_REVIEW_PENDING",
+        "TARGET_LANE_VERIFICATION_PENDING",
+        "RIGHTS_LEGAL_REVIEW_PENDING",
+        "PRODUCTION_IMPORT_NOT_AUTHORIZED"
+      ]
+    }
+  ],
+  "frozen_input_policy": "IMMUTABLE; any mismatch blocks synthesis and is never normalized away."
+}

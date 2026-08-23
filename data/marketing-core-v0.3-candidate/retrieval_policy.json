@@ -1,0 +1,102 @@
+{
+  "candidate_version": "0.3.0-candidate.1",
+  "taxonomy": [
+    "PLATFORM_MECHANIC",
+    "PLATFORM_PROCEDURE",
+    "SCIENTIFIC_FINDING",
+    "CASE_OBSERVATION",
+    "PRACTITIONER_PROCEDURE",
+    "TACIT_RULE",
+    "FRAMEWORK",
+    "CREATIVE_OBSERVATION",
+    "CREATIVE_HYPOTHESIS",
+    "CUSTOMER_RESEARCH_FINDING",
+    "DIAGNOSTIC_PATTERN",
+    "OPEN_MEDIA_SIGNAL",
+    "RESEARCH_QUESTION"
+  ],
+  "memory_states": [
+    "FACT",
+    "HYPOTHESIS",
+    "OBSERVATION",
+    "LOCAL_LESSON",
+    "REPLICATED_LESSON",
+    "INDUSTRY_CANDIDATE",
+    "GLOBAL_LESSON",
+    "REJECTED",
+    "STALE"
+  ],
+  "dimensions_are_separate": "Knowledge type describes what a record is; memory state governs how it may be used.",
+  "evidence_policy": {
+    "no_single_numeric_truth_score": true,
+    "required_fields": [
+      "evidence_type",
+      "evidence_strength",
+      "causal_strength",
+      "context_match",
+      "recency",
+      "transferability",
+      "rights_status"
+    ],
+    "authority_by_question": {
+      "platform_mechanics": "Current official platform evidence within documented scope.",
+      "general_behavioral_or_causal_prior": "High-quality replicated scientific evidence.",
+      "local_causal_effect": "Strong field experiment in the matched context.",
+      "real_world_example": "Effectiveness case with explicit transferability limits.",
+      "procedure": "Qualified practitioner procedure, tested locally before consequential use.",
+      "diagnostic_model": "Framework with assumptions and boundaries visible.",
+      "customer_diagnosis": "Appropriate CRO or customer-research method within sampling limits.",
+      "current_creative_prevalence": "Lane F observation, never profitability by itself.",
+      "discovery": "Lane I signal, never key evidence without stronger verification."
+    }
+  },
+  "pipeline": [
+    "QUERY_CLASSIFICATION",
+    "LANE_ROUTING",
+    "CANDIDATE_RETRIEVAL",
+    "EVIDENCE_DIVERSIFICATION",
+    "CONTRADICTION_RETRIEVAL",
+    "QUALIFICATION_RETRIEVAL",
+    "STALE_AND_RIGHTS_CHECK",
+    "CONFIDENCE_SYNTHESIS",
+    "ANSWER_PACKET"
+  ],
+  "ranking_order": [
+    "DIRECT_RELEVANCE",
+    "EVIDENCE_TYPE_FIT_FOR_QUESTION",
+    "CONTEXT_MATCH",
+    "REQUIRED_QUALIFICATIONS",
+    "CONTRADICTORY_EVIDENCE",
+    "PROCEDURAL_NEXT_STEP"
+  ],
+  "diversity_constraints": {
+    "maximum_records_per_lane_before_diversification": 4,
+    "maximum_near_duplicates_per_semantic_cluster": 1,
+    "require_qualification_with_strong_claim": true,
+    "require_contradiction_when_material": true,
+    "lane_i_may_enter_key_evidence": false,
+    "lane_f_prevalence_may_enter_causal_evidence": false,
+    "lane_c_case_may_become_universal_rule": false,
+    "lane_d_heuristic_may_become_fact_without_evidence": false,
+    "lane_e_framework_may_become_scientific_law": false
+  },
+  "answer_policy": {
+    "statuses": [
+      "SUPPORTED",
+      "PLAUSIBLE",
+      "CONTEXT_DEPENDENT",
+      "CONTESTED",
+      "INSUFFICIENT_EVIDENCE",
+      "STALE",
+      "NEEDS_EXPERIMENT",
+      "NEEDS_CUSTOMER_RESEARCH",
+      "NEEDS_TRACKING_FIX"
+    ],
+    "required_sections": [
+      "KNOWN",
+      "INFERRED",
+      "HYPOTHESIZED",
+      "TEST_OR_RESEARCH_NEXT"
+    ]
+  }
+}

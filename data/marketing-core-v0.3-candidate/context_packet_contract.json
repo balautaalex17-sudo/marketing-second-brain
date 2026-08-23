@@ -1,0 +1,130 @@
+{
+  "contract_version": "MARKETING_CONTEXT_PACKET_V0_3_CANDIDATE",
+  "required": [
+    "problem_type",
+    "business_context",
+    "known_facts",
+    "key_evidence",
+    "contradictions",
+    "qualifications",
+    "unknowns",
+    "recommended_next_step",
+    "confidence",
+    "required_test_or_research"
+  ],
+  "properties": {
+    "problem_type": {
+      "type": "string",
+      "enum_source": "decision_router.jsonl"
+    },
+    "business_context": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "known_facts": {
+      "type": "array",
+      "item_requires": [
+        "record_id",
+        "scope",
+        "source"
+      ]
+    },
+    "key_evidence": {
+      "type": "array",
+      "excludes_knowledge_types": [
+        "OPEN_MEDIA_SIGNAL"
+      ]
+    },
+    "platform_constraints": {
+      "type": "array",
+      "knowledge_types": [
+        "PLATFORM_MECHANIC",
+        "PLATFORM_PROCEDURE"
+      ]
+    },
+    "scientific_priors": {
+      "type": "array",
+      "knowledge_types": [
+        "SCIENTIFIC_FINDING"
+      ]
+    },
+    "case_examples": {
+      "type": "array",
+      "knowledge_types": [
+        "CASE_OBSERVATION"
+      ],
+      "universal_rule": false
+    },
+    "procedures": {
+      "type": "array",
+      "knowledge_types": [
+        "PRACTITIONER_PROCEDURE",
+        "PLATFORM_PROCEDURE"
+      ]
+    },
+    "frameworks": {
+      "type": "array",
+      "knowledge_types": [
+        "FRAMEWORK"
+      ],
+      "scientific_law": false
+    },
+    "customer_signals": {
+      "type": "array",
+      "knowledge_types": [
+        "CUSTOMER_RESEARCH_FINDING",
+        "DIAGNOSTIC_PATTERN"
+      ]
+    },
+    "creative_signals": {
+      "type": "array",
+      "knowledge_types": [
+        "CREATIVE_OBSERVATION",
+        "CREATIVE_HYPOTHESIS"
+      ]
+    },
+    "emerging_signals": {
+      "type": "array",
+      "knowledge_types": [
+        "OPEN_MEDIA_SIGNAL"
+      ],
+      "discovery_only": true
+    },
+    "contradictions": {
+      "type": "array",
+      "item_requires": [
+        "conflict_id",
+        "decision_rule",
+        "unresolved"
+      ]
+    },
+    "qualifications": {
+      "type": "array",
+      "item_requires": [
+        "record_id",
+        "scope"
+      ]
+    },
+    "unknowns": {
+      "type": "array"
+    },
+    "recommended_next_step": {
+      "type": "object",
+      "requires": [
+        "action",
+        "why",
+        "stop_condition"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum_source": "retrieval_policy.answer_policy.statuses"
+    },
+    "required_test_or_research": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}
