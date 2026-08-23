@@ -8,7 +8,8 @@ export const sourceSeeds = [
     canonical_url: "https://www.reforge.com/blog/four-fits-growth-framework",
     published_at: "2025-09-24",
     domain: "growth strategy",
-    relevant_experience: "Growth operator and Reforge founder; framework illustrated with operating cases.",
+    relevant_experience:
+      "Growth operator and Reforge founder; framework illustrated with operating cases.",
     commercial_incentive: "Reforge program and membership demand generation.",
     evidence_provided: "Practitioner framework and company examples; no controlled comparison.",
     cadence: "BROAD",
@@ -25,7 +26,8 @@ export const sourceSeeds = [
     domain: "AI search experimentation",
     relevant_experience: "CXL practitioner contributor focused on experimentation and search.",
     commercial_incentive: "Training and consulting demand generation.",
-    evidence_provided: "Validation framework and examples; updated 2026-03-26; no portable causal estimate.",
+    evidence_provided:
+      "Validation framework and examples; updated 2026-03-26; no portable causal estimate.",
     cadence: "FAST",
     notes: "Useful anti-hype practitioner signal.",
   },
@@ -40,7 +42,8 @@ export const sourceSeeds = [
     domain: "AI search measurement",
     relevant_experience: "CXL practitioner contributor focused on experimentation and search.",
     commercial_incentive: "Training and consulting demand generation.",
-    evidence_provided: "Early Bing citation data; updated 2026-03-25; explicitly lacks click data and representativeness.",
+    evidence_provided:
+      "Early Bing citation data; updated 2026-03-25; explicitly lacks click data and representativeness.",
     cadence: "FAST",
     notes: "Measurement lead, not proof that citation visibility creates business value.",
   },
@@ -55,7 +58,8 @@ export const sourceSeeds = [
     domain: "account-based marketing",
     relevant_experience: "B2B and ABM practitioner contributor in CXL's experimentation network.",
     commercial_incentive: "Training and consulting demand generation.",
-    evidence_provided: "Process advice and illustrative performance ranges without a disclosed comparative design.",
+    evidence_provided:
+      "Process advice and illustrative performance ranges without a disclosed comparative design.",
     cadence: "BROAD",
     notes: "Treat all performance ranges as unverified practitioner claims.",
   },
@@ -70,7 +74,8 @@ export const sourceSeeds = [
     domain: "audience and zero-click marketing",
     relevant_experience: "SparkToro cofounder and long-time search and audience-research operator.",
     commercial_incentive: "Book, newsletter, and SparkToro product promotion.",
-    evidence_provided: "Practitioner rationale linked to zero-click research; no direct intervention test.",
+    evidence_provided:
+      "Practitioner rationale linked to zero-click research; no direct intervention test.",
     cadence: "BROAD",
     notes: "A strategy discussion signal, not a proven channel allocation rule.",
   },
@@ -85,7 +90,8 @@ export const sourceSeeds = [
     domain: "AI search visibility",
     relevant_experience: "Ahrefs technical SEO lead using a large proprietary search index.",
     commercial_incentive: "Ahrefs product and Brand Radar promotion.",
-    evidence_provided: "Descriptive analysis of 55.8 million AI Overviews across 590 million tracked searches.",
+    evidence_provided:
+      "Descriptive analysis of 55.8 million AI Overviews across 590 million tracked searches.",
     cadence: "FAST",
     notes: "Large observational dataset with index and logged-out-user coverage limits.",
   },
@@ -98,9 +104,11 @@ export const sourceSeeds = [
     canonical_url: "https://ahrefs.com/blog/the-great-decoupling/",
     published_at: "2025-06-17",
     domain: "organic acquisition measurement",
-    relevant_experience: "Content marketing leader with SEO operating experience and access to Ahrefs data.",
+    relevant_experience:
+      "Content marketing leader with SEO operating experience and access to Ahrefs data.",
     commercial_incentive: "Ahrefs product promotion.",
-    evidence_provided: "Ahrefs site time series plus a cited 300,000-keyword association between AI Overviews and CTR.",
+    evidence_provided:
+      "Ahrefs site time series plus a cited 300,000-keyword association between AI Overviews and CTR.",
     cadence: "FAST",
     notes: "Association and company experience; not a universal causal estimate.",
   },
@@ -110,12 +118,14 @@ export const sourceSeeds = [
     author_or_speaker: "Si Quan Ong",
     organization: "Ahrefs",
     source_type: "BLOG",
-    canonical_url: "https://ahrefs.com/blog/ai-generated-content-does-not-hurt-your-google-rankings/",
+    canonical_url:
+      "https://ahrefs.com/blog/ai-generated-content-does-not-hurt-your-google-rankings/",
     published_at: "2025-07-07",
     domain: "AI-assisted content and search",
     relevant_experience: "Ahrefs SEO educator working with a large proprietary page dataset.",
     commercial_incentive: "Ahrefs product promotion.",
-    evidence_provided: "Observational analysis of 600,000 pages; cannot isolate content-generation method from quality and selection.",
+    evidence_provided:
+      "Observational analysis of 600,000 pages; cannot isolate content-generation method from quality and selection.",
     cadence: "FAST",
     notes: "Useful counter-signal to blanket penalty claims.",
   },
@@ -143,9 +153,11 @@ export const sourceSeeds = [
     canonical_url: "https://ahrefs.com/blog/?p=194802",
     published_at: "2026-01-20",
     domain: "AI search tactics",
-    relevant_experience: "Ahrefs content researcher synthesizing first-party and external AI-search studies.",
+    relevant_experience:
+      "Ahrefs content researcher synthesizing first-party and external AI-search studies.",
     commercial_incentive: "Ahrefs product promotion.",
-    evidence_provided: "Large SERP analyses and external research synthesis; tactic effectiveness remains observational.",
+    evidence_provided:
+      "Large SERP analyses and external research synthesis; tactic effectiveness remains observational.",
     cadence: "FAST",
     notes: "Claims about ranking factors require stronger verification.",
   },
@@ -155,14 +167,18 @@ export const sourceSeeds = [
     author_or_speaker: "Stephanie Stahl",
     organization: "Content Marketing Institute",
     source_type: "BLOG",
-    canonical_url: "https://contentmarketinginstitute.com/b2b-research/b2b-content-marketing-trends-research-2025",
+    canonical_url:
+      "https://contentmarketinginstitute.com/b2b-research/b2b-content-marketing-trends-research-2025",
     published_at: "2024-10-09",
     domain: "B2B content operations",
-    relevant_experience: "Content Marketing Institute research editor summarizing a 980-respondent survey.",
+    relevant_experience:
+      "Content Marketing Institute research editor summarizing a 980-respondent survey.",
     commercial_incentive: "Events, training, sponsorship, and membership promotion.",
-    evidence_provided: "Survey of 980 B2B marketers with self-reported AI use, trust, governance, and workflow effects.",
+    evidence_provided:
+      "Survey of 980 B2B marketers with self-reported AI use, trust, governance, and workflow effects.",
     cadence: "HISTORICAL",
-    notes: "HISTORICAL baseline retained to compare later AI-adoption discussion; not an effectiveness study.",
+    notes:
+      "HISTORICAL baseline retained to compare later AI-adoption discussion; not an effectiveness study.",
   },
   {
     source_id: "LI-SRC-I1-012",
@@ -170,14 +186,16 @@ export const sourceSeeds = [
     author_or_speaker: "Robert Yanik",
     organization: "LinkedIn",
     source_type: "BLOG",
-    canonical_url: "https://www.linkedin.com/business/marketing/blog/measurement/b2b-marketing-measurement-strategy",
+    canonical_url:
+      "https://www.linkedin.com/business/marketing/blog/measurement/b2b-marketing-measurement-strategy",
     published_at: "2025-09-02",
     domain: "B2B measurement",
     relevant_experience: "LinkedIn product marketing and GTM leader for advertising products.",
     commercial_incentive: "LinkedIn Ads and measurement-product adoption.",
     evidence_provided: "LinkedIn and YouGov survey statistics plus practitioner recommendations.",
     cadence: "BROAD",
-    notes: "Platform incentive is material; attribution-product claims need independent validation.",
+    notes:
+      "Platform incentive is material; attribution-product claims need independent validation.",
   },
   {
     source_id: "LI-SRC-I1-013",
@@ -185,12 +203,15 @@ export const sourceSeeds = [
     author_or_speaker: "Alexandra Rynne",
     organization: "LinkedIn",
     source_type: "BLOG",
-    canonical_url: "https://www.linkedin.com/business/marketing/blog/content-marketing/the-importance-of-b2b-thought-leadership-content-and-how-to-get-it-right",
+    canonical_url:
+      "https://www.linkedin.com/business/marketing/blog/content-marketing/the-importance-of-b2b-thought-leadership-content-and-how-to-get-it-right",
     published_at: "2025-02-26",
     domain: "B2B thought leadership",
-    relevant_experience: "LinkedIn Ads content strategy leader synthesizing Edelman-LinkedIn buyer research.",
+    relevant_experience:
+      "LinkedIn Ads content strategy leader synthesizing Edelman-LinkedIn buyer research.",
     commercial_incentive: "LinkedIn Ads and Thought Leader Ads promotion.",
-    evidence_provided: "Survey-based buyer attitudes and practitioner guidance; no behavioral causal test.",
+    evidence_provided:
+      "Survey-based buyer attitudes and practitioner guidance; no behavioral causal test.",
     cadence: "BROAD",
     notes: "Trust claims are stated-preference evidence unless linked to observed outcomes.",
   },
@@ -200,12 +221,15 @@ export const sourceSeeds = [
     author_or_speaker: "David Walsh",
     organization: "LinkedIn",
     source_type: "BLOG",
-    canonical_url: "https://www.linkedin.com/business/marketing/blog/linkedin-ads/b2b-creator-thought-leadership",
+    canonical_url:
+      "https://www.linkedin.com/business/marketing/blog/linkedin-ads/b2b-creator-thought-leadership",
     published_at: "2025-06-04",
     domain: "B2B creators and trust",
-    relevant_experience: "Marketing insights and analytics practitioner interpreting LinkedIn research.",
+    relevant_experience:
+      "Marketing insights and analytics practitioner interpreting LinkedIn research.",
     commercial_incentive: "LinkedIn creator and advertising product adoption.",
-    evidence_provided: "LinkedIn research and platform examples; methods and incremental outcomes are not fully exposed on the page.",
+    evidence_provided:
+      "LinkedIn research and platform examples; methods and incremental outcomes are not fully exposed on the page.",
     cadence: "FAST",
     notes: "DISCUSSION_SIGNAL only for creator formats; Lane F owns creative observation.",
   },
@@ -220,7 +244,8 @@ export const sourceSeeds = [
     domain: "AI product pricing and packaging",
     relevant_experience: "PricingSaaS operator tracking public SaaS pricing and packaging changes.",
     commercial_incentive: "Pricing community, index, advisory, and sponsor promotion.",
-    evidence_provided: "Observed examples from Loom, Notion, Slack, and Airtable plus a practitioner framework.",
+    evidence_provided:
+      "Observed examples from Loom, Notion, Slack, and Airtable plus a practitioner framework.",
     cadence: "FAST",
     notes: "Examples show a pattern, not that the pattern is optimal.",
   },
@@ -233,9 +258,11 @@ export const sourceSeeds = [
     canonical_url: "https://renegademarketing.com/podcasts/positioning-growth-engine/",
     published_at: "2025-07-17",
     domain: "B2B positioning",
-    relevant_experience: "CMO-level repositioning and brand operators from SAIC and Wolters Kluwer Health.",
+    relevant_experience:
+      "CMO-level repositioning and brand operators from SAIC and Wolters Kluwer Health.",
     commercial_incentive: "Podcast, CMO community, and event promotion.",
-    evidence_provided: "Practitioner cases and research-first positioning advice; no controlled comparison.",
+    evidence_provided:
+      "Practitioner cases and research-first positioning advice; no controlled comparison.",
     cadence: "BROAD",
     notes: "Discussion signal because Lane E and Lane D already cover positioning.",
   },
@@ -245,7 +272,8 @@ export const sourceSeeds = [
     author_or_speaker: "Jordan Chenevier and Gachoucha Kretz",
     organization: "HEC Paris",
     source_type: "INTERVIEW",
-    canonical_url: "https://www.hec.edu/en/dare/brands-behaviors/rethinking-marketing-product-led-growth",
+    canonical_url:
+      "https://www.hec.edu/en/dare/brands-behaviors/rethinking-marketing-product-led-growth",
     published_at: "2025-04-17",
     domain: "product-led growth",
     relevant_experience: "Product-led growth practitioner and HEC branding professor.",
@@ -260,10 +288,12 @@ export const sourceSeeds = [
     author_or_speaker: "Rebecca Corliss with Phil Yeh",
     organization: "Humans of Martech / GrowthLoop",
     source_type: "PODCAST",
-    canonical_url: "https://www.listennotes.com/podcasts/humans-of-martech/188-rebecca-corliss-why-dLVhv9Ycuyn/",
+    canonical_url:
+      "https://www.listennotes.com/podcasts/humans-of-martech/188-rebecca-corliss-why-dLVhv9Ycuyn/",
     published_at: "2025-09-23",
     domain: "agentic lifecycle marketing",
-    relevant_experience: "Former HubSpot demand-generation leader and current GrowthLoop marketing executive.",
+    relevant_experience:
+      "Former HubSpot demand-generation leader and current GrowthLoop marketing executive.",
     commercial_incentive: "Martech company visibility and product category promotion.",
     evidence_provided: "Career cases and conceptual operating model; anecdotal.",
     cadence: "FAST",
@@ -275,7 +305,8 @@ export const sourceSeeds = [
     author_or_speaker: "Ashley Faus with John Wall and Christopher Penn",
     organization: "Marketing Over Coffee",
     source_type: "PODCAST",
-    canonical_url: "https://www.marketingovercoffee.com/2025/08/21/ashley-faus-on-human-centered-marketing/",
+    canonical_url:
+      "https://www.marketingovercoffee.com/2025/08/21/ashley-faus-on-human-centered-marketing/",
     published_at: "2025-08-21",
     domain: "human-centered lifecycle marketing",
     relevant_experience: "Atlassian lifecycle marketing leader and marketing author.",
@@ -290,12 +321,14 @@ export const sourceSeeds = [
     author_or_speaker: "Alex De Fursac Gash and Kristina LaRocca-Cerrone",
     organization: "Gartner ThinkCast",
     source_type: "PODCAST",
-    canonical_url: "https://www.gartner.com/en/podcasts/thinkcast/ai-strategy-and-marketing-growth-what-every-cmo-must-do-now",
+    canonical_url:
+      "https://www.gartner.com/en/podcasts/thinkcast/ai-strategy-and-marketing-growth-what-every-cmo-must-do-now",
     published_at: "2025-09-23",
     domain: "AI marketing strategy",
     relevant_experience: "Gartner analysts working on marketing strategy and scenario planning.",
     commercial_incentive: "Gartner research and event funnel.",
-    evidence_provided: "Analyst keynote synthesis and proprietary research context without public raw estimates.",
+    evidence_provided:
+      "Analyst keynote synthesis and proprietary research context without public raw estimates.",
     cadence: "FAST",
     notes: "High-impact strategic claim requires independent outcomes.",
   },
@@ -305,12 +338,15 @@ export const sourceSeeds = [
     author_or_speaker: "Dwight Hutchins with Mike Linton",
     organization: "CMO Confidential / BCG",
     source_type: "PODCAST",
-    canonical_url: "https://podcasts.apple.com/us/podcast/the-fine-art-of-reducing-marketing-expense-in-an/id1668226567?i=1000729332883",
+    canonical_url:
+      "https://podcasts.apple.com/us/podcast/the-fine-art-of-reducing-marketing-expense-in-an/id1668226567?i=1000729332883",
     published_at: "2025-09-30",
     domain: "marketing cost and efficiency",
-    relevant_experience: "BCG senior managing director with large-enterprise transformation experience.",
+    relevant_experience:
+      "BCG senior managing director with large-enterprise transformation experience.",
     commercial_incentive: "Consulting expertise and podcast promotion.",
-    evidence_provided: "Consulting cases and opinions about working and non-working spend; no public counterfactual.",
+    evidence_provided:
+      "Consulting cases and opinions about working and non-working spend; no public counterfactual.",
     cadence: "BROAD",
     notes: "Potentially consequential claim about cost removal; needs Lane B/C review.",
   },
@@ -323,7 +359,8 @@ export const sourceSeeds = [
     canonical_url: "https://www.transunion.com/videos/bridge-the-gap-between-brand-and-performance",
     published_at: "2025-11-12",
     domain: "brand and performance measurement",
-    relevant_experience: "Measurement provider and senior marketing leaders from Marriott, TRUFF, and LinkedIn.",
+    relevant_experience:
+      "Measurement provider and senior marketing leaders from Marriott, TRUFF, and LinkedIn.",
     commercial_incentive: "TransUnion measurement-services and whitepaper demand generation.",
     evidence_provided: "Panel claims and cases without a disclosed neutral experiment.",
     cadence: "FAST",
@@ -350,7 +387,8 @@ export const sourceSeeds = [
     author_or_speaker: "Carl Hutchinson, Sam Craggs, and Joy Talbot",
     organization: "Summit UK",
     source_type: "CONFERENCE_TALK",
-    canonical_url: "https://www.summit.co.uk/opinions-news/how-should-you-be-measuring-marketing-in-2025/",
+    canonical_url:
+      "https://www.summit.co.uk/opinions-news/how-should-you-be-measuring-marketing-in-2025/",
     published_at: "2025",
     domain: "marketing measurement and AI search",
     relevant_experience: "Measurement consultancy, Google, and econometrics practitioners.",
@@ -365,7 +403,8 @@ export const sourceSeeds = [
     author_or_speaker: "Doug Zarkin with Barbara Kahn",
     organization: "Knowledge at Wharton",
     source_type: "PODCAST",
-    canonical_url: "https://knowledge.wharton.upenn.edu/podcast/marketing-matters/take-5-oil-change-cmo-doug-zarkin/",
+    canonical_url:
+      "https://knowledge.wharton.upenn.edu/podcast/marketing-matters/take-5-oil-change-cmo-doug-zarkin/",
     published_at: "2025-08-07",
     domain: "brand and loyalty",
     relevant_experience: "CMO of Take 5 Oil Change and former Pearle Vision CMO.",
@@ -380,12 +419,14 @@ export const sourceSeeds = [
     author_or_speaker: "Hannah Kelly with Barbara Kahn",
     organization: "Knowledge at Wharton",
     source_type: "PODCAST",
-    canonical_url: "https://knowledge.wharton.upenn.edu/podcast/marketing-matters/cmo-of-resy-an-american-express-company/",
+    canonical_url:
+      "https://knowledge.wharton.upenn.edu/podcast/marketing-matters/cmo-of-resy-an-american-express-company/",
     published_at: "2025-08-14",
     domain: "customer engagement and experience",
     relevant_experience: "CMO of Resy and American Express hospitality platform operator.",
     commercial_incentive: "Executive and university media visibility.",
-    evidence_provided: "Company cases involving technology, partnerships, and experiences; no control group.",
+    evidence_provided:
+      "Company cases involving technology, partnerships, and experiences; no control group.",
     cadence: "BROAD",
     notes: "Lead for Lane C/G, not an effectiveness conclusion.",
   },
@@ -395,12 +436,15 @@ export const sourceSeeds = [
     author_or_speaker: "Stacy Martinet with Barbara Kahn and Americus Reed",
     organization: "Knowledge at Wharton",
     source_type: "PODCAST",
-    canonical_url: "https://knowledge.wharton.upenn.edu/podcast/marketing-matters/adobes-chief-communications-officer-stacy-martinet/",
+    canonical_url:
+      "https://knowledge.wharton.upenn.edu/podcast/marketing-matters/adobes-chief-communications-officer-stacy-martinet/",
     published_at: "2025-07-17",
     domain: "brand transformation and generative AI",
-    relevant_experience: "Adobe marketing and communications executive overseeing digital transformation.",
+    relevant_experience:
+      "Adobe marketing and communications executive overseeing digital transformation.",
     commercial_incentive: "Executive, employer, and university media visibility.",
-    evidence_provided: "Company transformation narrative and referenced consumer research; no counterfactual.",
+    evidence_provided:
+      "Company transformation narrative and referenced consumer research; no counterfactual.",
     cadence: "BROAD",
     notes: "Creative operations references remain DISCUSSION_SIGNAL only.",
   },
@@ -410,12 +454,15 @@ export const sourceSeeds = [
     author_or_speaker: "Jill Kramer with Kartik Hosanagar",
     organization: "Knowledge at Wharton",
     source_type: "PODCAST",
-    canonical_url: "https://knowledge.wharton.upenn.edu/podcast/where-ai-works/balancing-the-algorithm-how-ai-is-reshaping-marketing/",
+    canonical_url:
+      "https://knowledge.wharton.upenn.edu/podcast/where-ai-works/balancing-the-algorithm-how-ai-is-reshaping-marketing/",
     published_at: "2025-05-01",
     domain: "AI adoption and marketing organization",
-    relevant_experience: "Accenture chief marketing and communications officer discussing enterprise adoption.",
+    relevant_experience:
+      "Accenture chief marketing and communications officer discussing enterprise adoption.",
     commercial_incentive: "Accenture and university thought-leadership visibility.",
-    evidence_provided: "Executive operating model and internal examples; no measured comparative lift.",
+    evidence_provided:
+      "Executive operating model and internal examples; no measured comparative lift.",
     cadence: "BROAD",
     notes: "Research lead on reskilling and governance.",
   },
@@ -428,9 +475,12 @@ export const sourceSeeds = [
     canonical_url: "https://www.hexus.ai/events-and-webinars/gtm-rapidfire-with-nitin-kartik",
     published_at: "2025-01-27",
     domain: "product marketing measurement",
-    relevant_experience: "Product-marketing leader with more than a decade of operating experience and prior Amazon experience.",
-    commercial_incentive: "Hexus webinar-page product promotion and speaker personal-brand visibility.",
-    evidence_provided: "Public YouTube interview with chapter locators and practitioner metric opinions; no comparative study.",
+    relevant_experience:
+      "Product-marketing leader with more than a decade of operating experience and prior Amazon experience.",
+    commercial_incentive:
+      "Hexus webinar-page product promotion and speaker personal-brand visibility.",
+    evidence_provided:
+      "Public YouTube interview with chapter locators and practitioner metric opinions; no comparative study.",
     cadence: "BROAD",
     notes: "I3 public educational-media coverage; no transcript stored.",
   },
@@ -443,9 +493,11 @@ export const sourceSeeds = [
     canonical_url: "https://www.haus.io/pages/2025-state-of-growth-marketing-in-dtc-ecommerce",
     published_at: "2025",
     domain: "DTC growth measurement",
-    relevant_experience: "Experimentation vendor survey of more than 70 DTC, ecommerce, and retail brands; 76% director level or above.",
+    relevant_experience:
+      "Experimentation vendor survey of more than 70 DTC, ecommerce, and retail brands; 76% director level or above.",
     commercial_incentive: "Haus growth-measurement software demand generation.",
-    evidence_provided: "Survey preview on incrementality trust, channel efficiency, brand priorities, and AI adoption.",
+    evidence_provided:
+      "Survey preview on incrementality trust, channel efficiency, brand priorities, and AI adoption.",
     cadence: "FAST",
     notes: "Source exposes only year precision; self-report does not prove effectiveness.",
   },
@@ -458,9 +510,11 @@ export const sourceSeeds = [
     canonical_url: "https://supermetrics.com/marketing-data-report-2025",
     published_at: "2025",
     domain: "marketing data and measurement",
-    relevant_experience: "Marketing-data vendor combining aggregated data from 6,000 businesses with a survey of more than 200 marketers.",
+    relevant_experience:
+      "Marketing-data vendor combining aggregated data from 6,000 businesses with a survey of more than 200 marketers.",
     commercial_incentive: "Supermetrics data-platform demand generation.",
-    evidence_provided: "Survey and platform data, including reported use of lift, incrementality, and other methods.",
+    evidence_provided:
+      "Survey and platform data, including reported use of lift, incrementality, and other methods.",
     cadence: "FAST",
     notes: "Source exposes only year precision; sample differences may explain adoption conflicts.",
   },
@@ -470,12 +524,14 @@ export const sourceSeeds = [
     author_or_speaker: "EMARKETER research team",
     organization: "EMARKETER / TransUnion",
     source_type: "INDUSTRY_REPORT",
-    canonical_url: "https://www.emarketer.com/content/incrementality-takes-center-stage--there-s-still-work-done-",
+    canonical_url:
+      "https://www.emarketer.com/content/incrementality-takes-center-stage--there-s-still-work-done-",
     published_at: "2025-11",
     domain: "incrementality adoption",
     relevant_experience: "Industry research publisher using a US brand and agency marketer survey.",
     commercial_incentive: "Research subscriptions and TransUnion partnership visibility.",
-    evidence_provided: "Self-reported use, priority, and planned investment in incrementality based on July 2025 data.",
+    evidence_provided:
+      "Self-reported use, priority, and planned investment in incrementality based on July 2025 data.",
     cadence: "FAST",
     notes: "Different population and wording may explain conflict with Supermetrics.",
   },
@@ -485,12 +541,15 @@ export const sourceSeeds = [
     author_or_speaker: "IAB Europe team and panel participants",
     organization: "IAB Europe",
     source_type: "CONFERENCE_TALK",
-    canonical_url: "https://iabeurope.eu/advancing-incrementality-measurement-insights-from-the-retail-media-impact-summit-next-steps/",
+    canonical_url:
+      "https://iabeurope.eu/advancing-incrementality-measurement-insights-from-the-retail-media-impact-summit-next-steps/",
     published_at: "2025-11-03",
     domain: "retail media measurement",
-    relevant_experience: "European advertising trade association convening retail-media measurement practitioners.",
+    relevant_experience:
+      "European advertising trade association convening retail-media measurement practitioners.",
     commercial_incentive: "Membership, standards influence, and industry convening.",
-    evidence_provided: "Panel polling and comparison of experiment, synthetic-control, econometric, and hybrid approaches.",
+    evidence_provided:
+      "Panel polling and comparison of experiment, synthetic-control, econometric, and hybrid approaches.",
     cadence: "FAST",
     notes: "Discussion reveals feasibility tension; it does not select a universal method.",
   },
@@ -500,12 +559,14 @@ export const sourceSeeds = [
     author_or_speaker: "Wix Studio AI Search Lab",
     organization: "Wix",
     source_type: "INDUSTRY_REPORT",
-    canonical_url: "https://www.wix.com/studio/ai-search-lab/research/on-page-factors-for-ai-visibility",
+    canonical_url:
+      "https://www.wix.com/studio/ai-search-lab/research/on-page-factors-for-ai-visibility",
     published_at: "2025-09",
     domain: "AI referral visibility",
     relevant_experience: "Website platform research team using site traffic and AI-referral data.",
     commercial_incentive: "Wix Studio and search-tool adoption.",
-    evidence_provided: "Vendor dataset on AI referral share and associations between organic traffic and AI discovery.",
+    evidence_provided:
+      "Vendor dataset on AI referral share and associations between organic traffic and AI discovery.",
     cadence: "FAST",
     notes: "Correlational and platform-specific.",
   },
@@ -515,12 +576,15 @@ export const sourceSeeds = [
     author_or_speaker: "Tracy McDonald",
     organization: "Seer Interactive",
     source_type: "BLOG",
-    canonical_url: "https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update",
+    canonical_url:
+      "https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update",
     published_at: "2025-11-04",
     domain: "AI Overviews and clickthrough",
-    relevant_experience: "SEO and analytics consultancy researcher using longitudinal client keyword data.",
+    relevant_experience:
+      "SEO and analytics consultancy researcher using longitudinal client keyword data.",
     commercial_incentive: "Consulting demand generation.",
-    evidence_provided: "Longitudinal 2025 analysis that tests prior assumptions about organic and paid CTR.",
+    evidence_provided:
+      "Longitudinal 2025 analysis that tests prior assumptions about organic and paid CTR.",
     cadence: "FAST",
     notes: "Underlying sample and selection need Lane B review.",
   },
@@ -530,12 +594,15 @@ export const sourceSeeds = [
     author_or_speaker: "Seer Interactive research team",
     organization: "Seer Interactive",
     source_type: "BLOG",
-    canonical_url: "https://www.seerinteractive.com/insights/where-organic-search-ai-traffic-behave-the-same-and-where-they-diverge-a-study-of-2-years-of-blog-data",
+    canonical_url:
+      "https://www.seerinteractive.com/insights/where-organic-search-ai-traffic-behave-the-same-and-where-they-diverge-a-study-of-2-years-of-blog-data",
     published_at: "2025-12",
     domain: "AI referral quality",
-    relevant_experience: "SEO consultancy analyzing two years of performance across 247 blog posts.",
+    relevant_experience:
+      "SEO consultancy analyzing two years of performance across 247 blog posts.",
     commercial_incentive: "Consulting demand generation.",
-    evidence_provided: "Single-site observational comparison of organic and AI referrals with low AI session counts.",
+    evidence_provided:
+      "Single-site observational comparison of organic and AI referrals with low AI session counts.",
     cadence: "FAST",
     notes: "Small AI denominators limit generalization.",
   },
@@ -545,12 +612,15 @@ export const sourceSeeds = [
     author_or_speaker: "Audrey Chee-Read, Sam Higgins, Enza Iannopollo, and Chiara Bragato",
     organization: "Forrester",
     source_type: "BLOG",
-    canonical_url: "https://www.forrester.com/blogs/consumers-are-using-ai-but-they-still-dont-trust-it/",
+    canonical_url:
+      "https://www.forrester.com/blogs/consumers-are-using-ai-but-they-still-dont-trust-it/",
     published_at: "2025-09-09",
     domain: "consumer trust and AI",
-    relevant_experience: "Forrester consumer-insights analysts covering North America, Europe, and Asia-Pacific.",
+    relevant_experience:
+      "Forrester consumer-insights analysts covering North America, Europe, and Asia-Pacific.",
     commercial_incentive: "Paid research and advisory demand generation.",
-    evidence_provided: "Regional consumer surveys on AI use, trust, disclosure, and governance attitudes.",
+    evidence_provided:
+      "Regional consumer surveys on AI use, trust, disclosure, and governance attitudes.",
     cadence: "FAST",
     notes: "Stated attitudes vary by region and do not directly predict behavior.",
   },
@@ -560,12 +630,14 @@ export const sourceSeeds = [
     author_or_speaker: "Yelp User Operations",
     organization: "Yelp",
     source_type: "COMPANY_POSTMORTEM",
-    canonical_url: "https://www.yelp-press.com/press-releases/press-release-details/2026/Yelp-Releases-2025-Trust--Safety-Report/default.aspx",
+    canonical_url:
+      "https://www.yelp-press.com/press-releases/press-release-details/2026/Yelp-Releases-2025-Trust--Safety-Report/default.aspx",
     published_at: "2026-03",
     domain: "review integrity",
     relevant_experience: "Large review platform reporting trust-and-safety operations.",
     commercial_incentive: "Protection of Yelp's reputation and marketplace trust.",
-    evidence_provided: "Company-reported operational counts of suspected AI-generated reviews and media-attention alerts.",
+    evidence_provided:
+      "Company-reported operational counts of suspected AI-generated reviews and media-attention alerts.",
     cadence: "FAST",
     notes: "Operational count is not a prevalence estimate for reviews across the web.",
   },
@@ -586,14 +658,16 @@ export const sourceSeeds = [
   },
   {
     source_id: "LI-SRC-I4-011",
-    title: "Measuring digital advertising in a post-cookie era: MMM, attribution and incrementality",
+    title:
+      "Measuring digital advertising in a post-cookie era: MMM, attribution and incrementality",
     author_or_speaker: "Shashank Hosahally, Madan Bharadwaj, Arkadiusz Zaremba, and Olena Volkova",
     organization: "Birmingham City University",
     source_type: "INDUSTRY_REPORT",
     canonical_url: "https://www.open-access.bcu.ac.uk/16381/",
     published_at: "2025",
     domain: "privacy-era measurement",
-    relevant_experience: "Academic authors comparing marketing measurement methods under signal loss.",
+    relevant_experience:
+      "Academic authors comparing marketing measurement methods under signal loss.",
     commercial_incentive: "Academic publication; no direct marketing-tool sale identified.",
     evidence_provided: "Method comparison and proposed triangulation framework.",
     cadence: "BROAD",
@@ -608,24 +682,29 @@ export const sourceSeeds = [
     canonical_url: "https://arxiv.org/abs/2601.00912",
     published_at: "2026-01-01",
     domain: "LLM discovery and GEO",
-    relevant_experience: "Researcher studying 112 Product Hunt startups across 2,240 ChatGPT and Perplexity queries.",
+    relevant_experience:
+      "Researcher studying 112 Product Hunt startups across 2,240 ChatGPT and Perplexity queries.",
     commercial_incentive: "Open preprint; no direct vendor incentive identified.",
-    evidence_provided: "Observed named-query recognition, discovery-query visibility, GEO score association, referring domains, and community presence.",
+    evidence_provided:
+      "Observed named-query recognition, discovery-query visibility, GEO score association, referring domains, and community presence.",
     cadence: "FAST",
     notes: "Preprint and startup sample; important counter-signal to vendor GEO narratives.",
   },
   {
     source_id: "LI-SRC-I4-013",
-    title: "Impact of AI Search Summaries on Website Traffic: Evidence from Google AI Overviews and Wikipedia",
+    title:
+      "Impact of AI Search Summaries on Website Traffic: Evidence from Google AI Overviews and Wikipedia",
     author_or_speaker: "Mehrzad Khosravi and Hema Yoganarasimhan",
     organization: "arXiv",
     source_type: "INDUSTRY_REPORT",
     canonical_url: "https://arxiv.org/abs/2602.18455",
     published_at: "2026-02-05",
     domain: "AI search summaries and traffic",
-    relevant_experience: "Researchers using a difference-in-differences design across 161,382 matched article-language pairs.",
+    relevant_experience:
+      "Researchers using a difference-in-differences design across 161,382 matched article-language pairs.",
     commercial_incentive: "Open preprint; no direct vendor incentive identified.",
-    evidence_provided: "Quasi-experimental estimate for English Wikipedia traffic after AI Overview exposure, with topic heterogeneity.",
+    evidence_provided:
+      "Quasi-experimental estimate for English Wikipedia traffic after AI Overview exposure, with topic heterogeneity.",
     cadence: "FAST",
     notes: "Preprint, revised 2026-05-12; Wikipedia may not transfer to commercial publishers.",
   },
@@ -635,12 +714,15 @@ export const sourceSeeds = [
     author_or_speaker: "Stephanie Pappas reporting research by Abeer Alessa and colleagues",
     organization: "Live Science",
     source_type: "BLOG",
-    canonical_url: "https://www.livescience.com/technology/artificial-intelligence/reading-ai-summaries-makes-people-more-likely-to-buy-something-despite-alarming-60-percent-hallucination-rate",
+    canonical_url:
+      "https://www.livescience.com/technology/artificial-intelligence/reading-ai-summaries-makes-people-more-likely-to-buy-something-despite-alarming-60-percent-hallucination-rate",
     published_at: "2025-12",
     domain: "AI review summaries and purchase intent",
-    relevant_experience: "Journalistic coverage of a 70-participant controlled study presented at IJCNLP-AACL 2025.",
+    relevant_experience:
+      "Journalistic coverage of a 70-participant controlled study presented at IJCNLP-AACL 2025.",
     commercial_incentive: "Publisher audience and advertising revenue.",
-    evidence_provided: "Reported experiment comparing original reviews with AI summaries and auditing hallucinations.",
+    evidence_provided:
+      "Reported experiment comparing original reviews with AI summaries and auditing hallucinations.",
     cadence: "FAST",
     notes: "Primary paper and replication are required before use.",
   },
@@ -650,12 +732,15 @@ export const sourceSeeds = [
     author_or_speaker: "Customer.io research team",
     organization: "Customer.io",
     source_type: "INDUSTRY_REPORT",
-    canonical_url: "https://customer.io/learn/lifecycle-marketing/state-of-lifecycle-marketing-report",
+    canonical_url:
+      "https://customer.io/learn/lifecycle-marketing/state-of-lifecycle-marketing-report",
     published_at: "2025",
     domain: "lifecycle and retention marketing",
-    relevant_experience: "Messaging automation provider surveying more than 600 brands across SaaS, fintech, edtech, marketplaces, and healthcare.",
+    relevant_experience:
+      "Messaging automation provider surveying more than 600 brands across SaaS, fintech, edtech, marketplaces, and healthcare.",
     commercial_incentive: "Customer.io messaging-platform demand generation.",
-    evidence_provided: "Self-reported lifecycle priorities, channels, challenges, and confidence in goals.",
+    evidence_provided:
+      "Self-reported lifecycle priorities, channels, challenges, and confidence in goals.",
     cadence: "BROAD",
     notes: "Source exposes only year precision; claimed ROI is not independently verified.",
   },
@@ -665,12 +750,15 @@ export const sourceSeeds = [
     author_or_speaker: "Product Marketing Alliance research team",
     organization: "Product Marketing Alliance",
     source_type: "INDUSTRY_REPORT",
-    canonical_url: "https://www.productmarketingalliance.com/state-of-product-marketing-report-2025/",
+    canonical_url:
+      "https://www.productmarketingalliance.com/state-of-product-marketing-report-2025/",
     published_at: "2025-05-22",
     domain: "product marketing organization",
-    relevant_experience: "Product-marketing community surveying and interviewing hundreds of practitioners.",
+    relevant_experience:
+      "Product-marketing community surveying and interviewing hundreds of practitioners.",
     commercial_incentive: "Membership, certification, and training demand generation.",
-    evidence_provided: "Self-reported product-first orientation, revenue KPIs, investment, and cross-functional collaboration.",
+    evidence_provided:
+      "Self-reported product-first orientation, revenue KPIs, investment, and cross-functional collaboration.",
     cadence: "BROAD",
     notes: "Role trend only; does not establish that the organization model improves outcomes.",
   },
@@ -685,7 +773,8 @@ export const sourceSeeds = [
     domain: "pricing practice",
     relevant_experience: "Multi-industry Belgian business survey by a pricing advisory team.",
     commercial_incentive: "Professional-services advisory demand generation.",
-    evidence_provided: "Regional self-report on pricing methods, strategic alignment, research methods, and data completeness.",
+    evidence_provided:
+      "Regional self-report on pricing methods, strategic alignment, research methods, and data completeness.",
     cadence: "BROAD",
     notes: "Regional signal; not globally representative.",
   },
@@ -700,7 +789,8 @@ export const sourceSeeds = [
     domain: "value-based and consumption pricing",
     relevant_experience: "Technology-services industry research and advisory organization.",
     commercial_incentive: "Paid research, membership, and advisory demand generation.",
-    evidence_provided: "Public summary of survey findings and implementation requirements; full report gated.",
+    evidence_provided:
+      "Public summary of survey findings and implementation requirements; full report gated.",
     cadence: "BROAD",
     notes: "Metadata and public summary only; no gated content stored.",
   },
@@ -713,9 +803,11 @@ export const sourceSeeds = [
     canonical_url: "https://www.axios.com/2025/04/20/tiktok-influencers-recession-backlash",
     published_at: "2025-04-20",
     domain: "creator trust and community",
-    relevant_experience: "Axios reporter covering creator-economy backlash with industry and creator interviews.",
+    relevant_experience:
+      "Axios reporter covering creator-economy backlash with industry and creator interviews.",
     commercial_incentive: "News publisher audience and advertising revenue.",
-    evidence_provided: "Reported examples and expert commentary; no representative adoption or effectiveness measure.",
+    evidence_provided:
+      "Reported examples and expert commentary; no representative adoption or effectiveness measure.",
     cadence: "FAST",
     notes: "DISCUSSION_SIGNAL only. Lane F owns creative formats and assets.",
   },
@@ -725,12 +817,14 @@ export const sourceSeeds = [
     author_or_speaker: "Axios Communicators",
     organization: "Axios",
     source_type: "NEWSLETTER",
-    canonical_url: "https://www.axios.com/newsletters/axios-communicators-af141990-1e37-11f0-ba19-81877ec13d81",
+    canonical_url:
+      "https://www.axios.com/newsletters/axios-communicators-af141990-1e37-11f0-ba19-81877ec13d81",
     published_at: "2025-04-24",
     domain: "community and media trust",
     relevant_experience: "Media-business reporting on subscription and community models.",
     commercial_incentive: "News publisher audience and newsletter growth.",
-    evidence_provided: "Business examples and reported subscriber or revenue figures without causal attribution.",
+    evidence_provided:
+      "Business examples and reported subscriber or revenue figures without causal attribution.",
     cadence: "BROAD",
     notes: "Independent-media cases may not transfer to brand communities.",
   },

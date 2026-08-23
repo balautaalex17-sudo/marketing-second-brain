@@ -189,7 +189,8 @@ export const buildLaneIData = async (bundlePath) => {
     manifest_boundary: {
       canonical_artifact_count: canonicalFiles.length,
       included: "All nine canonical Lane I JSONL artifacts.",
-      excluded: "manifest.json is excluded from its own content hash to prevent a self-reference cycle; active and report files are governance records, not canonical discovery data.",
+      excluded:
+        "manifest.json is excluded from its own content hash to prevent a self-reference cycle; active and report files are governance records, not canonical discovery data.",
     },
     counts: {
       ...counts,
@@ -221,7 +222,11 @@ export const buildLaneIData = async (bundlePath) => {
     },
   };
 
-  await writeFile(path.join(bundlePath, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+  await writeFile(
+    path.join(bundlePath, "manifest.json"),
+    `${JSON.stringify(manifest, null, 2)}\n`,
+    "utf8",
+  );
   return manifest;
 };
 
