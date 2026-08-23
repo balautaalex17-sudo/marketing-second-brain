@@ -1,0 +1,19 @@
+# Lane I Review Log
+
+## 2026-08-23 — Discovery and extraction
+
+- Collected three bounded public-source batches covering practitioner writing, long-form public media, and industry discussion.
+- Retained 49 canonical sources after deterministic URL deduplication.
+- Stored metadata and original notes only. No full article, newsletter archive, podcast transcript, or video transcript was ingested.
+
+## 2026-08-23 — Cross-lane screen
+
+- Checked Lane B evidence, Lane C cases, Lane D procedures, Lane E frameworks, current Lane F boundaries, and Lane G research/CRO claims.
+- Converted covered topics to discussion signals or target-lane questions instead of duplicating stronger knowledge.
+- Preserved 12 disagreements without selecting winners.
+
+## 2026-08-23 — Evaluation preparation
+
+- Added 18 held-out scenarios, 8 retrieval tests, and representative negative-fixture requirements.
+- Final validation and fresh read-only review remain pending.
+
