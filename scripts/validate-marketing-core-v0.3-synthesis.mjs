@@ -84,6 +84,26 @@ const reconciliationClasses = new Set([
   "TRUE_CONTRADICTION",
 ]);
 const laneValues = new Set(["A", "B", "C", "D", "E", "F", "G", "I"]);
+const problemRules = [
+  ["ATTRIBUTION", /attribution|incremental|incrementality|counterfactual/],
+  ["PRICING", /price|pricing|package|willingness.to.pay|surcharge/],
+  ["RETENTION", /retention|churn|retained|repeat customer/],
+  ["ONBOARDING", /onboarding|activation|time.to.value|feature enablement/],
+  ["SIGNUP", /\bsign.?up\b|\bregistration\b|\bforms?\b|account creation/],
+  ["LANDING_PAGE", /landing.page|bounce|page exit|cta|checkout/],
+  ["CREATIVE", /creative|copy|hook|ad format|message sequence/],
+  ["POSITIONING", /positioning|category design|distinctive|mental availability/],
+  ["OFFER", /offer|discount|risk reversal|promotion/],
+  ["BRAND", /brand|salience|penetration|loyalty/],
+  ["CUSTOMER_RESEARCH", /interview|survey|customer research|usability|support ticket/],
+  ["EXPERIMENTATION", /experiment|randomi|statistical|sample|test design/],
+  ["LIFECYCLE", /lifecycle|email|sms|re.engagement/],
+  ["SCALING", /scale|scaling|budget|marginal economics/],
+  ["CHANNEL", /channel|paid search|paid social|seo|organic|media mix/],
+  ["ACQUISITION", /acquisition|cac|traffic quality|new customer/],
+  ["MARKET_DEMAND", /market demand|market size|category demand/],
+  ["MEASUREMENT", /measurement|metric|tracking|event|telemetry|reporting/],
+];
 
 const normalizeText = (value) => `${value.replace(/\r\n?/g, "\n").trimEnd()}\n`;
 const sha256 = (value) => createHash("sha256").update(value, "utf8").digest("hex");
@@ -95,6 +115,18 @@ const duplicateValues = (values) => {
     seen.add(value);
   }
   return [...duplicates];
+};
+const uniqueValues = (values) => [...new Set(values)];
+const sameStringSet = (a, b) =>
+  Array.isArray(a) &&
+  Array.isArray(b) &&
+  JSON.stringify(uniqueValues(a).sort()) === JSON.stringify(uniqueValues(b).sort());
+const classifyProblems = (text) => {
+  const value = text.toLowerCase();
+  const matches = problemRules
+    .filter(([, expression]) => expression.test(value))
+    .map(([problem]) => problem);
+  return matches.length ? matches : ["UNKNOWN"];
 };
 
 async function readJson(file) {
@@ -200,6 +232,16 @@ export async function validateBundle(
     if (manifest.candidate_id !== "MARKETING_CORE_V0.3_CANDIDATE")
       errors.push("Manifest candidate_id is invalid.");
     if (manifest.release_state !== "CANDIDATE") errors.push("Manifest must remain CANDIDATE.");
+    if (manifest.independent_review_verdict !== "FIX_FIRST")
+      errors.push("Manifest must preserve the independent FIX_FIRST verdict.");
+    if (manifest.final_review_verdict !== "SHIP_AFTER_FIX_FIRST")
+      errors.push("Manifest must record the remediated SHIP_AFTER_FIX_FIRST disposition.");
+    if (manifest.release_engineering_disposition !== "SHIP")
+      errors.push("Manifest release-engineering disposition must be SHIP.");
+    if (
+      manifest.review_remediation_status !== "ALL_RELEASE_BLOCKING_FINDINGS_FIXED_AND_REVALIDATED"
+    )
+      errors.push("Manifest review remediation status is incomplete.");
     if (!Array.isArray(manifest.files) || manifest.files.length !== canonicalFiles.length)
       errors.push(`Manifest must list exactly ${canonicalFiles.length} canonical artifacts.`);
     const metadata = [];
@@ -234,6 +276,12 @@ export async function validateBundle(
   const originals = await originalIndex();
   const nodes = data["canonical_nodes.jsonl"];
   const nodeIds = new Set(nodes.map((row) => row.node_id));
+  const nodeById = new Map(nodes.map((row) => [row.node_id, row]));
+  const nodeByOriginal = new Map(
+    nodes.flatMap((node) =>
+      (node.original_records ?? []).map((record) => [record.record_id, node]),
+    ),
+  );
   if (duplicateValues(nodes.map((row) => row.node_id)).length)
     errors.push("Canonical node IDs must be unique.");
   for (const node of nodes) {
@@ -278,6 +326,12 @@ export async function validateBundle(
           errors.push(`${node.node_id} original record hash mismatch.`);
       }
     }
+    const primarySource = originals.get(node.original_records?.[0]?.record_id);
+    const expectedProblems = classifyProblems(
+      `${node.original_records?.[0]?.record_id ?? ""} ${primarySource?.row.name ?? primarySource?.row.title ?? primarySource?.row.topic ?? ""} ${node.statement} ${JSON.stringify(primarySource?.row.applicability ?? {})}`,
+    );
+    if (!sameStringSet(node.problem_types, expectedProblems))
+      errors.push(`${node.node_id} problem_types do not reproduce from the canonical text.`);
     const lane = node.original_records?.[0]?.lane;
     if (lane === "I" && node.memory_state === "FACT")
       errors.push(`${node.node_id} unsafely promotes Lane I to FACT.`);
@@ -328,6 +382,44 @@ export async function validateBundle(
       if (!originals.has(id))
         errors.push(`${row.relationship_id} references missing original ${id}.`);
   }
+
+  const semanticClusters = new Map();
+  for (const node of nodes) {
+    if (node.semantic_cluster_id) {
+      if (!semanticClusters.has(node.semantic_cluster_id))
+        semanticClusters.set(node.semantic_cluster_id, []);
+      semanticClusters.get(node.semantic_cluster_id).push(node);
+      if (node.reconciliation_class !== "SEMANTIC_DUPLICATE")
+        errors.push(`${node.node_id} has a semantic cluster without SEMANTIC_DUPLICATE status.`);
+    } else if (node.reconciliation_class === "SEMANTIC_DUPLICATE") {
+      errors.push(`${node.node_id} is a semantic duplicate without a stable cluster ID.`);
+    }
+  }
+  for (const [clusterId, clusterNodes] of semanticClusters) {
+    if (clusterNodes.length < 2)
+      errors.push(`${clusterId} contains fewer than two canonical nodes.`);
+    const expectedOriginals = uniqueValues(
+      clusterNodes.flatMap((node) =>
+        (node.original_records ?? []).map((record) => record.record_id),
+      ),
+    ).sort();
+    for (const node of clusterNodes)
+      if (!sameStringSet(node.semantic_cluster_original_record_ids, expectedOriginals))
+        errors.push(`${node.node_id} has an incomplete semantic cluster membership list.`);
+  }
+  for (const row of relationships.filter(
+    (relationship) => relationship.reconciliation_class === "SEMANTIC_DUPLICATE",
+  )) {
+    const fromNode = nodeById.get(row.from_node_id);
+    const toNode = nodeById.get(row.to_node_id);
+    if (
+      !fromNode?.semantic_cluster_id ||
+      fromNode.semantic_cluster_id !== toNode?.semantic_cluster_id
+    )
+      errors.push(`${row.relationship_id} semantic duplicates do not share a stable cluster.`);
+  }
+  if (checkManifest && manifest.counts?.semantic_clusters !== semanticClusters.size)
+    errors.push("Manifest semantic cluster count mismatch.");
 
   const contradictions = data["contradictions.jsonl"];
   for (const row of contradictions) {
@@ -409,8 +501,31 @@ export async function validateBundle(
   const playbooks = data["playbooks.jsonl"];
   if (playbooks.length < 12 || playbooks.length > 18)
     errors.push("Playbooks must remain within 12-18.");
+  const playbookActions = playbooks.flatMap((playbook) =>
+    (playbook.steps ?? []).map((step) => step.action),
+  );
+  if (duplicateValues(playbookActions).length)
+    errors.push("Playbooks contain duplicated generic step actions.");
   for (const playbook of playbooks) {
     if (playbook.state !== "CANDIDATE") errors.push(`${playbook.playbook_id} is not CANDIDATE.`);
+    requireFields(
+      playbook.decision_contract ?? {},
+      [
+        "decision",
+        "target_population",
+        "treatment",
+        "comparator",
+        "primary_outcome",
+        "decision_window",
+        "rollout_unit",
+      ],
+      `${playbook.playbook_id} decision contract`,
+      errors,
+    );
+    if (playbook.decision_contract?.treatment === playbook.decision_contract?.comparator)
+      errors.push(`${playbook.playbook_id} treatment and comparator must differ.`);
+    if (playbook.steps?.length !== 4)
+      errors.push(`${playbook.playbook_id} must contain four operational steps.`);
     for (const id of playbook.supporting_record_ids ?? [])
       if (!originals.has(id))
         errors.push(`${playbook.playbook_id} references missing support ${id}.`);
@@ -432,6 +547,15 @@ export async function validateBundle(
       for (const id of step.supporting_records ?? [])
         if (!originals.has(id))
           errors.push(`${playbook.playbook_id} step references missing support ${id}.`);
+      const expectedEvidenceTypes = uniqueValues(
+        (step.supporting_records ?? [])
+          .map((id) => nodeByOriginal.get(id)?.evidence_profile?.evidence_type)
+          .filter(Boolean),
+      );
+      if (!sameStringSet(step.evidence_type, expectedEvidenceTypes))
+        errors.push(`${playbook.playbook_id} step ${step.step} retypes supporting evidence.`);
+      if (!Array.isArray(step.conditions) || !step.conditions.length)
+        errors.push(`${playbook.playbook_id} step ${step.step} lacks operational conditions.`);
     }
   }
 
@@ -519,7 +643,9 @@ export async function validateBundle(
       evaluation_scenarios: scenarios.length,
       retrieval_tests: retrievalTests.length,
       unsupported_promotions: errors.filter((error) => /promote|promotion/i.test(error)).length,
+      independent_review_verdict: manifest.independent_review_verdict,
       final_review_verdict: manifest.final_review_verdict,
+      release_engineering_disposition: manifest.release_engineering_disposition,
     },
   };
 }

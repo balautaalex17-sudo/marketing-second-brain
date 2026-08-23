@@ -155,6 +155,67 @@ test("rejects a broken playbook support reference", async (context) => {
   assert.match(result.errors.join("\n"), /missing support/);
 });
 
+test("rejects playbook evidence retyping", async (context) => {
+  const directory = await fixture();
+  context.after(() => rm(directory, { recursive: true, force: true }));
+  await mutateJsonl(
+    directory,
+    "playbooks.jsonl",
+    (row) => row.steps.some((step) => step.evidence_type.includes("CREATIVE_HYPOTHESIS")),
+    (row) => {
+      const step = row.steps.find((item) => item.evidence_type.includes("CREATIVE_HYPOTHESIS"));
+      step.evidence_type = ["CURRENT_CREATIVE_OBSERVATION"];
+    },
+  );
+  const result = await validateBundle(directory, { checkManifest: false });
+  assert.match(result.errors.join("\n"), /retypes supporting evidence/);
+});
+
+test("rejects loss of multi-problem routing labels", async (context) => {
+  const directory = await fixture();
+  context.after(() => rm(directory, { recursive: true, force: true }));
+  await mutateJsonl(
+    directory,
+    "canonical_nodes.jsonl",
+    (row) => row.problem_types.length > 1,
+    (row) => {
+      row.problem_types = [row.problem_types[0]];
+    },
+  );
+  const result = await validateBundle(directory, { checkManifest: false });
+  assert.match(result.errors.join("\n"), /problem_types do not reproduce/);
+});
+
+test("rejects a semantic duplicate without shared cluster membership", async (context) => {
+  const directory = await fixture();
+  context.after(() => rm(directory, { recursive: true, force: true }));
+  await mutateJsonl(
+    directory,
+    "canonical_nodes.jsonl",
+    (row) => row.semantic_cluster_id,
+    (row) => {
+      row.semantic_cluster_id = "MC03-SEM-BROKEN";
+    },
+  );
+  const result = await validateBundle(directory, { checkManifest: false });
+  assert.match(result.errors.join("\n"), /semantic cluster|stable cluster/);
+});
+
+test("rejects generic duplicated playbook actions", async (context) => {
+  const directory = await fixture();
+  context.after(() => rm(directory, { recursive: true, force: true }));
+  await mutateJsonl(
+    directory,
+    "playbooks.jsonl",
+    () => true,
+    (row) => {
+      row.steps[1].action = row.steps[0].action;
+    },
+  );
+  const result = await validateBundle(directory, { checkManifest: false });
+  assert.match(result.errors.join("\n"), /duplicated generic step actions/);
+});
+
 test("rejects manifest drift", async (context) => {
   const directory = await fixture();
   context.after(() => rm(directory, { recursive: true, force: true }));

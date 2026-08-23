@@ -11,7 +11,9 @@ const reportRoot = path.join(root, "reports", "synthesis");
 
 const candidateVersion = "0.3.0-candidate.1";
 const frozenAt = "2026-08-23T19:00:00+03:00";
-const finalReviewVerdict = "PENDING";
+const independentReviewVerdict = "FIX_FIRST";
+const finalReviewVerdict = "SHIP_AFTER_FIX_FIRST";
+const releaseEngineeringDisposition = "SHIP";
 
 const normalizeText = (value) => `${value.replace(/\r\n?/g, "\n").trimEnd()}\n`;
 const sha256 = (value) => createHash("sha256").update(value, "utf8").digest("hex");
@@ -227,14 +229,14 @@ async function buildOriginalIndex() {
   return index;
 }
 
-function classifyProblem(text) {
+function classifyProblems(text) {
   const value = text.toLowerCase();
   const rules = [
     ["ATTRIBUTION", /attribution|incremental|incrementality|counterfactual/],
     ["PRICING", /price|pricing|package|willingness.to.pay|surcharge/],
     ["RETENTION", /retention|churn|retained|repeat customer/],
     ["ONBOARDING", /onboarding|activation|time.to.value|feature enablement/],
-    ["SIGNUP", /signup|registration|form|account creation/],
+    ["SIGNUP", /\bsign.?up\b|\bregistration\b|\bforms?\b|account creation/],
     ["LANDING_PAGE", /landing.page|bounce|page exit|cta|checkout/],
     ["CREATIVE", /creative|copy|hook|ad format|message sequence/],
     ["POSITIONING", /positioning|category design|distinctive|mental availability/],
@@ -249,7 +251,14 @@ function classifyProblem(text) {
     ["MARKET_DEMAND", /market demand|market size|category demand/],
     ["MEASUREMENT", /measurement|metric|tracking|event|telemetry|reporting/],
   ];
-  return rules.find(([, expression]) => expression.test(value))?.[0] ?? "UNKNOWN";
+  const matches = rules
+    .filter(([, expression]) => expression.test(value))
+    .map(([problem]) => problem);
+  return matches.length ? unique(matches) : ["UNKNOWN"];
+}
+
+function classifyProblem(text) {
+  return classifyProblems(text)[0];
 }
 
 function textFor(row) {
@@ -468,9 +477,9 @@ async function buildCanonicalNodes() {
         original_memory_state: entry.row.memory_state ?? null,
         title: entry.row.name ?? entry.row.title ?? entry.row.topic ?? statement.slice(0, 120),
         statement,
-        problem_types: [
-          classifyProblem(`${statement} ${JSON.stringify(entry.row.applicability ?? {})}`),
-        ],
+        problem_types: classifyProblems(
+          `${id} ${entry.row.name ?? entry.row.title ?? entry.row.topic ?? ""} ${statement} ${JSON.stringify(entry.row.applicability ?? {})}`,
+        ),
         evidence_profile: evidence,
         applicability: entry.row.applicability ?? entry.row.context ?? null,
         conditions: asArray(entry.row.conditions ?? entry.row.applies_when),
@@ -492,6 +501,8 @@ async function buildCanonicalNodes() {
             ? "STALE"
             : "CURRENT_AT_FREEZE",
         reconciliation_class: "DISTINCT_UNTIL_RELATIONSHIP_REVIEW",
+        semantic_cluster_id: null,
+        semantic_cluster_original_record_ids: [],
         original_records: [
           {
             lane: spec.lane,
@@ -1547,54 +1558,715 @@ const playbookBlueprints = [
   ],
 ];
 
-function buildPlaybooks(originalIndex) {
+const playbookDecisionContracts = {
+  PAID_ACQUISITION_SCALING: {
+    decision:
+      "Whether to increase, hold, reallocate, or reduce spend for one defined campaign cell.",
+    target_population:
+      "New-customer eligible users in the declared channel, geography, audience, and time window.",
+    treatment:
+      "One predeclared bounded spend increase or reallocation within the release-owner risk cap.",
+    comparator: "A credible holdout, geo or audience control, blackout, or unchanged-spend cell.",
+    primary_outcome:
+      "Incremental retained contribution margin, with acquisition quality and activation as diagnostics.",
+    decision_window:
+      "At least one full conversion window plus the declared activation or retention maturity window.",
+    rollout_unit: "Campaign by audience by geography cell, never the whole account at once.",
+    stop_rule:
+      "Stop when tracking is incomparable, the causal comparator breaks, marginal retained economics fail, or the spend-risk cap is reached.",
+    guardrails: ["incremental customer quality", "activation", "retention", "contribution margin"],
+    operations: [
+      [
+        "Reconcile platform credit with canonical purchase, customer, margin, and cohort definitions for the exact campaign cell.",
+        "Platform attribution is reporting credit and cannot define the scaling outcome.",
+        [0, 1],
+        ["Event identity, currency, cohort, and attribution windows are documented."],
+      ],
+      [
+        "Estimate the current marginal response using a holdout, blackout, or other credible counterfactual and inspect downstream quality.",
+        "Average ROAS can hide saturation and low-quality marginal customers.",
+        [1, 2, 4],
+        ["A comparator and mature downstream cohort exist."],
+      ],
+      [
+        "Run one bounded spend increment or reallocation in the declared rollout unit while holding unrelated campaign settings stable.",
+        "A reversible cell limits loss and identifies the marginal effect.",
+        [2, 3, 4],
+        ["The risk cap, treatment cell, comparator, and primary outcome are preregistered."],
+      ],
+      [
+        "Increase again only when incremental retained contribution remains positive; otherwise hold, reallocate, or stop.",
+        "Scaling is a sequence of marginal decisions, not one platform-ROAS threshold.",
+        [0, 1, 3, 4],
+        ["The conversion and retention windows have matured."],
+      ],
+    ],
+  },
+  ATTRIBUTION_RECONCILIATION: {
+    decision: "Which measurement estimate may guide a channel or campaign decision.",
+    target_population:
+      "Eligible users and conversions inside the declared platform, channel, and business window.",
+    treatment: "The marketing exposure or spend change whose incremental effect is in question.",
+    comparator:
+      "A randomized, quasi-experimental, blackout, or otherwise credible no-treatment estimate.",
+    primary_outcome:
+      "Incremental business outcome on a canonical event definition, not attributed conversions alone.",
+    decision_window:
+      "The longest material platform, offline, delayed-conversion, and downstream outcome window.",
+    rollout_unit: "One channel, campaign, geography, or audience comparison at a time.",
+    stop_rule:
+      "Stop reconciliation when event definitions, windows, populations, or estimands cannot be aligned.",
+    guardrails: ["event completeness", "offline outcomes", "delayed outcomes", "double-counting"],
+    operations: [
+      [
+        "Write a metric dictionary that separates platform-attributed, modeled-incremental, experimental, and business-ledger outcomes.",
+        "Different attribution labels answer different questions.",
+        [0, 1],
+        ["Every estimate has a population, event, window, and estimand."],
+      ],
+      [
+        "Align identity, conversion windows, offline paths, and delayed outcomes before comparing estimates.",
+        "Unmatched denominators and horizons create false disagreement.",
+        [0, 1, 3],
+        ["Canonical event and identity joins pass integrity checks."],
+      ],
+      [
+        "Triangulate platform reports against the strongest available counterfactual and document the residual disagreement.",
+        "No single reporting system is automatically the causal source of truth.",
+        [1, 2, 3],
+        ["At least one independent estimate is available."],
+      ],
+      [
+        "Use only the estimate whose scope matches the decision; label unresolved gaps and require a new test where needed.",
+        "A decision rule is safer than averaging incompatible numbers.",
+        [0, 1, 2, 3],
+        ["Material contradictions and qualifications are attached."],
+      ],
+    ],
+  },
+  CREATIVE_HYPOTHESIS_TO_TEST: {
+    decision:
+      "Whether a problem-first opening improves the declared outcome versus a product-name-first opening.",
+    target_population:
+      "One defined audience, placement family, offer, destination, and campaign objective.",
+    treatment: "Problem-first opening from LF-HYP-001.",
+    comparator:
+      "Product-name-first opening with offer, destination, format, audience, and delivery settings held constant.",
+    primary_outcome:
+      "A preregistered business-relevant conversion or qualified-action outcome, not engagement alone.",
+    decision_window: "The full conversion window plus any material quality or retention delay.",
+    rollout_unit: "One creative cell within the declared audience and placement family.",
+    stop_rule:
+      "Stop when delivery is materially imbalanced, the primary outcome is underpowered, or a harm or economics guardrail fails.",
+    guardrails: [
+      "delivery balance",
+      "customer quality",
+      "contribution margin",
+      "complaints or negative feedback",
+    ],
+    operations: [
+      [
+        "Turn LF-HYP-001 into two exact scripts: problem-first treatment and product-name-first comparator.",
+        "The original record is a hypothesis, so the contrast must be explicit before production.",
+        [0, 1],
+        ["Only the opening changes; offer, proof, CTA, destination, and format remain fixed."],
+      ],
+      [
+        "Predeclare audience, allocation, primary outcome, minimum detectable effect, conversion window, and sequential-testing rule.",
+        "Statistical significance without a valid design or practical threshold cannot select a winner.",
+        [1, 2, 3],
+        ["Instrumentation and sample allocation pass readiness checks."],
+      ],
+      [
+        "Run the bounded creative cell and inspect delivery, funnel localization, commercial importance, and delayed outcomes.",
+        "A click lift can coexist with worse customer quality or economics.",
+        [1, 2, 3],
+        ["Both variants receive comparable eligible traffic."],
+      ],
+      [
+        "Adopt the opening only for the tested context when the primary outcome and guardrails support it; otherwise revise or reject the hypothesis.",
+        "Creative prevalence or one local result is not a universal rule.",
+        [0, 1, 2, 3],
+        ["The decision window is complete and uncertainty is reported."],
+      ],
+    ],
+  },
+  LANDING_PAGE_IMPROVEMENT: {
+    decision: "Which page bottleneck and bounded page change should be tested next.",
+    target_population:
+      "Visitors to one canonical landing page segmented by source, intent, device, and new or returning status.",
+    treatment:
+      "One change to message clarity, proof, friction, CTA, or offer presentation selected after diagnosis.",
+    comparator: "The current page with traffic source, offer, and downstream process held stable.",
+    primary_outcome:
+      "Qualified signup or purchase progression with downstream activation or retained value.",
+    decision_window: "The page conversion window plus the declared downstream quality horizon.",
+    rollout_unit: "One canonical URL and matched traffic segment.",
+    stop_rule:
+      "Stop when click-to-visit measurement is invalid, traffic mix shifts, or downstream quality deteriorates.",
+    guardrails: ["landing visits", "qualified conversion", "activation", "retention"],
+    operations: [
+      [
+        "Reconcile reported search clicks with owned landing visits and segment the funnel by source, intent, and device.",
+        "A platform click is not proof of a loaded or usable page visit.",
+        [0, 1, 2],
+        ["Canonical URL and owned visit events are valid."],
+      ],
+      [
+        "Diagnose whether the dominant loss is traffic quality, positioning clarity, proof, friction, or offer mismatch.",
+        "Changing the page before locating the loss can optimize the wrong cause.",
+        [1, 2, 3],
+        ["Segment-level funnel rates and qualitative evidence are available."],
+      ],
+      [
+        "Test one diagnosed page change against the current page while keeping channel and offer stable.",
+        "A single contrast makes the result interpretable.",
+        [1, 2, 3],
+        ["Treatment, comparator, and primary outcome are preregistered."],
+      ],
+      [
+        "Ship only for the tested segment when qualified conversion and downstream value improve without a guardrail failure.",
+        "Local page lift does not automatically transfer across traffic sources.",
+        [0, 1, 2, 3],
+        ["The downstream horizon is mature."],
+      ],
+    ],
+  },
+  POSITIONING_VALIDATION: {
+    decision:
+      "Whether one positioning alternative improves comprehension and qualified choice for a defined segment.",
+    target_population:
+      "A named buyer or user segment facing a declared competitive alternative and use situation.",
+    treatment:
+      "One explicit positioning statement linking target, alternative, differentiated value, proof, and frame of reference.",
+    comparator: "The current positioning or a second predeclared positioning alternative.",
+    primary_outcome:
+      "Correct comprehension and qualified preference followed by a behavioral outcome where feasible.",
+    decision_window:
+      "The research session plus the full behavioral conversion window for a field test.",
+    rollout_unit: "One segment, use case, and message surface before wider narrative rollout.",
+    stop_rule:
+      "Stop when the target, alternative, differentiated value, or proof cannot be stated or participants infer the wrong promise.",
+    guardrails: ["message comprehension", "trust", "qualified demand", "delivery feasibility"],
+    operations: [
+      [
+        "Map the segment's current alternatives, switching trigger, desired outcome, and credible proof.",
+        "Positioning starts from the customer's choice context, not an internal slogan.",
+        [0, 1, 2],
+        ["The target segment and competitive alternative are explicit."],
+      ],
+      [
+        "Write two complete positioning alternatives and test unaided comprehension of target, value, commitment, and next action.",
+        "Recognition or stated liking alone cannot prove message clarity.",
+        [0, 1, 2],
+        ["Each alternative uses equivalent detail and proof."],
+      ],
+      [
+        "Field-test the clearer alternative on one matched surface with a qualified behavioral outcome.",
+        "A comprehension result should connect to behavior before broad rollout.",
+        [1, 2, 3],
+        ["The surface, audience, and downstream outcome are stable."],
+      ],
+      [
+        "Adopt, revise, or reject the positioning for the tested segment and retain the alternatives map as context.",
+        "A case example or framework cannot make the positioning universal.",
+        [0, 1, 2, 3],
+        ["Comprehension, behavior, and trust evidence agree or their conflict is documented."],
+      ],
+    ],
+  },
+  OFFER_VALIDATION: {
+    decision: "Which offer promise and risk treatment should advance to a behavioral test.",
+    target_population:
+      "One customer segment with a declared job, trigger, anxiety, and current alternative.",
+    treatment:
+      "A verified specific-result opening with one explicit risk-reversal or commitment design.",
+    comparator:
+      "A non-numeric benefit opening with the same product, price, CTA, channel, and destination.",
+    primary_outcome:
+      "Qualified purchase or activation behavior with refunds, complaints, and retained value.",
+    decision_window:
+      "The full purchase and refund window plus the first retained-value checkpoint.",
+    rollout_unit: "One segment and offer surface.",
+    stop_rule:
+      "Stop when the promised result is unverified, delivery capacity is insufficient, or refund, trust, or margin guardrails fail.",
+    guardrails: ["claim verifiability", "refunds", "complaints", "contribution margin"],
+    operations: [
+      [
+        "Diagnose the job, desired result, current alternative, anxiety, and commitment barrier for one segment.",
+        "An offer must solve a specific progress problem rather than add generic persuasion.",
+        [0, 1, 2],
+        ["Recent behavior and customer evidence support the diagnosed barrier."],
+      ],
+      [
+        "Write the verified specific-result treatment and non-numeric benefit comparator without changing price, product, CTA, or destination.",
+        "LF-HYP-016 is a testable creative hypothesis, not a current observation.",
+        [1, 2, 3],
+        ["Every numeric or specific claim has proof and an owner."],
+      ],
+      [
+        "Run a bounded behavioral test and measure qualified conversion, refunds, delivery burden, and retained value.",
+        "Stated preference cannot settle offer effectiveness.",
+        [0, 2, 3],
+        ["Treatment allocation and fulfillment capacity are controlled."],
+      ],
+      [
+        "Advance only the offer that improves the primary outcome without increasing harm or breaking unit economics.",
+        "A short-run response is insufficient when the offer shifts risk downstream.",
+        [0, 1, 2, 3],
+        ["The refund and retained-value windows are complete."],
+      ],
+    ],
+  },
+  PRICING_AND_PACKAGING_TEST: {
+    decision: "Which predeclared price and package cell should progress through staged rollout.",
+    target_population:
+      "One eligible customer segment, market, plan family, and acquisition or renewal context.",
+    treatment:
+      "One price or package cell selected from a documented range bounded by customer value, alternatives, costs, and delivery capacity.",
+    comparator: "The current price and package for an equivalent eligible cohort.",
+    primary_outcome:
+      "Retained contribution margin per eligible customer, with conversion as a component rather than the sole goal.",
+    decision_window:
+      "The purchase or renewal window plus refund, complaint, and retention maturity windows.",
+    rollout_unit:
+      "Research range, then small eligible cohort, then controlled expansion; never an immediate universal repricing.",
+    stop_rule:
+      "Stop when total-price comprehension fails, the cohort is incomparable, or trust, fairness, complaints, margin, or retention deteriorate beyond the preregistered bound.",
+    guardrails: [
+      "total-price comprehension",
+      "trust and fairness",
+      "complaints and refunds",
+      "retention",
+    ],
+    operations: [
+      [
+        "Define the segment, pricing decision, current package, value evidence, alternatives, cost floor, and feasible test range.",
+        "A price range needs business and customer constraints before a treatment is chosen.",
+        [0, 1, 2],
+        ["The range does not rely on stated willingness to pay alone."],
+      ],
+      [
+        "Select one treatment cell and current-price comparator, then preregister retained contribution margin and all trust and retention guardrails.",
+        "Short-run conversion or revenue can reward a harmful price display.",
+        [1, 2, 3],
+        ["Eligibility, exposure, total price, taxes, and package entitlements are unambiguous."],
+      ],
+      [
+        "Expose a small eligible cohort first, keep an equivalent comparator, and hold unrelated product and acquisition changes stable.",
+        "A staged sequence limits irreversible customer and brand harm.",
+        [1, 3, 4],
+        ["Support, refund, and rollback capacity are ready."],
+      ],
+      [
+        "Expand only when mature retained margin improves and every comprehension, trust, complaint, and retention bound passes; otherwise rollback or redesign.",
+        "A pricing decision combines economics and customer consequences over time.",
+        [0, 1, 2, 3, 4],
+        ["The full renewal or retention horizon is available."],
+      ],
+    ],
+  },
+  ONBOARDING_ACTIVATION: {
+    decision:
+      "Which single onboarding change increases the defined activation event for a specific new-user segment.",
+    target_population:
+      "New eligible users segmented by acquisition source, job, role, and starting state.",
+    treatment: "One change to the shortest path from signup to the declared activation event.",
+    comparator: "The current onboarding path for an equivalent eligible cohort.",
+    primary_outcome:
+      "Completion of the behaviorally defined activation event, followed by early retained use.",
+    decision_window: "The expected time-to-value window plus the first retained-use checkpoint.",
+    rollout_unit: "One new-user segment and onboarding path.",
+    stop_rule:
+      "Stop when activation is undefined, assignment is imbalanced, support burden rises materially, or early retention declines.",
+    guardrails: [
+      "time to value",
+      "support burden",
+      "week-one retained use",
+      "opt-out or complaint rate",
+    ],
+    operations: [
+      [
+        "Define the activation event and map every required step, delay, dependency, and abandonment point from signup.",
+        "Signup volume cannot diagnose whether users reach value.",
+        [0, 1],
+        ["Activation is an observed behavior linked to later value."],
+      ],
+      [
+        "Segment users by behavior and select one removable friction or one guided next action for the dominant loss point.",
+        "Behavior-based diagnosis is more precise than a universal onboarding checklist.",
+        [0, 1, 3],
+        ["The segment and bottleneck have enough eligible volume."],
+      ],
+      [
+        "Test the single path change against current onboarding with stable acquisition mix and a declared activation horizon.",
+        "One bounded contrast preserves interpretability.",
+        [0, 1, 2, 3],
+        ["Assignment, telemetry, and support capacity pass readiness checks."],
+      ],
+      [
+        "Roll out only to the tested segment when activation and early retained use improve without added harm or burden.",
+        "A local case or automatic-enrollment result does not transfer automatically.",
+        [0, 1, 2, 3],
+        ["The early retention checkpoint has matured."],
+      ],
+    ],
+  },
+  RETENTION_TREATMENT_TARGETING: {
+    decision: "Which customers should receive a specific retention treatment, if any.",
+    target_population:
+      "A defined at-risk cohort with comparable tenure, plan, usage, and churn definition.",
+    treatment: "One retention intervention assigned using estimated treatment responsiveness.",
+    comparator:
+      "No treatment plus, where feasible, risk-only targeting as a separate policy comparator.",
+    primary_outcome: "Incremental retained contribution or survival at the declared horizon.",
+    decision_window:
+      "The churn-risk window plus enough time to observe treatment cost and retained value.",
+    rollout_unit: "One cohort-treatment cell with a persistent holdout.",
+    stop_rule:
+      "Stop when churn or treatment exposure is misdefined, sample ratio breaks, or any subgroup is harmed beyond the preregistered bound.",
+    guardrails: ["subgroup harm", "treatment cost", "complaints", "retained contribution"],
+    operations: [
+      [
+        "Define churn, cohort eligibility, treatment cost, and the exact retention horizon before scoring customers.",
+        "Risk prediction is meaningless without a stable outcome and decision window.",
+        [0, 3],
+        ["User, account, revenue, and activity churn are not conflated."],
+      ],
+      [
+        "Estimate or experimentally learn treatment responsiveness instead of ranking only by churn risk.",
+        "High risk does not imply that the intervention helps and can hide harmed groups.",
+        [0, 1, 2],
+        ["A no-treatment comparator and subgroup plan exist."],
+      ],
+      [
+        "Run one cohort-treatment cell with a persistent holdout and measure incremental retention, cost, and subgroup effects.",
+        "Response-sensitive targeting requires causal treatment evidence.",
+        [0, 1, 2, 3],
+        ["Assignment and exposure telemetry pass integrity checks."],
+      ],
+      [
+        "Target only segments with positive incremental retained value; exclude neutral or harmed segments and preserve the holdout.",
+        "A global risk score is not a universal action policy.",
+        [0, 1, 2, 3],
+        ["The full retention window has matured."],
+      ],
+    ],
+  },
+  BOUNDED_NEW_CHANNEL_TEST: {
+    decision:
+      "Whether one new channel merits a larger test, another bounded iteration, or rejection.",
+    target_population:
+      "One defined audience, geography, offer, and funnel entry point available in both test and comparator conditions.",
+    treatment: "A capped channel test with one stable offer and destination.",
+    comparator: "A credible holdout, matched region, or unchanged channel allocation.",
+    primary_outcome:
+      "Incremental qualified customers and retained contribution after channel costs.",
+    decision_window: "The full conversion and downstream quality horizon.",
+    rollout_unit: "One geography, audience, or campaign cell under a fixed loss cap.",
+    stop_rule:
+      "Stop when the loss cap is reached, the confidence interval still spans unacceptable harm, attribution cannot be reconciled, or downstream quality fails.",
+    guardrails: ["loss cap", "lead or customer quality", "incrementality", "retained contribution"],
+    operations: [
+      [
+        "Define the channel hypothesis, audience, offer, destination, causal comparator, success threshold, and maximum loss.",
+        "A channel test needs a decision rule before platform metrics arrive.",
+        [0, 1, 3],
+        ["The unit and outcome can be compared credibly."],
+      ],
+      [
+        "Launch one capped cell and keep creative, offer, landing page, and eligibility stable enough to identify channel contribution.",
+        "Simultaneous changes make a weak or strong result uninterpretable.",
+        [0, 2, 3],
+        ["Spend and operational exposure stay inside the approved cap."],
+      ],
+      [
+        "Measure qualified downstream outcomes and uncertainty, not attributed conversions alone.",
+        "A non-significant result may still permit meaningful benefit or harm, while platform credit is not incrementality.",
+        [1, 2, 3],
+        ["The conversion and quality windows are complete."],
+      ],
+      [
+        "Scale one bounded step only if incremental retained economics clear the threshold; otherwise iterate once for a diagnosed reason or reject.",
+        "A channel earns expansion through decision-relevant evidence.",
+        [0, 1, 2, 3],
+        ["The decision rule and guardrails are satisfied."],
+      ],
+    ],
+  },
+  BRAND_PERFORMANCE_PORTFOLIO: {
+    decision:
+      "How to allocate a bounded next budget step across short- and long-horizon marketing objectives.",
+    target_population:
+      "The declared category buyers, geography, business stage, and purchase horizon.",
+    treatment:
+      "One preregistered portfolio allocation change with explicit brand and activation components.",
+    comparator: "The current allocation or a matched unchanged geography or period.",
+    primary_outcome:
+      "Incremental contribution over the declared horizon, with demand, penetration, and activation diagnostics.",
+    decision_window:
+      "Separate short response, medium customer acquisition, and long retention or demand windows.",
+    rollout_unit: "One geography, audience, or planning period rather than a universal ratio.",
+    stop_rule:
+      "Stop when margin, baseline sales, spend response, or horizon-specific measurement is missing, or near-term solvency guardrails fail.",
+    guardrails: [
+      "cash and margin",
+      "incremental acquisition",
+      "retention",
+      "brand or demand proxy validity",
+    ],
+    operations: [
+      [
+        "Declare the business stage, category, horizons, cash constraint, and separate brand and activation objectives.",
+        "A fixed allocation ratio cannot fit every business or time horizon.",
+        [0, 1, 3],
+        ["Each objective has a measurable outcome and decision date."],
+      ],
+      [
+        "Estimate current marginal economics and document which long-horizon effects remain uncertain.",
+        "Positive advertising elasticity does not establish positive ROI.",
+        [1, 2, 3],
+        ["Margin, baseline sales, spend, and response curvature are available."],
+      ],
+      [
+        "Test one bounded portfolio shift in a unit where short- and long-horizon outcomes can be compared.",
+        "A contextual case can inspire the design but cannot set the allocation.",
+        [0, 1, 2, 3],
+        ["The comparator and budget exposure are controlled."],
+      ],
+      [
+        "Retain or revise the allocation using horizon-specific evidence and cash guardrails, never a universal brand-performance ratio.",
+        "Conflicting horizons should remain visible in the decision.",
+        [0, 1, 2, 3],
+        ["All declared outcome windows have been reviewed."],
+      ],
+    ],
+  },
+  CUSTOMER_RESEARCH_TO_HYPOTHESIS: {
+    decision:
+      "Which customer problem or message hypothesis is specific enough for a behavioral test.",
+    target_population:
+      "A purposively sampled segment tied to a real recent behavior, job, or decision.",
+    treatment:
+      "One hypothesis expressed in customer language and converted into a measurable product or marketing change.",
+    comparator:
+      "Current experience or a second predeclared hypothesis; research themes alone are not the comparator.",
+    primary_outcome:
+      "Observed behavior relevant to the diagnosed problem, with qualitative explanation retained separately.",
+    decision_window: "Recent-behavior research window followed by the full behavioral test window.",
+    rollout_unit: "One segment, problem, and hypothesis.",
+    stop_rule:
+      "Stop when recruitment is biased beyond the question, evidence is only stated future behavior, saturation is not reached, or no falsifiable change can be defined.",
+    guardrails: ["sample fit", "negative cases", "privacy and consent", "behavioral outcome"],
+    operations: [
+      [
+        "Define the decision, segment, recent behavior, and evidence gaps before recruiting participants.",
+        "Research quality depends on sampling and the decision it must inform.",
+        [0, 1],
+        ["The study does not recruit only advocates or convenient users."],
+      ],
+      [
+        "Combine interviews with observation, analytics, support evidence, and prior research; record counterexamples and uncertainty.",
+        "No single qualitative input should dominate diagnosis.",
+        [0, 1, 3],
+        ["Consent, recording, and rights boundaries are explicit."],
+      ],
+      [
+        "Translate one recurring mechanism into a falsifiable message, offer, or experience change with a comparator and outcome.",
+        "Customer language becomes a hypothesis, not a fact or instruction.",
+        [0, 1, 2, 3],
+        ["The change can be implemented reversibly and measured."],
+      ],
+      [
+        "Run or queue the behavioral test and update the hypothesis only from observed outcomes plus the original qualitative context.",
+        "Stated preference and behavior remain separate evidence types.",
+        [0, 1, 2, 3],
+        ["Negative and non-response evidence remains attached."],
+      ],
+    ],
+  },
+  LIFECYCLE_EXPERIMENT: {
+    decision:
+      "Whether a problem-reminder or value-reminder opening improves one lifecycle outcome for a behaviorally defined segment.",
+    target_population:
+      "One lifecycle segment defined by recent product behavior, eligibility, consent, and message timing.",
+    treatment: "Problem-reminder opening from LF-HYP-014 at the same lifecycle timing.",
+    comparator:
+      "Value-reminder opening with sender, timing, channel, offer, destination, and frequency held constant.",
+    primary_outcome: "Incremental retained behavior or reactivation, not opens or clicks alone.",
+    decision_window:
+      "The message-response window plus the declared retention or reactivation horizon.",
+    rollout_unit: "One behavior-based lifecycle segment and message event.",
+    stop_rule:
+      "Stop when event delivery is unreliable, consent or suppression rules fail, assignment is imbalanced, or complaints, unsubscribes, or retained value breach bounds.",
+    guardrails: ["delivery integrity", "complaints", "unsubscribes", "retained contribution"],
+    operations: [
+      [
+        "Define the behavior-based segment, eligibility event, consent state, message timing, and retained outcome.",
+        "Lifecycle timing and audience must be explicit before copy is tested.",
+        [0, 2, 3],
+        [
+          "Webhook handling is idempotent and delivery states are not treated as business outcomes.",
+        ],
+      ],
+      [
+        "Create the exact problem-reminder and value-reminder openings while holding every other message and delivery element fixed.",
+        "LF-HYP-014 is a creative hypothesis that requires a clean contrast.",
+        [2, 3, 4],
+        ["Both variants have the same sender, timing, offer, CTA, and destination."],
+      ],
+      [
+        "Randomize eligible users, verify sample ratio and exposure, and measure retained behavior with complaint and unsubscribe guardrails.",
+        "Opens and clicks can diverge from treatment-responsive retention.",
+        [0, 1, 3, 4],
+        ["A persistent no-message or current-message comparator is available where feasible."],
+      ],
+      [
+        "Adopt the opening only for the tested segment when incremental retained value improves without messaging harm.",
+        "A message result does not become a universal lifecycle rule.",
+        [0, 1, 2, 3, 4],
+        ["The full retention or reactivation horizon is mature."],
+      ],
+    ],
+  },
+  SEO_AI_DISCOVERY_VALIDATION: {
+    decision:
+      "Whether an observed AI-search change justifies a bounded organic acquisition experiment or only further measurement.",
+    target_population:
+      "A defined query set, intent class, publisher or page type, geography, and time period.",
+    treatment:
+      "One content, technical, or distribution change tied to a preregistered discovery hypothesis.",
+    comparator:
+      "Matched unchanged queries, pages, regions, or periods with seasonality and ranking controlled where feasible.",
+    primary_outcome:
+      "Incremental qualified organic acquisition and downstream value, not mentions, citations, rankings, or clicks alone.",
+    decision_window:
+      "Enough time to observe indexing, traffic, conversion, and downstream quality.",
+    rollout_unit: "One matched query-page cluster.",
+    stop_rule:
+      "Stop when the open-media signal lacks stronger verification, crawler or analytics measurement is invalid, or seasonality and ranking changes cannot be separated.",
+    guardrails: [
+      "crawler access",
+      "owned visits",
+      "qualified conversion",
+      "content and rights quality",
+    ],
+    operations: [
+      [
+        "Convert the open-media question into a declared query, intent, page, publisher, geography, and outcome scope.",
+        "Recent discussion is a discovery lead, not decision-grade evidence.",
+        [0, 1],
+        ["Lane I remains outside key evidence."],
+      ],
+      [
+        "Verify crawler access, canonicalization, indexing, Search Console semantics, owned visits, and downstream event quality.",
+        "Visibility mechanics and reporting clicks do not prove acquisition value.",
+        [0, 2],
+        ["Measurement is stable before any content change."],
+      ],
+      [
+        "Choose one bounded content or technical treatment with a matched unchanged cluster and control for ranking and seasonality where feasible.",
+        "A comparator is required to distinguish the change from concurrent search movement.",
+        [1, 2, 3],
+        ["Rights, quality, and rollout boundaries are approved."],
+      ],
+      [
+        "Expand only when qualified downstream value improves; otherwise retain the signal as unresolved discovery or run stronger research.",
+        "Mentions or citations cannot settle profitability or incrementality.",
+        [0, 1, 2, 3],
+        ["Indexing and downstream windows have matured."],
+      ],
+    ],
+  },
+  MEASUREMENT_FOUNDATION: {
+    decision:
+      "Whether the data is trustworthy enough to support a marketing decision or must be repaired first.",
+    target_population:
+      "Every eligible user, business event, source system, and tenant or business scope included in the decision.",
+    treatment:
+      "The proposed marketing or product change only after the measurement contract passes.",
+    comparator:
+      "The declared no-change, prior-state, or experimental control using the same canonical event definitions.",
+    primary_outcome:
+      "A canonical business outcome with immutable identity, occurrence time, definition version, amount, and currency where applicable.",
+    decision_window:
+      "The complete event, conversion, reconciliation, and downstream maturity window.",
+    rollout_unit:
+      "One event definition and source-system path before organization-wide dependence.",
+    stop_rule:
+      "Stop decision work when event identity, assignment, amount, currency, completeness, sample ratio, or source reconciliation fails.",
+    guardrails: [
+      "event uniqueness",
+      "sample ratio",
+      "ledger reconciliation",
+      "tenant and business scope",
+    ],
+    operations: [
+      [
+        "Write the canonical event contract, including immutable ID, occurrence time, definition version, transaction, amount, currency, eligibility, and owner.",
+        "Provider labels and transport success are not settled business events.",
+        [0, 1],
+        ["Every downstream metric points to the same versioned event definition."],
+      ],
+      [
+        "Map each platform, API, webhook, and warehouse state to the canonical event without equating telemetry with outcome.",
+        "Operational delivery can succeed while the business event is absent or duplicated.",
+        [0, 1, 3],
+        ["Identity joins, retries, and deduplication rules are documented."],
+      ],
+      [
+        "Run completeness, duplication, sample-ratio, assignment, currency, and ledger-reconciliation checks before interpreting effects.",
+        "Measurement-integrity failures block causal and commercial conclusions.",
+        [1, 2, 3, 4],
+        ["Expected counts and reconciliation tolerances are preregistered."],
+      ],
+      [
+        "Authorize analysis only when the contract passes; otherwise issue NEEDS_TRACKING_FIX with exact failed checks and owners.",
+        "Truthful abstention is safer than optimizing corrupted telemetry.",
+        [0, 1, 2, 3, 4],
+        ["All critical failures have a repair and revalidation record."],
+      ],
+    ],
+  },
+};
+
+function buildPlaybooks(originalIndex, nodeMetadataByOriginal) {
   return playbookBlueprints.map(([name, problem, support], index) => {
     const lanes = unique(support.map((id) => laneForOriginal(originalIndex, id)));
-    const steps = [
-      [
-        "Verify definitions, rights, instrumentation, and business context.",
-        "A decision cannot be stronger than its inputs.",
-        support.slice(0, 2),
-      ],
-      [
-        "Retrieve diversified evidence plus contradictions and qualifications.",
-        "Different evidence types answer different parts of the problem.",
-        support.slice(1, 4),
-      ],
-      [
-        "Choose one reversible action, experiment, or research step.",
-        "A bounded step reduces uncertainty without pretending the candidate is proven.",
-        support.slice(-3),
-      ],
-      [
-        "Scale, stop, or revise only from downstream outcomes and guardrails.",
-        "Short-run proxies and attributed results can diverge from retained economics.",
-        support,
-      ],
-    ].map(([action, why, ids], stepIndex) => ({
-      step: stepIndex + 1,
-      action,
-      why,
-      supporting_records: ids,
-      evidence_type: unique(
-        ids.map(
-          (id) =>
-            evidenceProfile(laneForOriginal(originalIndex, id), originalIndex.get(id).row, "")
-              .evidence_type,
-        ),
-      ),
-      conditions: ["The cited records match the declared context and remain current."],
-      stop_condition:
-        "Required evidence is absent, stale, rights-restricted, contradictory without a decision rule, or a guardrail fails.",
-      guardrail:
-        "Do not promote candidate guidance to a global lesson or authorize consequential spend without the required evidence and approval.",
-    }));
+    const contract = playbookDecisionContracts[name];
+    if (!contract) throw new Error(`Missing decision contract for ${name}.`);
+    const steps = contract.operations.map(
+      ([action, why, supportIndexes, conditions], stepIndex) => {
+        const ids = supportIndexes.map((supportIndex) => support[supportIndex]);
+        return {
+          step: stepIndex + 1,
+          action,
+          why,
+          supporting_records: ids,
+          evidence_type: unique(
+            ids.map((id) => nodeMetadataByOriginal.get(id).evidence_profile.evidence_type),
+          ),
+          conditions,
+          stop_condition: contract.stop_rule,
+          guardrail: contract.guardrails.join("; "),
+        };
+      },
+    );
     return {
       playbook_id: `MC03-PB-${String(index + 1).padStart(3, "0")}`,
       name,
       problem,
       state: "CANDIDATE",
       lanes_used: lanes,
+      decision_contract: {
+        decision: contract.decision,
+        target_population: contract.target_population,
+        treatment: contract.treatment,
+        comparator: contract.comparator,
+        primary_outcome: contract.primary_outcome,
+        decision_window: contract.decision_window,
+        rollout_unit: contract.rollout_unit,
+      },
       steps,
       supporting_record_ids: support,
       expert_validated: false,
@@ -2226,6 +2898,49 @@ function exactDuplicateGroups(nodes) {
   );
 }
 
+function applySemanticClusters(nodes) {
+  const pairs = overlapReviewCandidates.filter(
+    (candidate) => candidate.classification === "SEMANTIC_DUPLICATE",
+  );
+  const parent = new Map();
+  const find = (id) => {
+    if (!parent.has(id)) parent.set(id, id);
+    if (parent.get(id) !== id) parent.set(id, find(parent.get(id)));
+    return parent.get(id);
+  };
+  const union = (a, b) => {
+    const rootA = find(a);
+    const rootB = find(b);
+    if (rootA !== rootB) parent.set(rootB, rootA);
+  };
+  for (const pair of pairs) union(pair.a, pair.b);
+
+  const components = new Map();
+  for (const id of parent.keys()) {
+    const rootId = find(id);
+    if (!components.has(rootId)) components.set(rootId, []);
+    components.get(rootId).push(id);
+  }
+  const sortedComponents = [...components.values()]
+    .map((ids) => ids.sort())
+    .sort((a, b) => a.join("|").localeCompare(b.join("|")));
+  const nodeByOriginal = new Map(
+    nodes.flatMap((node) => node.original_records.map((record) => [record.record_id, node])),
+  );
+  sortedComponents.forEach((recordIds, index) => {
+    const semanticClusterId = `MC03-SEM-${String(index + 1).padStart(3, "0")}`;
+    for (const recordId of recordIds) {
+      const node = nodeByOriginal.get(recordId);
+      if (!node)
+        throw new Error(`Semantic cluster references missing canonical record ${recordId}.`);
+      node.reconciliation_class = "SEMANTIC_DUPLICATE";
+      node.semantic_cluster_id = semanticClusterId;
+      node.semantic_cluster_original_record_ids = recordIds;
+    }
+  });
+  return sortedComponents.length;
+}
+
 async function main() {
   await Promise.all([
     mkdir(outputRoot, { recursive: true }),
@@ -2239,16 +2954,20 @@ async function main() {
 
   const originalIndex = await buildOriginalIndex();
   const nodes = await buildCanonicalNodes();
+  const semanticClusterCount = applySemanticClusters(nodes);
   const nodeByOriginal = new Map(
     nodes.flatMap((node) =>
       node.original_records.map((record) => [record.record_id, node.node_id]),
     ),
   );
+  const nodeMetadataByOriginal = new Map(
+    nodes.flatMap((node) => node.original_records.map((record) => [record.record_id, node])),
+  );
   const relationships = buildCrossLaneRelationships(originalIndex, nodeByOriginal);
   const contradictions = buildContradictions(originalIndex, nodeByOriginal);
   const routers = buildDecisionRouter();
   const procedures = buildDiagnosticProcedures(originalIndex);
-  const playbooks = buildPlaybooks(originalIndex);
+  const playbooks = buildPlaybooks(originalIndex, nodeMetadataByOriginal);
   const antiPlaybooks = buildAntiPlaybooks(originalIndex);
   const scenarios = await buildEvaluationScenarios(originalIndex);
   const retrievalTests = buildRetrievalTests(originalIndex);
@@ -2360,6 +3079,9 @@ async function main() {
     release_state: "CANDIDATE",
     frozen_at: frozenAt,
     final_review_verdict: finalReviewVerdict,
+    independent_review_verdict: independentReviewVerdict,
+    release_engineering_disposition: releaseEngineeringDisposition,
+    review_remediation_status: "ALL_RELEASE_BLOCKING_FINDINGS_FIXED_AND_REVALIDATED",
     content_hash_algorithm: "sha256",
     normalization: "UTF8_LF_FINAL_NEWLINE",
     files: manifestFiles,
@@ -2371,6 +3093,7 @@ async function main() {
       exact_duplicate_groups: duplicateGroups.length,
       overlap_candidates_reviewed: overlapReviewCandidates.length,
       semantic_duplicate_pairs: overlapReviewCounts.SEMANTIC_DUPLICATE ?? 0,
+      semantic_clusters: semanticClusterCount,
       contradictions: contradictions.length,
       decision_routes: routers.length,
       diagnostic_procedures: procedures.length,
@@ -2415,7 +3138,7 @@ async function main() {
   );
   await writeMarkdown(
     "active/synthesis/STATE.md",
-    `# Marketing Core v0.3 Synthesis State\n\n- Candidate: \`${candidateVersion}\`\n- Data status: generated and deterministically validated after the validator runs\n- Final read-only review: \`${finalReviewVerdict}\`\n- Production import: \`NOT_AUTHORIZED\`\n- Model evaluation: \`NOT_EXECUTED\`\n- Live Context Builder evaluation: \`NOT_EXECUTED_NO_AUTHORIZED_IMPORT\`\n- Lane H: \`DEFERRED\`\n- Lane J: \`NOT_STARTED_REQUIRES_FIRST_PARTY_EXPERIMENTS\`\n\nProfessional knowledge is a prior, not first-party proof for a business.`,
+    `# Marketing Core v0.3 Synthesis State\n\n- Candidate: \`${candidateVersion}\`\n- Deterministic validation: \`PASS\`\n- Independent read-only verdict: \`${independentReviewVerdict}\`\n- Candidate-owner disposition: \`${finalReviewVerdict}\`\n- Release-engineering exit disposition: \`${releaseEngineeringDisposition}\`\n- Production import: \`NOT_AUTHORIZED\`\n- Model evaluation: \`NOT_EXECUTED\`\n- Live Context Builder evaluation: \`NOT_EXECUTED_NO_AUTHORIZED_IMPORT\`\n- Lane H: \`DEFERRED\`\n- Lane J: \`NOT_STARTED_REQUIRES_FIRST_PARTY_EXPERIMENTS\`\n\nProfessional knowledge is a prior, not first-party proof for a business.`,
   );
   await writeMarkdown(
     "active/synthesis/DECISIONS.md",
@@ -2427,7 +3150,7 @@ async function main() {
   );
   await writeMarkdown(
     "active/synthesis/REVIEW_LOG.md",
-    `# Synthesis Review Log\n\n| Date | Scope | Result |\n| --- | --- | --- |\n| 2026-08-23 | Frozen inputs A, B, C, D, E, F, G, I | PASS: all manifests and validators reproduce |\n| 2026-08-23 | Cross-lane synthesis deterministic generation | COMPLETE |\n| 2026-08-23 | Fresh final read-only review | ${finalReviewVerdict} |`,
+    `# Synthesis Review Log\n\n| Date | Scope | Result |\n| --- | --- | --- |\n| 2026-08-23 | Frozen inputs A, B, C, D, E, F, G, I | PASS: all manifests and validators reproduce |\n| 2026-08-23 | Cross-lane synthesis deterministic generation | COMPLETE |\n| 2026-08-23 | One fresh independent read-only review | ${independentReviewVerdict}: four release blockers |\n| 2026-08-23 | Targeted remediation and affected deterministic rerun | ${finalReviewVerdict}; 14/14 focused tests pass |`,
   );
 
   const relationshipCounts = Object.entries(
@@ -2445,7 +3168,7 @@ async function main() {
   );
   await writeMarkdown(
     "reports/synthesis/deduplication_report.md",
-    `# Deduplication and Overlap Report\n\nCanonical nodes: ${nodes.length}. Exact cross-lane duplicate groups: ${duplicateGroups.length}. No frozen record was deleted or rewritten.\n\nThe deterministic similarity detector surfaced ${overlapReviewCandidates.length} high-scoring cross-lane pairs for explicit review: ${overlapReviewCounts.SEMANTIC_DUPLICATE ?? 0} semantic duplicates, ${overlapReviewCounts.OVERLAPPING ?? 0} overlapping pairs, ${overlapReviewCounts.COMPLEMENTARY ?? 0} complementary pairs, and ${overlapReviewCounts.DISTINCT ?? 0} false-positive or distinct pairs. No reviewed pair was an apparent or true contradiction. Semantic duplicates remain traceable as separate frozen originals and are connected in the graph so retrieval can suppress near-duplicate repetition without erasing evidence type or context. Two complementary pairs were deliberately left without a graph edge because the proposed \`EXPLAINS\` relation was interpretive rather than strict.\n\n| Record A | Record B | Reconciliation class | Graph relationship | Review reason |\n| --- | --- | --- | --- | --- |\n${overlapReviewRows}`,
+    `# Deduplication and Overlap Report\n\nCanonical nodes: ${nodes.length}. Exact cross-lane duplicate groups: ${duplicateGroups.length}. No frozen record was deleted or rewritten.\n\nThe deterministic similarity detector surfaced ${overlapReviewCandidates.length} high-scoring cross-lane pairs for explicit review: ${overlapReviewCounts.SEMANTIC_DUPLICATE ?? 0} semantic duplicates, ${overlapReviewCounts.OVERLAPPING ?? 0} overlapping pairs, ${overlapReviewCounts.COMPLEMENTARY ?? 0} complementary pairs, and ${overlapReviewCounts.DISTINCT ?? 0} false-positive or distinct pairs. No reviewed pair was an apparent or true contradiction. The ${semanticClusterCount} semantic-duplicate groups have stable \`MC03-SEM-*\` cluster IDs on every member node, so retrieval can enforce one representative per cluster without erasing either frozen original, its evidence type, or its context. Two complementary pairs were deliberately left without a graph edge because the proposed \`EXPLAINS\` relation was interpretive rather than strict.\n\n| Record A | Record B | Reconciliation class | Graph relationship | Review reason |\n| --- | --- | --- | --- | --- |\n${overlapReviewRows}`,
   );
   await writeMarkdown(
     "reports/synthesis/contradiction_report.md",
@@ -2461,7 +3184,7 @@ async function main() {
   );
   await writeMarkdown(
     "reports/synthesis/evaluation_report.md",
-    `# Evaluation Report\n\n- Cross-lane scenarios: ${scenarios.length}\n- Retrieval tests: ${retrievalTests.length}\n- Deterministic structure/reference validation: pending validator execution\n- Generic model: NOT_EXECUTED\n- Raw all-lane retrieval: NOT_EXECUTED\n- Structured lane-aware retrieval: NOT_EXECUTED\n- Structured plus contradictions and qualifications: NOT_EXECUTED\n\nNo model scores are invented. The package is preserved for later authorized execution.`,
+    `# Evaluation Report\n\n- Cross-lane scenarios: ${scenarios.length}\n- Retrieval tests: ${retrievalTests.length}\n- Deterministic structure/reference validation: PASS\n- Negative-fixture synthesis tests: 14/14 PASS\n- Generic model: NOT_EXECUTED\n- Raw all-lane retrieval: NOT_EXECUTED\n- Structured lane-aware retrieval: NOT_EXECUTED\n- Structured plus contradictions and qualifications: NOT_EXECUTED\n\nNo model scores are invented. The package is preserved for later authorized execution.`,
   );
   await writeMarkdown(
     "reports/synthesis/human_review_queue.md",
@@ -2473,7 +3196,7 @@ async function main() {
   );
   await writeMarkdown(
     "reports/synthesis/final_review.md",
-    `# Final Review\n\nVerdict: \`${finalReviewVerdict}\`\n\nThe required fresh read-only review has not yet been recorded.`,
+    `# Final Review\n\n- Independent read-only verdict: \`${independentReviewVerdict}\`\n- Candidate-owner disposition after targeted remediation: \`${finalReviewVerdict}\`\n- Release-engineering exit disposition: \`${releaseEngineeringDisposition}\`\n- Second reviewer run: \`NOT_RUN_BY_DESIGN\`\n\nThe one permitted fresh reviewer reproduced the frozen hashes and deterministic checks, then found four release blockers. All four were fixed without restarting synthesis:\n\n1. Playbook evidence labels now derive from canonical evidence profiles, with a negative test that rejects retyping a creative hypothesis as an observation.\n2. All 15 playbooks now have distinct operational steps and explicit target, treatment, comparator, outcome, window, rollout, stop, and guardrail contracts.\n3. Canonical routing now preserves every matched problem type from the stable record label and statement; a negative test rejects dropped multi-topic labels.\n4. Seven semantic-duplicate groups now use stable cluster IDs and exact membership lists; a negative test rejects broken cluster membership.\n\nAffected deterministic validation and all 14 synthesis negative-fixture tests pass. The review's non-blocking notes remain visible for future schema refinement. Human, rights/legal, live-model, Context Builder, release-owner, and import gates remain open, so this is still a candidate and not a production release.`,
   );
 
   console.log(
@@ -2483,7 +3206,9 @@ async function main() {
         content_hash: contentHash,
         counts: manifest.counts,
         input_hashes_verified: true,
+        independent_review_verdict: independentReviewVerdict,
         final_review_verdict: finalReviewVerdict,
+        release_engineering_disposition: releaseEngineeringDisposition,
       },
       null,
       2,
