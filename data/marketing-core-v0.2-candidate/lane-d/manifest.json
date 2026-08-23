@@ -1,0 +1,114 @@
+{
+  "candidate_id": "Marketing Core Lane D v0.2 Candidate",
+  "candidate_version": "0.2.0-candidate.1",
+  "lane": "D",
+  "release_state": "LANE_D_CANDIDATE",
+  "frozen_at": "2026-08-23T00:00:00.000+03:00",
+  "content_hash_algorithm": "sha256",
+  "normalization": "UTF8_LF_FINAL_NEWLINE",
+  "methodology": {
+    "default_knowledge_classes": [
+      "PROCEDURAL",
+      "HEURISTIC",
+      "HYPOTHESIS",
+      "EXPERT_OBSERVATION"
+    ],
+    "authority_is_not_evidence": true,
+    "evidence_hierarchy": [
+      "REPLICATED_FIRST_PARTY_PROCEDURE",
+      "MULTIPLE_QUALIFIED_EXPERTS_AGREE",
+      "QUALIFIED_EXPERT_WITH_TRANSPARENT_CASES",
+      "QUALIFIED_EXPERT_PROCEDURE",
+      "PRACTITIONER_HEURISTIC",
+      "ANECDOTE",
+      "UNSOURCED_OPINION"
+    ]
+  },
+  "rights_boundary": {
+    "rights_status": "REFERENCE_ONLY",
+    "stored": [
+      "metadata",
+      "original procedural notes"
+    ],
+    "prohibited": [
+      "source full text",
+      "transcripts",
+      "embeddings",
+      "fine-tuning",
+      "redistribution",
+      "commercial source reuse"
+    ]
+  },
+  "files": [
+    {
+      "file": "sources.jsonl",
+      "sha256": "fc22e465cef34e54ebeb4088536b5cf51c272f2e18fdb974b2356fbb9210f463",
+      "records": 34
+    },
+    {
+      "file": "source_notes.jsonl",
+      "sha256": "9567aec9ea0dbc16e84505cc2b4faa9c5062f352c291f37cf4895dd6eebea76e",
+      "records": 34
+    },
+    {
+      "file": "practitioners.jsonl",
+      "sha256": "e6f9b75dbfecfb72f59f144cd07c8a70f6aa2f47fec48ec55cbe7ed11a09043a",
+      "records": 12
+    },
+    {
+      "file": "procedures.jsonl",
+      "sha256": "60d58e957d3e937c6959eb1695faa418b49827717b12dcbb3efb2f9e23f96175",
+      "records": 36
+    },
+    {
+      "file": "tacit_rules.jsonl",
+      "sha256": "75ddbef7deb384e34d4a15f5ea070679e121d6f9dd4073fa19a44de82f5849ce",
+      "records": 20
+    },
+    {
+      "file": "relationships.jsonl",
+      "sha256": "cbd93d01cbf92620653b4337aa405fd42d28d94031d335437a8f2acd21978422",
+      "records": 18
+    },
+    {
+      "file": "anti_patterns.jsonl",
+      "sha256": "9da670a25f6f74308a9ed043b9a0521dcc7efda08682efe5f2f24461eb284c6a",
+      "records": 14
+    },
+    {
+      "file": "evaluation_scenarios.jsonl",
+      "sha256": "c29b4ac869f2fec9959b9b3d31f8425360ffa51fa934d1e760d01e98f280f521",
+      "records": 24
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "sha256": "9c0e734da55f1f4d35ce91f9c8777026a5acfde55efeee100f2ca674769a3879",
+      "records": 10
+    }
+  ],
+  "content_hash": "d3b8793b28fc076569f5495850b783ee9a407a06b3bfe35e4a352f4ae8b67c38",
+  "manifest_boundary": {
+    "canonical_artifact_count": 9,
+    "included": "All nine canonical Lane D JSONL candidate artifacts.",
+    "excluded": "manifest.json is excluded from its own content hash to prevent a self-reference cycle; active, report, documentation, builder, and validator files are governance or reproducibility records."
+  },
+  "counts": {
+    "sources": 34,
+    "source_notes": 34,
+    "practitioners": 12,
+    "procedures": 36,
+    "tacit_rules": 20,
+    "relationships": 18,
+    "anti_patterns": 14,
+    "evaluation_scenarios": 24,
+    "retrieval_tests": 10,
+    "conflicts": 16,
+    "unsupported_fact_promotions": 0
+  },
+  "approval": {
+    "state": "NEEDS_HUMAN_EXPERT_REVIEW",
+    "rights_legal_review": "REQUIRED_BEFORE_ANY_USE_BEYOND_REFERENCE_ONLY",
+    "shared_release_updated": false,
+    "production_import_authorized": false
+  }
+}
