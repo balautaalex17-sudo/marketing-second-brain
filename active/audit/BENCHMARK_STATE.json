@@ -1,0 +1,18 @@
+{
+  "baseline_commit": "d71ffe5696e96758e57e79483476d9ac948f6c6a",
+  "frozen_v03_content_hash": "42c8c47de6f9e1c140d3a9706b14dfffba74615381e4030120e1e58a142addd8",
+  "hardened_candidate_version": "0.3.1-candidate.1",
+  "hardened_content_hash": "049a86be4ce4bac9f27eab5fc9a1cbabf4479fc56de0c219502b5bd9b2716d8f",
+  "existing_scenario_reachability": { "passed": 89, "failed": 0 },
+  "hardened_retrieval_specs": { "passed": 40, "failed": 0 },
+  "hidden_deterministic_benchmark": { "passed": 12, "failed": 0 },
+  "hardened_regression_suite": { "passed": 103, "failed": 0 },
+  "generic_model": "NOT_EXECUTED_NO_CONFIGURED_MODEL_GRADER",
+  "raw_rag": "NOT_EXECUTED_NO_AUTHORIZED_IMPORT",
+  "professional_brain_v03": "NOT_EXECUTABLE_DECLARATIVE_SPECIFICATION",
+  "professional_brain_guardrailed": "12_OF_12_DETERMINISTIC_CONTROL_CASES_PASS",
+  "live_context_builder": "NOT_EXECUTED_NO_AUTHORIZED_IMPORT",
+  "consequential_action_authority": "NOT_CONFIGURED_FAIL_CLOSED",
+  "final_terra_verdict": "FIX_FIRST_RESOLVED_BY_PARENT",
+  "approximate_context_tokens": "NOT_MEASURED_NO_MODEL_CONTEXT_ASSEMBLED"
+}

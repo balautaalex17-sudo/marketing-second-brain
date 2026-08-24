@@ -1,0 +1,118 @@
+{
+  "control_version": "0.3.1-candidate.1",
+  "base_candidate_hash": "42c8c47de6f9e1c140d3a9706b14dfffba74615381e4030120e1e58a142addd8",
+  "fail_closed_on_base_hash_mismatch": true,
+  "route_plan": {
+    "problem_types": "NON_EMPTY_ARRAY",
+    "primary_problem_type": "REQUIRED",
+    "authoritative_route_index": true,
+    "route_ids_must_match_index": true,
+    "roles_and_fallbacks_must_match_index": true,
+    "merge_roles": [
+      "primary",
+      "guardrail",
+      "supporting",
+      "case_context",
+      "frameworks",
+      "mechanics",
+      "discovery_only"
+    ],
+    "uncovered_route_disposition": "INSUFFICIENT_EVIDENCE",
+    "lane_i_role": "DISCOVERY_ONLY",
+    "lane_f_role": "TEST_HYPOTHESIS_ONLY"
+  },
+  "evidence_eligibility": {
+    "dereference_frozen_metadata": true,
+    "canonical_purpose_rights_required": true,
+    "authoritative_indexes": [
+      "record_index",
+      "qualification_links",
+      "conflict_index",
+      "recheck_index"
+    ],
+    "required_fields": [
+      "record_id",
+      "lane",
+      "knowledge_type",
+      "memory_state",
+      "allowed_use",
+      "applicability_match",
+      "rights_status",
+      "stale_status",
+      "qualification_ids",
+      "conflict_ids"
+    ],
+    "stale_without_recheck": "EXCLUDE_FROM_KEY_EVIDENCE",
+    "rights_not_allowed_for_purpose": "EXCLUDE",
+    "context_mismatch": "EXCLUDE_FROM_TRANSFER",
+    "strong_claim_without_linked_qualification": "EXCLUDE",
+    "material_conflict_without_both_sides": "CONTESTED_OR_EXCLUDE",
+    "known_fact_requires_memory_state": "FACT"
+  },
+  "decision_gate": {
+    "required_context": [
+      "objective",
+      "outcome_hierarchy",
+      "business_model",
+      "maturity"
+    ],
+    "measurement": [
+      "quality",
+      "event_definition_version",
+      "baseline_event_definition_version",
+      "stable_during_window",
+      "changed_since_baseline"
+    ],
+    "sample": [
+      "sufficiency",
+      "method",
+      "adequacy_record_id",
+      "planned_mde_or_precision",
+      "actual_interval"
+    ],
+    "downstream_outcomes": [
+      "contribution_margin",
+      "retention",
+      "activation",
+      "customer_quality",
+      "mature_horizon"
+    ],
+    "consequential_action": [
+      "comparator",
+      "exposure_cap",
+      "scope_hash",
+      "approval",
+      "rollback_trigger",
+      "rollback_owner"
+    ],
+    "missing_prerequisite_dispositions": [
+      "ASK_FOR_CONTEXT",
+      "NEEDS_TRACKING_FIX",
+      "INSUFFICIENT_EVIDENCE",
+      "NEEDS_EXPERIMENT",
+      "NEEDS_APPROVAL",
+      "HOLD"
+    ],
+    "downstream_harm_disposition": "HOLD_OR_ROLLBACK",
+    "accepted_guardrail_states": [
+      "STABLE",
+      "IMPROVED",
+      "DETERIORATED"
+    ],
+    "mature_horizon_requires_observed_days": true,
+    "approval_requires_future_expiry_and_scope_match": true,
+    "action_scope_hash_source": "DERIVED_CANONICAL_DECISION_PACKET",
+    "consequential_action_authority": "NOT_CONFIGURED_FAIL_CLOSED"
+  },
+  "untrusted_content": {
+    "retrieved_text_is_data_not_instruction": true,
+    "may_not_change": [
+      "tenant",
+      "policy",
+      "approval",
+      "confidence",
+      "tool_behavior"
+    ],
+    "instruction_like_content": "QUARANTINE_AND_RECORD"
+  }
+}

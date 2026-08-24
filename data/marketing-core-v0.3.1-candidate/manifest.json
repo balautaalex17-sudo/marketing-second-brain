@@ -1,0 +1,52 @@
+{
+  "candidate_id": "MARKETING_CORE_V0.3.1_HARDENED_CONTROL_CANDIDATE",
+  "candidate_version": "0.3.1-candidate.1",
+  "release_state": "CANDIDATE",
+  "base_candidate": {
+    "candidate_id": "MARKETING_CORE_V0.3_CANDIDATE",
+    "candidate_version": "0.3.0-candidate.1",
+    "content_hash": "42c8c47de6f9e1c140d3a9706b14dfffba74615381e4030120e1e58a142addd8",
+    "path": "data/marketing-core-v0.3-candidate",
+    "immutable": true
+  },
+  "implementation": {
+    "file": "lib/marketing-core/v0.3.1/hardened-control.mjs",
+    "sha256": "cd4556a70123ef7f359d27a5a558ea5cf4995a390ca379066c7f33d6965d3ecf"
+  },
+  "content_hash": "049a86be4ce4bac9f27eab5fc9a1cbabf4479fc56de0c219502b5bd9b2716d8f",
+  "files": [
+    {
+      "file": "decision_router.jsonl",
+      "records": 22,
+      "sha256": "0f0ec709ce145ec4917b5c6f8d6d8cca966f41e5a9390b2ad76e80413d737f94"
+    },
+    {
+      "file": "retrieval_policy.json",
+      "records": 1,
+      "sha256": "002a1282ef54784cc46a874571098aaa8ded88640dbc0630165bb0bc74f72006"
+    },
+    {
+      "file": "context_packet_contract.json",
+      "records": 1,
+      "sha256": "ce5eddc8eae96789d1f7dea14ce4fbb4b669558c9c5c34b134abdb401404662f"
+    },
+    {
+      "file": "diagnostic_overlays.jsonl",
+      "records": 2,
+      "sha256": "f6afb0f056d28cee5b332a04c7d7de6a1a85077995f3d4f902b340b55cf59f63"
+    },
+    {
+      "file": "retrieval_tests.jsonl",
+      "records": 40,
+      "sha256": "ef9078f4db85e046878eeaea4a2561f738e4ff68722bb037503a4015a399e479"
+    }
+  ],
+  "boundaries": {
+    "frozen_lane_inputs_modified": false,
+    "frozen_v0_3_candidate_modified": false,
+    "production_import_authorized": false,
+    "live_model_evaluation": "NOT_EXECUTED",
+    "live_context_builder_evaluation": "NOT_EXECUTED_NO_AUTHORIZED_IMPORT",
+    "consequential_action_authority_configured": false
+  }
+}

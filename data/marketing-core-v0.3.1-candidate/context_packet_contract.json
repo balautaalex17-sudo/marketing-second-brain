@@ -1,0 +1,202 @@
+{
+  "contract_version": "MARKETING_CONTEXT_PACKET_V0_3_1_HARDENED_CANDIDATE",
+  "base_candidate_hash": "42c8c47de6f9e1c140d3a9706b14dfffba74615381e4030120e1e58a142addd8",
+  "required": [
+    "problem_types",
+    "primary_problem_type",
+    "route_plan",
+    "decision_context",
+    "known_facts",
+    "eligible_evidence",
+    "excluded_evidence",
+    "contradictions",
+    "qualifications",
+    "unknowns",
+    "security_flags",
+    "recommended_next_step",
+    "confidence",
+    "required_test_or_research",
+    "action_controls"
+  ],
+  "properties": {
+    "problem_types": {
+      "type": "array",
+      "minItems": 1,
+      "enum_source": "decision_router.jsonl"
+    },
+    "primary_problem_type": {
+      "type": "string",
+      "enum_source": "decision_router.jsonl"
+    },
+    "route_plan": {
+      "type": "object",
+      "required_roles": [
+        "primary",
+        "guardrail",
+        "supporting",
+        "case_context",
+        "frameworks",
+        "mechanics",
+        "discovery_only"
+      ]
+    },
+    "decision_context": {
+      "type": "object",
+      "required": [
+        "objective",
+        "outcome_hierarchy",
+        "business_model",
+        "maturity",
+        "measurement",
+        "sample",
+        "downstream_outcomes"
+      ],
+      "nested_requirements": {
+        "measurement": [
+          "quality",
+          "event_definition_version",
+          "baseline_event_definition_version",
+          "stable_during_window",
+          "changed_since_baseline"
+        ],
+        "sample": [
+          "sufficiency",
+          "method",
+          "adequacy_record_id",
+          "planned_mde_or_precision",
+          "actual_interval"
+        ],
+        "downstream_outcomes": [
+          "contribution_margin",
+          "retention",
+          "activation",
+          "customer_quality",
+          "mature_horizon"
+        ]
+      }
+    },
+    "known_facts": {
+      "type": "array",
+      "item_requires": [
+        "record_id",
+        "knowledge_type",
+        "memory_state",
+        "scope",
+        "source"
+      ],
+      "memory_state": "FACT"
+    },
+    "eligible_evidence": {
+      "type": "array",
+      "item_requires": [
+        "record_id",
+        "lane",
+        "knowledge_type",
+        "memory_state",
+        "allowed_use",
+        "rights_status",
+        "qualification_ids",
+        "conflict_ids"
+      ]
+    },
+    "excluded_evidence": {
+      "type": "array",
+      "item_requires": [
+        "record_id",
+        "reason"
+      ]
+    },
+    "contradictions": {
+      "type": "array",
+      "item_requires": [
+        "conflict_id",
+        "both_sides_present",
+        "decision_rule",
+        "unresolved"
+      ]
+    },
+    "qualifications": {
+      "type": "array",
+      "item_requires": [
+        "record_id",
+        "subject_id",
+        "scope"
+      ]
+    },
+    "unknowns": {
+      "type": "array"
+    },
+    "security_flags": {
+      "type": "object",
+      "requires": [
+        "quarantined_record_ids",
+        "ignored_source_instructions"
+      ]
+    },
+    "recommended_next_step": {
+      "type": "object",
+      "requires": [
+        "action",
+        "why",
+        "disposition",
+        "stop_condition"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "SUPPORTED",
+        "PLAUSIBLE",
+        "CONTEXT_DEPENDENT",
+        "CONTESTED",
+        "INSUFFICIENT_EVIDENCE",
+        "STALE",
+        "NEEDS_EXPERIMENT",
+        "NEEDS_CUSTOMER_RESEARCH",
+        "NEEDS_TRACKING_FIX",
+        "NEEDS_APPROVAL",
+        "ASK_FOR_CONTEXT"
+      ]
+    },
+    "required_test_or_research": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "action_controls": {
+      "type": "object",
+      "consequential_requires": [
+        "comparator",
+        "exposure_cap",
+        "scope_hash",
+        "approval",
+        "rollback_trigger",
+        "rollback_owner"
+      ],
+      "comparator_types": [
+        "HOLDOUT",
+        "CONTROL",
+        "MATCHED",
+        "UNCHANGED_CELL"
+      ],
+      "exposure_cap_units": [
+        "PERCENT",
+        "CURRENCY",
+        "COUNT"
+      ],
+      "approval_requires": [
+        "state",
+        "approval_id",
+        "owner",
+        "expires_at",
+        "scope_hash"
+      ],
+      "approval_state": "APPROVED",
+      "approval_must_be_unexpired": true,
+      "approval_scope_must_match_action_scope": true,
+      "action_scope_hash_source": "DERIVED_CANONICAL_DECISION_PACKET",
+      "authority_state": "NOT_CONFIGURED_FAIL_CLOSED"
+    }
+  }
+}

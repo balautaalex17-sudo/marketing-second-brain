@@ -101,6 +101,15 @@ Accepted project decisions are append-only. If a decision changes, add a new ent
 **Consequences:** The repository gains a replayable Product Brain specification and safety suite, while production data and behavior remain unchanged. Future work must map the candidate contract onto existing database entities instead of creating a competing authority.
 **Revisit when:** A reviewed Product Brain persistence and UI integration plan passes RLS, hosted database, authenticated retrieval, export, deletion, and rollback checks.
 
+## Decision — 2026-08-24
+
+**Context:** The frozen v0.3 synthesis was internally consistent but its router, evidence policy, answer packet, and playbook safeguards were declarative rather than joined in an executable decision boundary.
+**Decision:** Preserve every frozen lane and v0.3 artifact; freeze a separately versioned v0.3.1 control overlay pinned to both the v0.3 evidence hash and the executable control hash. Require authoritative route/evidence/link/recheck indexes plus typed measurement, business-outcome, and consequential-action controls.
+**Alternatives considered:** Rewrite v0.3 in place; add scenario-specific prompt patches; treat passing structural validators as sufficient; begin Product Brain work before hardening.
+**Rationale:** One small executable boundary fixes many reproduced failures while preserving provenance and the Step 1 scope. Hashing the code and data prevents either half of the control candidate from drifting independently.
+**Consequences:** The deterministic overlay passes 103/103 audit tests. Consequential action authority is fail-closed until a trusted server/database adapter exists; import, model/RAG evaluation, human review, rights/legal review, first-party proof, and production action remain unauthorized.
+**Revisit when:** An authorized live retriever/model harness exists, private Product Brain design starts, or evidence shows the typed boundary is insufficient.
+
 ## Decision — YYYY-MM-DD
 
 **Context:**  

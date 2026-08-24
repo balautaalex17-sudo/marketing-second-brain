@@ -110,6 +110,16 @@
 **Applicability:** Future authorized source connectors and Product Brain onboarding.
 **Next action:** Preserve these checks when the offline module is mapped to a server action, job, or hosted database workflow.
 
+## Lesson — 2026-08-24
+
+**Context:** The first hardened overlay passed 77 tests, but blind adversaries still authorized actions with omitted routes, invented evidence metadata, expired approval, and presence-only values such as `UNLIMITED`.
+**Observation:** A field can be present and truthy while its meaning is unsafe; a data manifest can also remain valid while enforcement code changes.
+**Lesson:** Safety contracts must validate meaning against authoritative indexes and typed domains, then hash the executable enforcement together with its generated policy artifacts.
+**Evidence:** Blind Luna reproductions, final Terra authority-provenance reproduction, parent fixes, the v0.3.1 implementation pin, and the final 103/103 hardened suite.
+**Confidence:** LOCAL_LESSON.
+**Applicability:** Future Context Builder packets, Product Brain evidence, approvals, action executors, and any versioned control overlay.
+**Next action:** Keep live integration fail-closed until authorized model/RAG, tenant, human, and rights gates pass.
+
 ## Lesson — YYYY-MM-DD
 
 **Context:**  

@@ -11,6 +11,14 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 - Added 13 v0.1 candidate artifact types plus the original ten PB0 artifact types, reproducible manifests, builders, validators, mutation tests, and root package commands. The Product Brain suites pass 39 tests in total.
 - Kept PostgreSQL, RLS, the Phase 2 authoritative records, and the existing Context Builder as production authority. These file artifacts are offline candidates only; no database migration, production import, live website fetch, professional-core release, or external action was performed.
 
+### Professional Brain v0.3 adversarial hardening audit
+
+- Reproduced and clustered six HIGH and one MEDIUM architecture flaws across routing/coverage, evidence governance, economic/action controls, untrusted content, irrelevant retrieval, overlay integrity, and authority provenance; no current CRITICAL defect or live incident was claimed.
+- Added a separately versioned `0.3.1-candidate.1` control overlay pinned to the exact frozen v0.3 content hash and its executable implementation hash. Frozen v0.2 lanes and v0.3 artifacts remain unchanged.
+- Added authoritative multi-problem route plans, role/fallback verification, conditional discovery, fail-closed coverage, canonical evidence/link/recheck checks, typed measurement/sample/horizon/economic/action gates, scope-bound approval, and hostile-content quarantine.
+- Added 103 deterministic hardening tests: 12 candidate/negative fixtures, 79 control regressions, and 12 hidden benchmark cases. The control suite includes 89/89 existing scenario lane reachability, 27 mutations, 12 minimum pairs, and 12 action-contract cases.
+- Completed two bounded initial Luna audits, one Terra root-cause review, two blind post-fix Luna attacks, one fresh final Terra review, parent reproduction, and concise audit state/reports. Terra returned `FIX_FIRST`; its authority-provenance HIGH was resolved by disabling consequential authorization until a trusted adapter exists. Live model/RAG/import evaluation and Product Brain work remain outside this step.
+
 ## 2026-08-23
 
 ### Marketing Core v0.3 unified synthesis candidate

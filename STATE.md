@@ -1,8 +1,8 @@
 # Project State
 
 **Last updated:** 2026-08-24
-**Project stage:** Marketing Core v0.3 and Private Product Brain v0.1 offline candidates are present; controlled database integration, import, and release remain pending
-**Implementation status:** Phase 0 verified; Phase 1 passed 21/21 hosted database checks; Phase 2 passed 57/57 hosted database checks; Marketing Core candidates validate; Product Brain PB0 and v0.1 pass 39 offline tests; local Docker parity remains pending
+**Project stage:** Marketing Core v0.3, its separately versioned v0.3.1 hardened control candidate, and Private Product Brain v0.1 offline candidate are present; controlled database integration, import, and release remain pending
+**Implementation status:** Phase 0 verified; Phase 1 passed 21/21 hosted database checks; Phase 2 passed 57/57 hosted database checks; Marketing Core candidates and the v0.3.1 audit overlay validate; Product Brain PB0 and v0.1 pass 39 offline tests; local Docker parity remains pending
 **Current source of truth:** This documentation workspace and verified `main` repository state
 
 ## Current position
@@ -25,6 +25,8 @@ Lane A `v0.2.0-candidate.1` supplies accepted A0-A13 official-platform mechanics
 
 Private Product Brain PB0 and v0.1 are deterministic offline contract candidates. They cover progressive manual onboarding, explicit unknowns, human review transitions, authorized one-page website metadata extraction, local-first cited context envelopes, immutable brain revisions, and simulated experiment, outcome, and lesson records. Their 39 tests pass, but they are not connected to the application UI, Supabase persistence, RLS, hosted Context Builder, live customer data, or production workflows. PostgreSQL and the Phase 2 records remain authoritative.
 
+The Step 1 adversarial audit froze `Marketing Core v0.3.1-candidate.1` as a control overlay rather than rewriting any lane or v0.3 evidence. It pins frozen v0.3 hash `42c8c47d…8a142addd8` and its own executable control hash; adds authoritative multi-problem route plans, canonical evidence eligibility, typed measurement/economic gates, fail-closed action authority, and an untrusted-content boundary; and passes 103/103 hardened tests, including 89/89 existing scenario lane-reachability checks and a 12/12 hidden deterministic benchmark. Six HIGH and one MEDIUM architecture flaws were accepted and fixed. Generic-model, raw-RAG, live Context Builder, tenant/RLS, human, rights/legal, import, and release evaluations remain open.
+
 ## Verified phase status
 
 - **Phase 0 — Documentation workspace:** COMPLETE.
@@ -37,6 +39,7 @@ Private Product Brain PB0 and v0.1 are deterministic offline contract candidates
 - **Lanes C, D, E, F, G, and I — v0.2 Candidates:** CANDIDATE; frozen manifests and deterministic validators reproduce after clean source-control integration.
 - **Marketing Core v0.3 unified synthesis:** CANDIDATE; all frozen inputs and references validate, 14/14 synthesis negative fixtures pass, and the review disposition is `SHIP_AFTER_FIX_FIRST`. Human, rights/legal, model, live retrieval, import, and release-owner gates remain open.
 - **Private Product Brain PB0 and v0.1:** OFFLINE CANDIDATE; deterministic builds, validators, tenant-scope mutations, website safety checks, retrieval budgets, and Experiment Ledger safeguards pass 39/39 tests. Database integration, RLS verification, application UI, live onboarding, and release approval remain open.
+- **Marketing Core v0.3.1 hardened control overlay:** CANDIDATE; 103/103 deterministic audit regressions pass and frozen inputs are unchanged. Consequential action authority is not configured, so it is not action-capable or approved for production.
 
 ## First engineering milestone
 
@@ -56,6 +59,7 @@ No external marketing source ingestion belongs in this milestone.
 - Local Supabase parity has not yet run because Docker/Podman is unavailable, although the hosted database suites passed.
 - Attribution requirements are not yet specified at event level.
 - There is no evidence yet that this automation outperforms a human-assisted baseline.
+- The hardened overlay proves deterministic fail-closed controls, not model reasoning, live retrieval recall, citation correctness, or real economic performance.
 - Cross-account consent, anonymization, and minimum sample rules remain design questions.
 - Licensed professional knowledge and expert-review budgets are not defined.
 - Qualified expert and rights/legal review remains incomplete across the unified candidate, and Lane B academic landing pages still need the recorded scholarly correction/retraction confirmation.
@@ -73,7 +77,7 @@ No external marketing source ingestion belongs in this milestone.
 7. Run and record traceable challenge searches before treating high-impact challenge work as complete.
 8. Execute the generic-versus-structured evaluation and live Context Builder/database tests after import is authorized.
 9. Execute the seven risk-based human review queues against the exact v0.3 manifest, then run authorized model and live Context Builder evaluation before any import decision.
-10. Reconcile the Product Brain offline contract with the existing PostgreSQL entities and authenticated Context Builder before proposing any migration or application integration.
+10. Reconcile the Product Brain offline contract with the existing PostgreSQL entities and authenticated Context Builder while preserving the v0.3.1 overlay's authoritative indexes and fail-closed action boundary.
 
 ## Known decisions
 
@@ -92,7 +96,8 @@ No external marketing source ingestion belongs in this milestone.
 - Treat merging Lane A and Lane B candidates into `main` as source-control integration only, not production import, approval, or release.
 - Treat the unified Marketing Core v0.3 synthesis as a frozen source-control candidate: typed evidence, cluster reconciliation, and passing validators do not replace human review, first-party proof, import authorization, or production release.
 - Treat Product Brain PB0 and v0.1 as offline contract and evaluation candidates. They do not replace PostgreSQL authority, RLS, authenticated services, or the existing Context Builder.
+- Treat v0.3.1 as a separately frozen control candidate pinned to both v0.3 evidence and executable enforcement code; caller assertions cannot substitute for authoritative route/evidence/link/recheck indexes.
 
 ## Next review trigger
 
-Update this file when a v0.3 human or evaluation gate resolves, Product Brain database integration is proposed or verified, any candidate is authorized for import, local database parity passes, Lane J gains real first-party experiments, or a major architecture assumption is replaced by evidence.
+Update this file when a v0.3/v0.3.1 human or evaluation gate resolves, Product Brain database integration is proposed or verified, any candidate is authorized for import, local database parity passes, Lane J gains real first-party experiments, or a major architecture assumption is replaced by evidence.
