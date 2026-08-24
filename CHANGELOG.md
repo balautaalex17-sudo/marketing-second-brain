@@ -2,6 +2,15 @@
 
 All meaningful changes to the permanent project workspace are recorded here. Dates use ISO 8601.
 
+## 2026-08-24
+
+### Private Product Brain offline candidate
+
+- Added deterministic PB0 and v0.1 contracts for manual onboarding, explicit unknowns, review-gated website metadata candidates, local-first cited context composition, immutable Product Brain revisions, and a simulated Experiment Ledger slice.
+- Added HTTPS authorization, same-origin redirect checks, DNS pinning, private-address rejection, byte and time caps, prompt-injection risk flags, raw-body non-retention, tenant and business scope validation, and cautious causal-claim rules.
+- Added 13 v0.1 candidate artifact types plus the original ten PB0 artifact types, reproducible manifests, builders, validators, mutation tests, and root package commands. The Product Brain suites pass 39 tests in total.
+- Kept PostgreSQL, RLS, the Phase 2 authoritative records, and the existing Context Builder as production authority. These file artifacts are offline candidates only; no database migration, production import, live website fetch, professional-core release, or external action was performed.
+
 ## 2026-08-23
 
 ### Marketing Core v0.3 unified synthesis candidate

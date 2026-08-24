@@ -1,0 +1,68 @@
+{
+  "manifest_version": "PRODUCT_BRAIN_V01_MANIFEST",
+  "stable_id": "PB1-MANIFEST-001",
+  "tenant_id": "tenant_demo",
+  "business_id": "business_demo",
+  "generated_at": "2026-08-24T00:00:00.000Z",
+  "contract_version": "PRIVATE_PRODUCT_BRAIN_V0_1",
+  "candidate_version": "0.1.0-candidate.1",
+  "contract_sha256": "2dc30aa05104df106dd18f036bba95f7b49e5917eb8604fa735e6a404fe33c6f",
+  "artifact_files": [
+    "ingestion_runs.jsonl",
+    "sources.jsonl",
+    "source_versions.jsonl",
+    "evidence_items.jsonl",
+    "review_actions.jsonl",
+    "knowledge_records.jsonl",
+    "product_projections.jsonl",
+    "brain_revisions.jsonl",
+    "context_envelopes.jsonl",
+    "experiments.jsonl",
+    "experiment_outcomes.jsonl",
+    "lesson_candidates.jsonl",
+    "release_tests.jsonl"
+  ],
+  "artifact_counts": {
+    "ingestion_runs.jsonl": 2,
+    "sources.jsonl": 2,
+    "source_versions.jsonl": 2,
+    "evidence_items.jsonl": 9,
+    "review_actions.jsonl": 6,
+    "knowledge_records.jsonl": 9,
+    "product_projections.jsonl": 1,
+    "brain_revisions.jsonl": 1,
+    "context_envelopes.jsonl": 1,
+    "experiments.jsonl": 1,
+    "experiment_outcomes.jsonl": 1,
+    "lesson_candidates.jsonl": 1,
+    "release_tests.jsonl": 3
+  },
+  "artifact_sha256": {
+    "ingestion_runs.jsonl": "7cdf603cbcd83f9c4b693de9861e426a750cd05d283e72d97f389156043ade96",
+    "sources.jsonl": "6a6fbbde8c8b16f68ce3df5a43524b289295a4def26af22a22528e7135bd7dd2",
+    "source_versions.jsonl": "a076f5595395fab168c118aa8e89c755afb216f1f8b9190ebaad351c9fdec9d9",
+    "evidence_items.jsonl": "53c09b140f673cd14696cb5f9c3cf6074d2e705c82624ec464c69c4fbe35dc69",
+    "review_actions.jsonl": "34ecee482c2627334d1d9cc0c2d125d36d54d6b069f718024d6bfdb2ab05b24f",
+    "knowledge_records.jsonl": "c3d4a0118aa1b580821296dd321679eaf94490628d510122f291e1aa80d98527",
+    "product_projections.jsonl": "7d8923699311959aca2869904cee0c291318b3c6e0860256594cffd436407d91",
+    "brain_revisions.jsonl": "b47aa6dbb62fc244a8062a911261a76f87c12a70d8300da64c49608fd20589b8",
+    "context_envelopes.jsonl": "41f3e7589119e4ca655649237542d847bae90992fa64b9978c39c076fe77f248",
+    "experiments.jsonl": "50a0ce1900dcc0a62f2e7347903a0feb1c03afff67f27e0630fe4aff7e747fe2",
+    "experiment_outcomes.jsonl": "0fef1d7f199030c8b569ec907f2f7d1eccf5afc470e761f42ded0c311243541f",
+    "lesson_candidates.jsonl": "3c0f12886cec6a8c6a3890497846509354acb217cdf88f9e51fc4ae71d28557c",
+    "release_tests.jsonl": "aa29a00e6b51021b31e8cfd0ca1435145c47750a4f44b4afa2a6797079e17127"
+  },
+  "content_hash": "cd9ba056052cc22d7357b4ccb6f569cbac6cca26f98a79cc27930794c2ad4a89",
+  "release_state": "CANDIDATE",
+  "implementation_state": "LOCAL_MVP_COMPLETE",
+  "deterministic": true,
+  "fixed_timestamps": true,
+  "a7_knowledge": {
+    "release_state": "UNRELEASED_REFERENCE_ONLY",
+    "included": false
+  },
+  "blockers": [
+    "No database, UI, authentication layer, or live tenant service is implemented."
+  ],
+  "notes": "PB1 manual onboarding, PB2 website candidates, PB3 context composition, and PB4 simulation ledger are local deterministic modules."
+}

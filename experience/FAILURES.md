@@ -63,6 +63,24 @@
 **Prevention:** When adding fixtures, audit exact-count assertions that share their scope and prefer labels that name the expected record set.
 **Reusable lesson:** A failing isolation count can be stale test data rather than leaked data; identify the actual rows before weakening or changing an authorization assertion.
 
+## Failure — 2026-08-24
+
+**What was attempted:** Begin Product Brain architecture and implementation work from the supplied `Second Brain` workspace.
+**What failed:** That folder was a detached partial copy without Git metadata, the application, migrations, or the authoritative PostgreSQL Context Builder, so early repository assumptions were incomplete.
+**Root cause:** The active workspace path was not verified against the real `marketing-second-brain` checkout before repository-wide architecture analysis began.
+**Detection:** The requested push failed because the folder was not a Git repository; a nearby-checkout search then found the complete repository and its separate `main` worktree.
+**Prevention:** Before repository-wide analysis or implementation, verify the Git root, remote, branch, required project rules, and authoritative state documents.
+**Reusable lesson:** A clean local artifact can still be based on incomplete repository context. Verify source-control identity before treating workspace absence as architecture evidence.
+
+## Failure — 2026-08-24
+
+**What was attempted:** Run the complete `npm run check` gate from the dedicated `main` worktree.
+**What failed:** The final default Next.js Turbopack build rejected the existing `node_modules` junction because it points outside the worktree filesystem root.
+**Root cause:** Multiple Git worktrees share one dependency installation through a Windows junction, while Turbopack requires the dependency path to remain inside its project root.
+**Detection:** All prior checks and 362 application tests passed, then Next.js reported `Symlink [project]/node_modules is invalid`; the supported Webpack production build subsequently passed all 16 routes.
+**Prevention:** Give release or CI worktrees their own dependency installation when Turbopack is required; keep the Webpack build as a truthful local fallback rather than changing application code for an environment-only junction.
+**Reusable lesson:** A worktree-shared dependency junction can satisfy Node, lint, tests, and Webpack while still violating a build tool's filesystem-root policy.
+
 ## Failure — YYYY-MM-DD
 
 **What was attempted:**  

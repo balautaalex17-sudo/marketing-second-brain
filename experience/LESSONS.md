@@ -100,6 +100,16 @@
 **Applicability:** Future knowledge-lane synthesis, retrieval policy, playbook generation, and candidate release gates.
 **Next action:** Preserve these generic negative tests and add live retrieval evaluation only after authorized import.
 
+## Lesson — 2026-08-24
+
+**Context:** Product onboarding may inspect a tenant-authorized website while preserving private-network and evidence boundaries.
+**Observation:** The PB2 tests reject non-HTTPS, private or rebound addresses, cross-origin redirects, oversized or stalled bodies, unverified transports, and instruction-like page text; extracted metadata remains a pending hypothesis.
+**Lesson:** Safe website onboarding is one end-to-end invariant: explicit narrow authorization, public-address validation, DNS-pinned HTTPS, bounded response handling, untrusted extraction, and human review must remain connected.
+**Evidence:** The Product Brain v0.1 validator and focused PB2 negative tests.
+**Confidence:** LOCAL_LESSON.
+**Applicability:** Future authorized source connectors and Product Brain onboarding.
+**Next action:** Preserve these checks when the offline module is mapped to a server action, job, or hosted database workflow.
+
 ## Lesson — YYYY-MM-DD
 
 **Context:**  

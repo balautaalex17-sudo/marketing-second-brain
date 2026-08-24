@@ -1,8 +1,8 @@
 # Project State
 
-**Last updated:** 2026-08-23
-**Project stage:** Marketing Core v0.3 unified synthesis candidate is frozen on `marketing-core-v0.3-synthesis`; controlled import and release remain pending
-**Implementation status:** Phase 0 verified; Phase 1 passed 21/21 hosted database checks; Phase 2 passed 57/57 hosted database checks; legacy v0.1, all eight v0.2 lanes, and unified v0.3 offline validation pass; local Docker parity remains pending
+**Last updated:** 2026-08-24
+**Project stage:** Marketing Core v0.3 and Private Product Brain v0.1 offline candidates are present; controlled database integration, import, and release remain pending
+**Implementation status:** Phase 0 verified; Phase 1 passed 21/21 hosted database checks; Phase 2 passed 57/57 hosted database checks; Marketing Core candidates validate; Product Brain PB0 and v0.1 pass 39 offline tests; local Docker parity remains pending
 **Current source of truth:** This documentation workspace and verified `main` repository state
 
 ## Current position
@@ -23,6 +23,8 @@ Lane A `v0.2.0-candidate.1` supplies accepted A0-A13 official-platform mechanics
 
 `Marketing Core v0.3.0-candidate.1` is the first unified synthesis across those eight lanes. It contains 949 canonical nodes, seven stable semantic-duplicate clusters, 412 typed cross-lane relationships, 16 preserved contradictions, 20 problem routes, 12 diagnostic procedures, 15 operational candidate playbooks, 25 anti-playbooks, 89 cross-lane scenarios, 36 retrieval tests, and seven risk-based human review queues. The independent review returned `FIX_FIRST`; all four release blockers were corrected and 14 focused negative-fixture tests pass, producing `SHIP_AFTER_FIX_FIRST` with release-engineering disposition `SHIP`. No unsupported evidence promotions remain. Model and live Context Builder evaluation are truthfully `NOT_EXECUTED`, production import is not authorized, Lane H is deferred, and Lane J is not started because it requires first-party business experiments.
 
+Private Product Brain PB0 and v0.1 are deterministic offline contract candidates. They cover progressive manual onboarding, explicit unknowns, human review transitions, authorized one-page website metadata extraction, local-first cited context envelopes, immutable brain revisions, and simulated experiment, outcome, and lesson records. Their 39 tests pass, but they are not connected to the application UI, Supabase persistence, RLS, hosted Context Builder, live customer data, or production workflows. PostgreSQL and the Phase 2 records remain authoritative.
+
 ## Verified phase status
 
 - **Phase 0 — Documentation workspace:** COMPLETE.
@@ -34,6 +36,7 @@ Lane A `v0.2.0-candidate.1` supplies accepted A0-A13 official-platform mechanics
 - **Lane B — Marketing-science v0.2 Candidate:** CANDIDATE; deterministic validation and focused tests pass. Human review, scholarly correction/retraction confirmation, cross-lane evaluation, and authorized live retrieval remain open.
 - **Lanes C, D, E, F, G, and I — v0.2 Candidates:** CANDIDATE; frozen manifests and deterministic validators reproduce after clean source-control integration.
 - **Marketing Core v0.3 unified synthesis:** CANDIDATE; all frozen inputs and references validate, 14/14 synthesis negative fixtures pass, and the review disposition is `SHIP_AFTER_FIX_FIRST`. Human, rights/legal, model, live retrieval, import, and release-owner gates remain open.
+- **Private Product Brain PB0 and v0.1:** OFFLINE CANDIDATE; deterministic builds, validators, tenant-scope mutations, website safety checks, retrieval budgets, and Experiment Ledger safeguards pass 39/39 tests. Database integration, RLS verification, application UI, live onboarding, and release approval remain open.
 
 ## First engineering milestone
 
@@ -70,6 +73,7 @@ No external marketing source ingestion belongs in this milestone.
 7. Run and record traceable challenge searches before treating high-impact challenge work as complete.
 8. Execute the generic-versus-structured evaluation and live Context Builder/database tests after import is authorized.
 9. Execute the seven risk-based human review queues against the exact v0.3 manifest, then run authorized model and live Context Builder evaluation before any import decision.
+10. Reconcile the Product Brain offline contract with the existing PostgreSQL entities and authenticated Context Builder before proposing any migration or application integration.
 
 ## Known decisions
 
@@ -87,7 +91,8 @@ No external marketing source ingestion belongs in this milestone.
 - Treat `Marketing Core v0.1 Candidate` as reference-only and unreleased until its recorded blockers are resolved against a frozen manifest.
 - Treat merging Lane A and Lane B candidates into `main` as source-control integration only, not production import, approval, or release.
 - Treat the unified Marketing Core v0.3 synthesis as a frozen source-control candidate: typed evidence, cluster reconciliation, and passing validators do not replace human review, first-party proof, import authorization, or production release.
+- Treat Product Brain PB0 and v0.1 as offline contract and evaluation candidates. They do not replace PostgreSQL authority, RLS, authenticated services, or the existing Context Builder.
 
 ## Next review trigger
 
-Update this file when a v0.3 human or evaluation gate resolves, any candidate is authorized for import, local database parity passes, Lane J gains real first-party experiments, or a major architecture assumption is replaced by evidence.
+Update this file when a v0.3 human or evaluation gate resolves, Product Brain database integration is proposed or verified, any candidate is authorized for import, local database parity passes, Lane J gains real first-party experiments, or a major architecture assumption is replaced by evidence.

@@ -1,0 +1,86 @@
+{
+  "manifest_version": "PB0_MANIFEST_V1",
+  "stable_id": "PB0-MANIFEST-001",
+  "tenant_id": "tenant_demo",
+  "business_id": "business_demo",
+  "generated_at": "2026-08-24T00:00:00.000Z",
+  "contract_version": "PB0_PRODUCT_BRAIN_V1",
+  "candidate_version": "0.1.0-candidate.1",
+  "contract_sha256": "a0fbb4f646ed6b590005e729aaf70fdec8cca9eb08c1abd36be36aa41e6254cc",
+  "artifact_files": [
+    "ingestion_runs.jsonl",
+    "sources.jsonl",
+    "source_versions.jsonl",
+    "evidence_items.jsonl",
+    "review_actions.jsonl",
+    "knowledge_records.jsonl",
+    "product_projections.jsonl",
+    "brain_revisions.jsonl",
+    "context_envelopes.jsonl",
+    "retrieval_tests.jsonl"
+  ],
+  "artifact_counts": {
+    "ingestion_runs.jsonl": 2,
+    "sources.jsonl": 2,
+    "source_versions.jsonl": 2,
+    "evidence_items.jsonl": 2,
+    "review_actions.jsonl": 2,
+    "knowledge_records.jsonl": 3,
+    "product_projections.jsonl": 1,
+    "brain_revisions.jsonl": 1,
+    "context_envelopes.jsonl": 1,
+    "retrieval_tests.jsonl": 4
+  },
+  "artifact_sha256": {
+    "ingestion_runs.jsonl": "f2b3d64847aca534d40e9574c1746150cadcabfbd6273522d96b2b86a401a6d1",
+    "sources.jsonl": "e1f24040f5c797908ca332d284f220b624abba3f2e77b7b4aeb51e064dc1a9c0",
+    "source_versions.jsonl": "f4302f883969e6fd9cdd3a97cc9f2ae9ff7b17650e356a76dbc2c5f96f5e249c",
+    "evidence_items.jsonl": "9da99e17dfb00094100bb43df3d14328f4f535fd9c6834568032e858612dd038",
+    "review_actions.jsonl": "912e0d757842f39576deeb025727a211fc9714fbbf3b3f2bd1a43299bdbef2d0",
+    "knowledge_records.jsonl": "80c09cda870700a7b83dc215d57357cf266a83bd662344ed842ee9d58e53485c",
+    "product_projections.jsonl": "4dc8f4d938dda3e210e68244f7d9b5b1b1c7a1e389497dd2fc5f28fe5bdfcd09",
+    "brain_revisions.jsonl": "81db6b8c7b215234a484fd261f6505fe29cc1999b9086d23bff3710a047a4867",
+    "context_envelopes.jsonl": "2e6a1480f00f4fd83449cd6c8ed23a449f935642892185ea89ffa4072d27dc0f",
+    "retrieval_tests.jsonl": "02a02e9bbc6638a1be8127501a7648540fbf26053b042a9143105d6a54a348ad"
+  },
+  "content_hash": "7017c716169445434e012e5a18a5381b59ed4d36fed9a05565b4b2e3382fc9a5",
+  "release_state": "CANDIDATE",
+  "implementation_state": "CONTRACT_ONLY",
+  "deterministic": true,
+  "fixed_timestamps": true,
+  "authority_order": [
+    "VERIFIED_LOCAL",
+    "REPLICATED_LOCAL_LESSON",
+    "LOCAL_OBSERVATION",
+    "PROFESSIONAL_PRIOR",
+    "MODEL_OUTPUT"
+  ],
+  "context_partitions": [
+    "product",
+    "professional",
+    "decisions",
+    "unknowns",
+    "conflicts"
+  ],
+  "max_context_tokens": 1200,
+  "blockers": [
+    "Website ingestion is not executed until explicit authorization is recorded.",
+    "Professional Brain is unreleased and has no imported content in PB0.",
+    "PB0 has no authentication, database, crawler, UI, or live tenant service."
+  ],
+  "existing_a7_knowledge": {
+    "release_state": "UNRELEASED_REFERENCE_ONLY",
+    "included": false,
+    "reason": "Existing A7 knowledge remains reference-only and is excluded from Product Brain authority and context."
+  },
+  "excluded_components": [
+    "RAW_WEBSITE_OR_SOURCE_BODY",
+    "EMBEDDINGS",
+    "FINE_TUNING",
+    "PROFESSIONAL_BRAIN_CONTENT",
+    "DATABASE_SCHEMA",
+    "CRAWLER",
+    "UI",
+    "EXPERIMENT_LEDGER"
+  ]
+}

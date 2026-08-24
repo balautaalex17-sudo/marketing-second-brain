@@ -92,6 +92,15 @@ Accepted project decisions are append-only. If a decision changes, add a new ent
 **Consequences:** The candidate can support structured offline review and future retrieval evaluation, but it remains blocked on qualified human, rights/legal, authorized live-system, import, and release-owner gates. Lane H remains deferred and Lane J remains unstarted.
 **Revisit when:** A human or live-evaluation gate resolves, evidence exposes a taxonomy or routing defect, first-party experiments begin, or an authorized import plan is approved against the exact manifest.
 
+## Decision — 2026-08-24
+
+**Context:** A deterministic Private Product Brain prototype was built outside the authoritative application checkout and needed a truthful integration boundary before entering `main`.
+**Decision:** Store PB0 and v0.1 as offline contract and evaluation candidates. Keep PostgreSQL, RLS, Phase 2 authoritative records, and the authenticated Context Builder unchanged; require a separate reviewed integration step before any migration, UI wiring, live onboarding, or production use.
+**Alternatives considered:** Treat the JSONL projection as production authority; replace the existing Context Builder; add an immediate migration; omit the prototype because it is not yet application-integrated.
+**Rationale:** The candidate proves deterministic provenance, review, retrieval, website-safety, and experiment-ledger boundaries without falsely claiming database or tenant-runtime integration.
+**Consequences:** The repository gains a replayable Product Brain specification and safety suite, while production data and behavior remain unchanged. Future work must map the candidate contract onto existing database entities instead of creating a competing authority.
+**Revisit when:** A reviewed Product Brain persistence and UI integration plan passes RLS, hosted database, authenticated retrieval, export, deletion, and rollback checks.
+
 ## Decision — YYYY-MM-DD
 
 **Context:**  
