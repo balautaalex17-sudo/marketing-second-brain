@@ -1,8 +1,8 @@
 {
   "contract_id": "PRIVATE_PRODUCT_BRAIN_V0_1_1_CANDIDATE",
-  "contract_version": "0.1.1-candidate.2",
-  "contract_sha256": "3b9979e12cdd4e279195ffe394451bc15982e97858e5772e177b28ffdd5f0e7c",
-  "test_sha256": "313e17ce5be83bbde8aa782f2be50b184b8f32c2fd6c6f7a2c55125cfc61203c",
+  "contract_version": "0.1.1-candidate.3",
+  "contract_sha256": "580d4a0123a34d59a6d4170181474e765832bd8f5a6ef1cfc3ea693ec7794386",
+  "test_sha256": "d7c351e01e1612cd972c21389d0e4d85e972f9b746bc622b7d46b7bfa123e3d9",
   "test_files": [
     "tests/unit/product-brain-pb0.test.mjs",
     "tests/unit/product-brain-v0.1.test.mjs",
@@ -54,5 +54,5 @@
     "SIMULATED_IS_NOT_CAUSAL",
     "LESSON_REMAINS_OBSERVATION_REVIEW_GATED"
   ],
-  "content_hash": "2f048d1f5388ba4c1fae4760ecc034f57784d856c972a52973053bd2c0e70b8b"
+  "content_hash": "77af554aa6c496ac87ba32f78cab25fce40a178600698fb0128094e904fe9708"
 }

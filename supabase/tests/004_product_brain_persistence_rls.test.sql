@@ -442,14 +442,14 @@ select set_config('request.jwt.claim.role', 'authenticated', true);
 select set_config('request.jwt.claim.sub', '01000000-0000-0000-0000-000000000004', true);
 select is((select count(*)::integer from public.business_directives where id = '08000000-0000-0000-0000-000000000001'), 1, 'viewer reads active directive for its business');
 select is((select count(*)::integer from public.business_facts where id = '05000000-0000-0000-0000-000000000001'), 1, 'viewer reads approved fact for its business');
-select is((
-  with attempted as (
-    update public.business_hypotheses
-    set statement = 'viewer mutation'
-    where id = '06000000-0000-0000-0000-000000000001'
-    returning id
-  ) select count(*)::integer from attempted
-), 0, 'viewer cannot write Product Brain hypotheses');
+update public.business_hypotheses
+set statement = 'viewer mutation'
+where id = '06000000-0000-0000-0000-000000000001';
+select is(
+  (select statement from public.business_hypotheses where id = '06000000-0000-0000-0000-000000000001'),
+  'Pricing clarity may improve conversion.',
+  'viewer cannot write Product Brain hypotheses'
+);
 select is((select count(*)::integer from public.claims where id = '0d000000-0000-0000-0000-000000000001'), 1, 'approved released Professional record is global and readable');
 select is((select count(*)::integer from public.claims where id = '0d000000-0000-0000-0000-000000000002'), 0, 'unreleased Professional record is hidden');
 select is((select count(*)::integer from public.professional_brain_releases), 1, 'only an approved current Professional release is readable');

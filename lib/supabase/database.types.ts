@@ -4,7 +4,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.15";
+    PostgrestVersion: "14.17";
   };
   public: {
     Tables: {
@@ -52,6 +52,256 @@ export type Database = {
           },
         ];
       };
+      business_directives: {
+        Row: {
+          active: boolean;
+          archived_at: string | null;
+          business_id: string;
+          created_by: string;
+          directive_type: Database["public"]["Enums"]["product_directive_type"];
+          id: string;
+          priority: number;
+          review_due_at: string | null;
+          reviewed_at: string;
+          reviewed_by: string;
+          search_document: unknown;
+          statement: string;
+          tenant_id: string;
+          updated_at: string;
+          value: Json;
+        };
+        Insert: {
+          active?: boolean;
+          archived_at?: string | null;
+          business_id: string;
+          created_by: string;
+          directive_type: Database["public"]["Enums"]["product_directive_type"];
+          id?: string;
+          priority?: number;
+          review_due_at?: string | null;
+          reviewed_at?: string;
+          reviewed_by: string;
+          search_document?: unknown;
+          statement: string;
+          tenant_id: string;
+          updated_at?: string;
+          value?: Json;
+        };
+        Update: {
+          active?: boolean;
+          archived_at?: string | null;
+          business_id?: string;
+          created_by?: string;
+          directive_type?: Database["public"]["Enums"]["product_directive_type"];
+          id?: string;
+          priority?: number;
+          review_due_at?: string | null;
+          reviewed_at?: string;
+          reviewed_by?: string;
+          search_document?: unknown;
+          statement?: string;
+          tenant_id?: string;
+          updated_at?: string;
+          value?: Json;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "business_directives_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+        ];
+      };
+      business_entities: {
+        Row: {
+          aliases: Json;
+          archived_at: string | null;
+          business_id: string;
+          canonical_key: string;
+          created_at: string;
+          created_by: string;
+          entity_type: Database["public"]["Enums"]["business_entity_type"];
+          id: string;
+          identity_metadata: Json;
+          name: string;
+          search_document: unknown;
+          tenant_id: string;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        Insert: {
+          aliases?: Json;
+          archived_at?: string | null;
+          business_id: string;
+          canonical_key: string;
+          created_at?: string;
+          created_by: string;
+          entity_type: Database["public"]["Enums"]["business_entity_type"];
+          id?: string;
+          identity_metadata?: Json;
+          name: string;
+          search_document?: unknown;
+          tenant_id: string;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Update: {
+          aliases?: Json;
+          archived_at?: string | null;
+          business_id?: string;
+          canonical_key?: string;
+          created_at?: string;
+          created_by?: string;
+          entity_type?: Database["public"]["Enums"]["business_entity_type"];
+          id?: string;
+          identity_metadata?: Json;
+          name?: string;
+          search_document?: unknown;
+          tenant_id?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "business_entities_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+        ];
+      };
+      business_evidence: {
+        Row: {
+          asserted_statement: string;
+          asserted_value: Json;
+          business_id: string;
+          claim_category: string;
+          corrected_value: Json | null;
+          created_at: string;
+          created_by: string;
+          evidence_kind: Database["public"]["Enums"]["product_evidence_kind"];
+          expires_at: string | null;
+          id: string;
+          metadata: Json;
+          observed_at: string | null;
+          original_value_hash: string | null;
+          reviewed_at: string | null;
+          reviewer_id: string | null;
+          source_kind: string;
+          source_version_id: string | null;
+          target_record_id: string | null;
+          target_record_table: string | null;
+          tenant_id: string;
+          verification_method: string;
+        };
+        Insert: {
+          asserted_statement: string;
+          asserted_value: Json;
+          business_id: string;
+          claim_category: string;
+          corrected_value?: Json | null;
+          created_at?: string;
+          created_by: string;
+          evidence_kind: Database["public"]["Enums"]["product_evidence_kind"];
+          expires_at?: string | null;
+          id?: string;
+          metadata?: Json;
+          observed_at?: string | null;
+          original_value_hash?: string | null;
+          reviewed_at?: string | null;
+          reviewer_id?: string | null;
+          source_kind: string;
+          source_version_id?: string | null;
+          target_record_id?: string | null;
+          target_record_table?: string | null;
+          tenant_id: string;
+          verification_method: string;
+        };
+        Update: {
+          asserted_statement?: string;
+          asserted_value?: Json;
+          business_id?: string;
+          claim_category?: string;
+          corrected_value?: Json | null;
+          created_at?: string;
+          created_by?: string;
+          evidence_kind?: Database["public"]["Enums"]["product_evidence_kind"];
+          expires_at?: string | null;
+          id?: string;
+          metadata?: Json;
+          observed_at?: string | null;
+          original_value_hash?: string | null;
+          reviewed_at?: string | null;
+          reviewer_id?: string | null;
+          source_kind?: string;
+          source_version_id?: string | null;
+          target_record_id?: string | null;
+          target_record_table?: string | null;
+          tenant_id?: string;
+          verification_method?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "business_evidence_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+          {
+            foreignKeyName: "business_evidence_source_version_id_fkey";
+            columns: ["source_version_id"];
+            isOneToOne: false;
+            referencedRelation: "source_versions";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      business_fact_evidence: {
+        Row: {
+          business_fact_id: string;
+          business_id: string;
+          created_at: string;
+          evidence_id: string;
+          relationship: Database["public"]["Enums"]["evidence_relationship"];
+          tenant_id: string;
+        };
+        Insert: {
+          business_fact_id: string;
+          business_id: string;
+          created_at?: string;
+          evidence_id: string;
+          relationship?: Database["public"]["Enums"]["evidence_relationship"];
+          tenant_id: string;
+        };
+        Update: {
+          business_fact_id?: string;
+          business_id?: string;
+          created_at?: string;
+          evidence_id?: string;
+          relationship?: Database["public"]["Enums"]["evidence_relationship"];
+          tenant_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "business_fact_evidence_business_fact_id_tenant_id_business_fkey";
+            columns: ["business_fact_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "business_facts";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+          {
+            foreignKeyName: "business_fact_evidence_evidence_id_tenant_id_business_id_fkey";
+            columns: ["evidence_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "business_evidence";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+        ];
+      };
       business_facts: {
         Row: {
           applicability: Json;
@@ -68,14 +318,18 @@ export type Database = {
           expires_at: string | null;
           fact_key: string;
           id: string;
+          importance: string;
           label: string;
           memory_state: Database["public"]["Enums"]["memory_state"];
           memory_type: Database["public"]["Enums"]["memory_type"];
           origin: string;
+          primary_evidence_id: string | null;
           review_due_at: string | null;
           review_status: Database["public"]["Enums"]["review_status"];
+          search_document: unknown;
           source_version_id: string | null;
           statement: string;
+          subject_entity_id: string | null;
           superseded_by: string | null;
           supersedes_id: string | null;
           tenant_id: string;
@@ -101,14 +355,18 @@ export type Database = {
           expires_at?: string | null;
           fact_key?: string;
           id?: string;
+          importance?: string;
           label: string;
           memory_state?: Database["public"]["Enums"]["memory_state"];
           memory_type?: Database["public"]["Enums"]["memory_type"];
           origin?: string;
+          primary_evidence_id?: string | null;
           review_due_at?: string | null;
           review_status?: Database["public"]["Enums"]["review_status"];
+          search_document?: unknown;
           source_version_id?: string | null;
           statement: string;
+          subject_entity_id?: string | null;
           superseded_by?: string | null;
           supersedes_id?: string | null;
           tenant_id: string;
@@ -134,14 +392,18 @@ export type Database = {
           expires_at?: string | null;
           fact_key?: string;
           id?: string;
+          importance?: string;
           label?: string;
           memory_state?: Database["public"]["Enums"]["memory_state"];
           memory_type?: Database["public"]["Enums"]["memory_type"];
           origin?: string;
+          primary_evidence_id?: string | null;
           review_due_at?: string | null;
           review_status?: Database["public"]["Enums"]["review_status"];
+          search_document?: unknown;
           source_version_id?: string | null;
           statement?: string;
+          subject_entity_id?: string | null;
           superseded_by?: string | null;
           supersedes_id?: string | null;
           tenant_id?: string;
@@ -161,11 +423,25 @@ export type Database = {
             referencedColumns: ["id", "tenant_id"];
           },
           {
+            foreignKeyName: "business_facts_primary_evidence_fkey";
+            columns: ["primary_evidence_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "business_evidence";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+          {
             foreignKeyName: "business_facts_source_version_id_fkey";
             columns: ["source_version_id"];
             isOneToOne: false;
             referencedRelation: "source_versions";
             referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "business_facts_subject_entity_fkey";
+            columns: ["subject_entity_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "business_entities";
+            referencedColumns: ["id", "tenant_id", "business_id"];
           },
           {
             foreignKeyName: "business_facts_superseded_by_fkey";
@@ -197,14 +473,17 @@ export type Database = {
           expires_at: string | null;
           hypothesis_type: string;
           id: string;
+          importance: string;
           label: string;
           memory_state: Database["public"]["Enums"]["memory_state"];
           memory_type: Database["public"]["Enums"]["memory_type"];
           rationale: string;
           review_due_at: string | null;
           review_status: Database["public"]["Enums"]["review_status"];
+          search_document: unknown;
           source_version_id: string | null;
           statement: string;
+          subject_entity_id: string | null;
           tenant_id: string;
           updated_at: string;
           updated_by: string | null;
@@ -223,14 +502,17 @@ export type Database = {
           expires_at?: string | null;
           hypothesis_type?: string;
           id?: string;
+          importance?: string;
           label: string;
           memory_state?: Database["public"]["Enums"]["memory_state"];
           memory_type?: Database["public"]["Enums"]["memory_type"];
           rationale?: string;
           review_due_at?: string | null;
           review_status?: Database["public"]["Enums"]["review_status"];
+          search_document?: unknown;
           source_version_id?: string | null;
           statement: string;
+          subject_entity_id?: string | null;
           tenant_id: string;
           updated_at?: string;
           updated_by?: string | null;
@@ -249,14 +531,17 @@ export type Database = {
           expires_at?: string | null;
           hypothesis_type?: string;
           id?: string;
+          importance?: string;
           label?: string;
           memory_state?: Database["public"]["Enums"]["memory_state"];
           memory_type?: Database["public"]["Enums"]["memory_type"];
           rationale?: string;
           review_due_at?: string | null;
           review_status?: Database["public"]["Enums"]["review_status"];
+          search_document?: unknown;
           source_version_id?: string | null;
           statement?: string;
+          subject_entity_id?: string | null;
           tenant_id?: string;
           updated_at?: string;
           updated_by?: string | null;
@@ -276,6 +561,139 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "source_versions";
             referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "business_hypotheses_subject_entity_fkey";
+            columns: ["subject_entity_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "business_entities";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+        ];
+      };
+      business_memberships: {
+        Row: {
+          business_id: string;
+          created_at: string;
+          role: Database["public"]["Enums"]["tenant_role"];
+          tenant_id: string;
+          updated_at: string;
+          user_id: string;
+        };
+        Insert: {
+          business_id: string;
+          created_at?: string;
+          role: Database["public"]["Enums"]["tenant_role"];
+          tenant_id: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          business_id?: string;
+          created_at?: string;
+          role?: Database["public"]["Enums"]["tenant_role"];
+          tenant_id?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "business_memberships_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+        ];
+      };
+      business_unknowns: {
+        Row: {
+          archived_at: string | null;
+          blocks_decisions: boolean;
+          business_id: string;
+          category: string;
+          created_at: string;
+          created_by: string;
+          evidence_needed: string | null;
+          id: string;
+          importance: number;
+          question: string;
+          resolution_method: string | null;
+          resolved_by_fact_id: string | null;
+          review_due_at: string | null;
+          search_document: unknown;
+          status: Database["public"]["Enums"]["product_unknown_status"];
+          subject_entity_id: string | null;
+          tenant_id: string;
+          updated_at: string;
+          updated_by: string | null;
+          why_it_matters: string | null;
+        };
+        Insert: {
+          archived_at?: string | null;
+          blocks_decisions?: boolean;
+          business_id: string;
+          category?: string;
+          created_at?: string;
+          created_by: string;
+          evidence_needed?: string | null;
+          id?: string;
+          importance?: number;
+          question: string;
+          resolution_method?: string | null;
+          resolved_by_fact_id?: string | null;
+          review_due_at?: string | null;
+          search_document?: unknown;
+          status?: Database["public"]["Enums"]["product_unknown_status"];
+          subject_entity_id?: string | null;
+          tenant_id: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          why_it_matters?: string | null;
+        };
+        Update: {
+          archived_at?: string | null;
+          blocks_decisions?: boolean;
+          business_id?: string;
+          category?: string;
+          created_at?: string;
+          created_by?: string;
+          evidence_needed?: string | null;
+          id?: string;
+          importance?: number;
+          question?: string;
+          resolution_method?: string | null;
+          resolved_by_fact_id?: string | null;
+          review_due_at?: string | null;
+          search_document?: unknown;
+          status?: Database["public"]["Enums"]["product_unknown_status"];
+          subject_entity_id?: string | null;
+          tenant_id?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          why_it_matters?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "business_unknowns_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+          {
+            foreignKeyName: "business_unknowns_resolved_by_fact_fkey";
+            columns: ["resolved_by_fact_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "business_facts";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+          {
+            foreignKeyName: "business_unknowns_subject_entity_id_tenant_id_business_id_fkey";
+            columns: ["subject_entity_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "business_entities";
+            referencedColumns: ["id", "tenant_id", "business_id"];
           },
         ];
       };
@@ -457,6 +875,7 @@ export type Database = {
           id: string;
           memory_state: Database["public"]["Enums"]["memory_state"];
           memory_type: Database["public"]["Enums"]["memory_type"];
+          professional_release_id: string | null;
           review_due_at: string | null;
           review_status: Database["public"]["Enums"]["review_status"];
           scope: Database["public"]["Enums"]["knowledge_scope"];
@@ -482,6 +901,7 @@ export type Database = {
           id?: string;
           memory_state?: Database["public"]["Enums"]["memory_state"];
           memory_type?: Database["public"]["Enums"]["memory_type"];
+          professional_release_id?: string | null;
           review_due_at?: string | null;
           review_status?: Database["public"]["Enums"]["review_status"];
           scope?: Database["public"]["Enums"]["knowledge_scope"];
@@ -507,6 +927,7 @@ export type Database = {
           id?: string;
           memory_state?: Database["public"]["Enums"]["memory_state"];
           memory_type?: Database["public"]["Enums"]["memory_type"];
+          professional_release_id?: string | null;
           review_due_at?: string | null;
           review_status?: Database["public"]["Enums"]["review_status"];
           scope?: Database["public"]["Enums"]["knowledge_scope"];
@@ -524,6 +945,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "businesses";
             referencedColumns: ["id", "tenant_id"];
+          },
+          {
+            foreignKeyName: "claims_professional_release_id_fkey";
+            columns: ["professional_release_id"];
+            isOneToOne: false;
+            referencedRelation: "professional_brain_releases";
+            referencedColumns: ["id"];
           },
           {
             foreignKeyName: "claims_tenant_id_fkey";
@@ -639,6 +1067,202 @@ export type Database = {
           },
         ];
       };
+      extraction_candidates: {
+        Row: {
+          business_id: string;
+          candidate_type: string;
+          confidence: number;
+          content_hash: string | null;
+          correction_evidence_id: string | null;
+          created_at: string;
+          id: string;
+          ingestion_item_id: string;
+          payload: Json;
+          prompt_injection_flags: Json;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          search_document: unknown;
+          source_locator: string | null;
+          status: Database["public"]["Enums"]["extraction_candidate_status"];
+          tenant_id: string;
+        };
+        Insert: {
+          business_id: string;
+          candidate_type: string;
+          confidence?: number;
+          content_hash?: string | null;
+          correction_evidence_id?: string | null;
+          created_at?: string;
+          id?: string;
+          ingestion_item_id: string;
+          payload: Json;
+          prompt_injection_flags?: Json;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          search_document?: unknown;
+          source_locator?: string | null;
+          status?: Database["public"]["Enums"]["extraction_candidate_status"];
+          tenant_id: string;
+        };
+        Update: {
+          business_id?: string;
+          candidate_type?: string;
+          confidence?: number;
+          content_hash?: string | null;
+          correction_evidence_id?: string | null;
+          created_at?: string;
+          id?: string;
+          ingestion_item_id?: string;
+          payload?: Json;
+          prompt_injection_flags?: Json;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          search_document?: unknown;
+          source_locator?: string | null;
+          status?: Database["public"]["Enums"]["extraction_candidate_status"];
+          tenant_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "extraction_candidates_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+          {
+            foreignKeyName: "extraction_candidates_correction_evidence_fkey";
+            columns: ["correction_evidence_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "business_evidence";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+          {
+            foreignKeyName: "extraction_candidates_ingestion_item_id_tenant_id_business_fkey";
+            columns: ["ingestion_item_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "ingestion_items";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+        ];
+      };
+      ingestion_items: {
+        Row: {
+          business_id: string;
+          content_hash: string | null;
+          created_at: string;
+          fetched_at: string | null;
+          id: string;
+          ingestion_run_id: string;
+          metadata: Json;
+          page_kind: string | null;
+          source_url: string | null;
+          source_version_id: string | null;
+          superseded_at: string | null;
+          tenant_id: string;
+        };
+        Insert: {
+          business_id: string;
+          content_hash?: string | null;
+          created_at?: string;
+          fetched_at?: string | null;
+          id?: string;
+          ingestion_run_id: string;
+          metadata?: Json;
+          page_kind?: string | null;
+          source_url?: string | null;
+          source_version_id?: string | null;
+          superseded_at?: string | null;
+          tenant_id: string;
+        };
+        Update: {
+          business_id?: string;
+          content_hash?: string | null;
+          created_at?: string;
+          fetched_at?: string | null;
+          id?: string;
+          ingestion_run_id?: string;
+          metadata?: Json;
+          page_kind?: string | null;
+          source_url?: string | null;
+          source_version_id?: string | null;
+          superseded_at?: string | null;
+          tenant_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "ingestion_items_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+          {
+            foreignKeyName: "ingestion_items_ingestion_run_id_tenant_id_business_id_fkey";
+            columns: ["ingestion_run_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "ingestion_runs";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+          {
+            foreignKeyName: "ingestion_items_source_version_id_fkey";
+            columns: ["source_version_id"];
+            isOneToOne: false;
+            referencedRelation: "source_versions";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      ingestion_runs: {
+        Row: {
+          business_id: string;
+          completed_at: string | null;
+          error_code: string | null;
+          id: string;
+          metadata: Json;
+          requested_at: string;
+          requested_by: string | null;
+          source_kind: string;
+          started_at: string | null;
+          status: Database["public"]["Enums"]["product_ingestion_status"];
+          tenant_id: string;
+        };
+        Insert: {
+          business_id: string;
+          completed_at?: string | null;
+          error_code?: string | null;
+          id?: string;
+          metadata?: Json;
+          requested_at?: string;
+          requested_by?: string | null;
+          source_kind: string;
+          started_at?: string | null;
+          status?: Database["public"]["Enums"]["product_ingestion_status"];
+          tenant_id: string;
+        };
+        Update: {
+          business_id?: string;
+          completed_at?: string | null;
+          error_code?: string | null;
+          id?: string;
+          metadata?: Json;
+          requested_at?: string;
+          requested_by?: string | null;
+          source_kind?: string;
+          started_at?: string | null;
+          status?: Database["public"]["Enums"]["product_ingestion_status"];
+          tenant_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "ingestion_runs_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+        ];
+      };
       lessons: {
         Row: {
           applicability: Json;
@@ -654,6 +1278,7 @@ export type Database = {
           id: string;
           memory_state: Database["public"]["Enums"]["memory_state"];
           memory_type: Database["public"]["Enums"]["memory_type"];
+          professional_release_id: string | null;
           replication_count: number;
           replication_metadata: Json;
           review_due_at: string | null;
@@ -679,6 +1304,7 @@ export type Database = {
           id?: string;
           memory_state?: Database["public"]["Enums"]["memory_state"];
           memory_type?: Database["public"]["Enums"]["memory_type"];
+          professional_release_id?: string | null;
           replication_count?: number;
           replication_metadata?: Json;
           review_due_at?: string | null;
@@ -704,6 +1330,7 @@ export type Database = {
           id?: string;
           memory_state?: Database["public"]["Enums"]["memory_state"];
           memory_type?: Database["public"]["Enums"]["memory_type"];
+          professional_release_id?: string | null;
           replication_count?: number;
           replication_metadata?: Json;
           review_due_at?: string | null;
@@ -722,6 +1349,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "businesses";
             referencedColumns: ["id", "tenant_id"];
+          },
+          {
+            foreignKeyName: "lessons_professional_release_id_fkey";
+            columns: ["professional_release_id"];
+            isOneToOne: false;
+            referencedRelation: "professional_brain_releases";
+            referencedColumns: ["id"];
           },
           {
             foreignKeyName: "lessons_tenant_id_fkey";
@@ -935,6 +1569,7 @@ export type Database = {
           memory_state: Database["public"]["Enums"]["memory_state"];
           memory_type: Database["public"]["Enums"]["memory_type"];
           prerequisites: Json;
+          professional_release_id: string | null;
           prohibited_actions: Json;
           recommended_actions: Json;
           required_information: Json;
@@ -967,6 +1602,7 @@ export type Database = {
           memory_state?: Database["public"]["Enums"]["memory_state"];
           memory_type?: Database["public"]["Enums"]["memory_type"];
           prerequisites?: Json;
+          professional_release_id?: string | null;
           prohibited_actions?: Json;
           recommended_actions?: Json;
           required_information?: Json;
@@ -999,6 +1635,7 @@ export type Database = {
           memory_state?: Database["public"]["Enums"]["memory_state"];
           memory_type?: Database["public"]["Enums"]["memory_type"];
           prerequisites?: Json;
+          professional_release_id?: string | null;
           prohibited_actions?: Json;
           recommended_actions?: Json;
           required_information?: Json;
@@ -1023,6 +1660,13 @@ export type Database = {
             referencedColumns: ["id", "tenant_id"];
           },
           {
+            foreignKeyName: "playbooks_professional_release_id_fkey";
+            columns: ["professional_release_id"];
+            isOneToOne: false;
+            referencedRelation: "professional_brain_releases";
+            referencedColumns: ["id"];
+          },
+          {
             foreignKeyName: "playbooks_tenant_id_fkey";
             columns: ["tenant_id"];
             isOneToOne: false;
@@ -1030,6 +1674,48 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      professional_brain_releases: {
+        Row: {
+          approved_at: string | null;
+          approved_by: string | null;
+          contract_hash: string;
+          contract_version: string;
+          created_at: string;
+          expires_at: string | null;
+          id: string;
+          release_key: string;
+          released_at: string | null;
+          review_status: Database["public"]["Enums"]["review_status"];
+          rights_status: Database["public"]["Enums"]["rights_status"];
+        };
+        Insert: {
+          approved_at?: string | null;
+          approved_by?: string | null;
+          contract_hash: string;
+          contract_version: string;
+          created_at?: string;
+          expires_at?: string | null;
+          id?: string;
+          release_key: string;
+          released_at?: string | null;
+          review_status?: Database["public"]["Enums"]["review_status"];
+          rights_status?: Database["public"]["Enums"]["rights_status"];
+        };
+        Update: {
+          approved_at?: string | null;
+          approved_by?: string | null;
+          contract_hash?: string;
+          contract_version?: string;
+          created_at?: string;
+          expires_at?: string | null;
+          id?: string;
+          release_key?: string;
+          released_at?: string | null;
+          review_status?: Database["public"]["Enums"]["review_status"];
+          rights_status?: Database["public"]["Enums"]["rights_status"];
+        };
+        Relationships: [];
       };
       profiles: {
         Row: {
@@ -1130,8 +1816,8 @@ export type Database = {
           permitted_use: string | null;
           published_at: string | null;
           publisher: string | null;
-          review_status: Database["public"]["Enums"]["review_status"];
           redistribute: boolean;
+          review_status: Database["public"]["Enums"]["review_status"];
           rights_expires_at: string | null;
           rights_notes: string | null;
           rights_status: Database["public"]["Enums"]["rights_status"];
@@ -1165,8 +1851,8 @@ export type Database = {
           permitted_use?: string | null;
           published_at?: string | null;
           publisher?: string | null;
-          review_status?: Database["public"]["Enums"]["review_status"];
           redistribute?: boolean;
+          review_status?: Database["public"]["Enums"]["review_status"];
           rights_expires_at?: string | null;
           rights_notes?: string | null;
           rights_status?: Database["public"]["Enums"]["rights_status"];
@@ -1200,8 +1886,8 @@ export type Database = {
           permitted_use?: string | null;
           published_at?: string | null;
           publisher?: string | null;
-          review_status?: Database["public"]["Enums"]["review_status"];
           redistribute?: boolean;
+          review_status?: Database["public"]["Enums"]["review_status"];
           rights_expires_at?: string | null;
           rights_notes?: string | null;
           rights_status?: Database["public"]["Enums"]["rights_status"];
@@ -1307,7 +1993,38 @@ export type Database = {
         };
         Returns: boolean;
       };
+      can_edit_own_scoped_draft: {
+        Args: {
+          row_business_id: string;
+          row_created_by: string;
+          row_review_status: Database["public"]["Enums"]["review_status"];
+          row_scope: Database["public"]["Enums"]["knowledge_scope"];
+          row_tenant_id: string;
+        };
+        Returns: boolean;
+      };
+      can_manage_business_context: {
+        Args: { target_business_id: string; target_tenant_id: string };
+        Returns: boolean;
+      };
       can_manage_memory: { Args: { row_tenant_id: string }; Returns: boolean };
+      can_manage_scoped_context: {
+        Args: {
+          row_business_id: string;
+          row_scope: Database["public"]["Enums"]["knowledge_scope"];
+          row_tenant_id: string;
+        };
+        Returns: boolean;
+      };
+      can_read_business_context: {
+        Args: {
+          row_archived_at: string;
+          row_review_status: Database["public"]["Enums"]["review_status"];
+          target_business_id: string;
+          target_tenant_id: string;
+        };
+        Returns: boolean;
+      };
       can_read_memory: {
         Args: {
           row_archived_at: string;
@@ -1325,6 +2042,26 @@ export type Database = {
         };
         Returns: boolean;
       };
+      can_read_own_scoped_draft: {
+        Args: {
+          row_business_id: string;
+          row_created_by: string;
+          row_review_status: Database["public"]["Enums"]["review_status"];
+          row_scope: Database["public"]["Enums"]["knowledge_scope"];
+          row_tenant_id: string;
+        };
+        Returns: boolean;
+      };
+      can_read_scoped_context: {
+        Args: {
+          row_archived_at: string;
+          row_business_id: string;
+          row_review_status: Database["public"]["Enums"]["review_status"];
+          row_scope: Database["public"]["Enums"]["knowledge_scope"];
+          row_tenant_id: string;
+        };
+        Returns: boolean;
+      };
       can_submit_own_memory_draft: {
         Args: {
           row_created_by: string;
@@ -1334,9 +2071,34 @@ export type Database = {
         };
         Returns: boolean;
       };
+      confirm_product_fact_from_evidence: {
+        Args: {
+          p_evidence_id: string;
+          p_fact_key: string;
+          p_label: string;
+          p_subject_entity_id?: string;
+        };
+        Returns: string;
+      };
       create_tenant_with_owner: {
         Args: { tenant_name: string; tenant_slug: string };
         Returns: string;
+      };
+      finish_product_brain_ingestion: {
+        Args: {
+          p_error_code?: string;
+          p_ingestion_run_id: string;
+          p_status: Database["public"]["Enums"]["product_ingestion_status"];
+        };
+        Returns: string;
+      };
+      has_business_role: {
+        Args: {
+          allowed_roles: Database["public"]["Enums"]["tenant_role"][];
+          target_business_id: string;
+          target_tenant_id: string;
+        };
+        Returns: boolean;
       };
       has_tenant_role: {
         Args: {
@@ -1345,7 +2107,99 @@ export type Database = {
         };
         Returns: boolean;
       };
+      is_business_member: {
+        Args: { target_business_id: string; target_tenant_id: string };
+        Returns: boolean;
+      };
       is_tenant_member: { Args: { target_tenant_id: string }; Returns: boolean };
+      load_product_brain_context: {
+        Args: {
+          p_business_id: string;
+          p_problem_type?: string;
+          p_query: string;
+          p_record_limit?: number;
+          p_task: string;
+        };
+        Returns: Json;
+      };
+      load_product_confirmation_records: {
+        Args: { p_business_id: string };
+        Returns: Json;
+      };
+      load_product_website_versions: {
+        Args: { p_business_id: string };
+        Returns: Json;
+      };
+      product_json_has_forbidden_keys: {
+        Args: { p_forbidden_keys: string[]; p_value: Json };
+        Returns: boolean;
+      };
+      record_product_brain_ingestion_item: {
+        Args: {
+          p_content_hash: string;
+          p_fetched_at: string;
+          p_ingestion_run_id: string;
+          p_metadata?: Json;
+          p_page_kind: string;
+          p_source_url: string;
+          p_source_version_id?: string;
+        };
+        Returns: string;
+      };
+      record_user_correction_evidence: {
+        Args: {
+          p_business_id: string;
+          p_claim_category: string;
+          p_corrected_value: Json;
+          p_target_record_id: string;
+          p_target_record_table: string;
+        };
+        Returns: string;
+      };
+      resolve_product_claim_authority: {
+        Args: { p_claim_category: string; p_evidence_id: string };
+        Returns: {
+          authority: Database["public"]["Enums"]["product_claim_authority"];
+          reason: string;
+        }[];
+      };
+      review_product_brain_candidate: {
+        Args: {
+          p_candidate_id: string;
+          p_corrected_value?: Json;
+          p_disposition: string;
+        };
+        Returns: string;
+      };
+      set_business_directive: {
+        Args: {
+          p_business_id: string;
+          p_directive_type: Database["public"]["Enums"]["product_directive_type"];
+          p_priority?: number;
+          p_statement: string;
+          p_value?: Json;
+        };
+        Returns: string;
+      };
+      stage_product_brain_extraction_candidate: {
+        Args: {
+          p_candidate_type: string;
+          p_confidence: number;
+          p_ingestion_item_id: string;
+          p_payload: Json;
+          p_prompt_injection_flags?: Json;
+          p_source_locator?: string;
+        };
+        Returns: string;
+      };
+      start_product_brain_ingestion: {
+        Args: {
+          p_business_id: string;
+          p_metadata?: Json;
+          p_source_kind: string;
+        };
+        Returns: string;
+      };
       supersede_business_fact: {
         Args: {
           previous_fact_id: string;
@@ -1377,6 +2231,23 @@ export type Database = {
       };
     };
     Enums: {
+      business_entity_type:
+        | "PRODUCT"
+        | "FEATURE"
+        | "USE_CASE"
+        | "CUSTOMER_SEGMENT"
+        | "JOB"
+        | "PAIN"
+        | "DESIRED_OUTCOME"
+        | "OBJECTION"
+        | "ALTERNATIVE"
+        | "COMPETITOR"
+        | "POSITIONING"
+        | "OFFER"
+        | "PRICING_PLAN"
+        | "FUNNEL_STAGE"
+        | "CHANNEL"
+        | "METRIC";
       evidence_quality:
         | "UNVERIFIED"
         | "SOURCE_SUPPORTED"
@@ -1385,6 +2256,8 @@ export type Database = {
         | "EXPERIMENT_SUPPORTED"
         | "REPLICATED";
       evidence_relationship: "SUPPORTS" | "CONTRADICTS" | "QUALIFIES" | "DUPLICATES" | "SUPERSEDES";
+      extraction_candidate_status:
+        "PENDING" | "CONFIRMED" | "CORRECTED" | "REJECTED" | "DEFERRED" | "ARCHIVED";
       knowledge_scope: "GLOBAL" | "TENANT" | "BUSINESS";
       memory_state:
         | "FACT"
@@ -1398,16 +2271,35 @@ export type Database = {
         | "STALE";
       memory_type:
         "SEMANTIC" | "PROCEDURAL" | "EPISODIC" | "BUSINESS" | "CAUSAL" | "TEMPORAL" | "PREFERENCE";
+      product_claim_authority: "UNTRUSTED" | "USER_CONFIRMED" | "VERIFIED";
+      product_directive_type:
+        | "OBJECTIVE"
+        | "CONSTRAINT"
+        | "PREFERENCE"
+        | "PROHIBITION"
+        | "BUDGET_POLICY"
+        | "APPROVAL_POLICY";
+      product_evidence_kind:
+        | "USER_CORRECTION"
+        | "MANUAL_INPUT"
+        | "WEBSITE_CLAIM"
+        | "ANALYTICS_EVENT"
+        | "BILLING_RECORD"
+        | "USER_DIRECTIVE"
+        | "EXTERNAL_REFERENCE"
+        | "SYSTEM_VERIFICATION";
+      product_ingestion_status: "QUEUED" | "RUNNING" | "SUCCEEDED" | "FAILED" | "CANCELLED";
+      product_unknown_status: "OPEN" | "IN_RESEARCH" | "RESOLVED" | "DEFERRED" | "REJECTED";
       review_status: "DRAFT" | "IN_REVIEW" | "APPROVED" | "REJECTED" | "ARCHIVED";
       rights_status:
         | "UNKNOWN"
-        | "REFERENCE_ONLY"
-        | "CREATIVE_COMMONS"
         | "USER_OWNED"
         | "PUBLIC_DOMAIN"
         | "AUTHORIZED_INTERNAL"
         | "LICENSED_COMMERCIAL"
-        | "RESTRICTED";
+        | "RESTRICTED"
+        | "REFERENCE_ONLY"
+        | "CREATIVE_COMMONS";
       source_type:
         | "OFFICIAL_DOCUMENTATION"
         | "BOOK"
@@ -1540,6 +2432,24 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      business_entity_type: [
+        "PRODUCT",
+        "FEATURE",
+        "USE_CASE",
+        "CUSTOMER_SEGMENT",
+        "JOB",
+        "PAIN",
+        "DESIRED_OUTCOME",
+        "OBJECTION",
+        "ALTERNATIVE",
+        "COMPETITOR",
+        "POSITIONING",
+        "OFFER",
+        "PRICING_PLAN",
+        "FUNNEL_STAGE",
+        "CHANNEL",
+        "METRIC",
+      ],
       evidence_quality: [
         "UNVERIFIED",
         "SOURCE_SUPPORTED",
@@ -1549,6 +2459,14 @@ export const Constants = {
         "REPLICATED",
       ],
       evidence_relationship: ["SUPPORTS", "CONTRADICTS", "QUALIFIES", "DUPLICATES", "SUPERSEDES"],
+      extraction_candidate_status: [
+        "PENDING",
+        "CONFIRMED",
+        "CORRECTED",
+        "REJECTED",
+        "DEFERRED",
+        "ARCHIVED",
+      ],
       knowledge_scope: ["GLOBAL", "TENANT", "BUSINESS"],
       memory_state: [
         "FACT",
@@ -1570,16 +2488,37 @@ export const Constants = {
         "TEMPORAL",
         "PREFERENCE",
       ],
+      product_claim_authority: ["UNTRUSTED", "USER_CONFIRMED", "VERIFIED"],
+      product_directive_type: [
+        "OBJECTIVE",
+        "CONSTRAINT",
+        "PREFERENCE",
+        "PROHIBITION",
+        "BUDGET_POLICY",
+        "APPROVAL_POLICY",
+      ],
+      product_evidence_kind: [
+        "USER_CORRECTION",
+        "MANUAL_INPUT",
+        "WEBSITE_CLAIM",
+        "ANALYTICS_EVENT",
+        "BILLING_RECORD",
+        "USER_DIRECTIVE",
+        "EXTERNAL_REFERENCE",
+        "SYSTEM_VERIFICATION",
+      ],
+      product_ingestion_status: ["QUEUED", "RUNNING", "SUCCEEDED", "FAILED", "CANCELLED"],
+      product_unknown_status: ["OPEN", "IN_RESEARCH", "RESOLVED", "DEFERRED", "REJECTED"],
       review_status: ["DRAFT", "IN_REVIEW", "APPROVED", "REJECTED", "ARCHIVED"],
       rights_status: [
         "UNKNOWN",
-        "REFERENCE_ONLY",
-        "CREATIVE_COMMONS",
         "USER_OWNED",
         "PUBLIC_DOMAIN",
         "AUTHORIZED_INTERNAL",
         "LICENSED_COMMERCIAL",
         "RESTRICTED",
+        "REFERENCE_ONLY",
+        "CREATIVE_COMMONS",
       ],
       source_type: [
         "OFFICIAL_DOCUMENTATION",

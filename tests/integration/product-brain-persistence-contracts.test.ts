@@ -8,9 +8,17 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const migrationPath = "supabase/migrations/20260825103714_product_brain_persistence_and_rls.sql";
 const hardeningMigrationPath =
   "supabase/migrations/20260825152000_product_brain_adversarial_hardening.sql";
+const hostedCompatibilityMigrationPath =
+  "supabase/migrations/20260825173000_product_brain_hosted_pgcrypto_compatibility.sql";
+const liveVerificationMigrationPath =
+  "supabase/migrations/20260825174500_product_brain_live_verification_fixes.sql";
+const memorySubmissionCompatibilityMigrationPath =
+  "supabase/migrations/20260825180000_product_brain_memory_submission_compatibility.sql";
+const foreignKeyIndexMigrationPath =
+  "supabase/migrations/20260825181500_product_brain_foreign_key_indexes.sql";
 const source = (relativePath: string) => readFile(path.join(projectRoot, relativePath), "utf8");
 const migrationSource = async () =>
-  `${await source(migrationPath)}\n${await source(hardeningMigrationPath)}`;
+  `${await source(migrationPath)}\n${await source(hardeningMigrationPath)}\n${await source(hostedCompatibilityMigrationPath)}\n${await source(liveVerificationMigrationPath)}\n${await source(memorySubmissionCompatibilityMigrationPath)}\n${await source(foreignKeyIndexMigrationPath)}`;
 
 describe("Product Brain authoritative persistence contracts", () => {
   it("keeps the pgTAP plan aligned with all security assertions", async () => {
@@ -56,10 +64,14 @@ describe("Product Brain authoritative persistence contracts", () => {
   });
 
   it("keeps authority and reviewer identity inside actor-bound database functions", async () => {
-    const [migration, hardening] = await Promise.all([
-      migrationSource(),
-      source(hardeningMigrationPath),
-    ]);
+    const [migration, hardening, hostedCompatibility, liveVerification, memorySubmission] =
+      await Promise.all([
+        migrationSource(),
+        source(hardeningMigrationPath),
+        source(hostedCompatibilityMigrationPath),
+        source(liveVerificationMigrationPath),
+        source(memorySubmissionCompatibilityMigrationPath),
+      ]);
     expect(migration).toMatch(
       /create function public\.record_user_correction_evidence\([\s\S]*?actor_id uuid := auth\.uid\(\)/u,
     );
@@ -74,6 +86,33 @@ describe("Product Brain authoritative persistence contracts", () => {
     expect(hardening).toMatch(
       /revoke all on function public\.is_business_member[\s\S]*?from service_role/iu,
     );
+    expect(hostedCompatibility).toContain(
+      "alter function public.record_user_correction_evidence(uuid, text, uuid, text, jsonb)",
+    );
+    expect(hostedCompatibility).toContain(
+      "alter function public.load_product_brain_context(uuid, text, text, text, integer)",
+    );
+    expect(
+      hostedCompatibility.match(/set search_path = public, extensions, pg_temp;/gu),
+    ).toHaveLength(2);
+    expect(hostedCompatibility).not.toMatch(/\bgrant\b/iu);
+    expect(liveVerification).toContain(
+      "Only a business owner or admin can transition business memory.",
+    );
+    expect(liveVerification).toContain(
+      "websearch_to_tsquery('simple', btrim(p_task))\n    || websearch_to_tsquery",
+    );
+    expect(liveVerification).toContain("set search_path = public, extensions, pg_temp");
+    expect(liveVerification).not.toMatch(/\bgrant\b/iu);
+    expect(memorySubmission.match(/public\.can_submit_own_memory_draft/gu)).toHaveLength(3);
+    expect(memorySubmission).toContain("review_status in ('DRAFT'::public.review_status");
+    expect(memorySubmission).toContain("evidence_quality = 'UNVERIFIED'::public.evidence_quality");
+    expect(memorySubmission).not.toContain("'APPROVED'::public.review_status");
+    const foreignKeyIndexes = await source(foreignKeyIndexMigrationPath);
+    expect(foreignKeyIndexes.match(/create index if not exists/gu)).toHaveLength(30);
+    expect(foreignKeyIndexes).toContain("business_memberships_business_fk_idx");
+    expect(foreignKeyIndexes).toContain("extraction_candidates_item_scope_fk_idx");
+    expect(foreignKeyIndexes).toContain("professional_releases_approved_by_fk_idx");
     expect(migration).not.toMatch(/record_user_correction_evidence\([^)]*reviewer/iu);
     expect(migration).not.toMatch(/resolve_product_claim_authority\([^)]*authority/iu);
   });
