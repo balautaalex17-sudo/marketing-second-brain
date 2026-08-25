@@ -15,34 +15,11 @@ import {
 } from "@/lib/product-brain/v0.1.1/context-builder.mjs";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
+import {
+  parseCanonicalProductContextPacket,
+  type CanonicalProductContextPacket,
+} from "./canonical-context-packet";
 import { loadProfessionalRoutes } from "./professional-routing";
-
-const recordSchema = z.record(z.string(), z.unknown());
-const recordArraySchema = z.array(recordSchema);
-const canonicalPacketSchema = z
-  .object({
-    tenant_id: z.string().uuid(),
-    business_id: z.string().uuid(),
-    facts: recordArraySchema,
-    hypotheses: recordArraySchema,
-    directives: recordArraySchema,
-    unknowns: recordArraySchema,
-    decisions: recordArraySchema,
-    conflicts: recordArraySchema,
-    optional: recordArraySchema,
-    evidenceItems: recordArraySchema,
-    retrieval: recordSchema,
-    professional: z
-      .object({
-        release: recordSchema.nullable(),
-        rights: recordArraySchema,
-        records: recordArraySchema,
-      })
-      .strict(),
-  })
-  .strict();
-
-type CanonicalPacket = z.infer<typeof canonicalPacketSchema>;
 
 interface ProductBrainRpcError {
   readonly message: string;
@@ -96,9 +73,9 @@ const requestSchema = z
   .strict();
 
 function routeProfessionalPacket(
-  packet: CanonicalPacket,
+  packet: CanonicalProductContextPacket,
   routing: ProfessionalRoutePlan,
-): CanonicalPacket {
+): CanonicalProductContextPacket {
   const allowedLaneIds = new Set(Object.values(routing.roles).flat());
   const allowedRouteIds = new Set(routing.route_ids);
   const records = packet.professional.records.filter((record) => {
@@ -125,7 +102,7 @@ function routeProfessionalPacket(
 async function loadCanonicalPacket(
   input: BuildProductContextInput,
   routing: ProfessionalRoutePlan,
-): Promise<CanonicalPacket> {
+): Promise<CanonicalProductContextPacket> {
   const client = (await createSupabaseServerClient()) as unknown as ProductBrainRpcClient;
   const { data, error } = await client.rpc("load_product_brain_context", {
     p_business_id: input.businessId,
@@ -135,11 +112,11 @@ async function loadCanonicalPacket(
     p_record_limit: 100,
   });
   if (error) throw new Error(`Product context could not be loaded: ${error.message}`);
-  return routeProfessionalPacket(canonicalPacketSchema.parse(data), routing);
+  return routeProfessionalPacket(parseCanonicalProductContextPacket(data), routing);
 }
 
 function createCanonicalStore(
-  packetPromise: Promise<CanonicalPacket>,
+  packetPromise: Promise<CanonicalProductContextPacket>,
 ): CanonicalProductContextStore {
   return {
     getBusiness: async () => {

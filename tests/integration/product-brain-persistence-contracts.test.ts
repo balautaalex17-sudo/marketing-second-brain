@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
+import { parseCanonicalProductContextPacket } from "@/lib/product-brain/canonical-context-packet";
+
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const migrationPath = "supabase/migrations/20260825103714_product_brain_persistence_and_rls.sql";
 const hardeningMigrationPath =
@@ -152,9 +154,10 @@ describe("Product Brain authoritative persistence contracts", () => {
   });
 
   it("loads query-specific private context and release-gated global Professional evidence", async () => {
-    const [migration, serverBuilder] = await Promise.all([
+    const [migration, serverBuilder, packetContract] = await Promise.all([
       migrationSource(),
       source("lib/product-brain/server-context-builder.ts"),
+      source("lib/product-brain/canonical-context-packet.ts"),
     ]);
     expect(migration).toContain("create function public.load_product_brain_context(");
     expect(migration).toMatch(
@@ -180,12 +183,49 @@ describe("Product Brain authoritative persistence contracts", () => {
     expect(serverBuilder).toContain("routeProfessionalPacket");
     expect(serverBuilder).toContain("allowedLaneIds");
     expect(serverBuilder).toContain("allowedRouteIds");
-    expect(serverBuilder).toContain("retrieval: recordSchema");
-    expect(serverBuilder).toContain(".strict()");
+    expect(serverBuilder).toContain("parseCanonicalProductContextPacket");
+    expect(packetContract).toContain("route_filter: professionalRouteFilterSchema");
+    expect(packetContract).toContain("retrieval: recordSchema");
+    expect(packetContract).toContain(".strict()");
     expect(serverBuilder).not.toMatch(/interface BuildProductContextInput\s*\{[^}]*tenantId/iu);
     expect(serverBuilder).not.toMatch(
       /interface BuildProductContextInput\s*\{[^}]*professionalRelease/iu,
     );
+  });
+
+  it("accepts the exact live RPC route filter and rejects packet drift", () => {
+    const packet = {
+      tenant_id: "00000000-0000-4000-8000-000000000001",
+      business_id: "00000000-0000-4000-8000-000000000002",
+      facts: [],
+      hypotheses: [],
+      directives: [],
+      unknowns: [],
+      decisions: [],
+      conflicts: [],
+      optional: [],
+      evidenceItems: [],
+      retrieval: { mandatory_truncated: false },
+      professional: {
+        release: null,
+        rights: [],
+        records: [],
+        route_filter: {
+          mode: "PROBLEM_TYPE_APPLICABILITY_REQUIRED",
+          problem_type: "PRICING",
+          route_compatible: true,
+          omission_reason: null,
+        },
+      },
+    };
+
+    expect(parseCanonicalProductContextPacket(packet)).toEqual(packet);
+    expect(() =>
+      parseCanonicalProductContextPacket({
+        ...packet,
+        professional: { ...packet.professional, caller_release_override: true },
+      }),
+    ).toThrow();
   });
 
   it("removes ordinary request paths that used to claim a fact was confirmed", async () => {
