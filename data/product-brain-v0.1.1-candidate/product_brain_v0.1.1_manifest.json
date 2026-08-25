@@ -1,0 +1,43 @@
+{
+  "contract_id": "PRIVATE_PRODUCT_BRAIN_V0_1_1_CANDIDATE",
+  "contract_version": "0.1.1-candidate.1",
+  "contract_sha256": "d9edf879cedb53666061943923a0e3373592cf9f2f0125c6a052205e85b34abd",
+  "test_sha256": "1c9df52f26b98647c31ab003a8676078d3f30ecb6003cdef5ccb59f56c535e02",
+  "professional_audit_baseline": "6848778cecc5365dd9d17b019e9c05d82f902f0f",
+  "historical_v0_1_sha256": "1044c09def34346e34348f760597df47ba8d97c1ff94ff5a92b50b4e2850d755",
+  "context_priority_policy": [
+    "directives",
+    "facts",
+    "conflicts",
+    "unknowns",
+    "query_facts",
+    "hypotheses",
+    "decisions",
+    "professional",
+    "optional"
+  ],
+  "authority_policy": {
+    "canonical_source": "POSTGRESQL_AND_AUTHENTICATED_SERVER_STATE",
+    "caller_authority_fields": "REJECTED",
+    "verified_business_precedence": "VERIFIED_FIRST_PARTY_BUSINESS_EVIDENCE",
+    "professional_role": "QUALIFY_QUESTION_SUGGEST_TEST_NEVER_OVERWRITE",
+    "claim_specific": true,
+    "external_text": "UNTRUSTED_STAGING_ONLY"
+  },
+  "scope_policy": {
+    "private": "BUSINESS",
+    "professional": "GLOBAL",
+    "global_tenant_id": null,
+    "global_business_id": null,
+    "selected_business_is_not_entitlement": true
+  },
+  "pb4_boundary": [
+    "EXPERIMENT_PINS_BRAIN_REVISION",
+    "EXPERIMENT_PINS_CONTEXT",
+    "EXPERIMENT_PINS_METRIC_DEFINITION",
+    "NON_RANDOMIZED_IS_NOT_CAUSAL",
+    "SIMULATED_IS_NOT_CAUSAL",
+    "LESSON_REMAINS_OBSERVATION_REVIEW_GATED"
+  ],
+  "content_hash": "d9d550aac657accd647660cf2f6d5f124a557f1b203cc01faa9adaeab27cb67f"
+}

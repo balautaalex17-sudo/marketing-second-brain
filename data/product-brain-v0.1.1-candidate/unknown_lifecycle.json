@@ -1,0 +1,21 @@
+{
+  "statuses": [
+    "OPEN",
+    "IN_RESEARCH",
+    "RESOLVED",
+    "DEFERRED",
+    "REJECTED"
+  ],
+  "in_context": [
+    "OPEN",
+    "IN_RESEARCH",
+    "DEFERRED"
+  ],
+  "excluded": [
+    "RESOLVED",
+    "REJECTED",
+    "ARCHIVED",
+    "CONFIRMED_WITH_NULL"
+  ],
+  "null_value_rule": "UNKNOWN records must keep value null until a human-confirmed value exists"
+}

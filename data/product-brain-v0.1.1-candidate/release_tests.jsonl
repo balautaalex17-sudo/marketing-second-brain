@@ -1,0 +1,13 @@
+{"release_test_id":"PB1.1-RT-001","stable_id":"PB1.1-RT-001","test_kind":"CALLER_AUTHORITY_FIELDS_REJECTED","pass":true}
+{"release_test_id":"PB1.1-RT-002","stable_id":"PB1.1-RT-002","test_kind":"MANDATORY_PRIORITY_IS_RESERVED","pass":true}
+{"release_test_id":"PB1.1-RT-003","stable_id":"PB1.1-RT-003","test_kind":"QUERY_SPECIFIC_RETRIEVAL","pass":true}
+{"release_test_id":"PB1.1-RT-004","stable_id":"PB1.1-RT-004","test_kind":"IRRELEVANT_RECORDS_EXCLUDED","pass":true}
+{"release_test_id":"PB1.1-RT-005","stable_id":"PB1.1-RT-005","test_kind":"GLOBAL_PROFESSIONAL_SCOPE","pass":true}
+{"release_test_id":"PB1.1-RT-006","stable_id":"PB1.1-RT-006","test_kind":"BUSINESS_FACT_PRECEDENCE","pass":true}
+{"release_test_id":"PB1.1-RT-007","stable_id":"PB1.1-RT-007","test_kind":"BUSINESS_EVIDENCE_CONFLICT","pass":true}
+{"release_test_id":"PB1.1-RT-008","stable_id":"PB1.1-RT-008","test_kind":"USER_CORRECTION_PROVENANCE","pass":true}
+{"release_test_id":"PB1.1-RT-009","stable_id":"PB1.1-RT-009","test_kind":"UNKNOWN_LIFECYCLE_EXCLUSION","pass":true}
+{"release_test_id":"PB1.1-RT-010","stable_id":"PB1.1-RT-010","test_kind":"MANDATORY_OVERFLOW_FAIL_CLOSED","pass":true}
+{"release_test_id":"PB1.1-RT-011","stable_id":"PB1.1-RT-011","test_kind":"DETERMINISTIC_CONTENT_HASH","pass":true}
+{"release_test_id":"PB1.1-RT-012","stable_id":"PB1.1-RT-012","test_kind":"HISTORICAL_V01_IMMUTABILITY","pass":true}
+{"release_test_id":"PB1.1-RT-013","stable_id":"PB1.1-RT-013","test_kind":"PB4_SIMULATION_ONLY","pass":true}

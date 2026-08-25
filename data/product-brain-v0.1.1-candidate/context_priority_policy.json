@@ -1,0 +1,22 @@
+{
+  "policy_id": "PB1.1-CONTEXT-PRIORITY",
+  "priority": [
+    "directives",
+    "facts",
+    "conflicts",
+    "unknowns",
+    "query_facts",
+    "hypotheses",
+    "decisions",
+    "professional",
+    "optional"
+  ],
+  "mandatory": [
+    "directives",
+    "critical facts",
+    "blocking conflicts",
+    "blocking/high unknowns"
+  ],
+  "omission_policy": "lower-priority records are omitted first and each omission is recorded",
+  "overflow_policy": "fail closed when mandatory records exceed the requested ceiling"
+}
