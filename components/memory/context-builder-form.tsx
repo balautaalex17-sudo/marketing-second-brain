@@ -6,9 +6,9 @@ export function ContextBuilderForm({ businessId }: ContextBuilderFormProps) {
   return (
     <form action={`/app/businesses/${businessId}/memory`} className="card stack" method="get">
       <div>
-        <h2>Context Builder</h2>
+        <h2>Decision Context</h2>
         <p className="muted">
-          Retrieves only stored, authorized records with deterministic ranking.
+          Combines this business&apos;s private memory with approved global Professional evidence.
         </p>
       </div>
       <label className="field">
@@ -19,11 +19,8 @@ export function ContextBuilderForm({ businessId }: ContextBuilderFormProps) {
         Query
         <input name="query" required />
       </label>
-      <label className="field checkbox-field">
-        <input name="includeContradictions" type="checkbox" value="true" /> Include contradictions
-      </label>
       <button className="button" type="submit">
-        Build stored context
+        Build decision context
       </button>
     </form>
   );

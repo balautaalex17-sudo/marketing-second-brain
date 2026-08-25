@@ -6,23 +6,22 @@ import { EmptyKnowledgeState } from "@/components/memory/empty-knowledge-state";
 import { MemoryList } from "@/components/memory/memory-list";
 import { canCreateKnowledgeDraft, canManageKnowledge } from "@/lib/auth/permissions";
 import { requireTenantContext } from "@/lib/auth/require-user";
-import { buildMarketingContext } from "@/lib/memory/context-builder";
-import { MemoryDomainError } from "@/lib/memory/types";
+import { loadProductConfirmationExperience } from "@/lib/product-brain/confirmation-service";
+import { buildDecisionContext } from "@/lib/product-brain/server-context-builder";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 import {
-  addBusinessFactAction,
   archiveMemoryRecordAction,
   createBusinessHypothesisAction,
   createLessonDraftAction,
-  reviewBusinessHypothesisAction,
-  supersedeBusinessFactAction,
+  ingestBusinessWebsiteAction,
+  reviewProductCandidateAction,
   transitionMemoryStateAction,
 } from "../../../actions";
 
 interface BusinessMemoryPageProps {
   params: Promise<{ businessId: string }>;
-  searchParams: Promise<{ task?: string; query?: string; includeContradictions?: string }>;
+  searchParams: Promise<{ task?: string; query?: string }>;
 }
 
 function jsonArrayLength(value: unknown): number {
@@ -39,7 +38,7 @@ export default async function BusinessMemoryPage({
   const client = await createSupabaseServerClient();
   const { data: business } = await client
     .from("businesses")
-    .select("id, name")
+    .select("id, name, website_url")
     .eq("id", businessId)
     .eq("tenant_id", tenant.tenantId)
     .maybeSingle();
@@ -78,21 +77,26 @@ export default async function BusinessMemoryPage({
         .limit(12),
     ]);
 
-  let contextResult: Awaited<ReturnType<typeof buildMarketingContext>> | null = null;
+  let contextResult: Awaited<ReturnType<typeof buildDecisionContext>> | null = null;
   let contextError: string | null = null;
   if (search.task && search.query) {
     try {
-      contextResult = await buildMarketingContext({
-        tenantId: tenant.tenantId,
+      contextResult = await buildDecisionContext({
         businessId,
         task: search.task,
         query: search.query,
-        includeContradictions: search.includeContradictions === "true",
       });
     } catch (error) {
-      contextError =
-        error instanceof MemoryDomainError ? error.message : "Stored context could not be built.";
+      contextError = error instanceof Error ? error.message : "Stored context could not be built.";
     }
+  }
+
+  let productReview: Awaited<ReturnType<typeof loadProductConfirmationExperience>> | null = null;
+  let productReviewError: string | null = null;
+  try {
+    productReview = await loadProductConfirmationExperience(businessId);
+  } catch (error) {
+    productReviewError = error instanceof Error ? error.message : "Product review could not load.";
   }
 
   const manager = canManageKnowledge(tenant.role);
@@ -108,6 +112,115 @@ export default async function BusinessMemoryPage({
           Business overview
         </Link>
       </div>
+
+      <section className="card stack">
+        <div>
+          <h2>Private Product Brain review</h2>
+          <p className="muted">
+            Review only the most consequential candidates. Reviewed website text still remains
+            staging until canonical evidence separately qualifies it.
+          </p>
+        </div>
+        {productReviewError ? <p className="error">{productReviewError}</p> : null}
+        {productReview ? (
+          <>
+            <div className="three-column">
+              <MemoryList
+                title="What I know"
+                items={productReview.whatIKnow.slice(0, 7).map((record) => ({
+                  id: record.id,
+                  title: record.title,
+                  detail: "Verified or user-confirmed business fact",
+                  state: "FACT",
+                  review: record.reviewStatus,
+                }))}
+              />
+              <MemoryList
+                title="What I inferred"
+                items={productReview.whatIInferred.slice(0, 7).map((record) => ({
+                  id: record.id,
+                  title: record.title,
+                  detail: "Review-gated hypothesis or extraction candidate",
+                  state: "HYPOTHESIS",
+                  review: record.reviewStatus,
+                }))}
+              />
+              <MemoryList
+                title="What I still need"
+                items={productReview.whatIStillNeed.slice(0, 7).map((record) => ({
+                  id: record.id,
+                  title: record.title,
+                  detail: record.blocking ? "Blocks a decision" : "Open business unknown",
+                  state: "UNKNOWN",
+                  review: record.reviewStatus,
+                }))}
+              />
+            </div>
+            {productReview.reviewQueue
+              .filter((record) => record.kind === "EXTRACTION_CANDIDATE")
+              .map((record) => (
+                <form action={reviewProductCandidateAction} className="card stack" key={record.id}>
+                  <input name="businessId" type="hidden" value={businessId} />
+                  <input name="candidateId" type="hidden" value={record.id} />
+                  <div>
+                    <strong>{record.title}</strong>
+                    <p className="muted">
+                      Priority {Math.round(record.priorityScore)}. Staging only.
+                    </p>
+                  </div>
+                  <label className="field">
+                    Corrected value as a JSON object, required only for Correct
+                    <textarea name="correctedValue" placeholder={'{"value":"corrected text"}'} />
+                  </label>
+                  <div className="row">
+                    <button name="disposition" type="submit" value="CONFIRM">
+                      Confirm candidate
+                    </button>
+                    <button name="disposition" type="submit" value="CORRECT">
+                      Correct
+                    </button>
+                    <button name="disposition" type="submit" value="REJECT">
+                      Reject
+                    </button>
+                    <button name="disposition" type="submit" value="LEAVE_UNKNOWN">
+                      Leave unknown
+                    </button>
+                  </div>
+                </form>
+              ))}
+          </>
+        ) : null}
+      </section>
+
+      {canDraft ? (
+        <form action={ingestBusinessWebsiteAction} className="card stack">
+          <h2>Refresh from an authorized website</h2>
+          <p className="muted">
+            Fetches at most 25 high-information pages. It retains hashes and metadata, never raw
+            HTML, and creates only review-gated candidates.
+          </p>
+          <input name="businessId" type="hidden" value={businessId} />
+          <label className="field">
+            HTTPS website
+            <input defaultValue={business.website_url ?? ""} name="canonicalUrl" required />
+          </label>
+          <label className="field">
+            Maximum pages
+            <input defaultValue="15" max="25" min="1" name="maxPages" type="number" />
+          </label>
+          <label className="field checkbox-field">
+            <input name="robotsAllowed" type="checkbox" value="true" required /> I checked that
+            robots.txt permits this bounded fetch.
+          </label>
+          <label className="field checkbox-field">
+            <input name="termsAcknowledged" type="checkbox" value="true" required /> I am authorized
+            to analyze this business website.
+          </label>
+          <button className="button" type="submit">
+            Stage website candidates
+          </button>
+        </form>
+      ) : null}
 
       <div className="two-column">
         <MemoryList
@@ -130,34 +243,6 @@ export default async function BusinessMemoryPage({
             review: hypothesis.review_status,
           }))}
         >
-          {manager && hypotheses?.some((hypothesis) => hypothesis.review_status !== "APPROVED") ? (
-            <div className="stack compact-stack">
-              {hypotheses
-                .filter((hypothesis) => hypothesis.review_status !== "APPROVED")
-                .map((hypothesis) => (
-                  <form action={reviewBusinessHypothesisAction} className="row" key={hypothesis.id}>
-                    <input name="hypothesisId" type="hidden" value={hypothesis.id} />
-                    <input name="businessId" type="hidden" value={businessId} />
-                    <button
-                      className="button secondary-button"
-                      name="reviewStatus"
-                      type="submit"
-                      value="APPROVED"
-                    >
-                      Approve {hypothesis.label}
-                    </button>
-                    <button
-                      className="button danger-button"
-                      name="reviewStatus"
-                      type="submit"
-                      value="REJECTED"
-                    >
-                      Reject
-                    </button>
-                  </form>
-                ))}
-            </div>
-          ) : null}
           {manager
             ? (hypotheses ?? [])
                 .filter((hypothesis) => !hypothesis.archived_at)
@@ -221,103 +306,8 @@ export default async function BusinessMemoryPage({
               {fact.confirmed_by ?? "not recorded"}; provenance version:{" "}
               {fact.source_version_id ?? "none"}; origin: {fact.supersedes_id ?? "manual"}
             </p>
-            {manager ? (
-              <details>
-                <summary>Supersede this fact without erasing history</summary>
-                <form action={supersedeBusinessFactAction} className="stack compact-stack">
-                  <input name="businessId" type="hidden" value={businessId} />
-                  <input name="previousFactId" type="hidden" value={fact.id} />
-                  <label className="field">
-                    Category <input defaultValue={fact.category} name="category" required />
-                  </label>
-                  <label className="field">
-                    Fact key <input defaultValue={fact.fact_key} name="factKey" required />
-                  </label>
-                  <label className="field">
-                    Label <input defaultValue={fact.label} name="label" required />
-                  </label>
-                  <label className="field">
-                    Replacement statement{" "}
-                    <textarea defaultValue={fact.statement} name="statement" required />
-                  </label>
-                  <label className="field">
-                    Confidence{" "}
-                    <input
-                      defaultValue={fact.confidence}
-                      max="1"
-                      min="0"
-                      name="confidence"
-                      step="0.01"
-                      type="number"
-                    />
-                  </label>
-                  <label className="field">
-                    Evidence basis <textarea name="confidenceBasis" required />
-                  </label>
-                  <label className="field">
-                    Verification method <input name="verificationMethod" required />
-                  </label>
-                  <label className="field">
-                    Reason <textarea name="reason" />
-                  </label>
-                  <button className="text-button" type="submit">
-                    Supersede fact
-                  </button>
-                </form>
-              </details>
-            ) : null}
           </section>
         ))}
-
-      {manager ? (
-        <form action={addBusinessFactAction} className="card stack">
-          <h2>Add confirmed business fact</h2>
-          <input name="businessId" type="hidden" value={businessId} />
-          <label className="field">
-            Label
-            <input name="label" required />
-          </label>
-          <label className="field">
-            Category <input defaultValue="GENERAL" name="category" required />
-          </label>
-          <label className="field">
-            Fact key <input name="factKey" required />
-          </label>
-          <label className="field">
-            Statement
-            <textarea name="statement" required />
-          </label>
-          <label className="field">
-            Confidence (0 to 1)
-            <input
-              defaultValue="0.8"
-              max="1"
-              min="0"
-              name="confidence"
-              step="0.01"
-              type="number"
-              required
-            />
-          </label>
-          <label className="field">
-            Evidence basis
-            <textarea name="confidenceBasis" required />
-          </label>
-          <label className="field">
-            Verification method <input name="verificationMethod" required />
-          </label>
-          <label className="field">
-            Origin <input defaultValue="MANUAL_ENTRY" name="origin" required />
-          </label>
-          <label className="field">
-            Source version UUID (optional)
-            <input name="sourceVersionId" />
-          </label>
-          <button className="button" type="submit">
-            Save confirmed fact
-          </button>
-        </form>
-      ) : null}
 
       {canDraft ? (
         <form action={createBusinessHypothesisAction} className="card stack">
@@ -392,68 +382,54 @@ export default async function BusinessMemoryPage({
       {contextError ? <p className="error">{contextError}</p> : null}
       {contextResult ? (
         <section className="card stack">
-          <h2>Stored context result</h2>
+          <h2>Private + Professional decision context</h2>
           <p className="muted">
-            {contextResult.citations.length} resolved citations.{" "}
-            {contextResult.contradictions.length} contradictions.
+            Routed as {contextResult.problem_routing.problem_types.join(", ")}. Included{" "}
+            {contextResult.included_record_ids.length} records in about{" "}
+            {contextResult.estimated_tokens} tokens. Omitted{" "}
+            {contextResult.omitted_record_ids.length}
+            lower-priority records.
           </p>
           <p className="muted">
-            Retrieval: {JSON.stringify(contextResult.retrievalMetadata)}. Excluded:{" "}
-            {JSON.stringify(contextResult.excludedCounts)}
+            Verified private evidence has precedence. Global Professional evidence may qualify or
+            contradict, but cannot overwrite a business fact. Consequential actions remain disabled.
           </p>
-          {[
-            ...contextResult.businessFacts,
-            ...contextResult.businessHypotheses,
-            ...contextResult.claims,
-            ...contextResult.playbooks,
-            ...contextResult.lessons,
-            ...contextResult.decisionHistory,
-          ].length === 0 ? (
+          {contextResult.included_record_ids.length === 0 ? (
             <EmptyKnowledgeState />
           ) : (
-            <ul className="memory-list">
-              {[
-                ...contextResult.businessFacts,
-                ...contextResult.businessHypotheses,
-                ...contextResult.claims,
-                ...contextResult.playbooks,
-                ...contextResult.lessons,
-                ...contextResult.decisionHistory,
-              ].map((item) => (
-                <li key={`${item.entityTable}-${item.id}`}>
-                  <strong>{item.title}</strong>
-                  <p>{item.body}</p>
-                  <p className="muted">
-                    {item.scope} · {item.state} · {item.confidence}
-                  </p>
-                  <p className="muted">
-                    Review: {item.reviewStatus}; source refs:{" "}
-                    {item.sourceRefs
-                      .map((reference) => reference.sourceVersionId ?? reference.sourceId)
-                      .join(", ") || "none"}
-                    ; updated: {item.updatedAt}
-                  </p>
-                </li>
-              ))}
-            </ul>
+            Object.entries(contextResult.partitions).map(([partition, records]) =>
+              records.length ? (
+                <section className="stack compact-stack" key={partition}>
+                  <h3>{partition.replaceAll("_", " ")}</h3>
+                  <ul className="memory-list">
+                    {records.map((record, index) => (
+                      <li
+                        key={
+                          typeof record.record_id === "string"
+                            ? record.record_id
+                            : `${partition}-${index}`
+                        }
+                      >
+                        <strong>{typeof record.key === "string" ? record.key : partition}</strong>
+                        <p>
+                          {typeof record.value === "string"
+                            ? record.value
+                            : JSON.stringify(record.value)}
+                        </p>
+                        <p className="muted">
+                          {typeof record.kind === "string"
+                            ? record.kind
+                            : typeof record.state === "string"
+                              ? record.state
+                              : "typed context"}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null,
+            )
           )}
-          <h3>Resolved citations</h3>
-          <ul>
-            {contextResult.citations.map((citation) => (
-              <li key={citation.sourceVersionId ?? citation.sourceId}>
-                {citation.title} · {citation.rightsStatus} ·{" "}
-                {citation.versionLabel ?? "source metadata"}
-              </li>
-            ))}
-          </ul>
-          <h3>Stored contradictions</h3>
-          <ul>
-            {contextResult.contradictions.map((contradiction) => (
-              <li key={`${contradiction.claimId}-${contradiction.relatedClaimId}`}>
-                {contradiction.claimId} contradicts {contradiction.relatedClaimId}
-              </li>
-            ))}
-          </ul>
         </section>
       ) : null}
 

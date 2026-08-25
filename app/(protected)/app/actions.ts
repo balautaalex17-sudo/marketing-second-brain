@@ -5,7 +5,6 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import {
-  addBusinessFact,
   addPlaybookStep,
   addSourceVersion,
   approveClaim,
@@ -21,17 +20,17 @@ import {
   createPlaybook,
   createSource,
   relateClaims,
-  reviewBusinessHypothesis,
   submitClaimForReview,
   submitPlaybookForReview,
   submitSourceForReview,
-  supersedeBusinessFact,
   transitionMemoryState,
   updateClaim,
   updatePlaybook,
   updateSource,
 } from "@/lib/memory/services";
 import { evidenceQualityValues, memoryStateValues } from "@/lib/memory/types";
+import { reviewProductCandidate } from "@/lib/product-brain/confirmation-service";
+import { ingestBusinessWebsite } from "@/lib/product-brain/website-service";
 import {
   optionalUtcDateTimeLocal,
   updateUtcDateTimeLocal,
@@ -56,7 +55,6 @@ const archiveTableSchema = z.enum([
   "lessons",
 ]);
 const scopeSchema = z.enum(["TENANT", "BUSINESS"]);
-const reviewDecisionSchema = z.enum(["APPROVED", "REJECTED"]);
 const relationSchema = z.enum(["SUPPORTS", "CONTRADICTS", "QUALIFIES", "DUPLICATES", "SUPERSEDES"]);
 
 function text(data: FormData, name: string): string | undefined {
@@ -278,40 +276,6 @@ export async function approvePlaybookAction(data: FormData) {
   revalidatePath("/app/knowledge/playbooks");
 }
 
-export async function addBusinessFactAction(data: FormData) {
-  const businessId = uuidSchema.parse(text(data, "businessId"));
-  await addBusinessFact({
-    businessId,
-    category: text(data, "category") ?? "GENERAL",
-    factKey: text(data, "factKey") ?? "",
-    label: text(data, "label") ?? "",
-    statement: text(data, "statement") ?? "",
-    value: {},
-    confidence: numberValue(data, "confidence", 0),
-    confidenceBasis: text(data, "confidenceBasis") ?? "",
-    verificationMethod: text(data, "verificationMethod") ?? "",
-    origin: text(data, "origin") ?? "MANUAL_ENTRY",
-    sourceVersionId: text(data, "sourceVersionId"),
-  });
-  revalidatePath(`/app/businesses/${businessId}/memory`);
-}
-export async function supersedeBusinessFactAction(data: FormData) {
-  const businessId = uuidSchema.parse(text(data, "businessId"));
-  await supersedeBusinessFact({
-    previousFactId: uuidSchema.parse(text(data, "previousFactId")),
-    replacementCategory: text(data, "category") ?? "GENERAL",
-    replacementFactKey: text(data, "factKey") ?? "",
-    replacementLabel: text(data, "label") ?? "",
-    replacementStatement: text(data, "statement") ?? "",
-    replacementValue: {},
-    replacementConfidence: numberValue(data, "confidence", 0),
-    replacementConfidenceBasis: text(data, "confidenceBasis") ?? "",
-    replacementVerificationMethod: text(data, "verificationMethod") ?? "",
-    replacementSourceVersionId: text(data, "sourceVersionId"),
-    reason: text(data, "reason"),
-  });
-  revalidatePath(`/app/businesses/${businessId}/memory`);
-}
 export async function createBusinessHypothesisAction(data: FormData) {
   const businessId = uuidSchema.parse(text(data, "businessId"));
   await createBusinessHypothesis({
@@ -341,15 +305,6 @@ export async function createLessonDraftAction(data: FormData) {
   });
   revalidatePath(path(data, businessId ? `/app/businesses/${businessId}/memory` : "/app"));
 }
-export async function reviewBusinessHypothesisAction(data: FormData) {
-  const businessId = uuidSchema.parse(text(data, "businessId"));
-  await reviewBusinessHypothesis({
-    hypothesisId: uuidSchema.parse(text(data, "hypothesisId")),
-    reviewStatus: reviewDecisionSchema.parse(text(data, "reviewStatus") ?? "REJECTED"),
-    reason: text(data, "reason"),
-  });
-  revalidatePath(`/app/businesses/${businessId}/memory`);
-}
 export async function transitionMemoryStateAction(data: FormData) {
   await transitionMemoryState({
     entityTable: entityTableSchema.parse(text(data, "entityTable") ?? "claims"),
@@ -371,4 +326,43 @@ export async function archiveMemoryRecordAction(data: FormData) {
   if (entityTable === "sources") await archiveSource(entityId);
   else await archiveMemoryRecord({ entityTable, entityId });
   revalidatePath(path(data, "/app"));
+}
+
+export async function reviewProductCandidateAction(data: FormData) {
+  const businessId = uuidSchema.parse(text(data, "businessId"));
+  const disposition = z
+    .enum(["CONFIRM", "CORRECT", "REJECT", "LEAVE_UNKNOWN"])
+    .parse(text(data, "disposition"));
+  const correctedText = text(data, "correctedValue");
+  let correctedValue: Readonly<Record<string, unknown>> | undefined;
+  if (correctedText) {
+    const parsed: unknown = JSON.parse(correctedText);
+    correctedValue = z.record(z.string(), z.unknown()).parse(parsed);
+  }
+  await reviewProductCandidate({
+    candidateId: uuidSchema.parse(text(data, "candidateId")),
+    disposition,
+    correctedValue,
+  });
+  revalidatePath(`/app/businesses/${businessId}/memory`);
+}
+
+export async function ingestBusinessWebsiteAction(data: FormData) {
+  const businessId = uuidSchema.parse(text(data, "businessId"));
+  if (!checked(data, "termsAcknowledged") || !checked(data, "robotsAllowed")) {
+    throw new Error("Website terms and robots.txt permission must be acknowledged.");
+  }
+  await ingestBusinessWebsite({
+    businessId,
+    canonicalUrl: z.url().parse(text(data, "canonicalUrl")),
+    maxPages: z.coerce
+      .number()
+      .int()
+      .min(1)
+      .max(25)
+      .parse(text(data, "maxPages") ?? "15"),
+    termsAcknowledged: true,
+    robotsAllowed: true,
+  });
+  revalidatePath(`/app/businesses/${businessId}/memory`);
 }

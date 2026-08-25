@@ -156,6 +156,12 @@ button {
   gap: 1rem;
 }
 
+.three-column {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
 .memory-card {
   max-width: none;
 }
@@ -184,7 +190,8 @@ textarea:focus-visible {
     padding: 1.5rem 0;
   }
 
-  .two-column {
+  .two-column,
+  .three-column {
     grid-template-columns: 1fr;
   }
 

@@ -1,0 +1,62 @@
+export interface ProductContextRequest {
+  readonly businessId: string;
+  readonly task?: string;
+  readonly decisionTask?: string;
+  readonly query: string;
+  readonly problemType?: string;
+  readonly problem_type?: string;
+  readonly tokenBudget?: number;
+}
+
+export interface CanonicalProductContextStore {
+  readonly getBusiness?: (input: Record<string, unknown>) => unknown | Promise<unknown>;
+  readonly getBusinessAccess?: (input: Record<string, unknown>) => unknown | Promise<unknown>;
+  readonly getBusinessFacts?: (input: Record<string, unknown>) => unknown | Promise<unknown>;
+  readonly getBusinessHypotheses?: (input: Record<string, unknown>) => unknown | Promise<unknown>;
+  readonly getEvidenceItems?: (input: Record<string, unknown>) => unknown | Promise<unknown>;
+  readonly getBusinessDirectives?: (input: Record<string, unknown>) => unknown | Promise<unknown>;
+  readonly getBusinessUnknowns?: (input: Record<string, unknown>) => unknown | Promise<unknown>;
+  readonly getBusinessDecisions?: (input: Record<string, unknown>) => unknown | Promise<unknown>;
+  readonly getBusinessConflicts?: (input: Record<string, unknown>) => unknown | Promise<unknown>;
+  readonly getOptionalProductRecords?: (
+    input: Record<string, unknown>,
+  ) => unknown | Promise<unknown>;
+  readonly getProfessionalRelease?: (input: Record<string, unknown>) => unknown | Promise<unknown>;
+  readonly getProfessionalRights?: (input: Record<string, unknown>) => unknown | Promise<unknown>;
+  readonly getProfessionalRecords?: (input: Record<string, unknown>) => unknown | Promise<unknown>;
+}
+
+export interface ProductContextEnvelope {
+  readonly context_envelope_id: string;
+  readonly tenant_id: string;
+  readonly business_id: string;
+  readonly task: string;
+  readonly query: string;
+  readonly problem_type: string | null;
+  readonly created_at: string;
+  readonly partitions: Readonly<Record<string, readonly Record<string, unknown>[]>>;
+  readonly included_record_ids: readonly string[];
+  readonly omitted_record_ids: readonly string[];
+  readonly omission_reasons: Readonly<Record<string, string>>;
+  readonly estimated_tokens: number;
+  readonly max_context_tokens: number;
+  readonly professional_release_gate: string;
+  readonly professional_records_are_global: true;
+  readonly business_evidence_precedence: "VERIFIED_FIRST_PARTY_BUSINESS_EVIDENCE";
+  readonly consequential_actions_enabled: false;
+  readonly content_hash: string;
+  readonly immutable: true;
+}
+
+export class ProductContextAuthorityError extends Error {
+  readonly code: string;
+}
+
+export function createTrustedProductContextBuilder(input: {
+  readonly canonicalStore: CanonicalProductContextStore;
+  readonly resolveAuthenticatedActor: () => unknown | Promise<unknown>;
+  readonly clock?: () => string;
+}): Readonly<{
+  buildProductContext(input: ProductContextRequest): Promise<ProductContextEnvelope>;
+  buildDecisionContext(input: ProductContextRequest): Promise<ProductContextEnvelope>;
+}>;
