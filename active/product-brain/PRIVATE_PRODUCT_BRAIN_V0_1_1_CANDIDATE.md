@@ -4,14 +4,14 @@ Status: **production-ready for private memory persistence and decision-context u
 
 ```yaml
 contract_id: PRIVATE_PRODUCT_BRAIN_V0_1_1_CANDIDATE
-contract_version: 0.1.1-candidate.3
-previous_candidate: 0.1.1-candidate.2
-contract_sha256: 580d4a0123a34d59a6d4170181474e765832bd8f5a6ef1cfc3ea693ec7794386
-test_sha256: d7c351e01e1612cd972c21389d0e4d85e972f9b746bc622b7d46b7bfa123e3d9
-manifest_hash: 77af554aa6c496ac87ba32f78cab25fce40a178600698fb0128094e904fe9708
+contract_version: 0.1.1-candidate.4
+previous_candidate: 0.1.1-candidate.3
+contract_sha256: 218d05efe00aeaf5942b494cabf2f050f832ea1b1522666342ecb3be600ba8c7
+test_sha256: a133af1434cd04ecd45d0766074b0cfd660458cc8d0c1cc157cfe208cc0d00e5
+manifest_hash: 890057716a6d220ade82021fff667f5ca23fc12d7152f3f5b73a261552e0cf11
 professional_audit_baseline: 6848778cecc5365dd9d17b019e9c05d82f902f0f
 historical_v0_1_snapshot: 1044c09def34346e34348f760597df47ba8d97c1ff94ff5a92b50b4e2850d755
-implementation_commit: b6ee38918678152019beeff2380150abcc104b01
+implementation_commit: e8aa82ceaba08d06186404b20d18f85084cc393d
 authority_policy: POSTGRESQL_AND_AUTHENTICATED_SERVER_STATE
 scope_policy:
   private_product_memory: BUSINESS
@@ -67,8 +67,8 @@ website:
 verification:
   professional_hardening: 103/103
   product_deterministic: 61/61
-  product_runtime: 13/13
-  repository_tests: 375/375
+  product_runtime: 14/14
+  repository_tests: 376/376
   production_build_routes: 16
   production_build: PASS
 terra_final_verdict: SHIP
@@ -92,6 +92,11 @@ Hosted verification found and fixed PostgreSQL extension resolution,
 over-restrictive full-text matching, authorization ordering, editor review
 submission compatibility, and missing foreign-key indexes. All database tests
 run inside rollback transactions; the validation project remains empty.
+
+The final live-bridge review also found that PostgreSQL returned a strict
+`professional.route_filter` field that the server packet parser had not yet
+declared. Candidate.4 adds one shared database-response contract, validates both
+legal fail-closed route states, and regression-tests the exact RPC packet shape.
 
 This candidate is ready for private Product Brain persistence and typed decision
 context. Measurement work may begin as a separate controlled phase. Professional

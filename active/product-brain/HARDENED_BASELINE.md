@@ -11,12 +11,12 @@ audit_regressions:
   hostile_retrieval_boundary: PASS
   verified_at: 2026-08-25
 product_brain_base: 3ee32cd7cf9b298ff8497cf6e0feb0f9c7fe1e93
-integration_commit: b6ee38918678152019beeff2380150abcc104b01
-product_contract: 0.1.1-candidate.3
+integration_commit: e8aa82ceaba08d06186404b20d18f85084cc393d
+product_contract: 0.1.1-candidate.4
 product_regressions:
   deterministic_tests: 61/61
-  runtime_boundary_tests: 13/13
-  repository_tests: 375/375
+  runtime_boundary_tests: 14/14
+  repository_tests: 376/376
   production_build: PASS
   postgres_rls_live: 181/181
   cross_tenant_leakage: 0
