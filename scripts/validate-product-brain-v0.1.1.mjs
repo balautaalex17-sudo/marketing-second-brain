@@ -10,6 +10,7 @@ import {
   PRODUCT_BRAIN_V011_CONTRACT_VERSION,
   PRODUCT_BRAIN_V011_PB4_BOUNDARY,
   PRODUCT_BRAIN_V011_SCOPE_POLICY,
+  PRODUCT_BRAIN_V011_TEST_FILES,
   PROFESSIONAL_BRAIN_AUDIT_BASELINE,
 } from "../lib/product-brain/v0.1.1/contract.mjs";
 
@@ -90,9 +91,10 @@ async function historicalSnapshot(root) {
 
 async function testHash(root) {
   try {
-    return sha256(
-      await readFile(path.join(root, "tests", "unit", "product-brain-v0.1.1.test.mjs")),
-    );
+    const pieces = [];
+    for (const name of PRODUCT_BRAIN_V011_TEST_FILES)
+      pieces.push(`${name}:${sha256(await readFile(path.join(root, name)))}`);
+    return sha256(pieces.join("\n"));
   } catch {
     return null;
   }
@@ -125,6 +127,7 @@ export async function validateProductBrainV011(
       "contract_version",
       "contract_sha256",
       "test_sha256",
+      "test_files",
       "professional_audit_baseline",
       "historical_v0_1_sha256",
       "context_priority_policy",
@@ -138,6 +141,11 @@ export async function validateProductBrainV011(
     errors,
     manifest.contract_id !== PRODUCT_BRAIN_V011_CONTRACT_ID,
     "Manifest contract ID drifted.",
+  );
+  errorsFor(
+    errors,
+    JSON.stringify(manifest.test_files) !== JSON.stringify(PRODUCT_BRAIN_V011_TEST_FILES),
+    "Frozen Product Brain test-file set drifted.",
   );
   errorsFor(
     errors,

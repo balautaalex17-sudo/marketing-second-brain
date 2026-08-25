@@ -38,6 +38,10 @@ export interface ProductContextEnvelope {
   readonly included_record_ids: readonly string[];
   readonly omitted_record_ids: readonly string[];
   readonly omission_reasons: Readonly<Record<string, string>>;
+  readonly omitted_record_count: number;
+  readonly omission_reason_counts: Readonly<Record<string, number>>;
+  readonly omitted_details_truncated: boolean;
+  readonly retrieval_audit_hash: string;
   readonly estimated_tokens: number;
   readonly max_context_tokens: number;
   readonly professional_release_gate: string;

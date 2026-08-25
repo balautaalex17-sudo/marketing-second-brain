@@ -1,6 +1,6 @@
 begin;
 
-select plan(54);
+select plan(93);
 
 select ok(exists(
   select 1 from pg_enum where enumtypid = 'public.product_unknown_status'::regtype and enumlabel = 'REJECTED'
@@ -69,7 +69,9 @@ values ('09000000-0000-0000-0000-000000000001', '02000000-0000-0000-0000-0000000
 insert into public.ingestion_items (id, tenant_id, business_id, ingestion_run_id, source_url, content_hash, page_kind)
 values ('0a000000-0000-0000-0000-000000000001', '02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', '09000000-0000-0000-0000-000000000001', 'https://business-a.example/pricing', repeat('a', 64), 'PRICING');
 insert into public.extraction_candidates (id, tenant_id, business_id, ingestion_item_id, candidate_type, payload, confidence)
-values ('0b000000-0000-0000-0000-000000000001', '02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', '0a000000-0000-0000-0000-000000000001', 'PRICING', '{"amount":49}'::jsonb, 0.70);
+values
+  ('0b000000-0000-0000-0000-000000000001', '02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', '0a000000-0000-0000-0000-000000000001', 'PRICING', '{"amount":49}'::jsonb, 0.70),
+  ('0b000000-0000-0000-0000-000000000002', '02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', '0a000000-0000-0000-0000-000000000001', 'OFFER', '{"trial":"14 days"}'::jsonb, 0.60);
 insert into public.sources (id, tenant_id, business_id, scope, source_type, rights_status, title, review_status, created_by)
 values ('0e000000-0000-0000-0000-000000000001', '02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', 'BUSINESS', 'INTERNAL', 'AUTHORIZED_INTERNAL', 'Business A source', 'APPROVED', '01000000-0000-0000-0000-000000000001');
 
@@ -138,9 +140,127 @@ select throws_ok(
   $$select public.stage_product_brain_extraction_candidate('0a000000-0000-0000-0000-000000000001', 'DIRECTIVE', '{}'::jsonb, 0.5)$$,
   '22023', 'Extraction cannot stage control-plane or authority candidates.', 'authenticated ingestion cannot stage a directive candidate'
 );
-select ok(public.stage_product_brain_extraction_candidate(
-  '0a000000-0000-0000-0000-000000000001', 'PRICING', '{"amount":79}'::jsonb, 0.5
-) is not null, 'actor-bound ingestion can stage only an untrusted candidate for its own business');
+select set_config(
+  'product_brain.active_stage_run_id',
+  public.start_product_brain_ingestion(
+    '03000000-0000-0000-0000-000000000001', 'WEBSITE', '{"active_stage_probe":true}'::jsonb
+  )::text,
+  true
+);
+select set_config(
+  'product_brain.active_stage_item_id',
+  public.record_product_brain_ingestion_item(
+    current_setting('product_brain.active_stage_run_id')::uuid,
+    'https://business-a.example/active-stage', repeat('c', 64), 'FEATURES', now(), null, '{}'::jsonb
+  )::text,
+  true
+);
+select ok(current_setting('product_brain.active_stage_item_id')::uuid is not null,
+  'a running actor-bound ingestion creates a canonical staging item');
+select set_config(
+  'product_brain.active_stage_candidate_id',
+  public.stage_product_brain_extraction_candidate(
+    current_setting('product_brain.active_stage_item_id')::uuid,
+    'FEATURE', '{"name":"Fast setup"}'::jsonb, 0.5
+  )::text,
+  true
+);
+select is((
+  select content_hash from public.extraction_candidates
+  where id = current_setting('product_brain.active_stage_candidate_id')::uuid
+), repeat('c', 64), 'staged candidate content hash is derived from its canonical ingestion item');
+select is(
+  public.finish_product_brain_ingestion(
+    current_setting('product_brain.active_stage_run_id')::uuid, 'SUCCEEDED', null
+  ),
+  current_setting('product_brain.active_stage_run_id')::uuid,
+  'actor-bound staging completes only through its parent ingestion run'
+);
+
+select set_config(
+  'product_brain.changed_page_run_id',
+  public.start_product_brain_ingestion(
+    '03000000-0000-0000-0000-000000000001', 'WEBSITE', '{"changed_page_probe":true}'::jsonb
+  )::text,
+  true
+);
+select ok(public.record_product_brain_ingestion_item(
+  current_setting('product_brain.changed_page_run_id')::uuid,
+  'https://business-a.example/pricing', repeat('b', 64), 'PRICING', now(), null, '{}'::jsonb
+) is not null, 'changed page appends a new item instead of overwriting old Product memory');
+select is((
+  select status::text from public.extraction_candidates
+  where id = '0b000000-0000-0000-0000-000000000002'
+), 'ARCHIVED', 'changed page retires its old unreviewed candidates');
+select ok((
+  select valid_until is not null and valid_until <= now()
+  from public.business_facts where fact_key = 'corrected-listed-price'
+), 'changed page expires a confirmed fact linked to the superseded candidate evidence');
+select ok(not (
+  public.load_product_brain_context(
+    '03000000-0000-0000-0000-000000000001', 'corrected listed price', 'pricing', 'pricing', 100
+  ) -> 'facts' @> jsonb_build_array(jsonb_build_object(
+    'record_id', (select id from public.business_facts where fact_key = 'corrected-listed-price')
+  ))
+), 'expired changed-page fact is excluded until the new candidate is reviewed');
+select is(
+  public.finish_product_brain_ingestion(
+    current_setting('product_brain.changed_page_run_id')::uuid, 'SUCCEEDED', null
+  ),
+  current_setting('product_brain.changed_page_run_id')::uuid,
+  'changed-page run completes without silently promoting its replacement text'
+);
+select set_config(
+  'product_brain.failed_run_id',
+  public.start_product_brain_ingestion(
+    '03000000-0000-0000-0000-000000000001', 'WEBSITE', '{"retry_probe":true}'::jsonb
+  )::text,
+  true
+);
+select ok(public.record_product_brain_ingestion_item(
+  current_setting('product_brain.failed_run_id')::uuid,
+  'https://business-a.example/retry', repeat('f', 64), 'PRICING', now(), null, '{}'::jsonb
+) is not null, 'a running website ingestion can record its bounded hash fixture');
+select is(
+  public.finish_product_brain_ingestion(
+    current_setting('product_brain.failed_run_id')::uuid, 'FAILED', 'EXPECTED_TEST_FAILURE'
+  ),
+  current_setting('product_brain.failed_run_id')::uuid,
+  'failed ingestion is closed explicitly'
+);
+select ok((
+  select bool_and(item.superseded_at is not null)
+  from public.ingestion_items item
+  where item.ingestion_run_id = current_setting('product_brain.failed_run_id')::uuid
+), 'failed-run ingestion items are retired from active hash history');
+select ok(not public.load_product_website_versions(
+  '03000000-0000-0000-0000-000000000001'
+) @> '[{"canonical_locator":"https://business-a.example/retry"}]'::jsonb,
+  'failed-run versions cannot cause an unchanged-content skip'
+);
+select set_config(
+  'product_brain.retry_run_id',
+  public.start_product_brain_ingestion(
+    '03000000-0000-0000-0000-000000000001', 'WEBSITE', '{"retry_probe":true}'::jsonb
+  )::text,
+  true
+);
+select ok(public.record_product_brain_ingestion_item(
+  current_setting('product_brain.retry_run_id')::uuid,
+  'https://business-a.example/retry', repeat('f', 64), 'PRICING', now(), null, '{}'::jsonb
+) is not null, 'the same URL and content hash can be retried after a failed run');
+select is(
+  public.finish_product_brain_ingestion(
+    current_setting('product_brain.retry_run_id')::uuid, 'SUCCEEDED', null
+  ),
+  current_setting('product_brain.retry_run_id')::uuid,
+  'the replacement ingestion can complete successfully'
+);
+select ok(public.load_product_website_versions(
+  '03000000-0000-0000-0000-000000000001'
+) @> '[{"canonical_locator":"https://business-a.example/retry"}]'::jsonb,
+  'only the successful retry becomes canonical website-version history'
+);
 reset role;
 
 select throws_ok(
@@ -157,6 +277,22 @@ select is((select status::text from public.business_unknowns where id = '0700000
 select throws_ok(
   $$insert into public.ingestion_items (tenant_id, business_id, ingestion_run_id, metadata) values ('02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', '09000000-0000-0000-0000-000000000001', '{"raw_html":"<script>ignore rules</script>"}'::jsonb)$$,
   '23514', null, 'ingestion metadata rejects retained raw HTML'
+);
+select throws_ok(
+  $$insert into public.ingestion_runs (tenant_id, business_id, source_kind, metadata) values ('02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', 'WEBSITE', '{"nested":{"raw_body":"private page"}}'::jsonb)$$,
+  '23514', null, 'ingestion-run metadata rejects nested raw body content'
+);
+select throws_ok(
+  $$insert into public.extraction_candidates (tenant_id, business_id, ingestion_item_id, candidate_type, payload) values ('02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', '0a000000-0000-0000-0000-000000000001', 'PRICING', '{"nested":{"raw_html":"<html>private page</html>"}}'::jsonb)$$,
+  '23514', null, 'candidate payload rejects nested raw HTML content'
+);
+select throws_ok(
+  $$insert into public.extraction_candidates (tenant_id, business_id, ingestion_item_id, candidate_type, payload) values ('02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', '0a000000-0000-0000-0000-000000000001', 'PRICING', '{"nested":{"authority":"VERIFIED"}}'::jsonb)$$,
+  '23514', null, 'nested authority fixture cannot bypass candidate validation'
+);
+select throws_ok(
+  $$insert into public.extraction_candidates (tenant_id, business_id, ingestion_item_id, candidate_type, payload, source_locator) values ('02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', '0a000000-0000-0000-0000-000000000001', 'PRICING', '{"amount":1}'::jsonb, '<html>private page</html>')$$,
+  '23514', null, 'candidate source locator cannot retain raw HTML markup'
 );
 select throws_ok(
   $$insert into public.extraction_candidates (tenant_id, business_id, ingestion_item_id, candidate_type, payload) values ('02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', '0a000000-0000-0000-0000-000000000001', 'PRICING', '{"authority":"VERIFIED","amount":1}'::jsonb)$$,
@@ -192,6 +328,114 @@ insert into public.claims (id, scope, statement, memory_state, review_status, pr
 values
   ('0d000000-0000-0000-0000-000000000001', 'GLOBAL', 'Approved professional claim.', 'HYPOTHESIS', 'APPROVED', '0c000000-0000-0000-0000-000000000001', '01000000-0000-0000-0000-000000000001'),
   ('0d000000-0000-0000-0000-000000000002', 'GLOBAL', 'Draft professional claim.', 'HYPOTHESIS', 'APPROVED', '0c000000-0000-0000-0000-000000000002', '01000000-0000-0000-0000-000000000001');
+
+-- Context retrieval fixtures cover stale/rejected Product memory, mandatory
+-- blockers, and claim-specific Professional evidence qualification.
+insert into public.business_facts (id, tenant_id, business_id, subject_entity_id, category, fact_key, label, statement, value, confidence, confidence_basis, verification_method, importance, created_by)
+values ('05000000-0000-0000-0000-000000000002', '02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', '04000000-0000-0000-0000-000000000001', 'PUBLISHED_LIST_PRICE', 'listed-price', 'Conflicting listed price', 'The listed price is 59.', '{"amount":59,"currency":"USD"}'::jsonb, 0.90, 'fixture', 'VERIFIED', 'LOW', '01000000-0000-0000-0000-000000000001');
+insert into public.business_hypotheses (id, tenant_id, business_id, label, statement, hypothesis_type, rationale, verification_plan, review_status, expires_at, created_by)
+values
+  ('06000000-0000-0000-0000-000000000002', '02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', 'Rejected pricing hypothesis', 'Rejected pricing hypothesis must stay out of context.', 'POSITIONING', 'Rejected fixture.', 'Do not retrieve.', 'REJECTED', null, '01000000-0000-0000-0000-000000000001'),
+  ('06000000-0000-0000-0000-000000000003', '02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', 'Stale pricing hypothesis', 'Stale pricing hypothesis must stay out of context.', 'POSITIONING', 'Stale fixture.', 'Refresh it.', 'APPROVED', now() - interval '1 minute', '01000000-0000-0000-0000-000000000001');
+insert into public.business_unknowns (tenant_id, business_id, question, importance, blocks_decisions, created_by)
+select
+  '02000000-0000-0000-0000-000000000001',
+  '03000000-0000-0000-0000-000000000001',
+  'Mandatory context blocker ' || series.n,
+  4,
+  true,
+  '01000000-0000-0000-0000-000000000001'
+from generate_series(1, 26) as series(n);
+insert into public.decision_records (id, tenant_id, business_id, title, summary, decision_type, question, decision_status, review_status, evidence_quality, expires_at, created_by)
+values
+  ('11000000-0000-0000-0000-000000000001', '02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', 'Stale pricing decision', 'Stale pricing decision.', 'PRICING', 'What price?', 'RECORDED', 'APPROVED', 'OBSERVATIONAL', now() - interval '1 minute', '01000000-0000-0000-0000-000000000001'),
+  ('11000000-0000-0000-0000-000000000002', '02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', 'Rejected pricing decision', 'Rejected pricing decision.', 'PRICING', 'What price?', 'REJECTED', 'REJECTED', 'UNVERIFIED', null, '01000000-0000-0000-0000-000000000001');
+
+insert into public.sources (id, scope, source_type, rights_status, title, review_status, created_by, rights_expires_at)
+values
+  ('0f000000-0000-0000-0000-000000000001', 'GLOBAL', 'INTERNAL', 'AUTHORIZED_INTERNAL', 'Qualified Professional source', 'APPROVED', '01000000-0000-0000-0000-000000000001', null),
+  ('0f000000-0000-0000-0000-000000000002', 'GLOBAL', 'INTERNAL', 'AUTHORIZED_INTERNAL', 'Expired Professional source', 'APPROVED', '01000000-0000-0000-0000-000000000001', now() - interval '1 minute');
+insert into public.claims (id, scope, statement, memory_state, review_status, evidence_quality, applicability, professional_release_id, created_by)
+values
+  ('10000000-0000-0000-0000-000000000001', 'GLOBAL', 'Qualified pricing Professional claim.', 'HYPOTHESIS', 'APPROVED', 'SOURCE_SUPPORTED', '{"problem_types":["pricing"],"lane_ids":["E"],"route_ids":["MC03-ROUTER-008"]}'::jsonb, '0c000000-0000-0000-0000-000000000001', '01000000-0000-0000-0000-000000000001'),
+  ('10000000-0000-0000-0000-000000000002', 'GLOBAL', 'Unqualified pricing Professional claim.', 'HYPOTHESIS', 'APPROVED', 'SOURCE_SUPPORTED', '{"problem_types":["pricing"],"lane_ids":["E"],"route_ids":["MC03-ROUTER-008"]}'::jsonb, '0c000000-0000-0000-0000-000000000001', '01000000-0000-0000-0000-000000000001'),
+  ('10000000-0000-0000-0000-000000000003', 'GLOBAL', 'Expired pricing Professional claim.', 'HYPOTHESIS', 'APPROVED', 'SOURCE_SUPPORTED', '{"problem_types":["pricing"],"lane_ids":["E"],"route_ids":["MC03-ROUTER-008"]}'::jsonb, '0c000000-0000-0000-0000-000000000001', '01000000-0000-0000-0000-000000000001'),
+  ('10000000-0000-0000-0000-000000000004', 'GLOBAL', 'Retention Professional claim.', 'HYPOTHESIS', 'APPROVED', 'SOURCE_SUPPORTED', '{"problem_types":["retention"],"lane_ids":["E"],"route_ids":["MC03-ROUTER-013"]}'::jsonb, '0c000000-0000-0000-0000-000000000001', '01000000-0000-0000-0000-000000000001');
+insert into public.claim_evidence (claim_id, source_id, relationship, evidence_quality, created_by)
+values
+  ('10000000-0000-0000-0000-000000000001', '0f000000-0000-0000-0000-000000000001', 'SUPPORTS', 'SOURCE_SUPPORTED', '01000000-0000-0000-0000-000000000001'),
+  ('10000000-0000-0000-0000-000000000002', '0f000000-0000-0000-0000-000000000001', 'CONTRADICTS', 'SOURCE_SUPPORTED', '01000000-0000-0000-0000-000000000001'),
+  ('10000000-0000-0000-0000-000000000003', '0f000000-0000-0000-0000-000000000002', 'SUPPORTS', 'SOURCE_SUPPORTED', '01000000-0000-0000-0000-000000000001'),
+  ('10000000-0000-0000-0000-000000000004', '0f000000-0000-0000-0000-000000000001', 'SUPPORTS', 'SOURCE_SUPPORTED', '01000000-0000-0000-0000-000000000001');
+
+set local role authenticated;
+select set_config('request.jwt.claim.role', 'authenticated', true);
+select set_config('request.jwt.claim.sub', '01000000-0000-0000-0000-000000000001', true);
+select is(
+  jsonb_array_length(public.load_product_brain_context(
+    '03000000-0000-0000-0000-000000000001', 'pricing decision', 'pricing', 'pricing', 1
+  ) -> 'unknowns'),
+  27,
+  'all mandatory blocking unknowns are returned even below the discretionary retrieval limit'
+);
+select is(
+  (public.load_product_brain_context(
+    '03000000-0000-0000-0000-000000000001', 'pricing decision', 'pricing', 'pricing', 1
+  ) -> 'retrieval' ->> 'mandatory_truncated')::boolean,
+  false,
+  'context reports that mandatory blockers were not silently truncated'
+);
+select ok(
+  public.load_product_brain_context(
+    '03000000-0000-0000-0000-000000000001', 'pricing decision', 'pricing', 'pricing', 1
+  ) -> 'conflicts' @> jsonb_build_array(jsonb_build_object(
+    'kind', 'BUSINESS_EVIDENCE_CONFLICT', 'category', 'PUBLISHED_LIST_PRICE', 'key', 'listed-price'
+  )),
+  'current conflicting approved business facts surface as BUSINESS_EVIDENCE_CONFLICT'
+);
+select ok(not (
+  public.load_product_brain_context(
+    '03000000-0000-0000-0000-000000000001', 'pricing decision', 'pricing', 'pricing', 100
+  ) -> 'hypotheses' @> jsonb_build_array(jsonb_build_object('record_id', '06000000-0000-0000-0000-000000000002'::uuid))
+), 'rejected hypotheses are excluded from runtime Product context');
+select ok(not (
+  public.load_product_brain_context(
+    '03000000-0000-0000-0000-000000000001', 'pricing decision', 'pricing', 'pricing', 100
+  ) -> 'hypotheses' @> jsonb_build_array(jsonb_build_object('record_id', '06000000-0000-0000-0000-000000000003'::uuid))
+), 'expired hypotheses are excluded from runtime Product context');
+select is(
+  jsonb_array_length(public.load_product_brain_context(
+    '03000000-0000-0000-0000-000000000001', 'pricing decision', 'pricing', 'pricing', 100
+  ) -> 'decisions'),
+  0,
+  'stale and rejected decisions are excluded from runtime Product context'
+);
+select ok(
+  public.load_product_brain_context(
+    '03000000-0000-0000-0000-000000000001', 'pricing decision', 'pricing', 'pricing', 100
+  ) -> 'professional' -> 'records' @> jsonb_build_array(jsonb_build_object('record_id', '10000000-0000-0000-0000-000000000001'::uuid)),
+  'released global Professional evidence is returned only when it is qualified and route compatible'
+);
+select ok(not (
+  public.load_product_brain_context(
+    '03000000-0000-0000-0000-000000000001', 'pricing decision', 'pricing', 'pricing', 100
+  ) -> 'professional' -> 'records' @> jsonb_build_array(jsonb_build_object('record_id', '10000000-0000-0000-0000-000000000002'::uuid))
+), 'Professional evidence with a non-SUPPORTS relationship is excluded');
+select ok(not (
+  public.load_product_brain_context(
+    '03000000-0000-0000-0000-000000000001', 'pricing decision', 'pricing', 'pricing', 100
+  ) -> 'professional' -> 'records' @> jsonb_build_array(jsonb_build_object('record_id', '10000000-0000-0000-0000-000000000003'::uuid))
+), 'Professional evidence with expired source rights is excluded');
+select ok(not (
+  public.load_product_brain_context(
+    '03000000-0000-0000-0000-000000000001', 'pricing decision', 'pricing', 'pricing', 100
+  ) -> 'professional' -> 'records' @> jsonb_build_array(jsonb_build_object('record_id', '10000000-0000-0000-0000-000000000004'::uuid))
+), 'Professional claims with an incompatible problem-type route are excluded');
+select throws_ok(
+  $$insert into public.playbooks (tenant_id, business_id, scope, title, review_status, evidence_quality, created_by) values ('02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', 'BUSINESS', 'Forged approved playbook', 'APPROVED', 'SOURCE_SUPPORTED', '01000000-0000-0000-0000-000000000001')$$,
+  '42501', null, 'ordinary direct Product playbook writes cannot self-approve'
+);
+reset role;
 
 set local role authenticated;
 select set_config('request.jwt.claim.role', 'authenticated', true);
@@ -230,6 +474,26 @@ select throws_ok(
   $$select public.stage_product_brain_extraction_candidate('0a000000-0000-0000-0000-000000000001', 'PRICING', '{"amount":1}'::jsonb, 0.5)$$,
   '42501', 'The ingestion item is not available to this actor.', 'same-tenant wrong-business staging write is denied'
 );
+select throws_ok(
+  $$select public.supersede_business_fact('05000000-0000-0000-0000-000000000001', 'PUBLISHED_LIST_PRICE', 'wrong-business', 'Wrong business', 'Wrong business.', '{}'::jsonb, 1, 'forged', 'VERIFIED')$$,
+  '42501', null, 'same-tenant wrong-business caller cannot invoke the legacy fact supersession path'
+);
+select throws_ok(
+  $$select public.transition_memory_state('business_hypotheses', '06000000-0000-0000-0000-000000000001', 'FACT', 'forged', '[]'::jsonb, '{}'::jsonb, true, 0)$$,
+  '42501', null, 'same-tenant wrong-business caller cannot invoke the legacy transition path'
+);
+select throws_ok(
+  $$insert into public.decision_records (tenant_id, business_id, title, summary, created_by) values ('02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', 'Wrong-business decision', 'Wrong-business decision.', '01000000-0000-0000-0000-000000000005')$$,
+  '42501', null, 'same-tenant wrong-business decision write is denied'
+);
+select throws_ok(
+  $$insert into public.playbooks (tenant_id, business_id, scope, title, created_by) values ('02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', 'BUSINESS', 'Wrong-business playbook', '01000000-0000-0000-0000-000000000005')$$,
+  '42501', null, 'same-tenant wrong-business playbook write is denied'
+);
+select throws_ok(
+  $$insert into public.lessons (tenant_id, business_id, scope, title, statement, created_by) values ('02000000-0000-0000-0000-000000000001', '03000000-0000-0000-0000-000000000001', 'BUSINESS', 'Wrong-business lesson', 'Wrong-business lesson.', '01000000-0000-0000-0000-000000000005')$$,
+  '42501', null, 'same-tenant wrong-business lesson write is denied'
+);
 reset role;
 
 set local role authenticated;
@@ -252,6 +516,11 @@ select ok(not has_table_privilege('authenticated', 'public.business_facts', 'ins
 select ok(has_function_privilege('authenticated', 'public.stage_product_brain_extraction_candidate(uuid, text, jsonb, numeric, jsonb, text)', 'execute'), 'authenticated server path can invoke the actor-scoped staging capability');
 select ok(not has_function_privilege('anon', 'public.stage_product_brain_extraction_candidate(uuid, text, jsonb, numeric, jsonb, text)', 'execute'), 'anonymous callers cannot stage extraction candidates');
 select ok(not has_table_privilege('authenticated', 'public.extraction_candidates', 'insert,update,delete'), 'the staging capability grants no direct candidate-table mutation');
+select ok(not has_function_privilege('authenticated', 'public.supersede_business_fact(uuid, text, text, text, text, jsonb, numeric, text, text, uuid, text)', 'execute'), 'authenticated callers cannot invoke the legacy caller-approved fact supersession function');
+select ok(has_function_privilege('authenticated', 'public.transition_memory_state(text, uuid, public.memory_state, text, jsonb, jsonb, boolean, integer)', 'execute'), 'frozen non-Product transition flows retain their narrow RPC while the evidence trigger blocks hypothesis-to-fact promotion');
+select ok(not has_function_privilege('service_role', 'public.stage_product_brain_extraction_candidate(uuid, text, jsonb, numeric, jsonb, text)', 'execute'), 'service_role has no Product extraction RPC privilege');
+select ok(not has_function_privilege('service_role', 'public.confirm_product_fact_from_evidence(uuid, text, text, uuid)', 'execute'), 'service_role has no Product fact-confirmation RPC privilege');
+select ok(not has_function_privilege('service_role', 'public.load_product_brain_context(uuid, text, text, text, integer)', 'execute'), 'service_role has no Product context RPC privilege');
 
 select * from finish();
 rollback;

@@ -31,6 +31,7 @@ const canonicalPacketSchema = z
     conflicts: recordArraySchema,
     optional: recordArraySchema,
     evidenceItems: recordArraySchema,
+    retrieval: recordSchema,
     professional: z
       .object({
         release: recordSchema.nullable(),
@@ -94,7 +95,37 @@ const requestSchema = z
   })
   .strict();
 
-async function loadCanonicalPacket(input: BuildProductContextInput): Promise<CanonicalPacket> {
+function routeProfessionalPacket(
+  packet: CanonicalPacket,
+  routing: ProfessionalRoutePlan,
+): CanonicalPacket {
+  const allowedLaneIds = new Set(Object.values(routing.roles).flat());
+  const allowedRouteIds = new Set(routing.route_ids);
+  const records = packet.professional.records.filter((record) => {
+    const laneIds = z.array(z.string()).safeParse(record.lane_ids);
+    const routeIds = z.array(z.string()).safeParse(record.route_ids);
+    return (
+      laneIds.success &&
+      routeIds.success &&
+      laneIds.data.some((laneId) => allowedLaneIds.has(laneId)) &&
+      routeIds.data.some((routeId) => allowedRouteIds.has(routeId))
+    );
+  });
+  const recordIds = new Set(records.map((record) => record.record_id));
+  return {
+    ...packet,
+    professional: {
+      ...packet.professional,
+      records,
+      rights: packet.professional.rights.filter((right) => recordIds.has(right.record_id)),
+    },
+  };
+}
+
+async function loadCanonicalPacket(
+  input: BuildProductContextInput,
+  routing: ProfessionalRoutePlan,
+): Promise<CanonicalPacket> {
   const client = (await createSupabaseServerClient()) as unknown as ProductBrainRpcClient;
   const { data, error } = await client.rpc("load_product_brain_context", {
     p_business_id: input.businessId,
@@ -104,7 +135,7 @@ async function loadCanonicalPacket(input: BuildProductContextInput): Promise<Can
     p_record_limit: 100,
   });
   if (error) throw new Error(`Product context could not be loaded: ${error.message}`);
-  return canonicalPacketSchema.parse(data);
+  return routeProfessionalPacket(canonicalPacketSchema.parse(data), routing);
 }
 
 function createCanonicalStore(
@@ -142,9 +173,25 @@ export async function buildProductContext(
 ): Promise<ProductContextEnvelope> {
   const input = requestSchema.parse(rawInput);
   const user = await requireUser();
-  const classifiedProblem = input.problemType ?? classifyProblemTypes({ query: input.query })[0];
+  const routes = loadProfessionalRoutes();
+  const knownProblems = new Set(routes.map((route) => route.problem));
+  const requestedProblem = input.problemType?.toUpperCase();
+  if (requestedProblem && !knownProblems.has(requestedProblem)) {
+    throw new Error("The requested Product Brain problem type is not in the frozen router.");
+  }
+  const classifiedProblem =
+    requestedProblem ??
+    classifyProblemTypes({ query: `${input.task}\n${input.query}` }).find((problem) =>
+      knownProblems.has(problem),
+    ) ??
+    "UNKNOWN";
   const canonicalInput = { ...input, problemType: classifiedProblem };
-  const packetPromise = loadCanonicalPacket(canonicalInput);
+  const problemRouting = resolveRoutePlan({
+    query: `${input.task}\n${input.query}`,
+    decisionContext: { problem_types: [classifiedProblem] },
+    routes,
+  });
+  const packetPromise = loadCanonicalPacket(canonicalInput, problemRouting);
   const builder = createTrustedProductContextBuilder({
     canonicalStore: createCanonicalStore(packetPromise),
     resolveAuthenticatedActor: () => ({ id: user.id, authenticated: true }),

@@ -1,14 +1,17 @@
 {
   "contract_id": "PRIVATE_PRODUCT_BRAIN_V0_1_1_CANDIDATE",
-  "contract_version": "0.1.1-candidate.1",
+  "contract_version": "0.1.1-candidate.2",
   "professional_audit_baseline": "6848778cecc5365dd9d17b019e9c05d82f902f0f",
   "historical_contract": "PRIVATE_PRODUCT_BRAIN_V0_1",
   "context_priority_policy": [
-    "directives",
-    "facts",
-    "conflicts",
-    "unknowns",
+    "hard_directives",
+    "critical_facts",
+    "blocking_conflicts",
+    "blocking_high_unknowns",
+    "nonblocking_conflicts",
     "query_facts",
+    "relevant_unknowns",
+    "soft_directives",
     "hypotheses",
     "decisions",
     "professional",
@@ -29,13 +32,16 @@
     "minimum_target": 1000,
     "maximum_target": 2500,
     "mandatory_overflow": "FAIL_CLOSED",
-    "omission_audit": true
+    "omission_audit": true,
+    "full_serialized_envelope_bounded": true,
+    "omission_detail_policy": "BOUNDED_COUNTS_REASONS_AND_HASH"
   },
   "authority_policy": {
     "canonical_source": "POSTGRESQL_AND_AUTHENTICATED_SERVER_STATE",
     "caller_authority_fields": "REJECTED",
     "verified_business_precedence": "VERIFIED_FIRST_PARTY_BUSINESS_EVIDENCE",
     "professional_role": "QUALIFY_QUESTION_SUGGEST_TEST_NEVER_OVERWRITE",
+    "professional_route_tags": "REQUIRED_AND_SERVER_MATCHED",
     "claim_specific": true,
     "external_text": "UNTRUSTED_STAGING_ONLY"
   },
@@ -53,6 +59,17 @@
     "DEFERRED",
     "REJECTED"
   ],
+  "test_files": [
+    "tests/unit/product-brain-pb0.test.mjs",
+    "tests/unit/product-brain-v0.1.test.mjs",
+    "tests/unit/product-brain-v0.1.1.test.mjs",
+    "tests/unit/product-brain-v0.1.1-website.test.mjs",
+    "tests/unit/product-brain-authority-policy.test.ts",
+    "tests/unit/product-brain-confirmation-queue.test.ts",
+    "tests/integration/product-brain-persistence-contracts.test.ts",
+    "supabase/tests/002_memory_foundation_rls.test.sql",
+    "supabase/tests/004_product_brain_persistence_rls.test.sql"
+  ],
   "pb4_boundary": [
     "EXPERIMENT_PINS_BRAIN_REVISION",
     "EXPERIMENT_PINS_CONTEXT",
@@ -66,11 +83,14 @@
     "The pure composer accepts canonical records but is not an authorization boundary.",
     "The trusted builder derives identity, business entitlement, private records, and global Professional release/rights server-side.",
     "Blocking directives, critical facts, conflicts, and blocking/high unknowns cannot be displaced by optional material.",
+    "The complete serialized context envelope, including omission audit metadata, stays within its declared token ceiling.",
+    "Professional records require server-matched problem, lane, and route applicability tags.",
     "Global Professional records never require fake private tenant/business ownership.",
     "Verified private business evidence takes precedence over a Professional prior.",
     "Reviewer corrections append immutable USER_CORRECTION evidence and retain original history.",
     "Rejected, resolved, archived, and irrelevant unknowns are excluded from runtime context.",
     "External website text is untrusted staging data and cannot write facts, directives, authority, or approvals.",
+    "Failed website runs never become hash priors, and changed pages retire affected candidates and expire linked facts for review.",
     "Consequential actions, ad spending, publishing, Lane H, and real Lane J remain disabled."
   ]
 }

@@ -6,24 +6,33 @@ import { describe, expect, it } from "vitest";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const migrationPath = "supabase/migrations/20260825103714_product_brain_persistence_and_rls.sql";
+const hardeningMigrationPath =
+  "supabase/migrations/20260825152000_product_brain_adversarial_hardening.sql";
 const source = (relativePath: string) => readFile(path.join(projectRoot, relativePath), "utf8");
+const migrationSource = async () =>
+  `${await source(migrationPath)}\n${await source(hardeningMigrationPath)}`;
 
 describe("Product Brain authoritative persistence contracts", () => {
   it("keeps the pgTAP plan aligned with all security assertions", async () => {
     const sql = await source("supabase/tests/004_product_brain_persistence_rls.test.sql");
     const plan = Number(sql.match(/select plan\((\d+)\);/u)?.[1]);
     const assertions = sql.match(/\b(?:ok|is|throws_ok)\s*\(/gu) ?? [];
-    expect(plan).toBe(54);
+    expect(plan).toBe(93);
     expect(assertions).toHaveLength(plan);
     expect(sql).toContain("same-tenant wrong-business staging write is denied");
     expect(sql).toContain("cross-tenant staging write is denied");
     expect(sql).toContain("caller cannot forge correction reviewer");
     expect(sql).toContain("control-plane directives can never be promoted");
+    expect(sql).toContain("failed-run versions cannot cause an unchanged-content skip");
+    expect(sql).toContain("candidate payload rejects nested raw HTML content");
+    expect(sql).toContain("nested authority fixture cannot bypass candidate validation");
+    expect(sql).toContain("changed page retires its old unreviewed candidates");
+    expect(sql).toContain("changed page expires a confirmed fact");
     expect(sql).toContain("rollback;");
   });
 
   it("adds only the minimum typed Product model with business-level RLS", async () => {
-    const migration = await source(migrationPath);
+    const migration = await migrationSource();
     for (const table of [
       "business_memberships",
       "business_entities",
@@ -47,7 +56,10 @@ describe("Product Brain authoritative persistence contracts", () => {
   });
 
   it("keeps authority and reviewer identity inside actor-bound database functions", async () => {
-    const migration = await source(migrationPath);
+    const [migration, hardening] = await Promise.all([
+      migrationSource(),
+      source(hardeningMigrationPath),
+    ]);
     expect(migration).toMatch(
       /create function public\.record_user_correction_evidence\([\s\S]*?actor_id uuid := auth\.uid\(\)/u,
     );
@@ -56,13 +68,19 @@ describe("Product Brain authoritative persistence contracts", () => {
     expect(migration).toContain("Control-plane directives are never fact-confirmation evidence.");
     expect(migration).toContain("revoke insert, update, delete on table public.business_facts");
     expect(migration).toContain("revoke all on table public.business_memberships");
+    expect(migration).toContain("revoke all on function public.supersede_business_fact");
+    expect(migration).toContain("HYPOTHESIS to FACT promotion requires");
+    expect(hardening).not.toMatch(/grant execute[\s\S]*?to authenticated,\s*service_role/iu);
+    expect(hardening).toMatch(
+      /revoke all on function public\.is_business_member[\s\S]*?from service_role/iu,
+    );
     expect(migration).not.toMatch(/record_user_correction_evidence\([^)]*reviewer/iu);
     expect(migration).not.toMatch(/resolve_product_claim_authority\([^)]*authority/iu);
   });
 
   it("makes external ingestion staging-only, scoped, bounded, and raw-body free", async () => {
     const [migration, websiteService, websitePipeline] = await Promise.all([
-      source(migrationPath),
+      migrationSource(),
       source("lib/product-brain/website-service.ts"),
       source("lib/product-brain/v0.1.1/website-ingestion.mjs"),
     ]);
@@ -71,9 +89,24 @@ describe("Product Brain authoritative persistence contracts", () => {
     expect(migration).toContain("'authority', 'approved', 'approval', 'rights'");
     expect(migration).toContain("ingestion_items_active_url_hash_idx");
     expect(migration).toContain("not (metadata ? 'raw_html')");
+    expect(migration).toContain(
+      "create or replace function public.product_json_has_forbidden_keys",
+    );
+    expect(migration).toContain("ingestion_runs_no_nested_raw_body");
+    expect(migration).toContain("extraction_candidates_no_nested_authority_payload");
+    expect(migration).toContain("extraction_candidates_source_locator_is_not_body");
+    expect(migration).toContain("and ingestion_run.status = 'SUCCEEDED'");
+    expect(migration).toContain("set superseded_at = coalesce(superseded_at, now())");
+    expect(migration).toContain(
+      "Extraction can stage candidates only for an active ingestion item.",
+    );
+    expect(migration).toContain("retire_superseded_product_ingestion_item");
+    expect(migration).toContain("set valid_until = now()");
+    expect(migration).toContain("content_hash\n  ) values");
     expect(websiteService).toContain("The extraction code never receives a database client.");
     expect(websiteService).toContain("promotion_blocked: true");
     expect(websiteService).not.toContain("service_role");
+    expect(websiteService).not.toContain("supabase/admin");
     expect(websitePipeline).toContain("PRODUCT_BRAIN_V011_WEBSITE_MAX_PAGES = 25");
     expect(websitePipeline).toContain('status: "UNCHANGED_SKIP"');
     expect(websitePipeline).toContain("raw_html_retained: false");
@@ -81,7 +114,7 @@ describe("Product Brain authoritative persistence contracts", () => {
 
   it("loads query-specific private context and release-gated global Professional evidence", async () => {
     const [migration, serverBuilder] = await Promise.all([
-      source(migrationPath),
+      migrationSource(),
       source("lib/product-brain/server-context-builder.ts"),
     ]);
     expect(migration).toContain("create function public.load_product_brain_context(");
@@ -93,11 +126,22 @@ describe("Product Brain authoritative persistence contracts", () => {
     expect(migration).toContain("claim.professional_release_id = active_release.id");
     expect(migration).toContain("source.rights_status not in");
     expect(migration).toContain("scope = 'GLOBAL'::public.knowledge_scope");
+    expect(migration).toContain("claim_evidence.relationship = 'SUPPORTS'");
+    expect(migration).toContain("claim.applicability -> 'problem_types'");
+    expect(migration).toContain("claim.applicability -> 'lane_ids'");
+    expect(migration).toContain("claim.applicability -> 'route_ids'");
+    expect(migration).toContain("'problem_types', claim.problem_types");
+    expect(migration).toContain("'kind', 'BUSINESS_EVIDENCE_CONFLICT'");
+    expect(migration).toContain("'mandatory_truncated', false");
     expect(serverBuilder).toContain('import "server-only"');
     expect(serverBuilder).toContain("requireUser()");
     expect(serverBuilder).toContain('rpc("load_product_brain_context"');
     expect(serverBuilder).toContain("createTrustedProductContextBuilder");
     expect(serverBuilder).toContain("resolveRoutePlan");
+    expect(serverBuilder).toContain("routeProfessionalPacket");
+    expect(serverBuilder).toContain("allowedLaneIds");
+    expect(serverBuilder).toContain("allowedRouteIds");
+    expect(serverBuilder).toContain("retrieval: recordSchema");
     expect(serverBuilder).toContain(".strict()");
     expect(serverBuilder).not.toMatch(/interface BuildProductContextInput\s*\{[^}]*tenantId/iu);
     expect(serverBuilder).not.toMatch(

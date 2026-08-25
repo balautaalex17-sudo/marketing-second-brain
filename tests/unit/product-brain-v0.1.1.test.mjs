@@ -8,6 +8,7 @@ import {
   composeProductContextFromCanonicalRecords,
   createTrustedProductContextBuilder,
   ContextBudgetOverflowError,
+  estimateContextTokens,
   ProductContextAuthorityError,
 } from "../../lib/product-brain/v0.1.1/index.mjs";
 import {
@@ -147,6 +148,9 @@ function records(overrides = {}) {
       scope: "GLOBAL",
       key: "pricing",
       text: "Test price sensitivity before scaling",
+      problem_types: ["PRICING"],
+      lane_ids: ["E"],
+      route_ids: ["MC03-ROUTER-008"],
       evidence_item_ids: ["PE-1"],
       rights: { runtime_use: true },
       qualification_status: "QUALIFIED",
@@ -278,6 +282,9 @@ test("hard priority reserves directives, conflicts, and blocking unknowns before
         scope: "GLOBAL",
         key: "pricing",
         text: "professional price guidance",
+        problem_types: ["PRICING"],
+        lane_ids: ["E"],
+        route_ids: ["MC03-ROUTER-008"],
         evidence_item_ids: ["PE-1"],
         rights: { runtime_use: true },
         qualification_status: "QUALIFIED",
@@ -318,6 +325,10 @@ test("query-specific deterministic retrieval excludes 300+ unrelated Product row
     false,
   );
   assert.equal(first.omission_reasons["F-IRRELEVANT-000"], "QUERY_MISMATCH");
+  assert.equal(first.estimated_tokens, estimateContextTokens(first));
+  assert.equal(first.estimated_tokens <= first.max_context_tokens, true);
+  assert.equal(first.omitted_record_count >= 300, true);
+  assert.equal(first.omitted_details_truncated, true);
 });
 
 test("GLOBAL Professional retrieval is approved, qualified, rights-gated, and cannot overwrite a private fact", () => {
@@ -331,6 +342,96 @@ test("GLOBAL Professional retrieval is approved, qualified, rights-gated, and ca
   );
   const unreleased = compose({ professionalRelease: { status: "UNRELEASED" } });
   assert.equal(unreleased.partitions.professional.length, 0);
+  const wrongRoute = compose({
+    professional: records().professional.map((row) => ({
+      ...row,
+      problem_types: ["RETENTION"],
+    })),
+  });
+  assert.equal(wrongRoute.partitions.professional.length, 0);
+});
+
+test("rejected, stale, expired hypotheses and decisions never enter runtime context", () => {
+  const context = compose({
+    hypotheses: [
+      hypothesis("H-OK", "pricing hypothesis", "test pricing"),
+      hypothesis("H-REJECTED", "pricing rejected", "bad", { review_status: "REJECTED" }),
+      hypothesis("H-STALE", "pricing stale", "old", { freshness: "STALE" }),
+      hypothesis("H-EXPIRED", "pricing expired", "old", {
+        expires_at: "2020-01-01T00:00:00.000Z",
+      }),
+    ],
+    decisions: [
+      {
+        decision_id: "DEC-CURRENT",
+        tenant_id: tenant,
+        business_id: business,
+        key: "pricing decision",
+        value: "Current pricing decision",
+      },
+      {
+        decision_id: "DEC-REJECTED",
+        tenant_id: tenant,
+        business_id: business,
+        key: "pricing rejected",
+        value: "Rejected decision",
+        review_status: "REJECTED",
+      },
+      {
+        decision_id: "DEC-STALE",
+        tenant_id: tenant,
+        business_id: business,
+        key: "pricing stale",
+        value: "Stale decision",
+        freshness: "STALE",
+      },
+    ],
+    evidenceItems: [
+      ...records().evidenceItems,
+      evidence("E-H-OK"),
+      evidence("E-H-REJECTED"),
+      evidence("E-H-STALE"),
+      evidence("E-H-EXPIRED"),
+    ],
+  });
+  assert.deepEqual(
+    context.partitions.hypotheses.map((row) => row.record_id),
+    ["H-OK"],
+  );
+  assert.deepEqual(
+    context.partitions.decisions.map((row) => row.record_id),
+    ["DEC-CURRENT"],
+  );
+});
+
+test("soft preferences are omittable and cannot cause mandatory overflow", () => {
+  const context = compose(
+    {
+      directives: [
+        {
+          directive_id: "D-HARD",
+          tenant_id: tenant,
+          business_id: business,
+          directive_type: "CONSTRAINT",
+          value: "Never publish without approval",
+        },
+        ...Array.from({ length: 20 }, (_, index) => ({
+          directive_id: `D-PREFERENCE-${index}`,
+          tenant_id: tenant,
+          business_id: business,
+          directive_type: "PREFERENCE",
+          value: `Optional tone preference ${index} ${"detail ".repeat(30)}`,
+        })),
+      ],
+    },
+    { tokenBudget: 1000 },
+  );
+  assert.equal(
+    context.partitions.directives.some((row) => row.record_id === "D-HARD"),
+    true,
+  );
+  assert.equal(context.omission_reason_counts.LOWER_PRIORITY_TOKEN_BUDGET > 0, true);
+  assert.equal(context.estimated_tokens <= context.max_context_tokens, true);
 });
 
 test("authoritative business disagreement emits BUSINESS_EVIDENCE_CONFLICT prominently", () => {

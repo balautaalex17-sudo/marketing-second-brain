@@ -8,6 +8,12 @@
 {"release_test_id":"PB1.1-RT-008","stable_id":"PB1.1-RT-008","test_kind":"USER_CORRECTION_PROVENANCE","pass":true}
 {"release_test_id":"PB1.1-RT-009","stable_id":"PB1.1-RT-009","test_kind":"UNKNOWN_LIFECYCLE_EXCLUSION","pass":true}
 {"release_test_id":"PB1.1-RT-010","stable_id":"PB1.1-RT-010","test_kind":"MANDATORY_OVERFLOW_FAIL_CLOSED","pass":true}
-{"release_test_id":"PB1.1-RT-011","stable_id":"PB1.1-RT-011","test_kind":"DETERMINISTIC_CONTENT_HASH","pass":true}
-{"release_test_id":"PB1.1-RT-012","stable_id":"PB1.1-RT-012","test_kind":"HISTORICAL_V01_IMMUTABILITY","pass":true}
-{"release_test_id":"PB1.1-RT-013","stable_id":"PB1.1-RT-013","test_kind":"PB4_SIMULATION_ONLY","pass":true}
+{"release_test_id":"PB1.1-RT-011","stable_id":"PB1.1-RT-011","test_kind":"FULL_SERIALIZED_ENVELOPE_BOUNDED","pass":true}
+{"release_test_id":"PB1.1-RT-012","stable_id":"PB1.1-RT-012","test_kind":"PROFESSIONAL_ROUTE_TAGS_REQUIRED","pass":true}
+{"release_test_id":"PB1.1-RT-013","stable_id":"PB1.1-RT-013","test_kind":"WEBSITE_TRANSITION_ADDRESS_SSRF_BLOCKED","pass":true}
+{"release_test_id":"PB1.1-RT-014","stable_id":"PB1.1-RT-014","test_kind":"RAW_CONTENT_RECURSIVELY_REJECTED","pass":true}
+{"release_test_id":"PB1.1-RT-015","stable_id":"PB1.1-RT-015","test_kind":"FAILED_RUNS_EXCLUDED_FROM_HASH_HISTORY","pass":true}
+{"release_test_id":"PB1.1-RT-016","stable_id":"PB1.1-RT-016","test_kind":"CHANGED_SOURCE_MEMORY_RETIRED_FOR_REVIEW","pass":true}
+{"release_test_id":"PB1.1-RT-017","stable_id":"PB1.1-RT-017","test_kind":"DETERMINISTIC_CONTENT_HASH","pass":true}
+{"release_test_id":"PB1.1-RT-018","stable_id":"PB1.1-RT-018","test_kind":"HISTORICAL_V01_IMMUTABILITY","pass":true}
+{"release_test_id":"PB1.1-RT-019","stable_id":"PB1.1-RT-019","test_kind":"PB4_SIMULATION_ONLY","pass":true}

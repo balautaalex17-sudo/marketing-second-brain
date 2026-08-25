@@ -1,22 +1,25 @@
 {
   "policy_id": "PB1.1-CONTEXT-PRIORITY",
   "priority": [
-    "directives",
-    "facts",
-    "conflicts",
-    "unknowns",
+    "hard_directives",
+    "critical_facts",
+    "blocking_conflicts",
+    "blocking_high_unknowns",
+    "nonblocking_conflicts",
     "query_facts",
+    "relevant_unknowns",
+    "soft_directives",
     "hypotheses",
     "decisions",
     "professional",
     "optional"
   ],
   "mandatory": [
-    "directives",
+    "hard directives",
     "critical facts",
     "blocking conflicts",
     "blocking/high unknowns"
   ],
-  "omission_policy": "lower-priority records are omitted first and each omission is recorded",
+  "omission_policy": "lower-priority records are omitted first; bounded counts, reasons, and an audit hash preserve omission evidence",
   "overflow_policy": "fail closed when mandatory records exceed the requested ceiling"
 }
