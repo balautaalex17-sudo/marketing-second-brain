@@ -6,15 +6,21 @@ import { EmptyKnowledgeState } from "@/components/memory/empty-knowledge-state";
 import { MemoryList } from "@/components/memory/memory-list";
 import { canCreateKnowledgeDraft, canManageKnowledge } from "@/lib/auth/permissions";
 import { requireTenantContext } from "@/lib/auth/require-user";
+import { loadBusinessMembershipContext } from "@/lib/product-brain/business-membership-service";
 import { loadProductConfirmationExperience } from "@/lib/product-brain/confirmation-service";
 import { buildDecisionContext } from "@/lib/product-brain/server-context-builder";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 import {
   archiveMemoryRecordAction,
+  addBusinessMemberAction,
+  cancelBusinessWebsiteIngestionAction,
+  changeBusinessMemberRoleAction,
+  confirmProductFactAction,
   createBusinessHypothesisAction,
   createLessonDraftAction,
   ingestBusinessWebsiteAction,
+  removeBusinessMemberAction,
   reviewProductCandidateAction,
   transitionMemoryStateAction,
 } from "../../../actions";
@@ -44,38 +50,52 @@ export default async function BusinessMemoryPage({
     .maybeSingle();
   if (!business) notFound();
 
-  const [{ data: facts }, { data: hypotheses }, { data: lessons }, { data: transitions }] =
-    await Promise.all([
-      client
-        .from("business_facts")
-        .select(
-          "id, category, fact_key, label, statement, value, verification_method, confirmed_by, source_version_id, supersedes_id, superseded_by, memory_state, review_status, confidence, archived_at",
-        )
-        .eq("business_id", businessId)
-        .order("updated_at", { ascending: false }),
-      client
-        .from("business_hypotheses")
-        .select(
-          "id, label, statement, hypothesis_type, rationale, evidence_refs, verification_plan, memory_state, review_status, confidence, source_version_id, archived_at",
-        )
-        .eq("business_id", businessId)
-        .order("updated_at", { ascending: false }),
-      client
-        .from("lessons")
-        .select(
-          "id, title, statement, context, evidence_refs, replication_count, memory_state, review_status, confidence, archived_at",
-        )
-        .eq("business_id", businessId)
-        .order("updated_at", { ascending: false }),
-      client
-        .from("memory_state_transitions")
-        .select(
-          "id, entity_table, entity_id, from_state, to_state, reason, evidence_refs, created_at",
-        )
-        .eq("business_id", businessId)
-        .order("created_at", { ascending: false })
-        .limit(12),
-    ]);
+  const businessMembership = await loadBusinessMembershipContext(businessId);
+
+  const [
+    { data: facts },
+    { data: hypotheses },
+    { data: lessons },
+    { data: transitions },
+    { data: ingestionRuns },
+  ] = await Promise.all([
+    client
+      .from("business_facts")
+      .select(
+        "id, category, fact_key, label, statement, value, verification_method, confirmed_by, source_version_id, supersedes_id, superseded_by, memory_state, review_status, confidence, archived_at",
+      )
+      .eq("business_id", businessId)
+      .order("updated_at", { ascending: false }),
+    client
+      .from("business_hypotheses")
+      .select(
+        "id, label, statement, hypothesis_type, rationale, evidence_refs, verification_plan, memory_state, review_status, confidence, source_version_id, archived_at",
+      )
+      .eq("business_id", businessId)
+      .order("updated_at", { ascending: false }),
+    client
+      .from("lessons")
+      .select(
+        "id, title, statement, context, evidence_refs, replication_count, memory_state, review_status, confidence, archived_at",
+      )
+      .eq("business_id", businessId)
+      .order("updated_at", { ascending: false }),
+    client
+      .from("memory_state_transitions")
+      .select(
+        "id, entity_table, entity_id, from_state, to_state, reason, evidence_refs, created_at",
+      )
+      .eq("business_id", businessId)
+      .order("created_at", { ascending: false })
+      .limit(12),
+    client
+      .from("ingestion_runs")
+      .select("id, status, requested_at, completed_at, error_code, metadata")
+      .eq("business_id", businessId)
+      .eq("source_kind", "WEBSITE_USER_ATTESTED")
+      .order("requested_at", { ascending: false })
+      .limit(5),
+  ]);
 
   let contextResult: Awaited<ReturnType<typeof buildDecisionContext>> | null = null;
   let contextError: string | null = null;
@@ -99,8 +119,8 @@ export default async function BusinessMemoryPage({
     productReviewError = error instanceof Error ? error.message : "Product review could not load.";
   }
 
-  const manager = canManageKnowledge(tenant.role);
-  const canDraft = canCreateKnowledgeDraft(tenant.role);
+  const manager = canManageKnowledge(businessMembership.role);
+  const canDraft = canCreateKnowledgeDraft(businessMembership.role);
   return (
     <section className="stack">
       <div className="row spread">
@@ -156,41 +176,156 @@ export default async function BusinessMemoryPage({
                 }))}
               />
             </div>
-            {productReview.reviewQueue
-              .filter((record) => record.kind === "EXTRACTION_CANDIDATE")
-              .map((record) => (
-                <form action={reviewProductCandidateAction} className="card stack" key={record.id}>
-                  <input name="businessId" type="hidden" value={businessId} />
-                  <input name="candidateId" type="hidden" value={record.id} />
-                  <div>
-                    <strong>{record.title}</strong>
-                    <p className="muted">
-                      Priority {Math.round(record.priorityScore)}. Staging only.
-                    </p>
-                  </div>
-                  <label className="field">
-                    Corrected value as a JSON object, required only for Correct
-                    <textarea name="correctedValue" placeholder={'{"value":"corrected text"}'} />
-                  </label>
-                  <div className="row">
-                    <button name="disposition" type="submit" value="CONFIRM">
-                      Confirm candidate
-                    </button>
-                    <button name="disposition" type="submit" value="CORRECT">
-                      Correct
-                    </button>
-                    <button name="disposition" type="submit" value="REJECT">
-                      Reject
-                    </button>
-                    <button name="disposition" type="submit" value="LEAVE_UNKNOWN">
-                      Leave unknown
-                    </button>
-                  </div>
-                </form>
-              ))}
+            {canDraft
+              ? productReview.reviewQueue
+                  .filter((record) => record.kind === "EXTRACTION_CANDIDATE")
+                  .map((record) => (
+                    <form
+                      action={reviewProductCandidateAction}
+                      className="card stack"
+                      key={record.id}
+                    >
+                      <input name="businessId" type="hidden" value={businessId} />
+                      <input name="candidateId" type="hidden" value={record.id} />
+                      <div>
+                        <strong>{record.title}</strong>
+                        <p className="muted">
+                          Priority {Math.round(record.priorityScore)}. Staging only.
+                        </p>
+                      </div>
+                      <label className="field">
+                        Corrected value as a JSON object, required only for Correct
+                        <textarea
+                          name="correctedValue"
+                          placeholder={'{"value":"corrected text"}'}
+                        />
+                      </label>
+                      <div className="row">
+                        <button name="disposition" type="submit" value="CONFIRM">
+                          Confirm candidate
+                        </button>
+                        <button name="disposition" type="submit" value="CORRECT">
+                          Correct
+                        </button>
+                        <button name="disposition" type="submit" value="REJECT">
+                          Reject
+                        </button>
+                        <button name="disposition" type="submit" value="LEAVE_UNKNOWN">
+                          Leave unknown
+                        </button>
+                      </div>
+                    </form>
+                  ))
+              : null}
+            {productReview.factConfirmationQueue.length ? (
+              <section className="stack">
+                <div>
+                  <h3>Reviewed evidence awaiting fact confirmation</h3>
+                  <p className="muted">
+                    Candidate review records evidence. Creating a fact is a separate owner/admin
+                    decision.
+                  </p>
+                </div>
+                {productReview.factConfirmationQueue.map((record) => (
+                  <section className="card stack" key={`fact-${record.id}`}>
+                    <div>
+                      <strong>{record.title}</strong>
+                      <p className="muted">
+                        {record.authorityCeiling ?? "UNTRUSTED"} · {record.freshness ?? "UNKNOWN"}
+                        {record.reviewerId ? ` · reviewer ${record.reviewerId}` : ""}
+                      </p>
+                    </div>
+                    {manager && record.promotionAllowed && record.promotionEvidenceId ? (
+                      <form action={confirmProductFactAction} className="stack">
+                        <input name="businessId" type="hidden" value={businessId} />
+                        <input name="evidenceId" type="hidden" value={record.promotionEvidenceId} />
+                        <label className="field">
+                          Fact key
+                          <input name="factKey" placeholder="published-list-price" required />
+                        </label>
+                        <label className="field">
+                          Fact label
+                          <input name="label" placeholder="Published list price" required />
+                        </label>
+                        <button type="submit">Confirm as a separate business fact</button>
+                      </form>
+                    ) : (
+                      <p className="muted">
+                        Fact promotion unavailable:{" "}
+                        {record.promotionReason ?? "owner or admin required"}.
+                      </p>
+                    )}
+                  </section>
+                ))}
+              </section>
+            ) : null}
           </>
         ) : null}
       </section>
+
+      {manager ? (
+        <section className="card stack">
+          <div>
+            <h2>Business members</h2>
+            <p className="muted">
+              Tenant membership permits existence. This business role controls Product Brain access
+              and controls.
+            </p>
+          </div>
+          {businessMembership.members.map((member) => {
+            const canManageTarget = businessMembership.role === "owner" || member.role !== "owner";
+            return (
+              <div className="row spread" key={member.userId}>
+                <div>
+                  <strong>{member.userId}</strong>
+                  <p className="muted">Business role: {member.role}</p>
+                </div>
+                {canManageTarget ? (
+                  <div className="row">
+                    <form action={changeBusinessMemberRoleAction} className="row">
+                      <input name="businessId" type="hidden" value={businessId} />
+                      <input name="userId" type="hidden" value={member.userId} />
+                      <select defaultValue={member.role} name="role">
+                        {businessMembership.role === "owner" ? (
+                          <option value="owner">owner</option>
+                        ) : null}
+                        <option value="admin">admin</option>
+                        <option value="editor">editor</option>
+                        <option value="viewer">viewer</option>
+                      </select>
+                      <button type="submit">Change role</button>
+                    </form>
+                    <form action={removeBusinessMemberAction}>
+                      <input name="businessId" type="hidden" value={businessId} />
+                      <input name="userId" type="hidden" value={member.userId} />
+                      <button className="text-button" type="submit">
+                        Remove
+                      </button>
+                    </form>
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
+          <form action={addBusinessMemberAction} className="row">
+            <input name="businessId" type="hidden" value={businessId} />
+            <label className="field">
+              Existing tenant member UUID
+              <input name="userId" required />
+            </label>
+            <label className="field">
+              Business role
+              <select defaultValue="viewer" name="role">
+                {businessMembership.role === "owner" ? <option value="owner">owner</option> : null}
+                <option value="admin">admin</option>
+                <option value="editor">editor</option>
+                <option value="viewer">viewer</option>
+              </select>
+            </label>
+            <button type="submit">Add business member</button>
+          </form>
+        </section>
+      ) : null}
 
       {canDraft ? (
         <form action={ingestBusinessWebsiteAction} className="card stack">
@@ -220,6 +355,41 @@ export default async function BusinessMemoryPage({
             Stage website candidates
           </button>
         </form>
+      ) : null}
+
+      {ingestionRuns?.length ? (
+        <section className="card stack">
+          <h2>Website ingestion status</h2>
+          {ingestionRuns.map((run) => {
+            const metadata =
+              run.metadata && typeof run.metadata === "object" && !Array.isArray(run.metadata)
+                ? run.metadata
+                : {};
+            return (
+              <div className="row spread" key={run.id}>
+                <div>
+                  <strong>{run.status}</strong>
+                  <p className="muted">
+                    Requested {run.requested_at} · batch limit{" "}
+                    {typeof metadata.batch_max_pages === "number"
+                      ? metadata.batch_max_pages
+                      : "unknown"}
+                    {run.error_code ? ` · ${run.error_code}` : ""}
+                  </p>
+                </div>
+                {canDraft && (run.status === "QUEUED" || run.status === "RUNNING") ? (
+                  <form action={cancelBusinessWebsiteIngestionAction}>
+                    <input name="businessId" type="hidden" value={businessId} />
+                    <input name="runId" type="hidden" value={run.id} />
+                    <button className="text-button" type="submit">
+                      Cancel
+                    </button>
+                  </form>
+                ) : null}
+              </div>
+            );
+          })}
+        </section>
       ) : null}
 
       <div className="two-column">

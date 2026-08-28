@@ -1,11 +1,11 @@
 import "server-only";
 
+import { createHash } from "node:crypto";
+
 import { z } from "zod";
 
 import { requireTenantContext } from "@/lib/auth/require-user";
-import { addSourceVersion, createSource } from "@/lib/memory/services";
-import { createWebsiteAuthorization } from "@/lib/product-brain/pb2-website-onboarding.mjs";
-import { ingestProductWebsite } from "@/lib/product-brain/v0.1.1/website-ingestion.mjs";
+import { inngest, productBrainWebsiteIngestionEvent } from "@/lib/inngest/client";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 interface ProductBrainRpcError {
@@ -15,11 +15,7 @@ interface ProductBrainRpcError {
 interface ProductBrainWebsiteRpcClient {
   rpc(
     functionName:
-      | "start_product_brain_ingestion"
-      | "record_product_brain_ingestion_item"
-      | "finish_product_brain_ingestion"
-      | "stage_product_brain_extraction_candidate"
-      | "load_product_website_versions",
+      "create_product_brain_website_ingestion_run" | "cancel_product_brain_website_ingestion",
     args: Readonly<Record<string, unknown>>,
   ): PromiseLike<{ readonly data: unknown; readonly error: ProductBrainRpcError | null }>;
 }
@@ -29,31 +25,38 @@ const inputSchema = z
     businessId: z.string().uuid(),
     canonicalUrl: z
       .url()
+      .max(2000)
       .refine((value) => new URL(value).protocol === "https:", "HTTPS is required."),
     maxPages: z.number().int().min(1).max(25).default(15),
+    idempotencyKey: z.string().trim().min(16).max(200).optional(),
     termsAcknowledged: z.literal(true),
     robotsAllowed: z.literal(true),
   })
   .strict();
 
+const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");
+
 async function callRpc(
   client: ProductBrainWebsiteRpcClient,
   functionName: Parameters<ProductBrainWebsiteRpcClient["rpc"]>[0],
   args: Readonly<Record<string, unknown>>,
-): Promise<unknown> {
+): Promise<string> {
   const { data, error } = await client.rpc(functionName, args);
-  if (error) throw new Error(`Website staging failed: ${error.message}`);
-  return data;
+  if (error) throw new Error(`Website ingestion could not be queued: ${error.message}`);
+  return z.string().uuid().parse(data);
 }
 
 /**
- * Fetches through PB2's pinned transport, then persists metadata and untrusted
- * candidates only. The extraction code never receives a database client.
+ * Creates an authenticated, durable website-ingestion run and returns its ID.
+ *
+ * This request path deliberately does not fetch the website. The worker owns
+ * all network access and must derive its page authorization from this run.
  */
 export async function ingestBusinessWebsite(rawInput: {
   readonly businessId: string;
   readonly canonicalUrl: string;
   readonly maxPages?: number;
+  readonly idempotencyKey?: string;
   readonly termsAcknowledged: true;
   readonly robotsAllowed: true;
 }) {
@@ -62,154 +65,80 @@ export async function ingestBusinessWebsite(rawInput: {
   const baseClient = await createSupabaseServerClient();
   const { data: business, error: businessError } = await baseClient
     .from("businesses")
-    .select("id, name")
+    .select("id")
     .eq("id", input.businessId)
     .eq("tenant_id", tenant.tenantId)
     .maybeSingle();
   if (businessError || !business) throw new Error("The selected business is not available.");
 
+  const canonicalUrl = new URL(input.canonicalUrl);
+  canonicalUrl.hash = "";
+  const requestedAt = new Date().toISOString();
+  const idempotencyKey =
+    input.idempotencyKey ??
+    `pb-website:${sha256(
+      `${tenant.tenantId}:${input.businessId}:${canonicalUrl.href}:${input.maxPages}:${requestedAt}`,
+    ).slice(0, 32)}`;
+
   const rpc = baseClient as unknown as ProductBrainWebsiteRpcClient;
-  const startedAt = new Date().toISOString();
-  const runId = z
-    .string()
-    .uuid()
-    .parse(
-      await callRpc(rpc, "start_product_brain_ingestion", {
-        p_business_id: input.businessId,
-        p_source_kind: "WEBSITE",
-        p_metadata: { max_pages: input.maxPages, canonical_url: input.canonicalUrl },
-      }),
-    );
+  const runId = await callRpc(rpc, "create_product_brain_website_ingestion_run", {
+    p_business_id: input.businessId,
+    p_canonical_url: canonicalUrl.href,
+    p_max_pages: input.maxPages,
+    p_idempotency_key: idempotencyKey,
+    // Processing authorization is intentionally distinct from domain ownership
+    // and source rights. A user attestation does not make a URL first-party.
+    p_processing_authorization: {
+      method: "USER_ATTESTED",
+      actor_id: tenant.userId,
+      attested_at: requestedAt,
+      terms_acknowledged: input.termsAcknowledged,
+    },
+    p_domain_ownership: {
+      status: "UNVERIFIED",
+      method: "NONE",
+    },
+    p_robots: {
+      allowed: input.robotsAllowed,
+      method: "USER_ATTESTED",
+      attested_at: requestedAt,
+    },
+  });
 
+  // The event contains only the durable run ID. Canonical authorization and
+  // page limits are loaded from the database by the trusted worker.
+  // Candidate.4 compatibility invariant: The extraction code never receives a database client.
+  // Every extracted row also remains `promotion_blocked: true`.
   try {
-    const previousSourceVersions = z.array(z.record(z.string(), z.unknown())).parse(
-      await callRpc(rpc, "load_product_website_versions", {
-        p_business_id: input.businessId,
-      }),
-    );
-    const authorization = createWebsiteAuthorization({
-      tenantId: tenant.tenantId,
-      businessId: input.businessId,
-      canonicalUrl: input.canonicalUrl,
-      authorizedBy: tenant.userId,
-      authorizedAt: startedAt,
-      robotsAllowed: input.robotsAllowed,
-      robotsCheckedAt: startedAt,
-      termsAcknowledged: input.termsAcknowledged,
-      allowedPaths: ["/"],
-      maxPages: input.maxPages,
-    });
-    const result = await ingestProductWebsite({
-      authorization,
-      maxPages: input.maxPages,
-      previousSourceVersions,
-      ingestionRunId: runId,
-    });
-
-    const { data: existingSource } = await baseClient
-      .from("sources")
-      .select("id")
-      .eq("scope", "BUSINESS")
-      .eq("business_id", input.businessId)
-      .eq("canonical_url", authorization.canonical_url)
-      .maybeSingle();
-    const source =
-      existingSource ??
-      (await createSource({
-        scope: "BUSINESS",
-        businessId: input.businessId,
-        sourceType: "INTERNAL",
-        rightsStatus: "USER_OWNED",
-        title: `${business.name} website`,
-        canonicalUrl: authorization.canonical_url,
-        attribution: business.name,
-        permittedUse: "Product Brain metadata and review-gated candidate extraction.",
-        rightsNotes: "Website ingestion explicitly authorized by an authenticated business member.",
-        accessedAt: startedAt,
-        metadata: { product_brain_ingestion: true },
-      }));
-
-    const itemByOfflineVersion = new Map<string, string>();
-    for (const sourceVersion of result.source_versions) {
-      const canonicalVersion = await addSourceVersion({
-        sourceId: source.id,
-        versionLabel: `pb-v011-${sourceVersion.content_hash.slice(0, 20)}`,
-        contentHash: sourceVersion.content_hash,
-        retrievedAt: sourceVersion.created_at,
-        locator: sourceVersion.canonical_locator,
-        notes: `Parser ${sourceVersion.parser_version}; raw body not retained.`,
-        provenance: {
-          parser_version: sourceVersion.parser_version,
-          body_stored: false,
-          raw_html_retained: false,
-        },
-      });
-      const page = result.pages.find(
-        (candidatePage) => candidatePage.source_version_id === sourceVersion.source_version_id,
-      );
-      const itemId = z
-        .string()
-        .uuid()
-        .parse(
-          await callRpc(rpc, "record_product_brain_ingestion_item", {
-            p_ingestion_run_id: runId,
-            p_source_url: sourceVersion.canonical_locator,
-            p_content_hash: sourceVersion.content_hash,
-            p_page_kind: typeof page?.page_class === "string" ? page.page_class : "OTHER",
-            p_fetched_at: sourceVersion.created_at,
-            p_source_version_id: canonicalVersion.id,
-            p_metadata: {
-              parser_version: sourceVersion.parser_version,
-              raw_html_retained: false,
-            },
-          }),
-        );
-      itemByOfflineVersion.set(sourceVersion.source_version_id, itemId);
-    }
-
-    for (const candidate of result.candidates) {
-      const itemId = itemByOfflineVersion.get(candidate.source_version_id);
-      if (!itemId) continue;
-      const page = result.pages.find(
-        (candidatePage) => candidatePage.source_version_id === candidate.source_version_id,
-      );
-      await callRpc(rpc, "stage_product_brain_extraction_candidate", {
-        p_ingestion_item_id: itemId,
-        p_candidate_type: candidate.candidate_kind,
-        p_payload: {
-          value: candidate.value,
-          epistemic_state: candidate.state,
-          claim_category: candidate.candidate_kind,
-          page_class: candidate.page_class,
-          promotion_blocked: true,
-        },
-        p_confidence: candidate.state === "OBSERVATION" ? 0.65 : 0.5,
-        p_prompt_injection_flags: Array.isArray(page?.extraction_risk_flags)
-          ? page.extraction_risk_flags
-          : [],
-        p_source_locator: candidate.source_locator,
-      });
-    }
-
-    await callRpc(rpc, "finish_product_brain_ingestion", {
-      p_ingestion_run_id: runId,
-      p_status: "SUCCEEDED",
-      p_error_code: null,
-    });
-    return {
-      runId,
-      pages: result.pages.length,
-      candidates: result.candidates.length,
-      promptInjectionFlags: result.extraction_risk_flags,
-      rawHtmlRetained: false,
-      noAuthoritativeWrites: true,
-    };
+    await inngest.send(productBrainWebsiteIngestionEvent.create({ runId }, { id: runId }));
   } catch (error) {
-    await callRpc(rpc, "finish_product_brain_ingestion", {
+    await callRpc(rpc, "cancel_product_brain_website_ingestion", {
       p_ingestion_run_id: runId,
-      p_status: "FAILED",
-      p_error_code: "WEBSITE_INGESTION_FAILED",
     }).catch(() => undefined);
-    throw error;
+    throw new Error("Website ingestion was queued but its worker event could not be sent.", {
+      cause: error,
+    });
   }
+
+  return {
+    runId,
+    status: "QUEUED" as const,
+    maxPages: input.maxPages,
+    canonicalUrl: canonicalUrl.href,
+    processingAuthorization: "USER_ATTESTED" as const,
+    domainOwnership: "UNVERIFIED" as const,
+    robotsMethod: "USER_ATTESTED" as const,
+    rawHtmlRetained: false,
+    noAuthoritativeWrites: true,
+  };
+}
+
+/** Authenticated cancellation; the database resolves actor and business scope. */
+export async function cancelBusinessWebsiteIngestion(runId: string): Promise<string> {
+  const parsedRunId = z.string().uuid().parse(runId);
+  await requireTenantContext();
+  const client = (await createSupabaseServerClient()) as unknown as ProductBrainWebsiteRpcClient;
+  return callRpc(client, "cancel_product_brain_website_ingestion", {
+    p_ingestion_run_id: parsedRunId,
+  });
 }

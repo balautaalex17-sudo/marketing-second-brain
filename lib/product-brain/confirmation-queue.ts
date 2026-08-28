@@ -15,6 +15,17 @@ export interface ProductConfirmationRecord {
   readonly decisionRelevance?: number;
   readonly blocking?: boolean;
   readonly archivedAt?: string | null;
+  readonly candidateStatus?: string;
+  readonly confirmationEvidenceId?: string | null;
+  readonly correctionEvidenceId?: string | null;
+  readonly promotionEvidenceId?: string | null;
+  readonly reviewerId?: string | null;
+  readonly reviewedAt?: string | null;
+  readonly authorityCeiling?: string;
+  readonly promotionAllowed?: boolean;
+  readonly promotionReason?: string;
+  readonly freshness?: string;
+  readonly source?: Readonly<Record<string, unknown>>;
 }
 
 export interface ProductConfirmationExperience {
@@ -25,6 +36,7 @@ export interface ProductConfirmationExperience {
     readonly priorityScore: number;
     readonly actions: readonly ProductReviewAction[];
   })[];
+  readonly factConfirmationQueue: readonly ProductConfirmationRecord[];
 }
 
 const bounded = (value: number | undefined) => Math.min(1, Math.max(0, value ?? 0));
@@ -88,5 +100,14 @@ export function buildProductConfirmationExperience(
     )
     .slice(0, limit);
 
-  return { whatIKnow, whatIInferred, whatIStillNeed, reviewQueue };
+  const factConfirmationQueue = stable(
+    active.filter(
+      (record) =>
+        record.kind === "EXTRACTION_CANDIDATE" &&
+        record.reviewStatus === "APPROVED" &&
+        Boolean(record.promotionEvidenceId),
+    ),
+  );
+
+  return { whatIKnow, whatIInferred, whatIStillNeed, reviewQueue, factConfirmationQueue };
 }

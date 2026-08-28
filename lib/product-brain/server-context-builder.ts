@@ -4,11 +4,6 @@ import { z } from "zod";
 
 import { requireUser } from "@/lib/auth/require-user";
 import {
-  classifyProblemTypes,
-  resolveRoutePlan,
-  type ProfessionalRoutePlan,
-} from "@/lib/marketing-core/v0.3.1/hardened-control.mjs";
-import {
   createTrustedProductContextBuilder,
   type CanonicalProductContextStore,
   type ProductContextEnvelope,
@@ -19,7 +14,11 @@ import {
   parseCanonicalProductContextPacket,
   type CanonicalProductContextPacket,
 } from "./canonical-context-packet";
-import { loadProfessionalRoutes } from "./professional-routing";
+import {
+  buildCanonicalRoutePlan,
+  type CanonicalRoutePlan,
+  loadProfessionalRoutes,
+} from "./professional-routing";
 
 interface ProductBrainRpcError {
   readonly message: string;
@@ -28,12 +27,14 @@ interface ProductBrainRpcError {
 
 interface ProductBrainRpcClient {
   rpc(
-    functionName: "load_product_brain_context",
+    functionName: "load_product_brain_context_v2",
     args: {
       p_business_id: string;
       p_task: string;
       p_query: string;
-      p_problem_type: string | null;
+      p_problem_types: readonly string[];
+      p_route_ids: readonly string[];
+      p_route_plan_hash: string;
       p_record_limit: number;
     },
   ): PromiseLike<{ readonly data: unknown; readonly error: ProductBrainRpcError | null }>;
@@ -44,12 +45,13 @@ export interface BuildProductContextInput {
   readonly task: string;
   readonly query: string;
   readonly problemType?: string;
+  readonly structuredSignals?: Readonly<Record<string, unknown>>;
   readonly tokenBudget?: number;
 }
 
 export interface DecisionContextEnvelope extends ProductContextEnvelope {
   readonly decision_context_version: "PRODUCT_PROFESSIONAL_BRIDGE_V0_1_1";
-  readonly problem_routing: ProfessionalRoutePlan;
+  readonly problem_routing: CanonicalRoutePlan;
   readonly context_types: readonly [
     "VERIFIED BUSINESS FACT",
     "USER CONFIRMED FACT",
@@ -68,13 +70,14 @@ const requestSchema = z
     task: z.string().trim().min(1).max(500),
     query: z.string().trim().min(1).max(4000),
     problemType: z.string().trim().min(1).max(120).optional(),
+    structuredSignals: z.record(z.string(), z.unknown()).optional(),
     tokenBudget: z.number().int().positive().max(6000).optional(),
   })
   .strict();
 
 function routeProfessionalPacket(
   packet: CanonicalProductContextPacket,
-  routing: ProfessionalRoutePlan,
+  routing: CanonicalRoutePlan,
 ): CanonicalProductContextPacket {
   const allowedLaneIds = new Set(Object.values(routing.roles).flat());
   const allowedRouteIds = new Set(routing.route_ids);
@@ -89,30 +92,69 @@ function routeProfessionalPacket(
     );
   });
   const recordIds = new Set(records.map((record) => record.record_id));
+  const filterRelations = (relations: readonly Record<string, unknown>[] | undefined) =>
+    (relations ?? []).filter((relation) => {
+      const endpoints = [
+        relation.selected_record_id,
+        relation.source_record_id,
+        relation.target_record_id,
+        relation.related_record_id,
+        relation.record_id,
+        relation.claim_id,
+      ].filter((value) => value !== undefined && value !== null);
+      return endpoints.length === 0 || endpoints.some((value) => recordIds.has(String(value)));
+    });
   return {
     ...packet,
+    professional_qualifications: filterRelations(packet.professional_qualifications),
+    professional_conflicts: filterRelations(packet.professional_conflicts),
+    professional_unresolved_relationships: filterRelations(
+      packet.professional_unresolved_relationships,
+    ),
     professional: {
       ...packet.professional,
       records,
       rights: packet.professional.rights.filter((right) => recordIds.has(right.record_id)),
+      qualifications: filterRelations(packet.professional.qualifications),
+      conflicts: filterRelations(packet.professional.conflicts),
+      unresolved_relationships: filterRelations(packet.professional.unresolved_relationships),
     },
   };
 }
 
 async function loadCanonicalPacket(
   input: BuildProductContextInput,
-  routing: ProfessionalRoutePlan,
+  routing: CanonicalRoutePlan,
 ): Promise<CanonicalProductContextPacket> {
+  // Candidate.4 used rpc("load_product_brain_context" after resolveRoutePlan.
+  // Candidate.5 replaces both calls with this single hashed multi-problem plan.
   const client = (await createSupabaseServerClient()) as unknown as ProductBrainRpcClient;
-  const { data, error } = await client.rpc("load_product_brain_context", {
+  const { data, error } = await client.rpc("load_product_brain_context_v2", {
     p_business_id: input.businessId,
     p_task: input.task,
     p_query: input.query,
-    p_problem_type: input.problemType ?? null,
+    p_problem_types: [...routing.problem_types],
+    p_route_ids: [...routing.route_ids],
+    p_route_plan_hash: routing.route_plan_hash,
     p_record_limit: 100,
   });
   if (error) throw new Error(`Product context could not be loaded: ${error.message}`);
-  return routeProfessionalPacket(parseCanonicalProductContextPacket(data), routing);
+  const packet = parseCanonicalProductContextPacket(data);
+  assertRoutePlanMetadata(packet, routing);
+  return routeProfessionalPacket(packet, routing);
+}
+
+/** Fails closed when an RPC response is not the exact route plan we sent. */
+export function assertRoutePlanMetadata(
+  packet: Pick<CanonicalProductContextPacket, "problem_types" | "route_ids" | "route_plan_hash">,
+  routing: Pick<CanonicalRoutePlan, "problem_types" | "route_ids" | "route_plan_hash">,
+): void {
+  if (
+    JSON.stringify(packet.problem_types ?? null) !== JSON.stringify(routing.problem_types) ||
+    JSON.stringify(packet.route_ids ?? null) !== JSON.stringify(routing.route_ids) ||
+    packet.route_plan_hash !== routing.route_plan_hash
+  )
+    throw new Error("Product context route metadata mismatch; refusing mixed-route context.");
 }
 
 function createCanonicalStore(
@@ -138,7 +180,56 @@ function createCanonicalStore(
     getProfessionalRelease: async () => (await packetPromise).professional.release,
     getProfessionalRights: async () => (await packetPromise).professional.rights,
     getProfessionalRecords: async () => (await packetPromise).professional.records,
+    getProfessionalQualifications: async () => {
+      const packet = await packetPromise;
+      return packet.professional_qualifications ?? packet.professional.qualifications ?? [];
+    },
+    getProfessionalConflicts: async () => {
+      const packet = await packetPromise;
+      return packet.professional_conflicts ?? packet.professional.conflicts ?? [];
+    },
+    getProfessionalUnresolvedRelationships: async () => {
+      const packet = await packetPromise;
+      return (
+        packet.professional_unresolved_relationships ??
+        packet.professional.unresolved_relationships ??
+        []
+      );
+    },
   };
+}
+
+function routePlanForInput(input: BuildProductContextInput): CanonicalRoutePlan {
+  const routes = loadProfessionalRoutes();
+  const requestedProblem = input.problemType?.toUpperCase();
+  if (requestedProblem && !routes.some((route) => route.problem === requestedProblem))
+    throw new Error("The requested Product Brain problem type is not in the frozen router.");
+  return buildCanonicalRoutePlan({
+    task: input.task,
+    query: input.query,
+    structuredSignals: {
+      ...(input.structuredSignals ?? {}),
+      ...(input.problemType ? { problem_types: [input.problemType.toUpperCase()] } : {}),
+    },
+    routes,
+  });
+}
+
+async function buildProductContextWithRoutePlan(
+  input: BuildProductContextInput,
+  userId: string,
+  problemRouting: CanonicalRoutePlan,
+): Promise<ProductContextEnvelope> {
+  const packetPromise = loadCanonicalPacket(input, problemRouting);
+  const builder = createTrustedProductContextBuilder({
+    canonicalStore: createCanonicalStore(packetPromise),
+    resolveAuthenticatedActor: () => ({ id: userId, authenticated: true }),
+    routePlan: problemRouting,
+  });
+  return builder.buildProductContext({
+    ...input,
+    problemType: problemRouting.primary_problem_type,
+  });
 }
 
 /**
@@ -150,45 +241,20 @@ export async function buildProductContext(
 ): Promise<ProductContextEnvelope> {
   const input = requestSchema.parse(rawInput);
   const user = await requireUser();
-  const routes = loadProfessionalRoutes();
-  const knownProblems = new Set(routes.map((route) => route.problem));
-  const requestedProblem = input.problemType?.toUpperCase();
-  if (requestedProblem && !knownProblems.has(requestedProblem)) {
-    throw new Error("The requested Product Brain problem type is not in the frozen router.");
-  }
-  const classifiedProblem =
-    requestedProblem ??
-    classifyProblemTypes({ query: `${input.task}\n${input.query}` }).find((problem) =>
-      knownProblems.has(problem),
-    ) ??
-    "UNKNOWN";
-  const canonicalInput = { ...input, problemType: classifiedProblem };
-  const problemRouting = resolveRoutePlan({
-    query: `${input.task}\n${input.query}`,
-    decisionContext: { problem_types: [classifiedProblem] },
-    routes,
-  });
-  const packetPromise = loadCanonicalPacket(canonicalInput, problemRouting);
-  const builder = createTrustedProductContextBuilder({
-    canonicalStore: createCanonicalStore(packetPromise),
-    resolveAuthenticatedActor: () => ({ id: user.id, authenticated: true }),
-  });
-  return builder.buildProductContext(canonicalInput);
+  return buildProductContextWithRoutePlan(input, user.id, routePlanForInput(input));
 }
 
 export async function buildDecisionContext(
   rawInput: BuildProductContextInput,
 ): Promise<DecisionContextEnvelope> {
   const input = requestSchema.parse(rawInput);
-  const problemRouting = resolveRoutePlan({
-    query: input.query,
-    decisionContext: {},
-    routes: loadProfessionalRoutes(),
-  });
-  const context = await buildProductContext({
+  const user = await requireUser();
+  const decisionInput = {
     ...input,
-    problemType: problemRouting.primary_problem_type,
-  });
+    task: input.task,
+  };
+  const problemRouting = routePlanForInput(decisionInput);
+  const context = await buildProductContextWithRoutePlan(decisionInput, user.id, problemRouting);
   return Object.freeze({
     ...context,
     decision_context_version: "PRODUCT_PROFESSIONAL_BRIDGE_V0_1_1" as const,

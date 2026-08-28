@@ -29,8 +29,19 @@ import {
   updateSource,
 } from "@/lib/memory/services";
 import { evidenceQualityValues, memoryStateValues } from "@/lib/memory/types";
-import { reviewProductCandidate } from "@/lib/product-brain/confirmation-service";
-import { ingestBusinessWebsite } from "@/lib/product-brain/website-service";
+import {
+  addBusinessMember,
+  changeBusinessMemberRole,
+  removeBusinessMember,
+} from "@/lib/product-brain/business-membership-service";
+import {
+  confirmProductFactFromEvidence,
+  reviewProductCandidate,
+} from "@/lib/product-brain/confirmation-service";
+import {
+  cancelBusinessWebsiteIngestion,
+  ingestBusinessWebsite,
+} from "@/lib/product-brain/website-service";
 import {
   optionalUtcDateTimeLocal,
   updateUtcDateTimeLocal,
@@ -45,6 +56,7 @@ const entityTableSchema = z.enum([
   "decision_records",
   "lessons",
 ]);
+const businessRoleSchema = z.enum(["owner", "admin", "editor", "viewer"]);
 const archiveTableSchema = z.enum([
   "sources",
   "claims",
@@ -347,6 +359,45 @@ export async function reviewProductCandidateAction(data: FormData) {
   revalidatePath(`/app/businesses/${businessId}/memory`);
 }
 
+export async function confirmProductFactAction(data: FormData) {
+  const businessId = uuidSchema.parse(text(data, "businessId"));
+  await confirmProductFactFromEvidence({
+    evidenceId: uuidSchema.parse(text(data, "evidenceId")),
+    factKey: z.string().trim().min(1).max(200).parse(text(data, "factKey")),
+    label: z.string().trim().min(1).max(300).parse(text(data, "label")),
+  });
+  revalidatePath(`/app/businesses/${businessId}/memory`);
+}
+
+export async function addBusinessMemberAction(data: FormData) {
+  const businessId = uuidSchema.parse(text(data, "businessId"));
+  await addBusinessMember({
+    businessId,
+    userId: uuidSchema.parse(text(data, "userId")),
+    role: businessRoleSchema.parse(text(data, "role")),
+  });
+  revalidatePath(`/app/businesses/${businessId}/memory`);
+}
+
+export async function changeBusinessMemberRoleAction(data: FormData) {
+  const businessId = uuidSchema.parse(text(data, "businessId"));
+  await changeBusinessMemberRole({
+    businessId,
+    userId: uuidSchema.parse(text(data, "userId")),
+    role: businessRoleSchema.parse(text(data, "role")),
+  });
+  revalidatePath(`/app/businesses/${businessId}/memory`);
+}
+
+export async function removeBusinessMemberAction(data: FormData) {
+  const businessId = uuidSchema.parse(text(data, "businessId"));
+  await removeBusinessMember({
+    businessId,
+    userId: uuidSchema.parse(text(data, "userId")),
+  });
+  revalidatePath(`/app/businesses/${businessId}/memory`);
+}
+
 export async function ingestBusinessWebsiteAction(data: FormData) {
   const businessId = uuidSchema.parse(text(data, "businessId"));
   if (!checked(data, "termsAcknowledged") || !checked(data, "robotsAllowed")) {
@@ -364,5 +415,11 @@ export async function ingestBusinessWebsiteAction(data: FormData) {
     termsAcknowledged: true,
     robotsAllowed: true,
   });
+  revalidatePath(`/app/businesses/${businessId}/memory`);
+}
+
+export async function cancelBusinessWebsiteIngestionAction(data: FormData) {
+  const businessId = uuidSchema.parse(text(data, "businessId"));
+  await cancelBusinessWebsiteIngestion(uuidSchema.parse(text(data, "runId")));
   revalidatePath(`/app/businesses/${businessId}/memory`);
 }
