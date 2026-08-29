@@ -118,6 +118,9 @@ export const canonicalFinancialEntrySchema = z
     entryKind: z.enum(financialEntryKindValues),
     amountMinor: z.number().int().positive(),
     currency: currencySchema,
+    identifiers: z.array(identityIdentifierSchema).default([]),
+    campaignId: stableIdSchema.optional(),
+    channelId: stableIdSchema.optional(),
     costCategory: z.string().trim().min(1).max(200).optional(),
     relatedOutcomeId: z.uuid().optional(),
     exchangeRate: z

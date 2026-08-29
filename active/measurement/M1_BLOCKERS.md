@@ -2,12 +2,11 @@
 
 ## Release blockers
 
-1. Track A / Product Brain Candidate.6 is not merged into `origin/main`. The required post-Track-A
-   rebase, migration-order check, full repository rerun, and Product Brain regression run cannot yet
-   be completed.
-2. Measurement M1 is intentionally not deployed. A staged database deployment decision remains a
-   separate release action after the source candidate, rollback-only database verification, Track A
-   rebase, and final review are complete.
+1. Measurement M1 is intentionally not deployed. A staged database deployment decision remains a
+   separate release action after the source candidate is merged and reviewed.
+
+The post-Track-A source gate is closed: Candidate.6 is in `origin/main`, the Measurement branch is
+rebased, migration order is corrected, and repository/Product Brain/database reruns pass.
 
 ## Environment limitation
 
@@ -15,6 +14,15 @@ Local Docker/Podman parity is unavailable on this machine, matching the reposito
 environment limitation. Database behavior is therefore verified through a transaction-scoped hosted
 development run that rolls back all M1 DDL and fictional fixtures. Local `supabase db reset` and
 `supabase test db` remain pending until a container runtime is available.
+
+The hosted rollback run currently passes all 123 pgTAP assertions. It is verification evidence,
+not a deployment.
+
+## Non-blocking runner issue
+
+The shared bare Vitest scripts still omit the repository `@/` alias configuration. Their aliased
+Product suites fail during import, while the same complete 45-file, 455-test suite passes with
+`tests/measurement-vitest.config.ts`. Track B does not change shared package scripts.
 
 ## Deferred by design, not blockers
 

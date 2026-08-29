@@ -2,15 +2,15 @@
 
 ## Release blockers
 
-1. Track A is not merged into `origin/main`. Migration ordering and the complete post-rebase
-   repository, Product Brain, Measurement, and database rerun remain mandatory before merge.
-2. M1 is not deployed. A staged deployment requires a separate reviewed release action after the
-   rebase gate passes.
+1. M1 is not deployed. A staged deployment requires a separate reviewed release action after the
+   verified source candidate is merged.
 
 ## Environment and operational risks
 
 - Local Docker/Podman database parity is unavailable. The database suite passed in a hosted
   development project inside one transaction that rolled back all M1 DDL and fixtures.
+- The shared bare Vitest scripts omit `@/` alias resolution. The complete alias-aware suite passes;
+  fixing the shared runner is outside Track B and remains repository tooling debt.
 - No trusted connector worker exists. Manual owner/admin evidence cannot assert `COMPLETE`; future
   connectors need separately reviewed credentials, scopes, retry behavior, and completeness rules.
 - `ALL_OR_NOTHING` is deliberately unsupported. M1 rejects that policy explicitly and supports only

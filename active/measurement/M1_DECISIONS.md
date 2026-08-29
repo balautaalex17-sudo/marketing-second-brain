@@ -20,9 +20,9 @@ original.
 
 ## M1-D004: Definition authority is business-specific and versioned
 
-Editors may submit drafts. Owner/admin actors approve immutable versions. Provider labels cannot
-become purchase, qualified-lead, activation, or retention truth without an approved business event
-mapping.
+Editors may submit event, metric, and identity drafts. Owner/admin actors approve immutable
+versions. Provider labels cannot become purchase, qualified-lead, activation, retention, or
+identity-resolution truth without an approved business definition.
 
 ## M1-D005: M1 vocabularies are additive to M0
 
@@ -34,7 +34,8 @@ M0 `COST`, `FEE`, `CREDIT`, `CHARGEBACK`, or `OTHER` records.
 
 Transient M0 adapters may receive raw identifiers. M1 staging and canonical persistence retain
 business-scoped hashes unless raw values are separately authorized. This milestone adds no such raw
-PII authorization.
+PII authorization. Identity links reference an approved versioned identity definition and are
+append-only, provenanced, and supersedable rather than destructively merged.
 
 ## M1-D007: Quality is per downstream use
 
@@ -58,12 +59,21 @@ active metric definition.
 
 ## M1-D008: Snapshots are immutable evidence
 
-Snapshot hashes pin ordered canonical inputs, definitions, identity state, watermarks, coverage,
-and quality. New late or corrected records create a replacement revision. Snapshots never contain
-diagnosis, recommendations, experiments, lessons, or action authority.
+Snapshot hashes pin the exact business window plus ordered canonical inputs, event/metric/identity
+definitions, identity state, attribution, watermarks, coverage, and quality. The same references
+are normalized into immutable `measurement_snapshot_records` for queryability. New late or
+corrected records create a same-window replacement revision. Snapshots never contain diagnosis,
+recommendations, experiments, lessons, or action authority.
 
 ## M1-D009: No connector or action authority
 
 M1 exposes only actor-bound manual-import and governance operations. Service-role connector rights,
 live providers, Product Brain integration, diagnosis, Experiment Ledger behavior, and consequential
 actions remain deferred.
+
+## M1-D012: Append-only history respects governed whole-business erasure
+
+Append-only means ordinary application operations cannot rewrite or delete Measurement history. It
+does not prevent Candidate.6's owner-only whole-business erasure. During that exact transaction,
+Measurement trigger guards verify the private business/actor authorization before allowing foreign
+key cascades; authenticated callers cannot invoke the authorization helper directly.

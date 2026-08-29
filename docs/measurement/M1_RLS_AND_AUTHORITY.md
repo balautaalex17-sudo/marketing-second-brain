@@ -11,9 +11,9 @@ Expected authority:
 
 - viewers read business-scoped canonical/approved records but cannot stage or mutate data;
 - editors create their own manual import runs, stage untrusted rows, inspect their errors, and
-  submit definition drafts;
-- owner/admin actors approve definition versions, commit eligible imports, create deterministic
-  quality assessments, and create snapshots;
+  submit event, metric, and identity definition drafts;
+- owner/admin actors approve definition versions, commit eligible imports, append governed identity
+  links and attribution claims, create deterministic quality assessments, and create snapshots;
 - authenticated clients never directly insert canonical events, finance, attribution, quality,
   watermarks, coverage, or snapshots;
 - live connector and broad service-role mutation rights do not exist in M1.
@@ -30,6 +30,9 @@ boundary in addition to RLS.
 
 ## Isolation proofs
 
-The pgTAP suite covers cross-tenant read/write, same-tenant wrong-business read/write, and access
-after tenant membership revocation. Composite foreign keys also prevent a row or lineage link from
-combining tenant and business IDs from different scopes.
+The 123-assertion pgTAP suite covers RLS on all fourteen tables, cross-tenant read/write,
+same-tenant wrong-business read/write, role authority, immutable canonical/definition/snapshot
+history, Candidate.6 governed business erasure, and access after tenant membership revocation.
+Composite foreign keys also prevent a row or lineage link from combining tenant and business IDs
+from different scopes. The erasure helper has no authenticated execution privilege and succeeds
+only for Candidate.6's transaction-bound private authorization.

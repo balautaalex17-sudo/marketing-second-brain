@@ -16,10 +16,11 @@ bounded JSON or CSV-shaped input
 ```
 
 The server preparation step reuses the M0 manual adapters. It replaces caller tenant/business
-values with trusted service scope, hashes identity values, strips raw rejected rows, binds an
-approved event definition when supplied by the trusted resolver, and produces bounded staging
-records. On staging, PostgreSQL recomputes each accepted row's SHA-256 digest from the stored record
-and definition binding, so a caller-provided row hash cannot become deduplication authority.
+values with trusted service scope, hashes event and financial identity values, preserves optional
+financial campaign/channel links, strips raw rejected rows, binds an approved event definition when
+supplied by the trusted resolver, and produces bounded staging records. On staging, PostgreSQL
+recomputes each accepted row's SHA-256 digest from the stored record and definition binding, so a
+caller-provided row hash cannot become deduplication authority.
 
 ## Idempotency
 

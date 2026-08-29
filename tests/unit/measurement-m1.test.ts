@@ -126,6 +126,50 @@ describe("Measurement M1 manual-import preparation", () => {
     }
   });
 
+  it("hashes financial customer/account identities and keeps campaign linkage", () => {
+    const result = prepareMeasurementManualImport({
+      tenantId: trustedTenantId,
+      businessId: trustedBusinessId,
+      format: "JSON",
+      input: [
+        {
+          record_type: "FINANCIAL_ENTRY",
+          record_id: "10000000-0000-4000-8000-000000009101",
+          tenant_id: foreignTenantId,
+          business_id: foreignBusinessId,
+          provider: "MANUAL",
+          source_identity: "m1-finance-test",
+          source_record_id: "revenue-1",
+          payload_version: "1",
+          idempotency_key: "revenue-1",
+          occurred_at: "2026-08-29T01:00:00.000Z",
+          received_at: "2026-08-29T01:00:01.000Z",
+          duplicate_status: "UNIQUE",
+          lineage_kind: "ORIGINAL",
+          entry_kind: "REVENUE",
+          amount_minor: 5000,
+          currency: "EUR",
+          customer_id: "customer-raw-1",
+          account_id: "account-raw-1",
+          campaign_id: "campaign-1",
+          channel_id: "paid-search",
+          metadata_json: "{}",
+        },
+      ],
+    });
+
+    expect(result.acceptedRows).toHaveLength(1);
+    expect(result.acceptedRows[0].record).toMatchObject({
+      recordType: "FINANCIAL_ENTRY",
+      campaignId: "campaign-1",
+      channelId: "paid-search",
+      identifiers: [
+        { kind: "CUSTOMER", value: hashMeasurementIdentity("CUSTOMER", "customer-raw-1") },
+        { kind: "ACCOUNT", value: hashMeasurementIdentity("ACCOUNT", "account-raw-1") },
+      ],
+    });
+  });
+
   it("replays deterministically and carries trusted approved event-definition binding", () => {
     const input = JSON.stringify([eventRow()]);
     const options = {

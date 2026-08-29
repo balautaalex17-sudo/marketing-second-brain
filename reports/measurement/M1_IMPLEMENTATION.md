@@ -8,20 +8,27 @@ was connected, and no Product Brain, diagnosis, experiment, or action authority 
 
 ## Implemented boundary
 
-- twelve tenant/business-scoped private tables for imports, definitions, canonical observations,
-  identity, attribution, completeness evidence, quality, and snapshots;
+- fourteen tenant/business-scoped private tables for imports, event/metric/identity definitions,
+  canonical observations, identity links, attribution, completeness evidence, quality, snapshots,
+  and normalized snapshot records;
 - RLS on every table, composite business/tenant foreign keys, and narrow actor-bound functions;
 - server-only JSON/CSV preparation with trusted scope replacement, identity hashing, byte/row
   limits, safe rejected rows, and optional approved-definition binding;
 - row-isolated staging with database-recomputed content hashes and independent database validation;
 - owner/admin commit with import locking, idempotency checks, deterministic duplicate handling, and
   audit logging;
-- append-only event and finance history with same-business lineage validation;
-- versioned event and metric definitions with governed approval and explicit supersession;
+- append-only event and finance history with same-business lineage validation, numeric money, and
+  hashed customer/account plus campaign/channel linkage;
+- versioned event, metric, and identity definitions with governed approval, database-generated
+  hashes, semantic immutability, and explicit supersession;
 - non-causal attribution linked only to an observed same-business outcome;
-- latest-evidence quality gates for definition drift, identity conflicts, watermarks, currencies,
-  required cost coverage, duplicates, and late data;
-- immutable, replay-idempotent snapshot revisions that pin the full canonical evidence set.
+- latest-evidence quality gates for definition drift, unresolved/conflicting identity, source
+  health, out-of-order records, incomplete retention windows, currencies, required component-level
+  cost coverage, duplicates, and late data;
+- immutable, replay-idempotent, same-window snapshot revisions with normalized immutable records
+  that pin the full canonical evidence set.
+- compatibility with Candidate.6 owner-only business erasure through a private transaction-bound
+  authorization check, while ordinary Measurement update/delete remains blocked.
 
 ## Audit hardening
 
@@ -39,13 +46,15 @@ Corrective review closed those findings and returned `SHIP_M1_SOURCE_CANDIDATE`.
 
 ## Verification evidence
 
-- focused Measurement M0/M1 application suite: 24/24 passed;
-- hosted rollback-only Measurement database suite: 93/93 passed;
-- full configured Vitest suite: 41 files and 429 tests passed;
+- focused Measurement M0/M1 application suite: 26/26 passed;
+- hosted rollback-only Measurement database suite: 123/123 passed;
+- full configured Vitest suite after Candidate.6 rebase: 45 files and 455 tests passed;
 - TypeScript, lint, formatting, documentation validation, and production build: passed;
 - migration deployment: not performed;
-- required post-Track-A rebase suite: blocked because Track A is not merged into `origin/main`.
+- required post-Track-A rebase, migration-order check, Product Brain regressions, and repository
+  validators: passed against `origin/main` commit `0e26218`.
 
-The baseline's bare `npm test` command does not load an alias-aware Vitest configuration and failed
-module resolution before 21 suites could start. Track B did not change shared package scripts; the
-same complete 41-file suite passed when run directly with `tests/measurement-vitest.config.ts`.
+The shared bare Vitest commands do not load an alias-aware configuration. The post-rebase
+`product-brain:runtime:test` command therefore passed its three non-aliased suites but failed to
+collect ten aliased suites. Track B did not change shared package scripts; the same complete
+45-file, 455-test suite passed with `tests/measurement-vitest.config.ts`.

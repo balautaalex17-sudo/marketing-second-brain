@@ -2,7 +2,7 @@ begin;
 
 -- The count is kept in sync with the assertion statements below. Every test is
 -- rollback-only and uses fictional tenant/user identifiers.
-select plan(93);
+select plan(123);
 
 select set_config('request.jwt.claim.role', 'service_role', true);
 
@@ -56,6 +56,7 @@ values
   ('64000000-0000-0000-0000-000000000001', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001', 'signup', 1, 'APPROVED', now() - interval '1 day', '{"source":"manual"}', '[]', '{}', '61000000-0000-0000-0000-000000000001', now(), '61000000-0000-0000-0000-000000000001'),
   ('64000000-0000-0000-0000-000000000002', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001', 'activation', 1, 'APPROVED', now() - interval '1 day', '{"source":"manual"}', '[]', '{}', '61000000-0000-0000-0000-000000000001', now(), '61000000-0000-0000-0000-000000000001'),
   ('64000000-0000-0000-0000-000000000004', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000002', 'signup', 1, 'APPROVED', now() - interval '1 day', '{"source":"manual"}', '[]', '{}', '61000000-0000-0000-0000-000000000005', now(), '61000000-0000-0000-0000-000000000005'),
+  ('64000000-0000-0000-0000-000000000005', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001', 'PURCHASE_COMPLETED', 1, 'APPROVED', now() - interval '1 day', '{"source":"manual"}', '[]', '{}', '61000000-0000-0000-0000-000000000001', now(), '61000000-0000-0000-0000-000000000001'),
   ('64000000-0000-0000-0000-000000000003', '62000000-0000-0000-0000-000000000002', '63000000-0000-0000-0000-000000000003', 'signup', 1, 'APPROVED', now() - interval '1 day', '{"source":"manual"}', '[]', '{}', '61000000-0000-0000-0000-000000000006', now(), '61000000-0000-0000-0000-000000000006');
 
 insert into public.measurement_metric_definitions (
@@ -66,8 +67,21 @@ insert into public.measurement_metric_definitions (
 )
 values
   ('64000000-0000-0000-0000-000000000101', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001', 'activation', 'ACTIVATION', 1, 'APPROVED', '61000000-0000-0000-0000-000000000001', '61000000-0000-0000-0000-000000000001', now(), now() - interval '1 day', '["activation"]', '[]', '[]', null, null, '{}', '61000000-0000-0000-0000-000000000001'),
-  ('64000000-0000-0000-0000-000000000102', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001', 'retention', 'RETENTION', 1, 'APPROVED', '61000000-0000-0000-0000-000000000001', '61000000-0000-0000-0000-000000000001', now(), now() - interval '1 day', '[]', '[]', '[]', null, '{"cohortEntryEvent":"activation","returnEventNames":["signup"]}', '{}', '61000000-0000-0000-0000-000000000001'),
-  ('64000000-0000-0000-0000-000000000103', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001', 'contribution_margin', 'CONTRIBUTION_MARGIN', 1, 'APPROVED', '61000000-0000-0000-0000-000000000001', '61000000-0000-0000-0000-000000000001', now(), now() - interval '1 day', '[]', '["REVENUE","COST"]', '["PAYMENT_PROCESSING","CUSTOMER_SUPPORT"]', 'EUR', null, '{}', '61000000-0000-0000-0000-000000000001');
+  ('64000000-0000-0000-0000-000000000102', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001', 'retention', 'RETENTION', 1, 'APPROVED', '61000000-0000-0000-0000-000000000001', '61000000-0000-0000-0000-000000000001', now(), now() - interval '1 day', '[]', '[]', '[]', null, '{"cohortEntryEvent":"activation","returnEventNames":["signup"],"windowDays":1}', '{}', '61000000-0000-0000-0000-000000000001'),
+  ('64000000-0000-0000-0000-000000000103', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001', 'contribution_margin', 'CONTRIBUTION_MARGIN', 1, 'APPROVED', '61000000-0000-0000-0000-000000000001', '61000000-0000-0000-0000-000000000001', now(), now() - interval '1 day', '[]', '["REVENUE","AD_SPEND","VARIABLE_COST"]', '["AD_SPEND","VARIABLE_COSTS"]', 'EUR', null, '{}', '61000000-0000-0000-0000-000000000001');
+
+insert into public.measurement_identity_definitions (
+  id, tenant_id, business_id, identity_key, version, status, effective_from,
+  identity_kinds, resolution_rules, approved_by, approved_at, created_by
+) values (
+  '64000000-0000-0000-0000-000000000201',
+  '62000000-0000-0000-0000-000000000001',
+  '63000000-0000-0000-0000-000000000001',
+  'customer_identity', 1, 'APPROVED', now() - interval '1 day',
+  '["CUSTOMER","ACCOUNT"]', '{"method":"manual_review"}',
+  '61000000-0000-0000-0000-000000000001', now(),
+  '61000000-0000-0000-0000-000000000001'
+);
 
 insert into public.measurement_events (
   id, tenant_id, business_id, event_name, event_version, event_definition_id,
@@ -118,6 +132,7 @@ select ok((select relrowsecurity from pg_class where oid = 'public.measurement_i
 select ok((select relrowsecurity from pg_class where oid = 'public.measurement_staging_records'::regclass), 'staging rows have RLS');
 select ok((select relrowsecurity from pg_class where oid = 'public.measurement_event_definitions'::regclass), 'event definitions have RLS');
 select ok((select relrowsecurity from pg_class where oid = 'public.measurement_metric_definitions'::regclass), 'metric definitions have RLS');
+select ok((select relrowsecurity from pg_class where oid = 'public.measurement_identity_definitions'::regclass), 'identity definitions have RLS');
 select ok((select relrowsecurity from pg_class where oid = 'public.measurement_events'::regclass), 'behavioral events have RLS');
 select ok((select relrowsecurity from pg_class where oid = 'public.measurement_financial_entries'::regclass), 'financial entries have RLS');
 select ok((select relrowsecurity from pg_class where oid = 'public.measurement_identity_links'::regclass), 'identity links have RLS');
@@ -126,13 +141,17 @@ select ok((select relrowsecurity from pg_class where oid = 'public.measurement_s
 select ok((select relrowsecurity from pg_class where oid = 'public.measurement_financial_coverage'::regclass), 'financial coverage has RLS');
 select ok((select relrowsecurity from pg_class where oid = 'public.measurement_quality_assessments'::regclass), 'quality assessments have RLS');
 select ok((select relrowsecurity from pg_class where oid = 'public.measurement_snapshots'::regclass), 'snapshots have RLS');
+select ok((select relrowsecurity from pg_class where oid = 'public.measurement_snapshot_records'::regclass), 'snapshot records have RLS');
 
 select ok(not has_table_privilege('authenticated', 'public.measurement_events', 'INSERT'), 'authenticated clients cannot insert canonical events directly');
 select ok(not has_table_privilege('authenticated', 'public.measurement_financial_entries', 'INSERT'), 'authenticated clients cannot insert canonical financial entries directly');
 select ok(not has_table_privilege('authenticated', 'public.measurement_attribution_claims', 'INSERT'), 'authenticated clients cannot insert attribution claims directly');
+select ok(not has_table_privilege('authenticated', 'public.measurement_identity_definitions', 'INSERT'), 'authenticated clients cannot insert identity definitions directly');
+select ok(not has_table_privilege('authenticated', 'public.measurement_snapshot_records', 'INSERT'), 'authenticated clients cannot forge snapshot records directly');
 select ok(has_function_privilege('authenticated', 'public.create_measurement_import(uuid,text,text,text,text)', 'EXECUTE'), 'authenticated callers receive only the import RPC surface');
 select ok(has_function_privilege('authenticated', 'public.stage_measurement_records(uuid,jsonb)', 'EXECUTE'), 'authenticated callers may stage through the narrow RPC');
 select ok(has_function_privilege('authenticated', 'public.commit_measurement_import(uuid)', 'EXECUTE'), 'authenticated callers may request governed commit');
+select ok(not has_function_privilege('authenticated', 'public.measurement_business_erasure_authorized(uuid)', 'EXECUTE'), 'authenticated callers cannot invoke the internal business-erasure authorization helper');
 
 set local role authenticated;
 select set_config('request.jwt.claim.role', 'authenticated', true);
@@ -162,6 +181,12 @@ select throws_ok(
   '42501', null, 'authenticated canonical event deletes are denied'
 );
 
+select set_config('request.jwt.claim.sub', '61000000-0000-0000-0000-000000000004', true);
+select throws_ok(
+  $$insert into public.measurement_events (id, tenant_id, business_id, event_name, event_definition_id, event_definition_version, occurred_at, received_at, source_provider, source_identity, source_record_id, canonical_idempotency_key, input_hash, created_by) values ('66000000-0000-0000-0000-000000000012', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001', 'signup', '64000000-0000-0000-0000-000000000001', 1, now(), now(), 'MANUAL', 'viewer-write', 'x', 'x', repeat('a',64), '61000000-0000-0000-0000-000000000004')$$,
+  '42501', null, 'viewer canonical write is denied'
+);
+
 select set_config('request.jwt.claim.sub', '61000000-0000-0000-0000-000000000003', true);
 select set_config(
   'm1.commit_import_id',
@@ -178,10 +203,10 @@ select ok(public.stage_measurement_records(
       'recordId', '66000000-0000-0000-0000-000000000010',
       'tenantId', '62000000-0000-0000-0000-000000000001',
       'businessId', '63000000-0000-0000-0000-000000000001',
-      'eventName', 'activation', 'eventVersion', '1',
+      'eventName', 'PURCHASE_COMPLETED', 'eventVersion', '1',
       'occurredAt', '2026-08-29T01:00:00Z', 'receivedAt', '2026-08-29T01:00:01Z',
-      'source', jsonb_build_object('provider','MANUAL','sourceIdentity','m1-editor','sourceRecordId','activation-1','payloadVersion','1'),
-      'idempotencyKey', 'activation-1', 'duplicateStatus', 'UNIQUE',
+      'source', jsonb_build_object('provider','MANUAL','sourceIdentity','m1-editor','sourceRecordId','purchase-1','payloadVersion','1'),
+      'idempotencyKey', 'purchase-1', 'duplicateStatus', 'UNIQUE',
       'lineage', jsonb_build_object('kind','ORIGINAL'), 'identifiers', '[]'::jsonb,
       'properties', '{}'::jsonb, 'metadata', '{}'::jsonb
     )
@@ -189,6 +214,21 @@ select ok(public.stage_measurement_records(
 select throws_ok(
   $$select public.approve_measurement_event_definition('64000000-0000-0000-0000-000000000001')$$,
   '42501', null, 'editor cannot approve an event definition'
+);
+select set_config('m1.identity_definition_draft_id', public.submit_measurement_identity_definition(
+  '63000000-0000-0000-0000-000000000001', 'account_graph', 1,
+  '["ACCOUNT"]'::jsonb, '{"method":"manual_review"}'::jsonb,
+  now() - interval '1 hour', null, null
+)::text, true);
+select throws_ok(
+  $$select public.approve_measurement_identity_definition(current_setting('m1.identity_definition_draft_id')::uuid)$$,
+  '42501', null, 'editor cannot approve an identity definition'
+);
+select set_config('request.jwt.claim.sub', '61000000-0000-0000-0000-000000000002', true);
+select is(
+  public.approve_measurement_identity_definition(current_setting('m1.identity_definition_draft_id')::uuid),
+  current_setting('m1.identity_definition_draft_id')::uuid,
+  'admin can approve an identity definition'
 );
 
 set local role service_role;
@@ -225,6 +265,14 @@ select is(
   'APPROVED',
   'approved event definition is usable by canonicalization'
 );
+reset role;
+select throws_ok(
+  $$update public.measurement_event_definitions set mapping_rule = '{"changed":true}' where id = current_setting('m1.definition_id')::uuid$$,
+  '42501', null, 'approved definitions cannot be overwritten'
+);
+set local role authenticated;
+select set_config('request.jwt.claim.role', 'authenticated', true);
+select set_config('request.jwt.claim.sub', '61000000-0000-0000-0000-000000000001', true);
 
 select is(
   public.validate_measurement_import(current_setting('m1.commit_import_id')::uuid) ->> 'accepted',
@@ -268,9 +316,9 @@ select public.stage_measurement_records(
       'recordId','66000000-0000-0000-0000-000000000010',
       'tenantId','62000000-0000-0000-0000-000000000001',
       'businessId','63000000-0000-0000-0000-000000000001',
-      'eventName','activation','eventVersion','1','occurredAt','2026-08-29T01:00:00Z','receivedAt','2026-08-29T01:00:01Z',
-      'source',jsonb_build_object('provider','MANUAL','sourceIdentity','m1-editor','sourceRecordId','activation-1','payloadVersion','1'),
-      'idempotencyKey','activation-1','duplicateStatus','UNIQUE','lineage',jsonb_build_object('kind','ORIGINAL'),
+      'eventName','PURCHASE_COMPLETED','eventVersion','1','occurredAt','2026-08-29T01:00:00Z','receivedAt','2026-08-29T01:00:01Z',
+      'source',jsonb_build_object('provider','MANUAL','sourceIdentity','m1-editor','sourceRecordId','purchase-1','payloadVersion','1'),
+      'idempotencyKey','purchase-1','duplicateStatus','UNIQUE','lineage',jsonb_build_object('kind','ORIGINAL'),
       'identifiers','[]'::jsonb,'properties','{}'::jsonb,'metadata','{}'::jsonb
     )
   ))
@@ -279,9 +327,9 @@ select public.validate_measurement_import(current_setting('m1.duplicate_event_im
 select is(
   public.commit_measurement_import(current_setting('m1.duplicate_event_import_id')::uuid) ->> 'duplicates',
   '1',
-  'an exact duplicate event commits once'
+  'an exact duplicate purchase event commits once'
 );
-select is((select count(*)::integer from public.measurement_events where id = '66000000-0000-0000-0000-000000000010'), 1, 'exact duplicate event does not inflate canonical count');
+select is((select count(*)::integer from public.measurement_events where id = '66000000-0000-0000-0000-000000000010'), 1, 'exact duplicate purchase does not inflate canonical count');
 
 select set_config(
   'm1.duplicate_finance_import_id',
@@ -441,6 +489,10 @@ select throws_ok(
   $$insert into public.measurement_financial_entries (id, tenant_id, business_id, entry_kind, amount_minor, currency, related_outcome_id, related_outcome_type, occurred_at, received_at, source_provider, source_identity, source_record_id, canonical_idempotency_key, input_hash, duplicate_status, lineage_kind, created_by) values ('67000000-0000-0000-0000-000000000022', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001', 'REVENUE', 100, 'EUR', '66000000-0000-0000-0000-000000000002', 'BEHAVIORAL_EVENT', now(), now(), 'MANUAL', 'm1-cross-outcome', 'x', 'x', repeat('9',64), 'UNIQUE', 'ORIGINAL', '61000000-0000-0000-0000-000000000001')$$,
   '23514', null, 'financial entries cannot claim an outcome from another business'
 );
+select throws_ok(
+  $$insert into public.measurement_financial_entries (id, tenant_id, business_id, entry_kind, amount_minor, currency, occurred_at, received_at, source_provider, source_identity, source_record_id, canonical_idempotency_key, input_hash, duplicate_status, lineage_kind, created_by) values ('67000000-0000-0000-0000-000000000023', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001', 'REFUND', 100, 'EUR', now(), now(), 'MANUAL', 'm1-unlinked-refund', 'unlinked-refund', 'unlinked-refund', repeat('b',64), 'UNIQUE', 'REFUND', '61000000-0000-0000-0000-000000000001')$$,
+  '23514', null, 'unlinked refunds are rejected'
+);
 insert into public.measurement_financial_entries (
   id, tenant_id, business_id, entry_kind, amount_minor, currency, related_outcome_id,
   related_outcome_type, occurred_at, received_at, source_provider, source_identity,
@@ -451,6 +503,18 @@ insert into public.measurement_financial_entries (
 ) returning id;
 select is((select count(*)::integer from public.measurement_financial_entries where id = '67000000-0000-0000-0000-000000000021'), 1, 'refund is an append-only linked financial record');
 select is((select count(*)::integer from public.measurement_financial_entries where entry_kind = 'REFUND' and lineage_target_id = '67000000-0000-0000-0000-000000000001'), 1, 'refund preserves the original revenue row');
+insert into public.measurement_financial_entries (
+  id, tenant_id, business_id, entry_kind, amount_minor, currency,
+  occurred_at, received_at, source_provider, source_identity, source_record_id,
+  canonical_idempotency_key, input_hash, duplicate_status, lineage_kind,
+  lineage_target_id, lineage_reason, created_by
+) values (
+  '67000000-0000-0000-0000-000000000024', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001',
+  'REFUND', 500, 'EUR', now() - interval '2 hours', now() + interval '2 days',
+  'MANUAL', 'm1-late-refund', 'late-refund-1', 'late-refund-1', repeat('c',64),
+  'UNIQUE', 'REFUND', '67000000-0000-0000-0000-000000000001',
+  'late provider refund', '61000000-0000-0000-0000-000000000001'
+);
 
 -- A provider conversion with no approved mapping remains staging-only.
 set local role authenticated;
@@ -491,6 +555,7 @@ select is(public.validate_measurement_import(current_setting('m1.required_field_
 
 select set_config('request.jwt.claim.sub', '61000000-0000-0000-0000-000000000005', true);
 select set_config('m1.no_margin_definition_quality_id', public.create_measurement_quality_assessment('63000000-0000-0000-0000-000000000002', now() - interval '1 day', now() + interval '1 day', 'measurement-quality-m1-no-margin-definition')::text, true);
+select is((select use_eligibility ->> 'ACTIVATION_ANALYSIS' from public.measurement_quality_assessments where id = current_setting('m1.no_margin_definition_quality_id')::uuid), 'BLOCKED', 'missing activation definition blocks activation analysis');
 select is((select use_eligibility ->> 'CONTRIBUTION_MARGIN_ANALYSIS' from public.measurement_quality_assessments where id = current_setting('m1.no_margin_definition_quality_id')::uuid), 'BLOCKED', 'missing contribution-margin definition fails margin analysis closed');
 select is((select use_eligibility ->> 'UNIT_ECONOMICS' from public.measurement_quality_assessments where id = current_setting('m1.no_margin_definition_quality_id')::uuid), 'BLOCKED', 'missing contribution-margin definition fails unit economics closed');
 select set_config('request.jwt.claim.sub', '61000000-0000-0000-0000-000000000001', true);
@@ -511,21 +576,25 @@ select ok(not exists (
 -- Incomplete costs block only the economics use, while revenue remains usable.
 insert into public.measurement_financial_coverage (
   id, tenant_id, business_id, metric_definition_id, metric_definition_version,
-  reporting_currency, status, included_cost_categories, missing_cost_categories,
+  reporting_currency, status, included_cost_categories, missing_cost_categories, component_statuses,
   evaluated_at, source, created_by
 )
 values (
   '65000000-0000-0000-0000-000000000002', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001',
-  '64000000-0000-0000-0000-000000000103', 1, 'EUR', 'COMPLETE', '[]', '[]', now() - interval '1 minute', 'M1_TEST', '61000000-0000-0000-0000-000000000001'
+  '64000000-0000-0000-0000-000000000103', 1, 'EUR', 'COMPLETE', '["AD_SPEND","VARIABLE_COSTS"]', '[]',
+  '{"AD_SPEND":"COMPLETE","VARIABLE_COSTS":"COMPLETE"}',
+  now() - interval '1 minute', 'M1_TEST', '61000000-0000-0000-0000-000000000001'
 );
 insert into public.measurement_financial_coverage (
   id, tenant_id, business_id, metric_definition_id, metric_definition_version,
-  reporting_currency, status, included_cost_categories, missing_cost_categories,
+  reporting_currency, status, included_cost_categories, missing_cost_categories, component_statuses,
   evaluated_at, source, created_by
 )
 values (
   '65000000-0000-0000-0000-000000000001', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001',
-  '64000000-0000-0000-0000-000000000103', 1, 'EUR', 'PARTIAL', '["PAYMENT_PROCESSING","CUSTOMER_SUPPORT"]', '["CUSTOMER_SUPPORT"]', now(), 'M1_TEST', '61000000-0000-0000-0000-000000000001'
+  '64000000-0000-0000-0000-000000000103', 1, 'EUR', 'PARTIAL', '["AD_SPEND","VARIABLE_COSTS"]', '["VARIABLE_COSTS"]',
+  '{"AD_SPEND":"COMPLETE","VARIABLE_COSTS":"PARTIAL"}',
+  now(), 'M1_TEST', '61000000-0000-0000-0000-000000000001'
 );
 insert into public.measurement_source_watermarks (
   id, tenant_id, business_id, source_provider, source_identity,
@@ -563,10 +632,50 @@ select throws_ok(
   $$select public.create_measurement_financial_coverage('63000000-0000-0000-0000-000000000001', '64000000-0000-0000-0000-000000000103', 1, 'EUR', 'COMPLETE')$$,
   '42501', null, 'manual callers cannot assert complete financial coverage'
 );
-select set_config('m1.quality_id', public.create_measurement_quality_assessment('63000000-0000-0000-0000-000000000001', now() - interval '1 day', now() + interval '1 day', 'measurement-quality-m1')::text, true);
+select set_config('m1.quality_id', public.create_measurement_quality_assessment('63000000-0000-0000-0000-000000000001', now() + interval '3 days', now() + interval '4 days', 'measurement-quality-m1-cost-isolation')::text, true);
 select is((select status::text from public.measurement_quality_assessments where id = current_setting('m1.quality_id')::uuid), 'FAIL', 'missing costs fail the deterministic quality assessment');
 select is((select use_eligibility ->> 'REVENUE_ANALYSIS' from public.measurement_quality_assessments where id = current_setting('m1.quality_id')::uuid), 'ELIGIBLE', 'incomplete costs do not block independently observed revenue');
-select is((select use_eligibility ->> 'CONTRIBUTION_MARGIN_ANALYSIS' from public.measurement_quality_assessments where id = current_setting('m1.quality_id')::uuid), 'BLOCKED', 'latest incomplete coverage overrides an older complete claim');
+select is((select use_eligibility ->> 'CONTRIBUTION_MARGIN_ANALYSIS' from public.measurement_quality_assessments where id = current_setting('m1.quality_id')::uuid), 'BLOCKED', 'missing variable costs block contribution margin');
+select ok((select issues @> '[{"code":"COST_INCOMPLETE"}]'::jsonb from public.measurement_quality_assessments where id = current_setting('m1.quality_id')::uuid), 'missing variable costs persist as deterministic COST_INCOMPLETE evidence');
+select ok((select missing_cost_categories @> '["VARIABLE_COSTS"]'::jsonb from public.measurement_financial_coverage where id = '65000000-0000-0000-0000-000000000001'), 'variable-cost coverage remains explicitly missing instead of zero');
+select ok((select issues @> '[{"code":"WINDOW_INCOMPLETE","definitionType":"RETENTION"}]'::jsonb from public.measurement_quality_assessments where id = current_setting('m1.quality_id')::uuid), 'an incomplete retention observation window blocks retention analysis');
+select set_config('m1.late_quality_id', public.create_measurement_quality_assessment('63000000-0000-0000-0000-000000000001', now() - interval '1 day', now() + interval '1 day', 'measurement-quality-m1-late-refund')::text, true);
+select ok((select issues @> '[{"code":"LATE_ARRIVING"}]'::jsonb from public.measurement_quality_assessments where id = current_setting('m1.late_quality_id')::uuid), 'a late refund creates explicit late-arriving quality evidence');
+
+reset role;
+insert into public.measurement_financial_coverage (
+  id, tenant_id, business_id, metric_definition_id, metric_definition_version,
+  reporting_currency, status, included_cost_categories, missing_cost_categories,
+  component_statuses, evaluated_at, source, created_by
+) values (
+  '65000000-0000-0000-0000-000000000004', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001',
+  '64000000-0000-0000-0000-000000000103', 1, 'EUR', 'PARTIAL', '["AD_SPEND","VARIABLE_COSTS"]', '["AD_SPEND"]',
+  '{"AD_SPEND":"UNAVAILABLE","VARIABLE_COSTS":"COMPLETE"}',
+  now() + interval '30 seconds', 'M1_TEST', '61000000-0000-0000-0000-000000000001'
+);
+set local role authenticated;
+select set_config('request.jwt.claim.role', 'authenticated', true);
+select set_config('request.jwt.claim.sub', '61000000-0000-0000-0000-000000000001', true);
+select set_config('m1.missing_ad_quality_id', public.create_measurement_quality_assessment('63000000-0000-0000-0000-000000000001', now() - interval '1 day', now() + interval '1 day', 'measurement-quality-m1-missing-ad')::text, true);
+select is((select use_eligibility ->> 'UNIT_ECONOMICS' from public.measurement_quality_assessments where id = current_setting('m1.missing_ad_quality_id')::uuid), 'BLOCKED', 'missing ad spend blocks unit economics');
+select ok((select missing_cost_categories @> '["AD_SPEND"]'::jsonb from public.measurement_financial_coverage where id = '65000000-0000-0000-0000-000000000004'), 'ad-spend coverage remains explicitly missing instead of zero');
+
+reset role;
+insert into public.measurement_financial_entries (
+  id, tenant_id, business_id, entry_kind, amount_minor, currency,
+  occurred_at, received_at, source_provider, source_identity, source_record_id,
+  canonical_idempotency_key, input_hash, duplicate_status, lineage_kind, created_by
+) values (
+  '67000000-0000-0000-0000-000000000025', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001',
+  'REVENUE', 2500, 'USD', now() - interval '1 hour', now() - interval '30 minutes',
+  'MANUAL', 'm1-currency-conflict', 'usd-revenue-1', 'usd-revenue-1', repeat('d',64),
+  'UNIQUE', 'ORIGINAL', '61000000-0000-0000-0000-000000000001'
+);
+set local role authenticated;
+select set_config('request.jwt.claim.role', 'authenticated', true);
+select set_config('request.jwt.claim.sub', '61000000-0000-0000-0000-000000000001', true);
+select set_config('m1.currency_quality_id', public.create_measurement_quality_assessment('63000000-0000-0000-0000-000000000001', now() - interval '1 day', now() + interval '1 day', 'measurement-quality-m1-currency')::text, true);
+select ok((select issues @> '[{"code":"CURRENCY_CONFLICT"}]'::jsonb from public.measurement_quality_assessments where id = current_setting('m1.currency_quality_id')::uuid), 'currency conflict blocks financial analysis without exchange-rate provenance');
 
 reset role;
 insert into public.measurement_financial_coverage (
@@ -598,24 +707,28 @@ select set_config('request.jwt.claim.sub', '61000000-0000-0000-0000-000000000001
 select set_config('m1.latest_watermark_quality_id', public.create_measurement_quality_assessment('63000000-0000-0000-0000-000000000001', now() - interval '1 day', now() + interval '1 day', 'measurement-quality-m1-latest-watermark')::text, true);
 select ok((select issues @> '[{"code":"WINDOW_INCOMPLETE"}]'::jsonb from public.measurement_quality_assessments where id = current_setting('m1.latest_watermark_quality_id')::uuid), 'latest incomplete watermark overrides historical complete evidence');
 
--- The next version changes the activation definition and must block comparison.
+-- The next version changes retention inside the window and must block comparison.
 select set_config('m1.drift_definition_id', public.submit_measurement_metric_definition(
-  '63000000-0000-0000-0000-000000000001', 'activation', 'ACTIVATION', 2,
-  '["signup"]'::jsonb, '[]'::jsonb, '[]'::jsonb, null, null, '{"drift":true}'::jsonb,
-  now(), null, '64000000-0000-0000-0000-000000000101'
+  '63000000-0000-0000-0000-000000000001', 'retention', 'RETENTION', 2,
+  '[]'::jsonb, '[]'::jsonb, '[]'::jsonb, null,
+  '{"cohortEntryEvent":"activation","returnEventNames":["signup"],"windowDays":2}'::jsonb,
+  '{"drift":true}'::jsonb, now(), null, '64000000-0000-0000-0000-000000000102'
 )::text, true);
 select public.approve_measurement_metric_definition(current_setting('m1.drift_definition_id')::uuid);
 select set_config('m1.drift_quality_id', public.create_measurement_quality_assessment('63000000-0000-0000-0000-000000000001', now() - interval '1 day', now() + interval '1 day', 'measurement-quality-m1-drift')::text, true);
-select ok((select issues @> '[{"code":"DEFINITION_CHANGED"}]'::jsonb from public.measurement_quality_assessments where id = current_setting('m1.drift_quality_id')::uuid), 'definition drift blocks period comparison');
+select ok((select issues @> '[{"code":"DEFINITION_CHANGED"}]'::jsonb from public.measurement_quality_assessments where id = current_setting('m1.drift_quality_id')::uuid), 'retention definition changed mid-window blocks period comparison');
 
-select public.create_measurement_identity_link(
+select set_config('m1.identity_link_1', public.create_measurement_identity_link(
   '63000000-0000-0000-0000-000000000001', 1, 'CUSTOMER', repeat('d',64),
   'CUSTOMER', 'customer-a', 'RESOLVED', 0.9, 'M1_TEST', 'MANUAL', 'm1-identity', null, null
-);
-select public.create_measurement_identity_link(
+)::text, true);
+select set_config('m1.identity_link_2', public.create_measurement_identity_link(
   '63000000-0000-0000-0000-000000000001', 2, 'CUSTOMER', repeat('d',64),
-  'CUSTOMER', 'customer-b', 'RESOLVED', 0.9, 'M1_TEST', 'MANUAL', 'm1-identity', null, null
-);
+  'CUSTOMER', 'customer-b', 'RESOLVED', 0.9, 'M1_TEST', 'MANUAL', 'm1-identity', null, null,
+  null, current_setting('m1.identity_link_1')::uuid
+)::text, true);
+select is((select supersedes_link_id from public.measurement_identity_links where id = current_setting('m1.identity_link_2')::uuid), current_setting('m1.identity_link_1')::uuid, 'identity corrections append explicit supersession lineage');
+select ok((select provenance_hash ~ '^[a-f0-9]{64}$' from public.measurement_identity_links where id = current_setting('m1.identity_link_2')::uuid), 'identity links carry a database-generated provenance hash');
 select set_config('m1.identity_quality_id', public.create_measurement_quality_assessment('63000000-0000-0000-0000-000000000001', now() - interval '1 day', now() + interval '1 day', 'measurement-quality-m1-identity')::text, true);
 select is((select use_eligibility ->> 'RETENTION_ANALYSIS' from public.measurement_quality_assessments where id = current_setting('m1.identity_quality_id')::uuid), 'BLOCKED', 'overlapping cross-version resolved entities block retention analysis');
 select is((select use_eligibility ->> 'UNIT_ECONOMICS' from public.measurement_quality_assessments where id = current_setting('m1.identity_quality_id')::uuid), 'BLOCKED', 'identity conflicts block customer-level unit economics');
@@ -625,6 +738,12 @@ select public.create_measurement_identity_link(
 );
 select set_config('m1.rejected_identity_quality_id', public.create_measurement_quality_assessment('63000000-0000-0000-0000-000000000001', now() - interval '1 day', now() + interval '1 day', 'measurement-quality-m1-rejected-identity')::text, true);
 select ok((select issues @> '[{"code":"IDENTITY_RESOLUTION_CONFLICT"}]'::jsonb from public.measurement_quality_assessments where id = current_setting('m1.rejected_identity_quality_id')::uuid), 'rejected identity evidence is quality-blocking');
+select public.create_measurement_identity_link(
+  '63000000-0000-0000-0000-000000000001', 1, 'CUSTOMER', repeat('f',64),
+  null, null, 'UNRESOLVED', null, 'M1_TEST', 'MANUAL', 'm1-identity', null, null
+);
+select set_config('m1.unresolved_identity_quality_id', public.create_measurement_quality_assessment('63000000-0000-0000-0000-000000000001', now() - interval '1 day', now() + interval '1 day', 'measurement-quality-m1-unresolved-identity')::text, true);
+select ok((select issues @> '[{"code":"IDENTITY_UNRESOLVED"}]'::jsonb from public.measurement_quality_assessments where id = current_setting('m1.unresolved_identity_quality_id')::uuid), 'unresolved identity evidence blocks person-level analysis');
 
 -- Snapshot revisions are immutable and late data must be represented by a new partial revision.
 reset role;
@@ -634,26 +753,35 @@ insert into public.measurement_quality_assessments (
 )
 values
   ('6a000000-0000-0000-0000-000000000001', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001', now() - interval '1 day', now() + interval '1 day', 'snapshot-test', 'PASS', 'COMPARABLE', '{"REVENUE_ANALYSIS":"ELIGIBLE"}', '[]', repeat('e',64), now(), '61000000-0000-0000-0000-000000000001'),
-  ('6a000000-0000-0000-0000-000000000002', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001', now() - interval '1 day', now() + interval '1 day', 'snapshot-test-late', 'PARTIAL', 'PARTIAL', '{"REVENUE_ANALYSIS":"REVIEW_REQUIRED"}', '[{"code":"LATE_RECORD_INCLUDED","severity":"WARNING"}]', repeat('f',64), now(), '61000000-0000-0000-0000-000000000001');
+  ('6a000000-0000-0000-0000-000000000002', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001', now() - interval '1 day', now() + interval '1 day', 'snapshot-test-late', 'PARTIAL', 'PARTIAL', '{"REVENUE_ANALYSIS":"REVIEW_REQUIRED"}', '[{"code":"LATE_RECORD_INCLUDED","severity":"WARNING"}]', repeat('f',64), now(), '61000000-0000-0000-0000-000000000001'),
+  ('6a000000-0000-0000-0000-000000000003', '62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001', now() - interval '2 days', now() - interval '1 day', 'snapshot-test-other-window', 'PASS', 'COMPARABLE', '{"REVENUE_ANALYSIS":"ELIGIBLE"}', '[]', repeat('a',64), now(), '61000000-0000-0000-0000-000000000001');
 set local role authenticated;
 select set_config('request.jwt.claim.role', 'authenticated', true);
 select set_config('request.jwt.claim.sub', '61000000-0000-0000-0000-000000000001', true);
 select set_config('m1.snapshot_1', public.create_measurement_snapshot('63000000-0000-0000-0000-000000000001', (now() - interval '1 day')::timestamptz, (now() + interval '1 day')::timestamptz, '6a000000-0000-0000-0000-000000000001', now())::text, true);
 select set_config('m1.snapshot_2', public.create_measurement_snapshot('63000000-0000-0000-0000-000000000001', (now() - interval '1 day')::timestamptz, (now() + interval '1 day')::timestamptz, '6a000000-0000-0000-0000-000000000002', now())::text, true);
+select set_config('m1.snapshot_other_window', public.create_measurement_snapshot('63000000-0000-0000-0000-000000000001', (now() - interval '2 days')::timestamptz, (now() - interval '1 day')::timestamptz, '6a000000-0000-0000-0000-000000000003', now())::text, true);
 select is(public.create_measurement_snapshot('63000000-0000-0000-0000-000000000001', (now() - interval '1 day')::timestamptz, (now() + interval '1 day')::timestamptz, '6a000000-0000-0000-0000-000000000001', now()), current_setting('m1.snapshot_1')::uuid, 'identical snapshot replay returns the existing immutable revision');
 select is((select revision from public.measurement_snapshots where id = current_setting('m1.snapshot_2')::uuid), 2, 'late data creates a new snapshot revision');
 select is((select comparability::text from public.measurement_snapshots where id = current_setting('m1.snapshot_2')::uuid), 'PARTIAL', 'late data marks the replacement snapshot partially comparable');
 select is((select replaces_snapshot_id from public.measurement_snapshots where id = current_setting('m1.snapshot_2')::uuid), current_setting('m1.snapshot_1')::uuid, 'snapshot revision records replacement lineage');
+select is((select revision from public.measurement_snapshots where id = current_setting('m1.snapshot_other_window')::uuid), 1, 'a different observation window starts its own snapshot revision sequence');
+select is((select replaces_snapshot_id from public.measurement_snapshots where id = current_setting('m1.snapshot_other_window')::uuid), null::uuid, 'a different observation window does not replace an unrelated snapshot');
 select ok((select content_hash = encode(extensions.digest((jsonb_build_object(
-  'tenantId', tenant_id, 'businessId', business_id, 'revision', revision,
+  'tenantId', tenant_id, 'businessId', business_id,
+  'windowFrom', window_from, 'windowTo', window_to, 'revision', revision,
   'effectiveAt', effective_at, 'replacesSnapshotId', replaces_snapshot_id,
   'behavioralEvents', behavioral_events, 'financialEntries', financial_entries,
-  'definitions', definition_refs, 'eventDefinitions', event_definition_refs, 'identities', identity_refs,
+  'definitions', definition_refs, 'eventDefinitions', event_definition_refs,
+  'identityDefinitions', identity_definition_refs, 'identities', identity_refs,
   'attribution', attribution_refs, 'watermarks', watermark_refs,
   'coverage', coverage_refs, 'qualityAssessmentId', quality_assessment_id,
   'qualityInputHash', (select input_hash from public.measurement_quality_assessments where id = measurement_snapshots.quality_assessment_id),
   'comparability', comparability
 ))::text, 'sha256'), 'hex') from public.measurement_snapshots where id = current_setting('m1.snapshot_1')::uuid), 'snapshot hash is reproducible from its pinned canonical inputs');
+select ok((select count(*) > 0 from public.measurement_snapshot_records where snapshot_id = current_setting('m1.snapshot_1')::uuid), 'snapshot references are normalized into immutable snapshot records');
+select ok((select count(*) > 0 from public.measurement_snapshot_records where snapshot_id = current_setting('m1.snapshot_1')::uuid and record_kind = 'IDENTITY_DEFINITION'), 'snapshot records pin the approved identity-definition version');
+select is((select count(*)::integer from public.measurement_snapshot_records where snapshot_id = current_setting('m1.snapshot_1')::uuid and record_hash !~ '^[a-f0-9]{64}$'), 0, 'every normalized snapshot record carries a SHA-256 hash');
 select throws_ok(
   $$update public.measurement_snapshots set content_hash = repeat('0',64) where id = current_setting('m1.snapshot_1')::uuid$$,
   '42501', null, 'measurement snapshots cannot be updated'
@@ -667,6 +795,23 @@ select is((select encode(extensions.digest('{"a":1,"b":2}', 'sha256'), 'hex') = 
 select is((select count(*)::integer from public.measurement_events where id = '66000000-0000-0000-0000-000000000030'), 0, 'rejected staging rows never enter canonical tables');
 select is((select count(*)::integer from pg_proc where pronamespace = 'public'::regnamespace and proname like '%measurement%' and proname like '%action%'), 0, 'Measurement functions expose no marketing-action authority');
 
+-- Candidate.6 business erasure must remove Measurement rows through its narrow
+-- transaction authorization without weakening normal append-only protection.
+set local role authenticated;
+select set_config('request.jwt.claim.role', 'authenticated', true);
+select set_config('request.jwt.claim.sub', '61000000-0000-0000-0000-000000000005', true);
+select is(
+  public.erase_product_brain_business(
+    '63000000-0000-0000-0000-000000000002',
+    'DELETE 63000000-0000-0000-0000-000000000002'
+  ) ->> 'status',
+  'ERASED',
+  'Candidate.6 owner erasure remains compatible with append-only Measurement tables'
+);
+reset role;
+select is((select count(*)::integer from public.businesses where id = '63000000-0000-0000-0000-000000000002'), 0, 'governed erasure removes the target business');
+select is((select count(*)::integer from public.measurement_events where business_id = '63000000-0000-0000-0000-000000000002'), 0, 'governed erasure cascades through Measurement history');
+
 -- Revocation is checked after a tenant membership is removed and cascades the business role.
 set local role service_role;
 select set_config('request.jwt.claim.role', 'service_role', true);
@@ -679,6 +824,10 @@ select set_config('request.jwt.claim.role', 'authenticated', true);
 select set_config('request.jwt.claim.sub', '61000000-0000-0000-0000-000000000004', true);
 select is(public.is_business_member('62000000-0000-0000-0000-000000000001', '63000000-0000-0000-0000-000000000001'), false, 'revoked tenant member fails business membership');
 select is((select count(*)::integer from public.measurement_events where id = '66000000-0000-0000-0000-000000000001'), 0, 'revoked member cannot read Measurement data');
+select throws_ok(
+  $$select public.create_measurement_import('63000000-0000-0000-0000-000000000001', repeat('f',64), 'JSON', 'revoked-member-import', 'ROW_ISOLATED')$$,
+  '42501', null, 'revoked member cannot create a Measurement import'
+);
 
 select * from finish();
 rollback;

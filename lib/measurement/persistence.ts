@@ -297,10 +297,6 @@ function normalizeAcceptedRecord(
   tenantId: string,
   businessId: string,
 ): CanonicalBehavioralEvent | CanonicalFinancialEntry {
-  if (record.recordType !== "BEHAVIORAL_EVENT") {
-    return { ...record, tenantId, businessId };
-  }
-
   return {
     ...record,
     tenantId,

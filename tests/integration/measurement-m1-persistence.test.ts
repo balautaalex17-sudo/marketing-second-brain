@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 
 const migrationUrl = new URL(
-  "../../supabase/migrations/20260829140326_measurement_m1_persistence.sql",
+  "../../supabase/migrations/20260829200000_measurement_m1_persistence.sql",
   import.meta.url,
 );
 
@@ -19,6 +19,7 @@ describe("Measurement M1 persistence contract", () => {
       "measurement_staging_records",
       "measurement_event_definitions",
       "measurement_metric_definitions",
+      "measurement_identity_definitions",
       "measurement_events",
       "measurement_financial_entries",
       "measurement_identity_links",
@@ -27,6 +28,7 @@ describe("Measurement M1 persistence contract", () => {
       "measurement_financial_coverage",
       "measurement_quality_assessments",
       "measurement_snapshots",
+      "measurement_snapshot_records",
     ];
 
     for (const table of tables) {
@@ -63,9 +65,25 @@ describe("Measurement M1 persistence contract", () => {
     const migration = await loadMigration();
 
     expect(migration).toContain("event_definition_refs jsonb not null");
+    expect(migration).toContain("identity_definition_refs jsonb not null");
+    expect(migration).toContain("window_from timestamptz not null");
+    expect(migration).toContain("create table public.measurement_snapshot_records");
     expect(migration).toContain("'eventDefinitions', v_event_definition_refs");
     expect(migration).toContain("content_hash := public.measurement_sha256(body::text)");
     expect(migration).toContain("measurement_snapshot_append_only");
+  });
+
+  it("persists versioned identity governance and complete financial evidence fields", async () => {
+    const migration = await loadMigration();
+
+    expect(migration).toContain("create table public.measurement_identity_definitions");
+    expect(migration).toContain("supersedes_link_id uuid");
+    expect(migration).toContain("provenance_hash text not null");
+    expect(migration).toContain("'CONFLICTED'");
+    expect(migration).toContain("component_statuses jsonb not null");
+    expect(migration).toContain("late_data_threshold_seconds integer not null");
+    expect(migration).toContain("claim_hash text not null");
+    expect(migration).toContain("amount_minor numeric(38,0) not null");
   });
 
   it("does not introduce marketing-action authority", async () => {

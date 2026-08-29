@@ -324,6 +324,7 @@ export function unlinkedRefundFixture(): MeasurementBundle {
     entryKind: "REFUND",
     amountMinor: 1_000,
     currency: "EUR",
+    identifiers: [],
     occurredAt: "2026-08-29T03:00:00.000Z",
     receivedAt: "2026-08-29T03:00:01.000Z",
     duplicateStatus: "UNIQUE",

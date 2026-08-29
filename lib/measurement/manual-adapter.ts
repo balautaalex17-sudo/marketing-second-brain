@@ -106,6 +106,9 @@ function adaptRow(row: ManualRow): CanonicalBehavioralEvent | CanonicalFinancial
       entryKind: requiredString(row, "entry_kind").toUpperCase(),
       amountMinor: optionalNumber(row.amount_minor),
       currency: requiredString(row, "currency").toUpperCase(),
+      identifiers: identifiers(row),
+      campaignId: optionalString(row.campaign_id),
+      channelId: optionalString(row.channel_id),
       costCategory: optionalString(row.cost_category),
       relatedOutcomeId: optionalString(row.related_outcome_id),
       exchangeRate:
