@@ -15,4 +15,4 @@
 {"release_test_id":"PB-C5-RT-015","stable_id":"PB-C5-RT-015","test_kind":"PURPOSE_SPECIFIC_DETERMINISTIC_HASHES","pass":true}
 {"release_test_id":"PB-C5-RT-016","stable_id":"PB-C5-RT-016","test_kind":"PROFESSIONAL_RELEASE_PINNED","pass":true}
 {"release_test_id":"PB-C5-RT-017","stable_id":"PB-C5-RT-017","test_kind":"CONSEQUENTIAL_ACTIONS_DISABLED","pass":true}
-{"release_test_id":"PB-C5-RT-018","stable_id":"PB-C5-RT-018","test_kind":"HOSTED_ROLLBACK_SHADOW_PGTAP_68","pass":true}
+{"release_test_id":"PB-C5-RT-018","stable_id":"PB-C5-RT-018","test_kind":"HOSTED_ROLLBACK_SHADOW_PGTAP_74","pass":true}

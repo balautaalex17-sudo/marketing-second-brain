@@ -1896,48 +1896,93 @@ as $$
   ) deduped;
 $$;
 
-create function public.load_product_brain_context_v2(
+create table public.product_brain_route_plan_tickets (
+  id uuid primary key default gen_random_uuid(),
+  tenant_id uuid not null references public.tenants (id) on delete cascade,
+  business_id uuid not null,
+  actor_user_id uuid not null references auth.users (id) on delete cascade,
+  task text not null,
+  query text not null,
+  problem_types text[] not null,
+  route_ids text[] not null,
+  route_plan_hash text not null,
+  expires_at timestamptz not null default (now() + interval '5 minutes'),
+  created_at timestamptz not null default now(),
+  foreign key (business_id, tenant_id)
+    references public.businesses (id, tenant_id) on delete cascade,
+  constraint product_brain_route_plan_tickets_task_bound
+    check (char_length(btrim(task)) between 1 and 500),
+  constraint product_brain_route_plan_tickets_query_bound
+    check (char_length(btrim(query)) between 1 and 4000),
+  constraint product_brain_route_plan_tickets_problem_types_bound
+    check (cardinality(problem_types) between 1 and 12),
+  constraint product_brain_route_plan_tickets_route_ids_bound
+    check (cardinality(route_ids) between 1 and 40),
+  constraint product_brain_route_plan_tickets_hash_valid
+    check (route_plan_hash ~ '^[a-f0-9]{64}$')
+);
+
+create index product_brain_route_plan_tickets_expiry_idx
+  on public.product_brain_route_plan_tickets (expires_at);
+
+alter table public.product_brain_route_plan_tickets enable row level security;
+
+create policy product_brain_route_plan_tickets_select_own_active
+on public.product_brain_route_plan_tickets
+for select
+to authenticated
+using (
+  actor_user_id = auth.uid()
+  and expires_at > now()
+  and public.is_business_member(tenant_id, business_id)
+);
+
+create function public.register_product_brain_route_plan(
+  p_actor_user_id uuid,
   p_business_id uuid,
   p_task text,
   p_query text,
   p_problem_types text[],
   p_route_ids text[],
-  p_route_plan_hash text,
-  p_record_limit integer default 100
+  p_route_plan_hash text
 )
-returns jsonb
+returns uuid
 language plpgsql
-stable
-security invoker
+security definer
 set search_path = ''
 as $$
 declare
+  request_role text := current_setting('request.jwt.claim.role', true);
+  target_tenant_id uuid;
   normalized_problem_types text[];
   normalized_route_ids text[];
-  problem_type text;
-  packet jsonb;
-  base_packet jsonb;
-  facts jsonb := '[]'::jsonb;
-  hypotheses jsonb := '[]'::jsonb;
-  directives jsonb := '[]'::jsonb;
-  unknowns jsonb := '[]'::jsonb;
-  decisions jsonb := '[]'::jsonb;
-  business_conflicts jsonb := '[]'::jsonb;
-  optional_records jsonb := '[]'::jsonb;
-  evidence_items jsonb := '[]'::jsonb;
-  professional_records jsonb := '[]'::jsonb;
-  professional_rights jsonb := '[]'::jsonb;
-  professional_qualifications jsonb := '[]'::jsonb;
-  professional_conflicts jsonb := '[]'::jsonb;
-  professional_unresolved_relationships jsonb := '[]'::jsonb;
-  active_release_id uuid;
+  result_id uuid;
 begin
-  if auth.uid() is null then
-    raise exception using errcode = '42501', message = 'Authentication is required to build Product context.';
+  if request_role <> 'service_role' then
+    raise exception using errcode = '42501', message = 'Only the server route authority may register a route plan.';
   end if;
-  if char_length(btrim(coalesce(p_task, ''))) = 0
-     or char_length(btrim(coalesce(p_query, ''))) = 0 then
-    raise exception using errcode = '22023', message = 'A task and query are required to build Product context.';
+
+  select business.tenant_id
+  into target_tenant_id
+  from public.businesses business
+  where business.id = p_business_id
+    and exists (
+      select 1
+      from public.business_memberships membership
+      join public.tenant_memberships tenant_membership
+        on tenant_membership.tenant_id = membership.tenant_id
+       and tenant_membership.user_id = membership.user_id
+      where membership.tenant_id = business.tenant_id
+        and membership.business_id = business.id
+        and membership.user_id = p_actor_user_id
+    );
+
+  if target_tenant_id is null then
+    raise exception using errcode = '42501', message = 'An active business member is required for a route plan.';
+  end if;
+  if char_length(btrim(coalesce(p_task, ''))) not between 1 and 500
+     or char_length(btrim(coalesce(p_query, ''))) not between 1 and 4000 then
+    raise exception using errcode = '22023', message = 'A bounded task and query are required for a route plan.';
   end if;
   if p_problem_types is null
      or cardinality(p_problem_types) not between 1 and 12
@@ -1974,6 +2019,93 @@ begin
     from unnest(p_route_ids) with ordinality as input(value, ordinality)
     group by btrim(input.value)
   ) normalized;
+
+  delete from public.product_brain_route_plan_tickets
+  where expires_at <= now();
+
+  insert into public.product_brain_route_plan_tickets (
+    tenant_id,
+    business_id,
+    actor_user_id,
+    task,
+    query,
+    problem_types,
+    route_ids,
+    route_plan_hash
+  ) values (
+    target_tenant_id,
+    p_business_id,
+    p_actor_user_id,
+    btrim(p_task),
+    btrim(p_query),
+    normalized_problem_types,
+    normalized_route_ids,
+    p_route_plan_hash
+  ) returning id into result_id;
+
+  return result_id;
+end;
+$$;
+
+create function public.load_product_brain_context_v2(
+  p_business_id uuid,
+  p_task text,
+  p_query text,
+  p_route_plan_id uuid,
+  p_record_limit integer default 100
+)
+returns jsonb
+language plpgsql
+stable
+security invoker
+set search_path = ''
+as $$
+declare
+  route_ticket public.product_brain_route_plan_tickets%rowtype;
+  normalized_problem_types text[];
+  normalized_route_ids text[];
+  problem_type text;
+  packet jsonb;
+  base_packet jsonb;
+  facts jsonb := '[]'::jsonb;
+  hypotheses jsonb := '[]'::jsonb;
+  directives jsonb := '[]'::jsonb;
+  unknowns jsonb := '[]'::jsonb;
+  decisions jsonb := '[]'::jsonb;
+  business_conflicts jsonb := '[]'::jsonb;
+  optional_records jsonb := '[]'::jsonb;
+  evidence_items jsonb := '[]'::jsonb;
+  professional_records jsonb := '[]'::jsonb;
+  professional_rights jsonb := '[]'::jsonb;
+  professional_qualifications jsonb := '[]'::jsonb;
+  professional_conflicts jsonb := '[]'::jsonb;
+  professional_unresolved_relationships jsonb := '[]'::jsonb;
+  active_release_id uuid;
+begin
+  if auth.uid() is null then
+    raise exception using errcode = '42501', message = 'Authentication is required to build Product context.';
+  end if;
+  if char_length(btrim(coalesce(p_task, ''))) = 0
+     or char_length(btrim(coalesce(p_query, ''))) = 0 then
+    raise exception using errcode = '22023', message = 'A task and query are required to build Product context.';
+  end if;
+
+  select ticket.*
+  into route_ticket
+  from public.product_brain_route_plan_tickets ticket
+  where ticket.id = p_route_plan_id
+    and ticket.actor_user_id = auth.uid()
+    and ticket.business_id = p_business_id
+    and ticket.task = btrim(p_task)
+    and ticket.query = btrim(p_query)
+    and ticket.expires_at > now();
+
+  if not found then
+    raise exception using errcode = '42501', message = 'A valid server-owned route-plan ticket is required.';
+  end if;
+
+  normalized_problem_types := route_ticket.problem_types;
+  normalized_route_ids := route_ticket.route_ids;
 
   foreach problem_type in array normalized_problem_types
   loop
@@ -2262,7 +2394,7 @@ begin
     'evidenceItems', evidence_items,
     'problem_types', to_jsonb(normalized_problem_types),
     'route_ids', to_jsonb(normalized_route_ids),
-    'route_plan_hash', p_route_plan_hash,
+    'route_plan_hash', route_ticket.route_plan_hash,
     'professional_qualifications', professional_qualifications,
     'professional_conflicts', professional_conflicts,
     'professional_unresolved_relationships', professional_unresolved_relationships,
@@ -2273,7 +2405,7 @@ begin
         'mode', 'CANONICAL_MULTI_PROBLEM_ROUTE_PLAN',
         'problem_types', to_jsonb(normalized_problem_types),
         'route_ids', to_jsonb(normalized_route_ids),
-        'route_plan_hash', p_route_plan_hash,
+        'route_plan_hash', route_ticket.route_plan_hash,
         'route_compatible', true,
         'omission_reason', null
       )
@@ -2281,7 +2413,7 @@ begin
     'retrieval', coalesce(base_packet -> 'retrieval', '{}'::jsonb) || jsonb_build_object(
       'problem_types', to_jsonb(normalized_problem_types),
       'route_ids', to_jsonb(normalized_route_ids),
-      'route_plan_hash', p_route_plan_hash,
+      'route_plan_hash', route_ticket.route_plan_hash,
       'one_hop_relationship_limit_per_selected_claim', 3
     )
   );
@@ -2296,6 +2428,14 @@ revoke all on function public.product_jsonb_dedupe_records(jsonb)
   from public, anon, authenticated, service_role;
 grant execute on function public.product_jsonb_dedupe_records(jsonb)
   to authenticated;
+revoke all on table public.product_brain_route_plan_tickets
+  from public, anon, authenticated, service_role;
+grant select on table public.product_brain_route_plan_tickets
+  to authenticated;
+revoke all on function public.register_product_brain_route_plan(uuid, uuid, text, text, text[], text[], text)
+  from public, anon, authenticated;
+grant execute on function public.register_product_brain_route_plan(uuid, uuid, text, text, text[], text[], text)
+  to service_role;
 revoke all on function public.resolve_product_claim_authority(text, uuid)
   from public, anon, authenticated, service_role;
 
@@ -2309,7 +2449,7 @@ revoke all on function public.get_business_role(uuid),
   public.load_product_confirmation_records(uuid),
   public.create_product_brain_website_ingestion_run(uuid, text, integer, text, jsonb, jsonb, jsonb),
   public.cancel_product_brain_website_ingestion(uuid),
-  public.load_product_brain_context_v2(uuid, text, text, text[], text[], text, integer)
+  public.load_product_brain_context_v2(uuid, text, text, uuid, integer)
   from public, anon, service_role;
 grant execute on function public.get_business_role(uuid),
   public.load_business_members(uuid),
@@ -2321,7 +2461,7 @@ grant execute on function public.get_business_role(uuid),
   public.load_product_confirmation_records(uuid),
   public.create_product_brain_website_ingestion_run(uuid, text, integer, text, jsonb, jsonb, jsonb),
   public.cancel_product_brain_website_ingestion(uuid),
-  public.load_product_brain_context_v2(uuid, text, text, text[], text[], text, integer)
+  public.load_product_brain_context_v2(uuid, text, text, uuid, integer)
   to authenticated;
 
 revoke all on function public.claim_product_brain_website_ingestion_run(uuid),

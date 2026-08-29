@@ -8,6 +8,7 @@ import {
   type CanonicalProductContextStore,
   type ProductContextEnvelope,
 } from "@/lib/product-brain/v0.1.1/context-builder.mjs";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 import {
@@ -32,10 +33,23 @@ interface ProductBrainRpcClient {
       p_business_id: string;
       p_task: string;
       p_query: string;
+      p_route_plan_id: string;
+      p_record_limit: number;
+    },
+  ): PromiseLike<{ readonly data: unknown; readonly error: ProductBrainRpcError | null }>;
+}
+
+interface ProductBrainRouteAuthorityClient {
+  rpc(
+    functionName: "register_product_brain_route_plan",
+    args: {
+      p_actor_user_id: string;
+      p_business_id: string;
+      p_task: string;
+      p_query: string;
       p_problem_types: readonly string[];
       p_route_ids: readonly string[];
       p_route_plan_hash: string;
-      p_record_limit: number;
     },
   ): PromiseLike<{ readonly data: unknown; readonly error: ProductBrainRpcError | null }>;
 }
@@ -125,17 +139,33 @@ function routeProfessionalPacket(
 async function loadCanonicalPacket(
   input: BuildProductContextInput,
   routing: CanonicalRoutePlan,
+  actorUserId: string,
 ): Promise<CanonicalProductContextPacket> {
   // Candidate.4 used rpc("load_product_brain_context" after resolveRoutePlan.
-  // Candidate.5 replaces both calls with this single hashed multi-problem plan.
-  const client = (await createSupabaseServerClient()) as unknown as ProductBrainRpcClient;
-  const { data, error } = await client.rpc("load_product_brain_context_v2", {
+  // Candidate.5 first registers the server-owned plan through one narrow
+  // metadata-only authority RPC. Authenticated retrieval receives only the
+  // short-lived actor/business/task-bound ticket, never caller route arrays.
+  const routeAuthority = createSupabaseAdminClient() as unknown as ProductBrainRouteAuthorityClient;
+  const registered = await routeAuthority.rpc("register_product_brain_route_plan", {
+    p_actor_user_id: actorUserId,
     p_business_id: input.businessId,
     p_task: input.task,
     p_query: input.query,
     p_problem_types: [...routing.problem_types],
     p_route_ids: [...routing.route_ids],
     p_route_plan_hash: routing.route_plan_hash,
+  });
+  if (registered.error) {
+    throw new Error(`Product route plan could not be registered: ${registered.error.message}`);
+  }
+  const routePlanId = z.string().uuid().parse(registered.data);
+
+  const client = (await createSupabaseServerClient()) as unknown as ProductBrainRpcClient;
+  const { data, error } = await client.rpc("load_product_brain_context_v2", {
+    p_business_id: input.businessId,
+    p_task: input.task,
+    p_query: input.query,
+    p_route_plan_id: routePlanId,
     p_record_limit: 100,
   });
   if (error) throw new Error(`Product context could not be loaded: ${error.message}`);
@@ -220,7 +250,7 @@ async function buildProductContextWithRoutePlan(
   userId: string,
   problemRouting: CanonicalRoutePlan,
 ): Promise<ProductContextEnvelope> {
-  const packetPromise = loadCanonicalPacket(input, problemRouting);
+  const packetPromise = loadCanonicalPacket(input, problemRouting, userId);
   const builder = createTrustedProductContextBuilder({
     canonicalStore: createCanonicalStore(packetPromise),
     resolveAuthenticatedActor: () => ({ id: userId, authenticated: true }),

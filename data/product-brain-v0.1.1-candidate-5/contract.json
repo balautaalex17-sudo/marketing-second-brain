@@ -47,12 +47,15 @@
       "owner",
       "admin"
     ],
-    "service_role_may_review_or_promote": false
+    "service_role_may_review_or_promote": false,
+    "service_role_route_authority": "NARROW_METADATA_ONLY_TICKET_REGISTRATION"
   },
   "routing": {
     "plan_owner": "SERVER",
     "multi_problem": true,
     "route_plan_hash_required": true,
+    "authenticated_rpc_input": "ACTOR_BUSINESS_TASK_QUERY_BOUND_ROUTE_PLAN_TICKET",
+    "route_plan_ticket_ttl_minutes": 5,
     "professional_relation_depth": 1,
     "related_claim_gate": "ACTIVE_RELEASE_RIGHTS_FRESHNESS_EVIDENCE_PROBLEM_AND_ROUTE_APPLICABILITY"
   },
@@ -108,6 +111,7 @@
     "Website extraction stores raw-free review candidates and cannot write facts, directives, approvals, or authority.",
     "Candidate confirmation creates distinct evidence; an owner or admin separately promotes evidence to a fact.",
     "One canonical server-owned route plan drives retrieval, output metadata, and deterministic context identity.",
+    "Authenticated clients cannot mint route plans or supply route arrays directly to context retrieval.",
     "Related Professional claims pass their own release, rights, freshness, evidence, and applicability gates.",
     "No live use, production readiness, publishing, ad spend, Lane H, real Lane J, or consequential action is enabled."
   ]

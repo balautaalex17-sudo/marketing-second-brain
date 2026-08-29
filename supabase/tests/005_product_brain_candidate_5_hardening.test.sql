@@ -1,6 +1,6 @@
 begin;
 
-select plan(68);
+select plan(74);
 
 select ok(exists(
   select 1
@@ -11,6 +11,10 @@ select ok(exists(
 select ok(
   (select relrowsecurity from pg_class where oid = 'public.ingestion_run_pages'::regclass),
   'durable website page checkpoints have RLS enabled'
+);
+select ok(
+  (select relrowsecurity from pg_class where oid = 'public.product_brain_route_plan_tickets'::regclass),
+  'server route-plan tickets have RLS enabled'
 );
 select ok(exists(
   select 1
@@ -33,6 +37,25 @@ select ok(has_function_privilege(
   'public.claim_product_brain_website_ingestion_run(uuid)',
   'execute'
 ), 'service role can invoke the narrow website worker claim');
+select ok(not has_function_privilege(
+  'authenticated',
+  'public.register_product_brain_route_plan(uuid,uuid,text,text,text[],text[],text)',
+  'execute'
+), 'authenticated actors cannot mint canonical route-plan tickets');
+select ok(has_function_privilege(
+  'service_role',
+  'public.register_product_brain_route_plan(uuid,uuid,text,text,text[],text[],text)',
+  'execute'
+), 'service role can invoke only the narrow route-plan registration boundary');
+select ok(not has_table_privilege(
+  'authenticated',
+  'public.product_brain_route_plan_tickets',
+  'insert'
+), 'authenticated actors cannot insert route-plan tickets directly');
+select ok(
+  to_regprocedure('public.load_product_brain_context_v2(uuid,text,text,text[],text[],text,integer)') is null,
+  'the caller-forgeable route-array RPC signature does not exist'
+);
 select ok(not has_function_privilege(
   'service_role',
   'public.review_product_brain_candidate(uuid,text,jsonb)',
@@ -622,18 +645,56 @@ values
   ('5d000000-0000-0000-0000-000000000001', '5d000000-0000-0000-0000-000000000004', 'QUALIFIES', '51000000-0000-0000-0000-000000000001'),
   ('5d000000-0000-0000-0000-000000000001', '5d000000-0000-0000-0000-000000000005', 'CONTRADICTS', '51000000-0000-0000-0000-000000000001');
 
+select set_config(
+  'product_brain.c5_route_plan_metadata_id',
+  public.register_product_brain_route_plan(
+    '51000000-0000-0000-0000-000000000001',
+    '53000000-0000-0000-0000-000000000001',
+    'Improve pricing and retention',
+    'pricing retention',
+    array['PRICING', 'ACQUISITION'],
+    array['MC03-ROUTER-008', 'MC03-ROUTER-002'],
+    repeat('a', 64)
+  )::text,
+  true
+);
+select set_config(
+  'product_brain.c5_route_plan_retrieval_id',
+  public.register_product_brain_route_plan(
+    '51000000-0000-0000-0000-000000000001',
+    '53000000-0000-0000-0000-000000000001',
+    'pricing retention',
+    'pricing retention',
+    array['RETENTION', 'PRICING'],
+    array['MC03-ROUTER-013', 'MC03-ROUTER-008'],
+    repeat('a', 64)
+  )::text,
+  true
+);
+
 set local role authenticated;
 select set_config('request.jwt.claim.role', 'authenticated', true);
 select set_config('request.jwt.claim.sub', '51000000-0000-0000-0000-000000000001', true);
+
+select throws_ok(
+  $$select public.load_product_brain_context_v2(
+    '53000000-0000-0000-0000-000000000001',
+    'pricing retention',
+    'pricing retention',
+    'ffffffff-ffff-4fff-8fff-ffffffffffff',
+    20
+  )$$,
+  '42501',
+  'A valid server-owned route-plan ticket is required.',
+  'authenticated callers cannot forge route arrays or omit secondary problems'
+);
 
 select is(
   public.load_product_brain_context_v2(
     '53000000-0000-0000-0000-000000000001',
     'Improve pricing and retention',
     'pricing retention',
-    array['PRICING', 'ACQUISITION'],
-    array['MC03-ROUTER-008', 'MC03-ROUTER-002'],
-    repeat('a', 64),
+    current_setting('product_brain.c5_route_plan_metadata_id')::uuid,
     20
   ) -> 'problem_types',
   '["PRICING","ACQUISITION"]'::jsonb,
@@ -644,9 +705,7 @@ select is(
     '53000000-0000-0000-0000-000000000001',
     'Improve pricing and retention',
     'pricing retention',
-    array['PRICING', 'ACQUISITION'],
-    array['MC03-ROUTER-008', 'MC03-ROUTER-002'],
-    repeat('a', 64),
+    current_setting('product_brain.c5_route_plan_metadata_id')::uuid,
     20
   ) -> 'route_ids',
   '["MC03-ROUTER-008","MC03-ROUTER-002"]'::jsonb,
@@ -657,9 +716,7 @@ select is(
     '53000000-0000-0000-0000-000000000001',
     'Improve pricing and retention',
     'pricing retention',
-    array['retention', 'pricing'],
-    array['MC03-ROUTER-013', 'MC03-ROUTER-008'],
-    repeat('a', 64),
+    current_setting('product_brain.c5_route_plan_metadata_id')::uuid,
     20
   ) ->> 'route_plan_hash',
   repeat('a', 64),
@@ -670,9 +727,7 @@ select ok(
     '53000000-0000-0000-0000-000000000001',
     'pricing retention',
     'pricing retention',
-    array['retention', 'pricing'],
-    array['MC03-ROUTER-013', 'MC03-ROUTER-008'],
-    repeat('a', 64),
+    current_setting('product_brain.c5_route_plan_retrieval_id')::uuid,
     20
   ) #> '{professional,records}' @> jsonb_build_array(jsonb_build_object(
     'record_id', '5d000000-0000-0000-0000-000000000002'::uuid
@@ -684,9 +739,7 @@ select ok(
     '53000000-0000-0000-0000-000000000001',
     'pricing retention',
     'pricing retention',
-    array['retention', 'pricing'],
-    array['MC03-ROUTER-013', 'MC03-ROUTER-008'],
-    repeat('a', 64),
+    current_setting('product_brain.c5_route_plan_retrieval_id')::uuid,
     20
   ) -> 'professional_conflicts' @> jsonb_build_array(jsonb_build_object(
     'selected_record_id', '5d000000-0000-0000-0000-000000000001'::uuid,
@@ -705,9 +758,7 @@ select is(
       '53000000-0000-0000-0000-000000000001',
       'pricing retention',
       'pricing retention',
-      array['retention', 'pricing'],
-      array['MC03-ROUTER-013', 'MC03-ROUTER-008'],
-      repeat('a', 64),
+      current_setting('product_brain.c5_route_plan_retrieval_id')::uuid,
       20
     ) #> '{professional,records}') record
     where record ->> 'record_id' = '5d000000-0000-0000-0000-000000000001'
@@ -720,9 +771,7 @@ select ok(
     '53000000-0000-0000-0000-000000000001',
     'pricing retention',
     'pricing retention',
-    array['retention', 'pricing'],
-    array['MC03-ROUTER-013', 'MC03-ROUTER-008'],
-    repeat('a', 64),
+    current_setting('product_brain.c5_route_plan_retrieval_id')::uuid,
     20
   ) -> 'professional_qualifications' @> jsonb_build_array(jsonb_build_object(
     'selected_record_id', '5d000000-0000-0000-0000-000000000001'::uuid,
@@ -739,9 +788,7 @@ select ok(
     '53000000-0000-0000-0000-000000000001',
     'pricing retention',
     'pricing retention',
-    array['retention', 'pricing'],
-    array['MC03-ROUTER-013', 'MC03-ROUTER-008'],
-    repeat('a', 64),
+    current_setting('product_brain.c5_route_plan_retrieval_id')::uuid,
     20
   ) -> 'professional_unresolved_relationships' @> jsonb_build_array(jsonb_build_object(
     'related_record_id', '5d000000-0000-0000-0000-000000000003'::uuid,
@@ -754,9 +801,7 @@ select ok(
     '53000000-0000-0000-0000-000000000001',
     'pricing retention',
     'pricing retention',
-    array['retention', 'pricing'],
-    array['MC03-ROUTER-013', 'MC03-ROUTER-008'],
-    repeat('a', 64),
+    current_setting('product_brain.c5_route_plan_retrieval_id')::uuid,
     20
   )::text) = 0,
   'wrong-release related content is withheld from the packet'
@@ -766,9 +811,7 @@ select ok(
     '53000000-0000-0000-0000-000000000001',
     'pricing retention',
     'pricing retention',
-    array['retention', 'pricing'],
-    array['MC03-ROUTER-013', 'MC03-ROUTER-008'],
-    repeat('a', 64),
+    current_setting('product_brain.c5_route_plan_retrieval_id')::uuid,
     20
   )::text) = 0,
   'related claim cannot bypass its independent evidence gate'
@@ -903,7 +946,7 @@ reset role;
 
 select ok(not has_function_privilege(
   'anon',
-  'public.load_product_brain_context_v2(uuid,text,text,text[],text[],text,integer)',
+  'public.load_product_brain_context_v2(uuid,text,text,uuid,integer)',
   'execute'
 ), 'anonymous callers cannot build Candidate.5 context');
 select ok(not has_function_privilege(

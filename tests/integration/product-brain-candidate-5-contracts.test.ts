@@ -13,7 +13,7 @@ describe("Product Brain Candidate.5 implementation contracts", () => {
     const plan = Number(sql.match(/select plan\((\d+)\);/u)?.[1]);
     const assertions = sql.match(/\b(?:ok|is|isnt|throws_ok)\s*\(/gu) ?? [];
 
-    expect(plan).toBe(68);
+    expect(plan).toBe(74);
     expect(assertions).toHaveLength(plan);
     expect(sql).toContain("tenant revocation cascades away the business membership");
     expect(sql).toContain("a 26-page batch is rejected at the database boundary");
@@ -21,6 +21,7 @@ describe("Product Brain Candidate.5 implementation contracts", () => {
     expect(sql).toContain("unchanged confirmation creates USER_CONFIRMATION evidence");
     expect(sql).toContain("wrong-release related content is withheld from the packet");
     expect(sql).toContain("related claim cannot bypass its independent evidence gate");
+    expect(sql).toContain("authenticated callers cannot forge route arrays");
     expect(sql).toContain("rollback;");
   });
 
@@ -80,11 +81,14 @@ describe("Product Brain Candidate.5 implementation contracts", () => {
     ]);
 
     expect(migration).toContain("create function public.load_product_brain_context_v2");
-    expect(migration).toContain("cardinality(p_problem_types) not between 1 and 12");
-    expect(migration).toContain("cardinality(p_route_ids) not between 1 and 40");
+    expect(migration).toContain("create function public.register_product_brain_route_plan");
+    expect(migration).toContain("product_brain_route_plan_tickets_select_own_active");
+    expect(migration).toContain("A valid server-owned route-plan ticket is required.");
     expect(migration).toContain("eligible_relationships as (");
     expect(migration).toContain("related_claim.professional_release_id = active_release_id");
     expect(builder).toContain('rpc("load_product_brain_context_v2"');
+    expect(builder).toContain('rpc("register_product_brain_route_plan"');
+    expect(builder).toContain("p_route_plan_id: routePlanId");
     expect(builder).toContain("assertRoutePlanMetadata(packet, routing)");
     expect(builder).toContain("relation.selected_record_id");
     expect(router).toContain("buildCanonicalRoutePlan");

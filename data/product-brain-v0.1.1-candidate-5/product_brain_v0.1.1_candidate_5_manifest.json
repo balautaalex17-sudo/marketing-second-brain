@@ -1,7 +1,7 @@
 {
   "contract_id": "PRIVATE_PRODUCT_BRAIN_V0_1_1_CANDIDATE_5",
   "contract_version": "0.1.1-candidate.5",
-  "contract_sha256": "6fd871b1ef62062b84c5cfe4c8314d1c8acc36471d00b02b23f8879575d3de7b",
+  "contract_sha256": "0a7889a1ca1c78b1cc161f4af3059d6c626e289d4f0fa6b1946e600a5f11689e",
   "baseline_commit": "3ae2eea4974898634c67b736f0a3ce3754af84af",
   "release_state": "INTERNAL_BETA_CANDIDATE",
   "predecessor": {
@@ -34,7 +34,7 @@
     "tests/integration/product-brain-persistence-contracts.test.ts",
     "supabase/tests/005_product_brain_candidate_5_hardening.test.sql"
   ],
-  "test_sha256": "161e404a9c8db182da6ef759d3de4a43fe10be1aacd68647d5fc160210bd2444",
+  "test_sha256": "8a1ee92230389ed3651c04e6a7ca023f4bcb62324b32d2c2881490fa54948082",
   "implementation_files": [
     "app/(protected)/app/actions.ts",
     "app/(protected)/app/businesses/[businessId]/memory/page.tsx",
@@ -54,7 +54,7 @@
     "workers/inngest/index.ts",
     "workers/inngest/product-brain-website.ts"
   ],
-  "implementation_sha256": "476bce1a4fdeb4d63d55df1645c026e7051a8075ecbb0a61c7f0c31028602a5c",
+  "implementation_sha256": "2d064f03353523306af649f04f495e1283464a1a64c76316ffab8fede8c7523f",
   "status": {
     "live": false,
     "production_customer_ready": false,
@@ -69,5 +69,5 @@
     "full_enum_commit_cycle_tested": false,
     "reason": "PostgreSQL requires a newly added enum value to commit before that value can be used; no hosted schema commit was authorized."
   },
-  "content_hash": "28da1c2b0786d496aa1d30ed94e39c712af18a46a2ae52c23eabfd2021449fa5"
+  "content_hash": "065074c2ee23fcf91a17d1aa7d9f3bcb0b68b8d3e922ca65108806422cd73c97"
 }
