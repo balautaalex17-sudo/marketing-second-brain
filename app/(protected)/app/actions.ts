@@ -406,6 +406,7 @@ export async function ingestBusinessWebsiteAction(data: FormData) {
   await ingestBusinessWebsite({
     businessId,
     canonicalUrl: z.url().parse(text(data, "canonicalUrl")),
+    idempotencyKey: uuidSchema.parse(text(data, "idempotencyKey")),
     maxPages: z.coerce
       .number()
       .int()

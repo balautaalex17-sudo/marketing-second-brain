@@ -2,19 +2,61 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 
-const { ingestProductWebsite } = vi.hoisted(() => ({ ingestProductWebsite: vi.fn() }));
-vi.mock("@/lib/product-brain/v0.1.1/website-ingestion.mjs", () => ({ ingestProductWebsite }));
+const mocks = vi.hoisted(() => ({
+  fetchAuthorizedWebsite: vi.fn(),
+  discoverWebsitePages: vi.fn(),
+  extractWebsiteStagingCandidates: vi.fn(),
+}));
+
+vi.mock("@/lib/product-brain/pb2-website-onboarding.mjs", () => ({
+  createWebsiteAuthorization: (input: Record<string, unknown>) => ({
+    tenant_id: input.tenantId,
+    business_id: input.businessId,
+    canonical_url: input.canonicalUrl,
+    canonical_origin: "https://example.com",
+    authorized_by: input.authorizedBy,
+    authorized_at: input.authorizedAt,
+    robots_allowed: input.robotsAllowed,
+    robots_checked_at: input.robotsCheckedAt,
+    terms_acknowledged: input.termsAcknowledged,
+    allowed_paths: input.allowedPaths,
+    max_pages: input.maxPages,
+    max_bytes: 2_000_000,
+    timeout_ms: 10_000,
+    max_redirects: 3,
+  }),
+  fetchAuthorizedWebsite: mocks.fetchAuthorizedWebsite,
+}));
+
+vi.mock("@/lib/product-brain/v0.1.1/website-ingestion.mjs", () => ({
+  discoverWebsitePages: mocks.discoverWebsitePages,
+  extractWebsiteStagingCandidates: mocks.extractWebsiteStagingCandidates,
+}));
 
 import {
   processProductBrainWebsiteIngestion,
   type WebsiteIngestionRun,
   type WebsiteIngestionWorkerAdapter,
+  type WebsitePagePlanEntry,
 } from "@/lib/product-brain/website-worker-service";
 
 const runId = "10000000-0000-4000-8000-000000000001";
 const tenantId = "10000000-0000-4000-8000-000000000002";
 const businessId = "10000000-0000-4000-8000-000000000003";
 const actorId = "10000000-0000-4000-8000-000000000004";
+const leaseToken = "10000000-0000-4000-8000-000000000005";
+
+function page(
+  plannedUrl = "https://example.com/",
+  state: WebsitePagePlanEntry["state"] = "PENDING",
+): WebsitePagePlanEntry {
+  return {
+    planned_url: plannedUrl,
+    source_url: plannedUrl,
+    page_kind: plannedUrl.endsWith("pricing") ? "PRICING" : "HOMEPAGE",
+    state,
+  };
+}
 
 function run(overrides: Partial<WebsiteIngestionRun> = {}): WebsiteIngestionRun {
   return {
@@ -36,150 +78,186 @@ function run(overrides: Partial<WebsiteIngestionRun> = {}): WebsiteIngestionRun 
       method: "USER_ATTESTED",
       attested_at: "2026-08-29T00:00:00.000Z",
     },
+    lease_token: leaseToken,
+    lease_owner: "test-worker",
+    lease_expires_at: "2026-08-29T00:02:00.000Z",
+    plan_initialized: false,
+    planned_pages: [],
+    previous_source_versions: [],
     ...overrides,
   };
 }
 
-function ingestionResult() {
-  return {
-    status: "STAGING_ONLY",
-    pages: [
-      {
-        url: "https://example.com/",
-        source_version_id: "offline-version-1",
-        content_hash: "a".repeat(64),
-        page_class: "homepage",
-        status: "NEW",
-      },
-    ],
-    source_versions: [
-      {
-        source_version_id: "offline-version-1",
-        canonical_locator: "https://example.com/",
-        content_hash: "a".repeat(64),
-        created_at: "2026-08-29T00:00:01.000Z",
-        parser_version: "PB11_BOUNDED_WEBSITE_V1",
-        parser_sha256: "b".repeat(64),
-        body_stored: false,
-        raw_html_retained: false,
-      },
-    ],
-    candidates: [
-      {
-        candidate_id: "candidate-1",
-        source_version_id: "offline-version-1",
-        candidate_kind: "PRODUCT",
-        value: "Example product",
-        state: "OBSERVATION",
-        source_locator: "HTML:title",
-        page_class: "homepage",
-      },
-    ],
-    extraction_risk_flags: [],
-  };
-}
-
 function adapterFor(currentRun: WebsiteIngestionRun = run()) {
+  const persistedPlan = currentRun.planned_pages.length ? currentRun.planned_pages : [page()];
   return {
     claim: vi.fn().mockResolvedValue(currentRun),
-    checkpoint: vi.fn().mockResolvedValue({ itemId: "item-1", candidateIds: ["candidate-1"] }),
+    plan: vi.fn().mockResolvedValue(persistedPlan),
+    heartbeat: vi.fn().mockResolvedValue(undefined),
+    checkpoint: vi.fn().mockResolvedValue({ inserted_candidates: 1, page_state: "STAGED" }),
     finish: vi.fn().mockResolvedValue(currentRun.id),
     recordRetry: vi.fn().mockResolvedValue(undefined),
-  } satisfies WebsiteIngestionWorkerAdapter & { recordRetry: ReturnType<typeof vi.fn> };
+  } satisfies WebsiteIngestionWorkerAdapter;
 }
 
 describe("Product Brain website worker", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    ingestProductWebsite.mockResolvedValue(ingestionResult());
+    mocks.fetchAuthorizedWebsite.mockResolvedValue({
+      html: "<html><title>Example</title><h1>Product</h1></html>",
+      final_url: "https://example.com/",
+      fetched_at: "2026-08-29T00:00:01.000Z",
+      redirect_chain: [],
+    });
+    mocks.discoverWebsitePages.mockReturnValue([
+      { url: "https://example.com/", page_class: "homepage", priority: 100 },
+    ]);
+    mocks.extractWebsiteStagingCandidates.mockReturnValue({
+      extraction_risk_flags: [],
+      candidates: [
+        {
+          candidate_kind: "PRODUCT",
+          value: "Example product",
+          state: "OBSERVATION",
+          source_locator: "HTML:title",
+          page_class: "homepage",
+        },
+      ],
+    });
   });
 
-  it("claims a run and preserves one-page PB2 transport authorization for a 15-page batch", async () => {
+  it("persists a bounded plan and checkpoints each page under one lease", async () => {
     const adapter = adapterFor();
-    await expect(processProductBrainWebsiteIngestion(runId, { adapter })).resolves.toMatchObject({
-      status: "SUCCEEDED",
-      pagesProcessed: 1,
-      candidatesStaged: 1,
-    });
+    await expect(
+      processProductBrainWebsiteIngestion(runId, { adapter, leaseOwner: "worker-a" }),
+    ).resolves.toMatchObject({ status: "SUCCEEDED", pagesProcessed: 1, candidatesStaged: 1 });
 
-    expect(ingestProductWebsite).toHaveBeenCalledWith(
-      expect.objectContaining({ maxPages: 15, ingestionRunId: runId }),
-    );
-    expect(ingestProductWebsite.mock.calls[0][0].authorization).toMatchObject({
-      max_pages: 1,
-      canonical_url: "https://example.com/",
-    });
+    expect(adapter.claim).toHaveBeenCalledWith(runId, "worker-a");
+    expect(adapter.plan).toHaveBeenCalledWith(runId, leaseToken, [
+      { source_url: "https://example.com/", page_kind: "HOMEPAGE" },
+    ]);
+    expect(adapter.heartbeat).toHaveBeenCalledWith(runId, leaseToken);
     expect(adapter.checkpoint).toHaveBeenCalledWith(
       runId,
+      leaseToken,
       expect.objectContaining({
+        plannedUrl: "https://example.com/",
+        sourceUrl: "https://example.com/",
         candidates: [
           expect.objectContaining({
             candidate_type: "PRODUCT",
-            payload: expect.objectContaining({
-              claim_category: "PRODUCT",
-              promotion_blocked: true,
-            }),
-            prompt_injection_flags: [],
+            payload: expect.objectContaining({ promotion_blocked: true }),
           }),
         ],
         metadata: expect.objectContaining({ body_stored: false, raw_html_retained: false }),
       }),
     );
+    expect(adapter.finish).toHaveBeenCalledWith(runId, leaseToken, "SUCCEEDED", null);
   });
 
-  it("shares one in-flight execution across concurrent duplicate events", async () => {
-    const adapter = adapterFor();
-    let resolveIngestion: ((value: ReturnType<typeof ingestionResult>) => void) | undefined;
-    ingestProductWebsite.mockReturnValue(
-      new Promise((resolve) => {
-        resolveIngestion = resolve;
+  it("resumes a persisted plan without refetching completed pages", async () => {
+    const adapter = adapterFor(
+      run({
+        plan_initialized: true,
+        planned_pages: [
+          page("https://example.com/", "STAGED"),
+          page("https://example.com/pricing"),
+        ],
       }),
     );
-    const first = processProductBrainWebsiteIngestion(runId, { adapter });
-    const second = processProductBrainWebsiteIngestion(runId, { adapter });
-    await Promise.resolve();
-    await Promise.resolve();
-    resolveIngestion?.(ingestionResult());
-    await expect(Promise.all([first, second])).resolves.toHaveLength(2);
-    expect(adapter.claim).toHaveBeenCalledTimes(1);
+    mocks.fetchAuthorizedWebsite.mockResolvedValueOnce({
+      html: "<html><title>Pricing</title></html>",
+      final_url: "https://example.com/pricing",
+      fetched_at: "2026-08-29T00:01:00.000Z",
+      redirect_chain: [],
+    });
+
+    await processProductBrainWebsiteIngestion(runId, { adapter });
+
+    expect(adapter.plan).not.toHaveBeenCalled();
+    expect(mocks.fetchAuthorizedWebsite).toHaveBeenCalledTimes(1);
     expect(adapter.checkpoint).toHaveBeenCalledTimes(1);
-    expect(adapter.finish).toHaveBeenCalledTimes(1);
+    expect(adapter.checkpoint).toHaveBeenCalledWith(
+      runId,
+      leaseToken,
+      expect.objectContaining({ plannedUrl: "https://example.com/pricing" }),
+    );
   });
 
-  it("records a retryable partial failure without terminalizing the run", async () => {
+  it("defers a live foreign lease so crash recovery can reclaim it after expiry", async () => {
+    const adapter = adapterFor(
+      run({
+        status: "LEASE_HELD",
+        lease_expires_at: new Date(Date.now() + 60_000).toISOString(),
+      }),
+    );
+    await expect(processProductBrainWebsiteIngestion(runId, { adapter })).rejects.toMatchObject({
+      name: "RetryAfterError",
+      retryAfter: expect.any(String),
+    });
+    expect(adapter.plan).not.toHaveBeenCalled();
+    expect(mocks.fetchAuthorizedWebsite).not.toHaveBeenCalled();
+    expect(adapter.checkpoint).not.toHaveBeenCalled();
+    expect(adapter.recordRetry).not.toHaveBeenCalled();
+  });
+
+  it("releases a retryable failure through the matching lease token", async () => {
     const adapter = adapterFor();
     adapter.checkpoint.mockRejectedValueOnce(new Error("transient checkpoint failure"));
     await expect(processProductBrainWebsiteIngestion(runId, { adapter })).rejects.toThrow(
       "transient checkpoint failure",
     );
-    expect(adapter.recordRetry).toHaveBeenCalledWith(runId, "transient checkpoint failure");
+    expect(adapter.recordRetry).toHaveBeenCalledWith(
+      runId,
+      leaseToken,
+      "transient checkpoint failure",
+    );
     expect(adapter.finish).not.toHaveBeenCalled();
-
-    adapter.checkpoint.mockResolvedValue({ itemId: "item-1", candidateIds: ["candidate-1"] });
-    await expect(processProductBrainWebsiteIngestion(runId, { adapter })).resolves.toMatchObject({
-      status: "SUCCEEDED",
-    });
-    expect(adapter.finish).toHaveBeenCalledWith(runId, "SUCCEEDED", null);
   });
 
-  it("does not stage a cancelled or already terminal run", async () => {
-    const adapter = adapterFor(run({ status: "CANCELLED" }));
-    await expect(processProductBrainWebsiteIngestion(runId, { adapter })).resolves.toMatchObject({
-      status: "CANCELLED",
-    });
-    expect(ingestProductWebsite).not.toHaveBeenCalled();
-    expect(adapter.checkpoint).not.toHaveBeenCalled();
+  it("does not extract unchanged URL, content, and parser versions", async () => {
+    const html = "<html><title>Example</title><h1>Product</h1></html>";
+    const contentHash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(html));
+    const hash = [...new Uint8Array(contentHash)]
+      .map((value) => value.toString(16).padStart(2, "0"))
+      .join("");
+    const adapter = adapterFor(
+      run({
+        previous_source_versions: [
+          {
+            canonical_locator: "https://example.com/",
+            content_hash: hash,
+            parser_version: "PB11_BOUNDED_WEBSITE_V1",
+            created_at: "2026-08-28T00:00:00.000Z",
+          },
+        ],
+      }),
+    );
+
+    await processProductBrainWebsiteIngestion(runId, { adapter });
+
+    expect(mocks.extractWebsiteStagingCandidates).not.toHaveBeenCalled();
+    expect(adapter.checkpoint).toHaveBeenCalledWith(
+      runId,
+      leaseToken,
+      expect.objectContaining({ candidates: [] }),
+    );
   });
 
-  it("terminalizes cancellation requested during extraction", async () => {
+  it("terminalizes cancellation detected between claim and checkpoint", async () => {
     const adapter = adapterFor();
-    ingestProductWebsite.mockRejectedValueOnce(
-      new Error("Only an active, non-cancelled website run may checkpoint pages."),
+    adapter.heartbeat.mockRejectedValueOnce(
+      new Error("Cancelled website ingestion cannot continue."),
     );
     await expect(processProductBrainWebsiteIngestion(runId, { adapter })).resolves.toMatchObject({
       status: "CANCELLED",
     });
-    expect(adapter.finish).toHaveBeenCalledWith(runId, "CANCELLED", "CANCELLED_BY_USER");
+    expect(adapter.finish).toHaveBeenCalledWith(
+      runId,
+      leaseToken,
+      "CANCELLED",
+      "CANCELLED_BY_USER",
+    );
     expect(adapter.checkpoint).not.toHaveBeenCalled();
   });
 });

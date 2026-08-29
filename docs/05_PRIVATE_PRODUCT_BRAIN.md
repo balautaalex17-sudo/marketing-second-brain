@@ -8,10 +8,9 @@ Every tenant receives an isolated, structured world model of its business. The P
 
 ## Current implementation status
 
-`v0.1.1-candidate.5` is the current hardened internal-beta source candidate.
-It connects authenticated application and PostgreSQL boundaries for private
-memory, business roles, review, website ingestion, and context construction.
-It is not deployed or production-approved.
+`v0.1.1-candidate.6` is the current hardened internal-beta source candidate.
+Candidate.5 remains frozen as its predecessor. Candidate.6 is not deployed or
+production-approved.
 
 Implemented controls include active tenant-bound business membership,
 business-role-driven UI and RPC authority, asynchronous 1-25 page website
@@ -20,11 +19,19 @@ provenance, no raw-body retention, separate candidate review and fact
 promotion, server-authorized multi-problem route tickets, independently gated
 Professional contradictions/qualifications, and deterministic context hashes.
 
-The exact migration passes hosted rollback execution. Its shadow logic suite
-passes 74/74 using an existing enum value because PostgreSQL requires the new
-`USER_CONFIRMATION` enum value to commit before later statements can use it.
-Local database parity, staged deployment, regenerated types, authenticated
-browser smoke, export/deletion, human and legal gates, release approval, and
+Candidate.6 removes the public legacy routing bypass, stores only route-ticket
+task/query hashes, and makes fresh successful ingestion lineage a database
+requirement for fact promotion. It adds idempotent fact confirmation, a
+transaction-safe last-owner invariant, URL/content/parser source-version
+identity, transactional changed-page supersession, durable worker leases,
+persisted per-page resume, stable form request tokens, complete independently
+gated related evidence, preserved relationship direction, and one budgeted
+canonical relationship representation.
+
+Candidate.6 has not been applied to any database. Local database reset and
+pgTAP execution are blocked because Docker is unavailable. A staged migration
+commit/rollback cycle, regenerated types, authenticated browser smoke,
+export/deletion, branch checks, human and legal gates, release approval, and
 live measurement integration remain open. Consequential actions are disabled.
 
 ## Universal onboarding inputs

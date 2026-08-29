@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -49,6 +51,7 @@ export default async function BusinessMemoryPage({
     .eq("tenant_id", tenant.tenantId)
     .maybeSingle();
   if (!business) notFound();
+  const websiteIdempotencyKey = randomUUID();
 
   const businessMembership = await loadBusinessMembershipContext(businessId);
 
@@ -335,6 +338,7 @@ export default async function BusinessMemoryPage({
             HTML, and creates only review-gated candidates.
           </p>
           <input name="businessId" type="hidden" value={businessId} />
+          <input name="idempotencyKey" type="hidden" value={websiteIdempotencyKey} />
           <label className="field">
             HTTPS website
             <input defaultValue={business.website_url ?? ""} name="canonicalUrl" required />

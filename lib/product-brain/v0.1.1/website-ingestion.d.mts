@@ -3,6 +3,31 @@ import type { WebsiteAuthorization } from "../pb2-website-onboarding.mjs";
 export const PRODUCT_BRAIN_V011_WEBSITE_MAX_PAGES: 25;
 export const PRODUCT_BRAIN_V011_WEBSITE_DEFAULT_MAX_PAGES: 15;
 
+export function discoverWebsitePages(input: {
+  readonly authorization: WebsiteAuthorization;
+  readonly homepageHtml?: string;
+  readonly sitemapXml?: string;
+  readonly additionalUrls?: readonly string[];
+  readonly maxPages?: number;
+}): readonly {
+  readonly url: string;
+  readonly page_class: string;
+  readonly priority: number;
+  readonly discovery_source: string;
+}[];
+
+export function extractWebsiteStagingCandidates(input: {
+  readonly authorization: WebsiteAuthorization;
+  readonly html: string;
+  readonly finalUrl: string;
+  readonly sourceVersion: Readonly<Record<string, unknown>>;
+  readonly ingestionRunId: string;
+  readonly fetchedAt: string;
+}): {
+  readonly extraction_risk_flags: readonly string[];
+  readonly candidates: readonly Readonly<Record<string, unknown>>[];
+};
+
 export interface WebsiteIngestionResult {
   readonly ingestion_run_id: string;
   readonly tenant_id: string;

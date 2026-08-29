@@ -1,6 +1,6 @@
 import { inngest, productBrainWebsiteIngestionEvent } from "@/lib/inngest/client";
 import {
-  createSupabaseWebsiteWorkerAdapter,
+  failProductBrainWebsiteIngestion,
   processProductBrainWebsiteIngestion,
 } from "@/lib/product-brain/website-worker-service";
 
@@ -24,9 +24,7 @@ export const productBrainWebsiteIngestion = inngest.createFunction(
           ? (originalEvent as { data?: { runId?: string } }).data?.runId
           : undefined;
       if (!runId) return;
-      await createSupabaseWebsiteWorkerAdapter()
-        .finish(runId, "FAILED", "WEBSITE_INGESTION_FAILED")
-        .catch(() => undefined);
+      await failProductBrainWebsiteIngestion(runId).catch(() => undefined);
     },
   },
   async ({ event, step }) =>

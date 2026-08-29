@@ -93,8 +93,10 @@ Begin only after Phase 2 passes its security, state-transition, retrieval, and e
 - [x] Create persistent private business memory with tenant-bound business membership and canonical business roles.
 - [x] Require user review and owner/admin authority before website evidence can become a fact; consequential action authority remains disabled.
 - [x] Test cross-tenant, wrong-business, tenant-revocation, and business-member-revocation boundaries in rollback-only Candidate.5 pgTAP.
+- [x] Add Candidate.6 private legacy retrieval, hash-only route tickets, current-lineage fact promotion, idempotent fact confirmation, changed-page supersession, and last-owner serialization.
+- [x] Add Candidate.6 expiring worker leases, persisted bounded page plans, per-page resume, stable form request UUIDs, source-version provenance, related-only evidence/rights, direction preservation, and relationship budget deduplication.
 - [ ] Implement and verify Product Brain export and deletion/erasure behavior end to end.
-- [ ] Deploy Candidate.5 to an authorized staged database, run the real enum commit cycle, regenerate types, and complete authenticated browser smoke.
+- [ ] Run Candidate.6 database reset, pgTAP, and staged commit/rollback; regenerate types and complete authenticated browser smoke. Local execution is blocked until Docker is available.
 - [ ] Configure `main` branch protection to require `Integration checks / offline` and `Integration checks / database`.
 
 ### Experiment and learning loop

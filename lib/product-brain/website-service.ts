@@ -1,7 +1,5 @@
 import "server-only";
 
-import { createHash } from "node:crypto";
-
 import { z } from "zod";
 
 import { requireTenantContext } from "@/lib/auth/require-user";
@@ -28,13 +26,11 @@ const inputSchema = z
       .max(2000)
       .refine((value) => new URL(value).protocol === "https:", "HTTPS is required."),
     maxPages: z.number().int().min(1).max(25).default(15),
-    idempotencyKey: z.string().trim().min(16).max(200).optional(),
+    idempotencyKey: z.string().uuid(),
     termsAcknowledged: z.literal(true),
     robotsAllowed: z.literal(true),
   })
   .strict();
-
-const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");
 
 async function callRpc(
   client: ProductBrainWebsiteRpcClient,
@@ -56,7 +52,7 @@ export async function ingestBusinessWebsite(rawInput: {
   readonly businessId: string;
   readonly canonicalUrl: string;
   readonly maxPages?: number;
-  readonly idempotencyKey?: string;
+  readonly idempotencyKey: string;
   readonly termsAcknowledged: true;
   readonly robotsAllowed: true;
 }) {
@@ -74,18 +70,12 @@ export async function ingestBusinessWebsite(rawInput: {
   const canonicalUrl = new URL(input.canonicalUrl);
   canonicalUrl.hash = "";
   const requestedAt = new Date().toISOString();
-  const idempotencyKey =
-    input.idempotencyKey ??
-    `pb-website:${sha256(
-      `${tenant.tenantId}:${input.businessId}:${canonicalUrl.href}:${input.maxPages}:${requestedAt}`,
-    ).slice(0, 32)}`;
-
   const rpc = baseClient as unknown as ProductBrainWebsiteRpcClient;
   const runId = await callRpc(rpc, "create_product_brain_website_ingestion_run", {
     p_business_id: input.businessId,
     p_canonical_url: canonicalUrl.href,
     p_max_pages: input.maxPages,
-    p_idempotency_key: idempotencyKey,
+    p_idempotency_key: input.idempotencyKey,
     // Processing authorization is intentionally distinct from domain ownership
     // and source rights. A user attestation does not make a URL first-party.
     p_processing_authorization: {

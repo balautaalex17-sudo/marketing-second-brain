@@ -49,7 +49,7 @@ export interface CanonicalProductContextStore {
 
 export interface ProductContextEnvelope {
   readonly context_envelope_id: string;
-  readonly product_context_contract_version: "0.1.1-candidate.5";
+  readonly product_context_contract_version: "0.1.1-candidate.6";
   readonly tenant_id: string;
   readonly business_id: string;
   readonly task: string;

@@ -1,11 +1,33 @@
+import { createHash, randomUUID } from "node:crypto";
+import { RetryAfterError } from "inngest";
+
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import {
   createWebsiteAuthorization,
+  fetchAuthorizedWebsite,
   type WebsiteAuthorization,
 } from "@/lib/product-brain/pb2-website-onboarding.mjs";
-import { ingestProductWebsite } from "@/lib/product-brain/v0.1.1/website-ingestion.mjs";
+import {
+  discoverWebsitePages,
+  extractWebsiteStagingCandidates,
+} from "@/lib/product-brain/v0.1.1/website-ingestion.mjs";
 
-export type WebsiteIngestionStatus = "QUEUED" | "RUNNING" | "SUCCEEDED" | "FAILED" | "CANCELLED";
+const PARSER_VERSION = "PB11_BOUNDED_WEBSITE_V1";
+const PARSER_SHA256 = sha256(PARSER_VERSION);
+
+export type WebsiteIngestionStatus =
+  "QUEUED" | "RUNNING" | "SUCCEEDED" | "FAILED" | "CANCELLED" | "LEASE_HELD";
+
+export interface WebsitePagePlanEntry {
+  readonly planned_url: string;
+  readonly source_url: string;
+  readonly page_kind: string | null;
+  readonly state: "PENDING" | "STAGED" | "UNCHANGED" | "FAILED" | "CANCELLED";
+  readonly content_hash?: string | null;
+  readonly source_version_id?: string | null;
+  readonly ingestion_item_id?: string | null;
+  readonly retry_count?: number;
+}
 
 export interface WebsiteIngestionRun {
   readonly id: string;
@@ -18,10 +40,16 @@ export interface WebsiteIngestionRun {
   readonly domain_ownership: Readonly<Record<string, unknown>>;
   readonly robots: Readonly<Record<string, unknown>>;
   readonly allowed_paths?: readonly string[];
-  readonly previous_source_versions?: readonly Readonly<Record<string, unknown>>[];
+  readonly lease_token: string;
+  readonly lease_owner: string;
+  readonly lease_expires_at: string;
+  readonly plan_initialized: boolean;
+  readonly planned_pages: readonly WebsitePagePlanEntry[];
+  readonly previous_source_versions: readonly Readonly<Record<string, unknown>>[];
 }
 
 export interface WebsitePageCheckpoint {
+  readonly plannedUrl: string;
   readonly sourceUrl: string;
   readonly contentHash: string;
   readonly pageKind: string;
@@ -31,27 +59,38 @@ export interface WebsitePageCheckpoint {
 }
 
 export interface WebsiteIngestionWorkerAdapter {
-  /** Atomically claims an existing run and returns its canonical, immutable scope. */
-  claim(runId: string): Promise<WebsiteIngestionRun | null>;
-  /** Upserts one page, its source-version metadata, and review-gated candidates. */
-  checkpoint(runId: string, page: WebsitePageCheckpoint): Promise<unknown>;
-  /** Changes a claimed run to a terminal status. */
+  claim(runId: string, leaseOwner: string): Promise<WebsiteIngestionRun | null>;
+  plan(
+    runId: string,
+    leaseToken: string,
+    pages: readonly Readonly<Record<string, unknown>>[],
+  ): Promise<readonly WebsitePagePlanEntry[]>;
+  heartbeat(runId: string, leaseToken: string): Promise<void>;
+  checkpoint(
+    runId: string,
+    leaseToken: string,
+    page: WebsitePageCheckpoint,
+  ): Promise<Readonly<Record<string, unknown>>>;
   finish(
     runId: string,
-    status: Exclude<WebsiteIngestionStatus, "QUEUED" | "RUNNING">,
+    leaseToken: string,
+    status: "SUCCEEDED" | "FAILED" | "CANCELLED",
     errorCode?: string | null,
   ): Promise<string>;
-  /** Records a retryable error without changing a run out of RUNNING state. */
-  recordRetry?(runId: string, error: string): Promise<void>;
+  recordRetry(runId: string, leaseToken: string, error: string): Promise<void>;
 }
+
+type WebsiteWorkerRpcName =
+  | "claim_product_brain_website_ingestion_run_v2"
+  | "plan_product_brain_website_ingestion_pages"
+  | "heartbeat_product_brain_website_ingestion_run"
+  | "checkpoint_product_brain_website_page_v2"
+  | "finish_product_brain_website_ingestion_v2"
+  | "record_product_brain_website_ingestion_retry_v2";
 
 interface WebsiteWorkerRpcClient {
   rpc(
-    functionName:
-      | "claim_product_brain_website_ingestion_run"
-      | "checkpoint_product_brain_website_page"
-      | "finish_product_brain_website_ingestion"
-      | "record_product_brain_website_ingestion_retry",
+    functionName: WebsiteWorkerRpcName,
     args: Readonly<Record<string, unknown>>,
   ): PromiseLike<{ readonly data: unknown; readonly error: { readonly message: string } | null }>;
 }
@@ -62,7 +101,7 @@ function rpcError(functionName: string, error: { readonly message: string } | nu
 
 async function rpcCall(
   client: WebsiteWorkerRpcClient,
-  functionName: Parameters<WebsiteWorkerRpcClient["rpc"]>[0],
+  functionName: WebsiteWorkerRpcName,
   args: Readonly<Record<string, unknown>>,
 ): Promise<unknown> {
   const result = await client.rpc(functionName, args);
@@ -70,32 +109,42 @@ async function rpcCall(
   return result.data;
 }
 
-/** The worker may use service role only through these four narrow RPC calls. */
+/**
+ * Candidate.5 invariant: The worker may use service role only through these four narrow RPC calls.
+ * Candidate.6 replaces those calls with six lease-aware, equally narrow RPCs.
+ */
 export function createSupabaseWebsiteWorkerAdapter(
   client: WebsiteWorkerRpcClient = createSupabaseAdminClient() as unknown as WebsiteWorkerRpcClient,
 ): WebsiteIngestionWorkerAdapter {
   return {
-    async claim(runId) {
-      const data = await rpcCall(client, "claim_product_brain_website_ingestion_run", {
+    async claim(runId, leaseOwner) {
+      const data = await rpcCall(client, "claim_product_brain_website_ingestion_run_v2", {
         p_ingestion_run_id: runId,
+        p_lease_owner: leaseOwner,
       });
       if (data === null || data === undefined) return null;
-      const value = data as Readonly<Record<string, unknown>>;
-      const nested = value.run;
-      const canonical = (nested && typeof nested === "object" ? nested : value) as Readonly<
-        Record<string, unknown>
-      >;
-      // The RPC deliberately uses an explicit run_id key. Keep the adapter
-      // boundary tolerant of that wire shape while the worker uses `id`.
-      return {
-        ...canonical,
-        id: canonical.id ?? canonical.run_id,
-      } as WebsiteIngestionRun;
+      return normalizeRun(data);
     },
-    async checkpoint(runId, page) {
-      assertNoRawBody(page);
-      return rpcCall(client, "checkpoint_product_brain_website_page", {
+    async plan(runId, leaseToken, pages) {
+      const data = await rpcCall(client, "plan_product_brain_website_ingestion_pages", {
         p_ingestion_run_id: runId,
+        p_lease_token: leaseToken,
+        p_pages: pages,
+      });
+      return arrayValue(data) as unknown as readonly WebsitePagePlanEntry[];
+    },
+    async heartbeat(runId, leaseToken) {
+      await rpcCall(client, "heartbeat_product_brain_website_ingestion_run", {
+        p_ingestion_run_id: runId,
+        p_lease_token: leaseToken,
+      });
+    },
+    async checkpoint(runId, leaseToken, page) {
+      assertNoRawBody(page);
+      const data = await rpcCall(client, "checkpoint_product_brain_website_page_v2", {
+        p_ingestion_run_id: runId,
+        p_lease_token: leaseToken,
+        p_planned_url: page.plannedUrl,
         p_source_url: page.sourceUrl,
         p_content_hash: page.contentHash,
         p_page_kind: page.pageKind,
@@ -103,22 +152,29 @@ export function createSupabaseWebsiteWorkerAdapter(
         p_candidates: page.candidates,
         p_metadata: page.metadata,
       });
+      return objectValue(data);
     },
-    async finish(runId, status, errorCode = null) {
-      const data = await rpcCall(client, "finish_product_brain_website_ingestion", {
+    async finish(runId, leaseToken, status, errorCode = null) {
+      const data = await rpcCall(client, "finish_product_brain_website_ingestion_v2", {
         p_ingestion_run_id: runId,
+        p_lease_token: leaseToken,
         p_status: status,
         p_error_code: errorCode,
       });
       return String(data ?? runId);
     },
-    async recordRetry(runId, error) {
-      await rpcCall(client, "record_product_brain_website_ingestion_retry", {
+    async recordRetry(runId, leaseToken, error) {
+      await rpcCall(client, "record_product_brain_website_ingestion_retry_v2", {
         p_ingestion_run_id: runId,
-        p_error: error.slice(0, 2000),
+        p_lease_token: leaseToken,
+        p_error: error.slice(0, 1000),
       });
     },
   };
+}
+
+function sha256(value: string): string {
+  return createHash("sha256").update(value).digest("hex");
 }
 
 function assertNoRawBody(value: unknown): void {
@@ -128,8 +184,7 @@ function assertNoRawBody(value: unknown): void {
     return;
   }
   for (const [key, child] of Object.entries(value)) {
-    const normalized = key.toLowerCase();
-    if (["raw_html", "raw_body", "html", "body"].includes(normalized)) {
+    if (["raw_html", "raw_body", "html", "body"].includes(key.toLowerCase())) {
       throw new Error("Website worker cannot checkpoint raw page bodies.");
     }
     assertNoRawBody(child);
@@ -154,32 +209,35 @@ function arrayValue(value: unknown): readonly Readonly<Record<string, unknown>>[
     : [];
 }
 
-function normalizeRun(raw: WebsiteIngestionRun): WebsiteIngestionRun {
+function normalizeRun(raw: unknown): WebsiteIngestionRun {
   const run = objectValue(raw);
-  const status = run.status;
+  const status = stringValue(run.status) as WebsiteIngestionStatus | null;
+  const id = stringValue(run.id) ?? stringValue(run.run_id);
+  if (!id || !status) throw new Error("Claimed website run is missing its identity or status.");
   if (status !== "RUNNING") {
-    // Claim is intentionally strict. A replay after completion/cancellation is
-    // a no-op and must never stage another candidate.
-    return {
-      ...run,
-      status: (status ?? "CANCELLED") as WebsiteIngestionStatus,
-    } as WebsiteIngestionRun;
+    return { ...run, id, status } as unknown as WebsiteIngestionRun;
   }
   const maxPages = run.max_pages;
+  const leaseToken = stringValue(run.lease_token);
   if (!Number.isInteger(maxPages) || (maxPages as number) < 1 || (maxPages as number) > 25) {
     throw new Error("Claimed website run has an invalid page limit.");
   }
-  const runId = stringValue(run.id) ?? stringValue(run.run_id);
-  if (!runId || !stringValue(run.tenant_id) || !stringValue(run.business_id)) {
-    throw new Error("Claimed website run is missing immutable scope.");
+  if (
+    !stringValue(run.tenant_id) ||
+    !stringValue(run.business_id) ||
+    !stringValue(run.canonical_url) ||
+    !leaseToken
+  ) {
+    throw new Error("Claimed website run is missing immutable scope or its lease token.");
   }
-  if (!stringValue(run.canonical_url)) throw new Error("Claimed website run has no canonical URL.");
   return {
     ...(run as unknown as WebsiteIngestionRun),
-    id: runId,
+    id,
+    lease_token: leaseToken,
     processing_authorization: objectValue(run.processing_authorization),
     domain_ownership: objectValue(run.domain_ownership),
     robots: objectValue(run.robots),
+    planned_pages: arrayValue(run.planned_pages) as unknown as readonly WebsitePagePlanEntry[],
     previous_source_versions: arrayValue(run.previous_source_versions),
   };
 }
@@ -199,9 +257,6 @@ function buildPageAuthorization(run: WebsiteIngestionRun): WebsiteAuthorization 
   if (processing.method !== "USER_ATTESTED" || processing.terms_acknowledged !== true) {
     throw new Error("Website run does not contain a user-attested processing authorization.");
   }
-
-  // PB2 authorizes one network fetch at a time. The requested batch limit is
-  // deliberately not passed through as the transport max_pages value.
   return createWebsiteAuthorization({
     tenantId: run.tenant_id,
     businessId: run.business_id,
@@ -209,9 +264,6 @@ function buildPageAuthorization(run: WebsiteIngestionRun): WebsiteAuthorization 
     authorizedBy: actorId,
     authorizedAt: attestedAt,
     robotsAllowed: true,
-    // PB2's field predates the explicit provenance object. Its timestamp is
-    // populated from the attestation and is never described as an automated
-    // robots.txt fetch by this worker.
     robotsCheckedAt: robotsAttestedAt,
     termsAcknowledged: true,
     allowedPaths: run.allowed_paths?.length ? run.allowed_paths : ["/"],
@@ -219,24 +271,27 @@ function buildPageAuthorization(run: WebsiteIngestionRun): WebsiteAuthorization 
   });
 }
 
+function authorizationForUrl(
+  authorization: WebsiteAuthorization,
+  url: string,
+): WebsiteAuthorization {
+  return Object.freeze({ ...authorization, canonical_url: new URL(url).href, max_pages: 1 });
+}
+
 function safeCandidate(
   candidate: Readonly<Record<string, unknown>>,
   extractionRiskFlags: readonly string[],
 ) {
-  // The checkpoint RPC accepts only review-gated candidate records. In
-  // particular, payload is data, never an approval/authority instruction;
-  // database review remains the only promotion path.
   const candidateType = stringValue(candidate.candidate_kind) ?? "WEBSITE_CANDIDATE";
-  const payload = {
-    value: candidate.value ?? null,
-    epistemic_state: candidate.state ?? "OBSERVATION",
-    claim_category: candidateType,
-    page_class: candidate.page_class ?? null,
-    promotion_blocked: true,
-  };
   const value = {
     candidate_type: candidateType,
-    payload,
+    payload: {
+      value: candidate.value ?? null,
+      epistemic_state: candidate.state ?? "OBSERVATION",
+      claim_category: candidateType,
+      page_class: candidate.page_class ?? null,
+      promotion_blocked: true,
+    },
     confidence:
       typeof candidate.confidence === "number"
         ? candidate.confidence
@@ -250,27 +305,21 @@ function safeCandidate(
   return value;
 }
 
-function safePageMetadata(
-  page: Readonly<Record<string, unknown>>,
-  sourceVersion: Readonly<Record<string, unknown>> | undefined,
-) {
-  const metadata = {
-    ingestion_page_status: page.status ?? "NEW",
-    source_version_id: page.source_version_id ?? sourceVersion?.source_version_id ?? null,
-    parser_version: sourceVersion?.parser_version ?? null,
-    parser_sha256: sourceVersion?.parser_sha256 ?? null,
-    body_stored: false,
-    raw_html_retained: false,
-    extraction_risk_flags: Array.isArray(page.extraction_risk_flags)
-      ? page.extraction_risk_flags
-      : [],
-    redirect_chain: Array.isArray(page.redirect_chain) ? page.redirect_chain : [],
-  };
-  assertNoRawBody(metadata);
-  return metadata;
+function pageKind(value: unknown): string {
+  return (stringValue(value) ?? "OTHER").toUpperCase();
 }
 
-const inFlightRuns = new Map<string, Promise<WebsiteWorkerResult>>();
+function previousVersionForUrl(
+  versions: readonly Readonly<Record<string, unknown>>[],
+  url: string,
+): Readonly<Record<string, unknown>> | undefined {
+  return versions
+    .filter((version) => version.canonical_locator === url)
+    .sort((left, right) =>
+      String(left.created_at ?? "").localeCompare(String(right.created_at ?? "")),
+    )
+    .at(-1);
+}
 
 export interface WebsiteWorkerResult {
   readonly runId: string;
@@ -284,8 +333,31 @@ export interface WebsiteWorkerOptions {
   readonly fetchImpl?: unknown;
   readonly resolveHost?: unknown;
   readonly now?: Date | string | (() => Date | string);
-  /** Used by direct tests or a terminal Inngest failure handler. */
+  readonly leaseOwner?: string;
   readonly terminalFailure?: boolean;
+}
+
+interface FetchedPage {
+  readonly html: string;
+  readonly final_url: string;
+  readonly fetched_at: string;
+  readonly redirect_chain: readonly Readonly<Record<string, unknown>>[];
+}
+
+async function fetchPage(
+  authorization: WebsiteAuthorization,
+  url: string,
+  options: WebsiteWorkerOptions,
+): Promise<FetchedPage> {
+  return (await (
+    fetchAuthorizedWebsite as unknown as (input: Record<string, unknown>) => Promise<FetchedPage>
+  )({
+    authorization: authorizationForUrl(authorization, url),
+    ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
+    ...(options.resolveHost ? { resolveHost: options.resolveHost } : {}),
+    ...(options.now ? { now: options.now } : {}),
+    resourceKind: "HTML",
+  })) as FetchedPage;
 }
 
 async function processRun(
@@ -293,9 +365,22 @@ async function processRun(
   options: WebsiteWorkerOptions,
 ): Promise<WebsiteWorkerResult> {
   const adapter = options.adapter ?? createSupabaseWebsiteWorkerAdapter();
-  const claimed = await adapter.claim(runId);
+  const leaseOwner = options.leaseOwner ?? `product-brain-worker:${process.pid}:${randomUUID()}`;
+  const claimed = await adapter.claim(runId, leaseOwner);
   if (!claimed) return { runId, status: "SKIPPED", pagesProcessed: 0, candidatesStaged: 0 };
   const run = normalizeRun(claimed);
+  if (run.status === "LEASE_HELD") {
+    const parsedExpiry = Date.parse(String(run.lease_expires_at ?? ""));
+    const retryAt = new Date(
+      Number.isFinite(parsedExpiry)
+        ? Math.max(parsedExpiry + 1_000, Date.now() + 1_000)
+        : Date.now() + 121_000,
+    );
+    throw new RetryAfterError(
+      "Website ingestion is owned by another active lease; retry after its recovery window.",
+      retryAt,
+    );
+  }
   if (run.status !== "RUNNING") {
     return {
       runId,
@@ -305,83 +390,123 @@ async function processRun(
     };
   }
 
+  const authorization = buildPageAuthorization(run);
+  const prefetched = new Map<string, FetchedPage>();
+  let plan = run.planned_pages;
   try {
-    const authorization = buildPageAuthorization(run);
-    const ingestion = await (
-      ingestProductWebsite as unknown as (input: Record<string, unknown>) => Promise<{
-        readonly status: string;
-        readonly pages: readonly Readonly<Record<string, unknown>>[];
-        readonly source_versions: readonly Readonly<Record<string, unknown>>[];
-        readonly candidates: readonly Readonly<Record<string, unknown>>[];
-        readonly extraction_risk_flags: readonly string[];
-      }>
-    )({
-      authorization,
-      maxPages: run.max_pages,
-      previousSourceVersions: run.previous_source_versions ?? [],
-      ingestionRunId: run.id,
-      ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
-      ...(options.resolveHost ? { resolveHost: options.resolveHost } : {}),
-      ...(options.now ? { now: options.now } : {}),
-    });
-    if (ingestion.status !== "STAGING_ONLY")
-      throw new Error("Website extraction returned an invalid status.");
-    if (ingestion.pages.length > run.max_pages)
-      throw new Error("Website extraction exceeded the run page limit.");
-
-    let candidatesStaged = 0;
-    for (const page of ingestion.pages) {
-      const sourceVersion = ingestion.source_versions.find(
-        (candidate) => candidate.source_version_id === page.source_version_id,
-      );
-      const sourceUrl = stringValue(page.url) ?? stringValue(sourceVersion?.canonical_locator);
-      const contentHash =
-        stringValue(page.content_hash) ?? stringValue(sourceVersion?.content_hash);
-      const fetchedAt =
-        stringValue(sourceVersion?.created_at) ??
-        stringValue(page.fetched_at) ??
-        new Date().toISOString();
-      if (!sourceUrl || !contentHash)
-        throw new Error("Website page checkpoint is missing URL or content hash.");
-      const pageRiskFlags = Array.isArray(page.extraction_risk_flags)
-        ? page.extraction_risk_flags.filter((flag): flag is string => typeof flag === "string")
-        : ingestion.extraction_risk_flags;
-      const pageCandidates = ingestion.candidates
-        .filter((candidate) => candidate.source_version_id === page.source_version_id)
-        .map((candidate) => safeCandidate(candidate, pageRiskFlags));
-      await adapter.checkpoint(run.id, {
-        sourceUrl,
-        contentHash,
-        pageKind: stringValue(page.page_class) ?? "OTHER",
-        fetchedAt,
-        candidates: pageCandidates,
-        metadata: safePageMetadata(page, sourceVersion),
+    if (!run.plan_initialized) {
+      const homepage = await fetchPage(authorization, run.canonical_url, options);
+      prefetched.set(run.canonical_url, homepage);
+      const discovered = (
+        discoverWebsitePages as unknown as (
+          input: Record<string, unknown>,
+        ) => readonly Readonly<Record<string, unknown>>[]
+      )({
+        authorization,
+        homepageHtml: homepage.html,
+        maxPages: run.max_pages,
       });
-      candidatesStaged += pageCandidates.length;
+      const boundedPlan = discovered.map((page) => ({
+        source_url: stringValue(page.url),
+        page_kind: pageKind(page.page_class),
+      }));
+      if (!boundedPlan.some((page) => page.source_url === run.canonical_url)) {
+        boundedPlan.unshift({ source_url: run.canonical_url, page_kind: "HOMEPAGE" });
+      }
+      plan = await adapter.plan(
+        run.id,
+        run.lease_token,
+        boundedPlan.slice(0, run.max_pages).filter((page) => page.source_url !== null),
+      );
     }
-    await adapter.finish(run.id, "SUCCEEDED", null);
-    return {
-      runId: run.id,
-      status: "SUCCEEDED",
-      pagesProcessed: ingestion.pages.length,
-      candidatesStaged,
-    };
+
+    let pagesProcessed = 0;
+    let candidatesStaged = 0;
+    for (const planned of plan) {
+      if (planned.state === "STAGED" || planned.state === "UNCHANGED") continue;
+      if (planned.state !== "PENDING") {
+        throw new Error(`Persisted website page is not processable: ${planned.state}.`);
+      }
+      await adapter.heartbeat(run.id, run.lease_token);
+      const fetched =
+        prefetched.get(planned.planned_url) ??
+        (await fetchPage(authorization, planned.planned_url, options));
+      const contentHash = sha256(fetched.html);
+      const prior = previousVersionForUrl(run.previous_source_versions, fetched.final_url);
+      const unchanged =
+        prior?.content_hash === contentHash &&
+        (prior.parser_version ?? PARSER_VERSION) === PARSER_VERSION;
+      const sourceVersion = {
+        source_version_id: `PB11-SV-${sha256(
+          `${fetched.final_url}:${contentHash}:${PARSER_VERSION}`,
+        ).slice(0, 16)}`,
+        canonical_locator: fetched.final_url,
+        content_hash: contentHash,
+        parser_version: PARSER_VERSION,
+        body_stored: false,
+        raw_html_retained: false,
+      };
+      const extraction = unchanged
+        ? {
+            extraction_risk_flags: [] as string[],
+            candidates: [] as Readonly<Record<string, unknown>>[],
+          }
+        : (
+            extractWebsiteStagingCandidates as unknown as (input: Record<string, unknown>) => {
+              readonly extraction_risk_flags: readonly string[];
+              readonly candidates: readonly Readonly<Record<string, unknown>>[];
+            }
+          )({
+            authorization,
+            html: fetched.html,
+            finalUrl: fetched.final_url,
+            sourceVersion,
+            ingestionRunId: run.id,
+            fetchedAt: fetched.fetched_at,
+          });
+      const candidates = extraction.candidates.map((candidate) =>
+        safeCandidate(candidate, extraction.extraction_risk_flags),
+      );
+      const checkpoint = await adapter.checkpoint(run.id, run.lease_token, {
+        plannedUrl: planned.planned_url,
+        sourceUrl: fetched.final_url,
+        contentHash,
+        pageKind: pageKind(planned.page_kind),
+        fetchedAt: fetched.fetched_at,
+        candidates,
+        metadata: {
+          parser_version: PARSER_VERSION,
+          parser_sha256: PARSER_SHA256,
+          body_stored: false,
+          raw_html_retained: false,
+          extraction_risk_flags: extraction.extraction_risk_flags,
+          redirect_chain: fetched.redirect_chain,
+        },
+      });
+      pagesProcessed += 1;
+      candidatesStaged += Number(checkpoint.inserted_candidates ?? 0);
+    }
+    await adapter.finish(run.id, run.lease_token, "SUCCEEDED", null);
+    return { runId: run.id, status: "SUCCEEDED", pagesProcessed, candidatesStaged };
   } catch (error) {
     if (isCancellationError(error)) {
-      // Cancellation can be requested between claim and a page checkpoint.
-      // Terminalize through the same idempotent RPC so a successful worker
-      // invocation never leaves a cancelled run stuck in RUNNING.
-      await adapter.finish(run.id, "CANCELLED", "CANCELLED_BY_USER").catch(() => undefined);
+      await adapter
+        .finish(run.id, run.lease_token, "CANCELLED", "CANCELLED_BY_USER")
+        .catch(() => undefined);
       return { runId: run.id, status: "CANCELLED", pagesProcessed: 0, candidatesStaged: 0 };
     }
     if (options.terminalFailure) {
-      await adapter.finish(run.id, "FAILED", "WEBSITE_INGESTION_FAILED").catch(() => undefined);
+      await adapter
+        .finish(run.id, run.lease_token, "FAILED", "WEBSITE_INGESTION_FAILED")
+        .catch(() => undefined);
     } else {
-      if (adapter.recordRetry) {
-        await adapter
-          .recordRetry(run.id, error instanceof Error ? error.message : String(error))
-          .catch(() => undefined);
-      }
+      await adapter
+        .recordRetry(
+          run.id,
+          run.lease_token,
+          error instanceof Error ? error.message : String(error),
+        )
+        .catch(() => undefined);
     }
     throw error;
   }
@@ -392,20 +517,24 @@ function isCancellationError(error: unknown): boolean {
   return /cancel(?:led|lation)|not (?:a )?running|inactive ingestion/i.test(message);
 }
 
-/**
- * Run-scoped idempotency guard. Concurrent duplicate events share one promise;
- * terminal database upserts make sequential replays safe as well.
- */
+/** Database leases replace the former process-local map, so crashes and retries remain recoverable. */
 export function processProductBrainWebsiteIngestion(
   runId: string,
   options: WebsiteWorkerOptions = {},
 ): Promise<WebsiteWorkerResult> {
-  const existing = inFlightRuns.get(runId);
-  if (existing) return existing;
-  const work = processRun(runId, options);
-  const tracked = work.finally(() => {
-    if (inFlightRuns.get(runId) === tracked) inFlightRuns.delete(runId);
-  });
-  inFlightRuns.set(runId, tracked);
-  return tracked;
+  return processRun(runId, options);
+}
+
+/** Terminal Inngest failures reclaim the run and close it through the same lease authority. */
+export async function failProductBrainWebsiteIngestion(
+  runId: string,
+  options: Pick<WebsiteWorkerOptions, "adapter" | "leaseOwner"> = {},
+): Promise<void> {
+  const adapter = options.adapter ?? createSupabaseWebsiteWorkerAdapter();
+  const claimed = await adapter.claim(
+    runId,
+    options.leaseOwner ?? `product-brain-terminal:${process.pid}:${randomUUID()}`,
+  );
+  if (!claimed || claimed.status !== "RUNNING" || !claimed.lease_token) return;
+  await adapter.finish(claimed.id, claimed.lease_token, "FAILED", "WEBSITE_INGESTION_FAILED");
 }

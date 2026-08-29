@@ -118,6 +118,13 @@ function routeProfessionalPacket(
       ].filter((value) => value !== undefined && value !== null);
       return endpoints.length === 0 || endpoints.some((value) => recordIds.has(String(value)));
     });
+  const qualifications = filterRelations(packet.professional.qualifications);
+  const conflicts = filterRelations(packet.professional.conflicts);
+  const relatedRecordIds = new Set(
+    [...qualifications, ...conflicts]
+      .map((relation) => relation.related_record_id)
+      .filter((value): value is string => typeof value === "string"),
+  );
   return {
     ...packet,
     professional_qualifications: filterRelations(packet.professional_qualifications),
@@ -128,9 +135,13 @@ function routeProfessionalPacket(
     professional: {
       ...packet.professional,
       records,
-      rights: packet.professional.rights.filter((right) => recordIds.has(right.record_id)),
-      qualifications: filterRelations(packet.professional.qualifications),
-      conflicts: filterRelations(packet.professional.conflicts),
+      rights: packet.professional.rights.filter(
+        (right) =>
+          typeof right.record_id === "string" &&
+          (recordIds.has(right.record_id) || relatedRecordIds.has(right.record_id)),
+      ),
+      qualifications,
+      conflicts,
       unresolved_relationships: filterRelations(packet.professional.unresolved_relationships),
     },
   };

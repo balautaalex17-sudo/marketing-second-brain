@@ -31,3 +31,16 @@ export function createWebsiteAuthorization(input: {
   readonly timeoutMs?: number;
   readonly maxRedirects?: number;
 }): WebsiteAuthorization;
+
+export function fetchAuthorizedWebsite(input: {
+  readonly authorization: WebsiteAuthorization;
+  readonly fetchImpl?: unknown;
+  readonly resolveHost?: unknown;
+  readonly now?: Date | string | (() => Date | string);
+  readonly resourceKind?: "HTML" | "SITEMAP_XML";
+}): Promise<{
+  readonly html: string;
+  readonly final_url: string;
+  readonly fetched_at: string;
+  readonly redirect_chain: readonly Readonly<Record<string, unknown>>[];
+}>;

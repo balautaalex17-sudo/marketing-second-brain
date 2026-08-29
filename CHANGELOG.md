@@ -4,6 +4,14 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 
 ## 2026-08-29
 
+### Private Product Brain v0.1.1 Candidate.6 hardening
+
+- Removed the public legacy context-routing surface and retained it only as a private helper behind actor/business/task/query-bound hash-only route tickets with bounded expiry cleanup.
+- Added database-enforced successful-lineage fact freshness, idempotent fact confirmation, transactional changed-page retirement, URL/content/parser source-version identity, and a business-row-locked final-owner invariant.
+- Replaced process-local website concurrency with expiring leases, heartbeat, immutable persisted page plans, immediate per-page checkpoints, retry resume, terminal no-ops, and request-stable form UUIDs.
+- Preserved stored Professional relationship direction, independently gated related evidence and rights, and budgeted each full relationship once with compact top-level references.
+- Added focused unit/integration regressions and Candidate.6 pgTAP coverage. The migration remains unapplied because local Docker is unavailable; staged commit/rollback, refreshed types, browser smoke, export/deletion, branch checks, human/legal/release approval, and live integration remain blocked. Consequential actions remain disabled.
+
 ### Private Product Brain v0.1.1 Candidate.5 hardening
 
 - Added tenant-bound business memberships, actor-bound member administration, canonical business-role UI controls, and immediate tenant/business revocation across RLS and Product RPCs.
