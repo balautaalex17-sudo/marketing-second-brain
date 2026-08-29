@@ -6,6 +6,27 @@ Every tenant receives an isolated, structured world model of its business. The P
 
 `Product Brain` is the product-facing name. `Business Brain` in the schema filename refers to the same private world model and emphasizes that it can represent a company with one or more products.
 
+## Current implementation status
+
+`v0.1.1-candidate.5` is the current hardened internal-beta source candidate.
+It connects authenticated application and PostgreSQL boundaries for private
+memory, business roles, review, website ingestion, and context construction.
+It is not deployed or production-approved.
+
+Implemented controls include active tenant-bound business membership,
+business-role-driven UI and RPC authority, asynchronous 1-25 page website
+runs, one-page network authorization, reference-only/unverified website
+provenance, no raw-body retention, separate candidate review and fact
+promotion, server-authorized multi-problem route tickets, independently gated
+Professional contradictions/qualifications, and deterministic context hashes.
+
+The exact migration passes hosted rollback execution. Its shadow logic suite
+passes 74/74 using an existing enum value because PostgreSQL requires the new
+`USER_CONFIRMATION` enum value to commit before later statements can use it.
+Local database parity, staged deployment, regenerated types, authenticated
+browser smoke, export/deletion, human and legal gates, release approval, and
+live measurement integration remain open. Consequential actions are disabled.
+
 ## Universal onboarding inputs
 
 With authorization, the system should analyze:
@@ -119,7 +140,7 @@ The Product Brain needs:
 - explicit event-definition ownership;
 - expiration for temporal facts;
 - change history;
-- export and deletion controls;
+- export and deletion controls, which remain an unimplemented Candidate.5 release blocker;
 - permissioned access by module and integration.
 
 When a source disconnects, retain authorized historical evidence according to policy but label freshness and collection gaps. Never imply that stale data is live.

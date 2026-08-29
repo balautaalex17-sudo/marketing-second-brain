@@ -2,6 +2,17 @@
 
 All meaningful changes to the permanent project workspace are recorded here. Dates use ISO 8601.
 
+## 2026-08-29
+
+### Private Product Brain v0.1.1 Candidate.5 hardening
+
+- Added tenant-bound business memberships, actor-bound member administration, canonical business-role UI controls, and immediate tenant/business revocation across RLS and Product RPCs.
+- Replaced synchronous website requests with durable asynchronous runs supporting 1-25 pages while keeping each transport authorization one-page scoped. Added truthful user-attested processing/robots provenance, unverified ownership, reference-only sources, run-owned staging, retry/idempotency, cancellation, and redirect deduplication without raw-body retention.
+- Separated candidate review from canonical evidence and owner/admin fact promotion. Added one server-owned multi-problem route plan, short-lived authority tickets that prevent direct authenticated route forgery, independently gated contradiction/qualification retrieval, and purpose-specific deterministic context hashes.
+- Preserved Candidate.4 byte-for-byte. The final gates pass: Professional 103/103 plus 14/14 synthesis, Product 61/61 frozen plus 4/4 Candidate.5 release, 43/43 runtime, 405/405 repository, 74/74 hosted shadow pgTAP in rollback, and a 16-route production build.
+- Completed exactly two fresh post-implementation Luna audits and one fresh read-only Terra review. Four Luna findings and Terra's route-authority HIGH were reproduced and fixed; one UNKNOWN-route suspicion was rejected. No second broad Terra loop ran.
+- Kept the hosted schema unchanged. Local Docker parity, the real enum commit cycle, authenticated browser smoke, branch protection, deletion/export, human and rights/legal review, release-owner approval, and live measurement/integration remain open. Production and consequential actions remain disabled.
+
 ## 2026-08-24
 
 ### Private Product Brain offline candidate

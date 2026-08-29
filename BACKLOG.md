@@ -77,11 +77,14 @@ Begin only after Phase 2 passes its security, state-transition, retrieval, and e
 
 ### Private Product Brain after the knowledge foundation
 
-- [ ] Add authorized website ingestion.
-- [ ] Build fact, user-confirmed fact, hypothesis, unknown, and preference review flows.
-- [ ] Create persistent private business memory.
-- [ ] Require user review for consequential inferred facts.
-- [ ] Test cross-tenant isolation and deletion behavior.
+- [x] Add Candidate.5 authorized website ingestion with asynchronous 1-25 page runs, one-page transport scope, unverified ownership, reference-only rights, retry/idempotency, and cancellation. Staged deployment remains open.
+- [x] Build fact, user-confirmed fact, hypothesis, unknown, preference, candidate-review, and separate fact-promotion flows.
+- [x] Create persistent private business memory with tenant-bound business membership and canonical business roles.
+- [x] Require user review and owner/admin authority before website evidence can become a fact; consequential action authority remains disabled.
+- [x] Test cross-tenant, wrong-business, tenant-revocation, and business-member-revocation boundaries in rollback-only Candidate.5 pgTAP.
+- [ ] Implement and verify Product Brain export and deletion/erasure behavior end to end.
+- [ ] Deploy Candidate.5 to an authorized staged database, run the real enum commit cycle, regenerate types, and complete authenticated browser smoke.
+- [ ] Configure `main` branch protection to require `Integration checks / offline` and `Integration checks / database`.
 
 ### Experiment and learning loop
 
