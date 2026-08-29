@@ -36,7 +36,7 @@
     "product-brain:validate": "node scripts/validate-product-brain-pb0.mjs && node scripts/validate-product-brain-v0.1.mjs && node scripts/validate-product-brain-v0.1.1.mjs",
     "product-brain:candidate5:build": "node lib/product-brain/v0.1.1-candidate.5/build-candidate.mjs",
     "product-brain:candidate5:validate": "node scripts/validate-product-brain-candidate-5.mjs",
-    "product-brain:candidate5:test": "node --test tests/unit/product-brain-candidate-5-release.test.mjs",
+    "product-brain:candidate5:test": "node --test tests/unit/product-brain-candidate-5-release.test.mjs tests/unit/product-brain-candidate-5-website-redirect.test.mjs",
     "product-brain:candidate5:check": "npm run product-brain:candidate5:build && npm run product-brain:candidate5:validate && npm run product-brain:candidate5:test",
     "professional-brain:check": "npm run marketing-core:v0.3:build && npm run marketing-core:v0.3:validate && npm run marketing-core:v0.3:test && npm run marketing-core:v0.3.1:build && npm run marketing-core:v0.3.1:validate && npm run marketing-core:v0.3.1:test",
     "product-brain:test": "node --test tests/unit/product-brain-pb0.test.mjs tests/unit/product-brain-v0.1.test.mjs tests/unit/product-brain-v0.1.1.test.mjs tests/unit/product-brain-v0.1.1-website.test.mjs",

@@ -8,6 +8,7 @@ import {
   loadProfessionalRoutes,
 } from "@/lib/product-brain/professional-routing";
 import { parseCanonicalProductContextPacket } from "@/lib/product-brain/canonical-context-packet";
+import { assertRoutePlanMetadata } from "@/lib/product-brain/server-context-builder";
 
 import { composeProductContextFromCanonicalRecords } from "@/lib/product-brain/v0.1.1/context-builder.mjs";
 
@@ -105,6 +106,27 @@ describe("Product Brain candidate 5 routing and identity", () => {
     expect(plan.route_ids).toHaveLength(2);
     expect(plan.route_plan_hash).toBe(hashCanonicalRoutePlan(plan));
     expect(plan.route_plan_id).toContain(plan.route_plan_hash.slice(0, 16));
+  });
+
+  it("preserves non-lexical problem and route priority across the RPC contract", () => {
+    const plan = buildCanonicalRoutePlan({
+      task: "Set pricing",
+      query: "Acquire new customers",
+      structuredSignals: { problem_types: ["PRICING", "ACQUISITION"] },
+      routes: loadProfessionalRoutes(),
+    });
+    expect(plan.problem_types).toEqual(["PRICING", "ACQUISITION"]);
+    expect(plan.route_ids).toEqual(["MC03-ROUTER-008", "MC03-ROUTER-002"]);
+    expect(() =>
+      assertRoutePlanMetadata(
+        {
+          problem_types: [...plan.problem_types],
+          route_ids: [...plan.route_ids],
+          route_plan_hash: plan.route_plan_hash,
+        },
+        plan,
+      ),
+    ).not.toThrow();
   });
 
   it("emits stable, purpose-specific hashes and no persisted revision identifier", () => {

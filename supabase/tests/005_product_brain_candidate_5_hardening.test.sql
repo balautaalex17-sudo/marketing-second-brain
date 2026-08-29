@@ -1,6 +1,6 @@
 begin;
 
-select plan(63);
+select plan(68);
 
 select ok(exists(
   select 1
@@ -230,10 +230,40 @@ select throws_ok(
   'Website ingestion accepts between 1 and 25 pages.',
   'a 26-page batch is rejected at the database boundary'
 );
+select set_config(
+  'product_brain.c5_overlap_run_id',
+  public.create_product_brain_website_ingestion_run(
+    '53000000-0000-0000-0000-000000000001',
+    'https://candidate5.example',
+    1,
+    'candidate-5-overlap-run',
+    jsonb_build_object(
+      'method', 'USER_ATTESTED',
+      'actor_id', auth.uid(),
+      'attested_at', now(),
+      'terms_acknowledged', true
+    ),
+    '{"status":"UNVERIFIED","method":"NONE"}'::jsonb,
+    jsonb_build_object('method', 'USER_ATTESTED', 'allowed', true, 'attested_at', now())
+  )::text,
+  true
+);
 reset role;
 
 set local role service_role;
 select set_config('request.jwt.claim.role', 'service_role', true);
+
+insert into public.sources (
+  id, tenant_id, business_id, scope, source_type, rights_status, title,
+  canonical_url, metadata, review_status, created_by
+) values (
+  '53500000-0000-0000-0000-000000000001',
+  '52000000-0000-0000-0000-000000000001',
+  '53000000-0000-0000-0000-000000000001',
+  'BUSINESS', 'INTERNAL', 'USER_OWNED', 'Pre-existing permissive source',
+  'https://candidate5.example', '{}'::jsonb, 'DRAFT',
+  '51000000-0000-0000-0000-000000000001'
+);
 select is(
   public.claim_product_brain_website_ingestion_run(
     current_setting('product_brain.c5_run_id')::uuid
@@ -284,16 +314,78 @@ select is(
 select is(
   (select source.source_type::text
     from public.sources source
-    where source.canonical_url = 'https://candidate5.example'),
+    where source.canonical_url = 'https://candidate5.example'
+      and source.metadata ->> 'product_brain_ingestion' = 'true'),
   'OTHER',
   'user-attested website source is not labeled INTERNAL'
 );
 select is(
   (select source.rights_status::text
     from public.sources source
-    where source.canonical_url = 'https://candidate5.example'),
+    where source.canonical_url = 'https://candidate5.example'
+      and source.metadata ->> 'product_brain_ingestion' = 'true'),
   'REFERENCE_ONLY',
   'user-attested processing does not claim ownership rights'
+);
+select is(
+  (select source.rights_status::text
+    from public.ingestion_items item
+    join public.source_versions version on version.id = item.source_version_id
+    join public.sources source on source.id = version.source_id
+    where item.ingestion_run_id = current_setting('product_brain.c5_run_id')::uuid
+    limit 1),
+  'REFERENCE_ONLY',
+  'Candidate.5 checkpoint cannot inherit USER_OWNED rights from a same-URL source'
+);
+select is(
+  (select source.metadata ->> 'domain_ownership_status'
+    from public.ingestion_items item
+    join public.source_versions version on version.id = item.source_version_id
+    join public.sources source on source.id = version.source_id
+    where item.ingestion_run_id = current_setting('product_brain.c5_run_id')::uuid
+    limit 1),
+  'UNVERIFIED',
+  'Candidate.5 checkpoint retains unverified domain ownership'
+);
+
+select public.claim_product_brain_website_ingestion_run(
+  current_setting('product_brain.c5_overlap_run_id')::uuid
+);
+select public.checkpoint_product_brain_website_page(
+  current_setting('product_brain.c5_overlap_run_id')::uuid,
+  'https://candidate5.example/pricing',
+  repeat('5', 64),
+  'PRICING',
+  now(),
+  '[{"candidate_type":"PRICING","payload":{"claim_category":"PUBLISHED_LIST_PRICE","value":"49 USD"},"confidence":0.8,"source_locator":"pricing"}]'::jsonb,
+  '{"parser":"candidate-5-overlap"}'::jsonb
+);
+select isnt(
+  (select ingestion_item_id from public.ingestion_run_pages
+    where ingestion_run_id = current_setting('product_brain.c5_overlap_run_id')::uuid),
+  (select ingestion_item_id from public.ingestion_run_pages
+    where ingestion_run_id = current_setting('product_brain.c5_run_id')::uuid),
+  'overlapping runs own separate mutable ingestion items'
+);
+select public.finish_product_brain_website_ingestion(
+  current_setting('product_brain.c5_overlap_run_id')::uuid,
+  'FAILED',
+  'OVERLAP_REGRESSION'
+);
+select is(
+  (select page_state from public.ingestion_items
+    where ingestion_run_id = current_setting('product_brain.c5_run_id')::uuid
+      and source_url = 'https://candidate5.example/pricing'),
+  'STAGED',
+  'failing an overlapping run cannot terminalize another run checkpoint'
+);
+select is(
+  (select status::text from public.extraction_candidates candidate
+    join public.ingestion_items item on item.id = candidate.ingestion_item_id
+    where item.ingestion_run_id = current_setting('product_brain.c5_run_id')::uuid
+    limit 1),
+  'PENDING',
+  'failing an overlapping run cannot reject another run candidate'
 );
 select throws_ok(
   $$select public.checkpoint_product_brain_website_page(
@@ -539,26 +631,26 @@ select is(
     '53000000-0000-0000-0000-000000000001',
     'Improve pricing and retention',
     'pricing retention',
-    array['retention', 'pricing'],
-    array['MC03-ROUTER-013', 'MC03-ROUTER-008'],
+    array['PRICING', 'ACQUISITION'],
+    array['MC03-ROUTER-008', 'MC03-ROUTER-002'],
     repeat('a', 64),
     20
   ) -> 'problem_types',
-  '["PRICING","RETENTION"]'::jsonb,
-  'context preserves every canonical problem type in one plan'
+  '["PRICING","ACQUISITION"]'::jsonb,
+  'context preserves canonical problem priority instead of alphabetizing it'
 );
 select is(
   public.load_product_brain_context_v2(
     '53000000-0000-0000-0000-000000000001',
     'Improve pricing and retention',
     'pricing retention',
-    array['retention', 'pricing'],
-    array['MC03-ROUTER-013', 'MC03-ROUTER-008'],
+    array['PRICING', 'ACQUISITION'],
+    array['MC03-ROUTER-008', 'MC03-ROUTER-002'],
     repeat('a', 64),
     20
   ) -> 'route_ids',
-  '["MC03-ROUTER-008","MC03-ROUTER-013"]'::jsonb,
-  'context echoes the complete sorted route-ID plan'
+  '["MC03-ROUTER-008","MC03-ROUTER-002"]'::jsonb,
+  'context echoes the exact non-lexical route-ID plan sent by the server'
 );
 select is(
   public.load_product_brain_context_v2(

@@ -11,9 +11,9 @@ describe("Product Brain Candidate.5 implementation contracts", () => {
   it("keeps the Candidate.5 pgTAP plan aligned with all database assertions", async () => {
     const sql = await source("supabase/tests/005_product_brain_candidate_5_hardening.test.sql");
     const plan = Number(sql.match(/select plan\((\d+)\);/u)?.[1]);
-    const assertions = sql.match(/\b(?:ok|is|throws_ok)\s*\(/gu) ?? [];
+    const assertions = sql.match(/\b(?:ok|is|isnt|throws_ok)\s*\(/gu) ?? [];
 
-    expect(plan).toBe(63);
+    expect(plan).toBe(68);
     expect(assertions).toHaveLength(plan);
     expect(sql).toContain("tenant revocation cascades away the business membership");
     expect(sql).toContain("a 26-page batch is rejected at the database boundary");

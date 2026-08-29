@@ -1,7 +1,7 @@
 {
   "contract_id": "PRIVATE_PRODUCT_BRAIN_V0_1_1_CANDIDATE_5",
   "contract_version": "0.1.1-candidate.5",
-  "contract_sha256": "693669b28783a7418a9bd5fcdaf2c740bf4e31079cfc702929104e53ee62cbcc",
+  "contract_sha256": "6fd871b1ef62062b84c5cfe4c8314d1c8acc36471d00b02b23f8879575d3de7b",
   "baseline_commit": "3ae2eea4974898634c67b736f0a3ce3754af84af",
   "release_state": "INTERNAL_BETA_CANDIDATE",
   "predecessor": {
@@ -22,6 +22,7 @@
     "tests/unit/product-brain-business-membership-service.test.ts",
     "tests/unit/product-brain-candidate-5-confirmation-queue.test.ts",
     "tests/unit/product-brain-candidate-5-release.test.mjs",
+    "tests/unit/product-brain-candidate-5-website-redirect.test.mjs",
     "tests/unit/product-brain-confirmation-queue.test.ts",
     "tests/unit/product-brain-confirmation-service.test.ts",
     "tests/unit/product-brain-routing-context.test.ts",
@@ -33,7 +34,7 @@
     "tests/integration/product-brain-persistence-contracts.test.ts",
     "supabase/tests/005_product_brain_candidate_5_hardening.test.sql"
   ],
-  "test_sha256": "dbe5c00f8ead3079896741dc5f7ffdf0fc5788e698f9eb4bd9bb310cd5ec9255",
+  "test_sha256": "161e404a9c8db182da6ef759d3de4a43fe10be1aacd68647d5fc160210bd2444",
   "implementation_files": [
     "app/(protected)/app/actions.ts",
     "app/(protected)/app/businesses/[businessId]/memory/page.tsx",
@@ -46,13 +47,14 @@
     "lib/product-brain/server-context-builder.ts",
     "lib/product-brain/v0.1.1/context-builder.d.mts",
     "lib/product-brain/v0.1.1/context-builder.mjs",
+    "lib/product-brain/v0.1.1/website-ingestion.mjs",
     "lib/product-brain/website-service.ts",
     "lib/product-brain/website-worker-service.ts",
     "supabase/migrations/20260828211632_product_brain_candidate_5_hardening.sql",
     "workers/inngest/index.ts",
     "workers/inngest/product-brain-website.ts"
   ],
-  "implementation_sha256": "fa6884a5cd235d7ec21d55f5ffa6011374a33b6e26a454f0a9bd05488ca8d989",
+  "implementation_sha256": "476bce1a4fdeb4d63d55df1645c026e7051a8075ecbb0a61c7f0c31028602a5c",
   "status": {
     "live": false,
     "production_customer_ready": false,
@@ -67,5 +69,5 @@
     "full_enum_commit_cycle_tested": false,
     "reason": "PostgreSQL requires a newly added enum value to commit before that value can be used; no hosted schema commit was authorized."
   },
-  "content_hash": "f37eff52b6daef62ed9abc16f5a201bcd1a448e4781d2f7770356ae18d69ab49"
+  "content_hash": "28da1c2b0786d496aa1d30ed94e39c712af18a46a2ae52c23eabfd2021449fa5"
 }

@@ -420,6 +420,14 @@ alter table public.ingestion_items
   ),
   add constraint ingestion_items_retry_count check (retry_count >= 0);
 
+-- Candidate.4 deduplicated active items across the whole business. Durable
+-- Candidate.5 runs must instead own their mutable staging rows: one run may
+-- fail or cancel without terminalizing another run's successful checkpoint.
+drop index public.ingestion_items_active_url_hash_idx;
+create unique index ingestion_items_active_url_hash_idx
+  on public.ingestion_items (ingestion_run_id, source_url, content_hash)
+  where superseded_at is null and source_url is not null and content_hash is not null;
+
 alter type public.product_evidence_kind add value if not exists 'USER_CONFIRMATION';
 
 alter table public.extraction_candidates
@@ -1178,6 +1186,8 @@ begin
     and source.tenant_id = run_record.tenant_id
     and source.business_id = run_record.business_id
     and source.canonical_url = run_record.metadata ->> 'canonical_url'
+    and source.metadata ->> 'product_brain_ingestion' = 'true'
+    and coalesce(source.metadata ->> 'domain_ownership_status', 'UNVERIFIED') = 'UNVERIFIED'
   order by source.created_at
   limit 1
   for update;
@@ -1337,6 +1347,7 @@ begin
     from public.ingestion_items item
     where item.tenant_id = run_record.tenant_id
       and item.business_id = run_record.business_id
+      and item.ingestion_run_id = run_record.id
       and item.source_url = p_source_url
       and item.content_hash = p_content_hash
       and item.superseded_at is null
@@ -1948,13 +1959,21 @@ begin
     raise exception using errcode = '22023', message = 'A SHA-256 canonical route-plan hash is required.';
   end if;
 
-  select array_agg(distinct upper(btrim(value)) order by upper(btrim(value)))
+  select array_agg(value order by first_ordinal)
   into normalized_problem_types
-  from unnest(p_problem_types) value;
+  from (
+    select upper(btrim(input.value)) as value, min(input.ordinality) as first_ordinal
+    from unnest(p_problem_types) with ordinality as input(value, ordinality)
+    group by upper(btrim(input.value))
+  ) normalized;
 
-  select array_agg(distinct btrim(value) order by btrim(value))
+  select array_agg(value order by first_ordinal)
   into normalized_route_ids
-  from unnest(p_route_ids) value;
+  from (
+    select btrim(input.value) as value, min(input.ordinality) as first_ordinal
+    from unnest(p_route_ids) with ordinality as input(value, ordinality)
+    group by btrim(input.value)
+  ) normalized;
 
   foreach problem_type in array normalized_problem_types
   loop
