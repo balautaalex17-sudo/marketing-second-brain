@@ -1,8 +1,8 @@
 # Project State
 
 **Last updated:** 2026-08-29
-**Project stage:** Marketing Core v0.3/v0.3.1 candidates and Private Product Brain v0.1.1 Candidate.5 internal-beta source state are present; production deployment, human gates, and live integration remain pending
-**Implementation status:** Candidate.5 hardens authenticated persistence, business authority, durable website ingestion, multi-problem retrieval, relationship gates, and deterministic context identity; 74/74 hosted shadow assertions pass in rollback, but the migration is not deployed and local Docker parity remains pending
+**Project stage:** Marketing Core v0.3/v0.3.1 candidates and Private Product Brain v0.1.1 Candidate.5 internal-beta source state are present; Measurement M0 offline contract foundation is implemented; production deployment, human gates, and live integration remain pending
+**Implementation status:** Candidate.5 hardens authenticated persistence, business authority, durable website ingestion, multi-problem retrieval, relationship gates, and deterministic context identity; Measurement M0 adds provider-neutral offline contracts and quality gates; the integrated repository check passes 418/418 tests and the production build, while 74/74 hosted shadow assertions pass in rollback; the migration is not deployed and local Docker parity remains pending
 **Current source of truth:** This documentation workspace and verified `main` repository state
 
 ## Current position
@@ -27,6 +27,8 @@ Private Product Brain Candidate.4 remains immutable historical state. Candidate.
 
 The Step 1 adversarial audit froze `Marketing Core v0.3.1-candidate.1` as a control overlay rather than rewriting any lane or v0.3 evidence. It pins frozen v0.3 hash `42c8c47d…8a142addd8` and its own executable control hash; adds authoritative multi-problem route plans, canonical evidence eligibility, typed measurement/economic gates, fail-closed action authority, and an untrusted-content boundary; and passes 103/103 hardened tests, including 89/89 existing scenario lane-reachability checks and a 12/12 hidden deterministic benchmark. Six HIGH and one MEDIUM architecture flaws were accepted and fixed. Generic-model, raw-RAG, live Context Builder, tenant/RLS, human, rights/legal, import, and release evaluations remain open.
 
+Measurement M0 adds an isolated TypeScript contract foundation under `lib/measurement`. It keeps behavioral observations and financial entries separate; preserves append-only corrections, refunds, and supersessions; uses business-specific versioned definitions and identity resolution; represents attribution as separate non-causal claims; applies deterministic affected-use quality gates; and creates SHA-256-pinned immutable snapshots. It includes only manual offline adapters, synthetic fixtures, pure validators, and unit evaluation tests. It does not add persistence, RLS changes, live connectors, production ingestion, diagnosis, Experiment Ledger integration, or action authority.
+
 ## Verified phase status
 
 - **Phase 0 — Documentation workspace:** COMPLETE.
@@ -40,6 +42,7 @@ The Step 1 adversarial audit froze `Marketing Core v0.3.1-candidate.1` as a cont
 - **Marketing Core v0.3 unified synthesis:** CANDIDATE; all frozen inputs and references validate, 14/14 synthesis negative fixtures pass, and the review disposition is `SHIP_AFTER_FIX_FIRST`. Human, rights/legal, model, live retrieval, import, and release-owner gates remain open.
 - **Private Product Brain v0.1.1 Candidate.5:** FROZEN INTERNAL-BETA CANDIDATE; Candidate.4 is immutable, 61 frozen + 4 release + 43 runtime tests pass, hosted rollback shadow pgTAP passes 74/74, and the production build passes. Staged deployment, real enum commit-cycle testing, local parity, authenticated browser smoke, deletion/export, human/legal/release gates, and live integration remain open.
 - **Marketing Core v0.3.1 hardened control overlay:** CANDIDATE; 103/103 deterministic audit regressions pass and frozen inputs are unchanged. Consequential action authority is not configured, so it is not action-capable or approved for production.
+- **Measurement M0 — Offline contract foundation:** COMPLETE; the integrated repository check passes 418/418 tests across 39 files and the production build. Persistence/RLS and live connector behavior are explicitly unverified and deferred.
 
 ## First engineering milestone
 
@@ -61,6 +64,7 @@ No external marketing source ingestion belongs in this milestone.
 - Product Brain export and deletion/erasure have not been verified end to end.
 - GitHub `main` does not yet have the required offline and database checks enforced through branch protection.
 - Attribution requirements are not yet specified at event level.
+- Measurement M0 does not prove database enforcement or real provider retry, drift, latency, reconciliation, and source-health behavior.
 - There is no evidence yet that this automation outperforms a human-assisted baseline.
 - The hardened overlay proves deterministic fail-closed controls, not model reasoning, live retrieval recall, citation correctness, or real economic performance.
 - Cross-account consent, anonymization, and minimum sample rules remain design questions.
@@ -73,8 +77,8 @@ No external marketing source ingestion belongs in this milestone.
 
 1. Apply Candidate.5 only to an authorized staged Supabase environment, regenerate types, and run the real enum commit cycle before authenticated browser smoke.
 2. Run the local Supabase reset and pgTAP suites after Docker or Podman becomes available, then compare regenerated types with the hosted snapshot.
-3. Write the product and measurement specification for the first launch category.
-4. Define activation, retention, revenue, cost, and contribution-margin events, then create the first evaluation set.
+3. Select the first launch category, name its data owner, and approve business-specific activation, retention, revenue, included-cost, and contribution-margin definitions against Measurement M0.
+4. Review the Measurement M0 quality policy and decide which incompleteness or conflict conditions block each downstream use.
 5. Run and record local Docker parity for the applied Phase 3 rights migrations before any authorized import.
 6. Obtain rights/legal, domain-expert, and release-owner review of the frozen Phase 3 candidate before any authorized import.
 7. Run and record traceable challenge searches before treating high-impact challenge work as complete.
@@ -100,7 +104,10 @@ No external marketing source ingestion belongs in this milestone.
 - Treat the unified Marketing Core v0.3 synthesis as a frozen source-control candidate: typed evidence, cluster reconciliation, and passing validators do not replace human review, first-party proof, import authorization, or production release.
 - Treat Candidate.4 as immutable historical state and Candidate.5 as an internal-beta source-control candidate only. PostgreSQL, active memberships, the server route authority, RLS, and authenticated services remain authoritative; rollback verification does not equal deployment.
 - Treat v0.3.1 as a separately frozen control candidate pinned to both v0.3 evidence and executable enforcement code; caller assertions cannot substitute for authoritative route/evidence/link/recheck indexes.
+- Keep Measurement M0 provider-neutral and contract-only: separate behavioral and financial records, append linked corrections, fail affected uses closed, and pin immutable snapshots.
+- Represent attribution as versioned derived claims linked to verified outcomes, never as outcome truth or causal incrementality.
+- Defer Measurement persistence/RLS, live connectors, diagnosis, Experiment Ledger integration, and actions to separately approved milestones.
 
 ## Next review trigger
 
-Update this file when a v0.3/v0.3.1 human or evaluation gate resolves, Product Brain database integration is proposed or verified, any candidate is authorized for import, local database parity passes, Lane J gains real first-party experiments, or a major architecture assumption is replaced by evidence.
+Update this file when a v0.3/v0.3.1 human or evaluation gate resolves, Product Brain database integration is proposed or verified, any candidate is authorized for import, a Measurement persistence or live-connector milestone is approved, local database parity passes, Lane J gains real first-party experiments, or a major architecture assumption is replaced by evidence.

@@ -110,6 +110,15 @@ Accepted project decisions are append-only. If a decision changes, add a new ent
 **Consequences:** The deterministic overlay passes 103/103 audit tests. Consequential action authority is fail-closed until a trusted server/database adapter exists; import, model/RAG evaluation, human review, rights/legal review, first-party proof, and production action remain unauthorized.
 **Revisit when:** An authorized live retriever/model harness exists, private Product Brain design starts, or evidence shows the typed boundary is insufficient.
 
+## Decision — 2026-08-29
+
+**Context:** Measurement needed a minimum trustworthy observation boundary before growth diagnosis, experiments, persistence, or live connectors.
+**Decision:** Implement Measurement M0 as provider-neutral offline contracts, pure validators, row-isolated manual adapters, adversarial synthetic fixtures, affected-use fail-closed quality gates, separate behavioral and financial records, separate derived attribution claims, and immutable SHA-256-pinned snapshots. Defer database migrations, RLS enforcement, live connectors, Product Brain and Experiment Ledger integration, diagnosis, and actions.
+**Alternatives considered:** One unified event stream; mutable canonical records; provider-owned metric definitions; attribution stored as outcome truth; M0 database migrations or live connectors; event-only snapshots.
+**Rationale:** Trustworthy outcomes require explicit definitions, provenance, correction lineage, completeness, identity uncertainty, late-data handling, and reproducibility before infrastructure or provider semantics can become authoritative.
+**Consequences:** M0 can reject unreliable offline data and produce reproducible observation envelopes, but it cannot claim database enforcement, production connector reliability, causal effects, diagnosis, or action readiness.
+**Revisit when:** A data owner approves the first business definitions, a persistence/RLS milestone is authorized, or provider-sandbox evidence exposes a contract gap.
+
 ## Decision — YYYY-MM-DD
 
 **Context:**  

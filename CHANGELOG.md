@@ -13,6 +13,14 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 - Completed exactly two fresh post-implementation Luna audits and one fresh read-only Terra review. Four Luna findings and Terra's route-authority HIGH were reproduced and fixed; one UNKNOWN-route suspicion was rejected. No second broad Terra loop ran.
 - Kept the hosted schema unchanged. Local Docker parity, the real enum commit cycle, authenticated browser smoke, branch protection, deletion/export, human and rights/legal review, release-owner approval, and live measurement/integration remain open. Production and consequential actions remain disabled.
 
+### Measurement M0 contract foundation
+
+- Added an isolated provider-neutral Measurement M0 package for separate canonical behavioral events and financial entries, versioned identity and metric definitions, separate derived attribution claims, source watermarks, financial completeness, and immutable snapshot envelopes.
+- Added row-isolated manual JSON and quoted-CSV adapters, pure fail-closed affected-use quality gates, canonical SHA-256 hashing, linked correction/refund/supersession rules, and snapshot revision verification.
+- Added valid and adversarial synthetic fixtures plus focused tests for duplicates, tenant leakage, identity conflicts, metric drift, missing costs, unlinked refunds, late corrections, currency provenance, staging rejection, and hash reproducibility.
+- Kept Product Brain, Professional Core, Lane A, Context Builder, existing schemas, database migrations, live connectors, diagnosis, experiments, and action authority unchanged.
+- Verified documentation, formatting, lint, strict TypeScript, all 418 tests across 39 files, and the production Next.js build on the integrated `main` state.
+
 ## 2026-08-24
 
 ### Private Product Brain offline candidate

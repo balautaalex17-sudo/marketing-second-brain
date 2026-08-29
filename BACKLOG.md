@@ -56,6 +56,17 @@ Phase 2 is **structure-only**. It does not browse for marketing sources, scrape 
 
 ## NEXT
 
+### Measurement M0 offline contract foundation
+
+- [x] Define provider-neutral behavioral-event, financial-entry, identity, metric-definition, attribution-claim, watermark, financial-coverage, and snapshot contracts.
+- [x] Add row-isolated manual JSON/CSV-shaped adapters without credentials or live provider coupling.
+- [x] Add deterministic affected-use quality gates for duplicates, corrections, tenant scope, identity, definition approval, currency, cost coverage, attribution, and late data.
+- [x] Add SHA-256-pinned immutable snapshots with revision/replacement lineage.
+- [x] Add valid and adversarial synthetic fixtures with focused evaluation tests.
+- [ ] Approve the first business-specific event and metric definitions with a named data owner.
+- [ ] Propose Measurement persistence/RLS as a separate milestone; do not treat M0 completion as database proof.
+- [ ] Validate the contracts against a later approved provider sandbox before any production connector claim.
+
 ### Phase 3: controlled Professional Marketing Core ingestion
 
 Begin only after Phase 2 passes its security, state-transition, retrieval, and emptiness tests.
