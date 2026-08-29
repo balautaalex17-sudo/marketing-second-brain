@@ -1,0 +1,29 @@
+# Measurement M1 Residual Risks
+
+## Release blockers
+
+1. Track A is not merged into `origin/main`. Migration ordering and the complete post-rebase
+   repository, Product Brain, Measurement, and database rerun remain mandatory before merge.
+2. M1 is not deployed. A staged deployment requires a separate reviewed release action after the
+   rebase gate passes.
+
+## Environment and operational risks
+
+- Local Docker/Podman database parity is unavailable. The database suite passed in a hosted
+  development project inside one transaction that rolled back all M1 DDL and fixtures.
+- No trusted connector worker exists. Manual owner/admin evidence cannot assert `COMPLETE`; future
+  connectors need separately reviewed credentials, scopes, retry behavior, and completeness rules.
+- `ALL_OR_NOTHING` is deliberately unsupported. M1 rejects that policy explicitly and supports only
+  row-isolated content validation.
+- Duplicate row numbers are treated as a malformed batch envelope and reject the staging call
+  atomically. This does not weaken isolation for content-invalid rows.
+- Exact deduplication deliberately includes provider and source identity. M1 does not auto-merge a
+  semantically similar record relabelled under another source because that equivalence is ambiguous;
+  future trusted connectors must surface cross-source candidates for governed reconciliation.
+- The current synthetic matrix proves provider-neutral persistence semantics. Provider-specific
+  payload evolution and production-volume performance remain deferred with the live connectors.
+
+## Explicitly deferred scope
+
+The Product Brain bridge, Growth Diagnostician, Experiment Ledger, live providers, causal or
+incrementality claims, and consequential marketing actions remain absent by design.
