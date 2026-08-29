@@ -13,6 +13,11 @@ candidate_5:
 candidate_6:
   contract_id: PRIVATE_PRODUCT_BRAIN_V0_1_1_CANDIDATE_6
   contract_version: 0.1.1-candidate.6
+  contract_hash: 71071bc960663b025e64f4bd66c96d05a203fbafd0521388f69d1190600d582b
+  test_hash: fdf742983821b1b4f435be12e9950fbafd01ab0c1e5f70681d74ec47862133b3
+  implementation_hash: a20dd12dbe8a279db3959468591e0c7a24dbeaa43da016915abfa6835715b486
+  implementation_commit: 2a758d6c495c08564d80c8efd788a40d6ab34376
+  manifest_hash: d841686a4fb4930e551f11df8a13a0adfdd17d1ca415eb453d838e4327ad2dff
   status: INTERNAL_BETA_CANDIDATE_NOT_DEPLOYED
 scope:
   measurement_m0_modified: false
@@ -20,14 +25,25 @@ scope:
   consequential_actions_enabled: false
 verification:
   focused_candidate_6: 31/31 PASS
-  product_runtime: 50/50 PASS
+  product_base: 61/61 PASS
+  candidate_5_byte_freeze: PASS
+  candidate_6_release_controls: 18/18 PASS
+  candidate_6_freeze_tests: 3/3 PASS
+  product_runtime: 58/58 PASS
   professional_synthesis: 14/14 PASS
   professional_hardening: 103/103 PASS
   typecheck: PASS
   lint: PASS
   formatting: PASS
+  integration_check: PASS
+  production_build: PASS
+  repository_check: BLOCKED_191_PASS_242_FAIL_LANE_A_CHILD_PROCESS_OUTPUT
   database_reset: BLOCKED_DOCKER_UNAVAILABLE
-  database_pgtap: NOT_EXECUTED
+  database_pgtap: BLOCKED_LOCAL_POSTGRES_UNAVAILABLE
+agents:
+  luna: COMPLETE_FINDINGS_REPRODUCED_AND_FIXED
+  terra: COMPLETE_READ_ONLY_NO_HIGH_CRITICAL
+  terra_verdict: SHIP_INTERNAL_BETA
 deployment:
   hosted_schema_committed: false
   production_customer_ready: false
@@ -65,3 +81,14 @@ rights, terminal replay, overlap, append-only evidence, lock ordering, archived
 source, first-use source race, crash recovery, and RPC-scope findings were
 reproduced and fixed by the parent. One parser-only supersession proposal was
 rejected because identical content must remain unsuperseded.
+
+The fresh read-only Terra review found no evidence-backed HIGH or CRITICAL
+blocker and returned `SHIP_INTERNAL_BETA`. Database migration execution,
+pgTAP, generated types, authenticated browser smoke, and the remaining release
+gates are still required before staged deployment.
+
+The repository-wide gate reaches the full test suite after documentation,
+formatting, lint, TypeScript, candidate validation, Product, and Professional
+checks pass. It then reproduces the baseline Lane A mutation-harness failure:
+191 tests pass and 242 fail because validator child processes return empty
+output. No Lane A or Measurement file is changed by Candidate.6.

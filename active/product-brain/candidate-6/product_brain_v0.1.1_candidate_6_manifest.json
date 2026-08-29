@@ -1,0 +1,70 @@
+{
+  "contract_id": "PRIVATE_PRODUCT_BRAIN_V0_1_1_CANDIDATE_6",
+  "contract_version": "0.1.1-candidate.6",
+  "contract_sha256": "71071bc960663b025e64f4bd66c96d05a203fbafd0521388f69d1190600d582b",
+  "baseline_commit": "fca95475a35730b0e64fa260819a845b950aa2f5",
+  "implementation_commit": "2a758d6c495c08564d80c8efd788a40d6ab34376",
+  "release_state": "INTERNAL_BETA_CANDIDATE_NOT_DEPLOYED",
+  "predecessor": {
+    "contract_id": "PRIVATE_PRODUCT_BRAIN_V0_1_1_CANDIDATE_5",
+    "contract_version": "0.1.1-candidate.5",
+    "freeze_commit": "621bb6ac7ae2c159e0dc140f1c6aa20d4afc4b8b",
+    "implementation_commit": "0bb0a0de5eccf684bc67fadb6f07d838623f1171",
+    "manifest_content_hash": "065074c2ee23fcf91a17d1aa7d9f3bcb0b68b8d3e922ca65108806422cd73c97",
+    "artifact_byte_hashes": {
+      "contract.json": "ebd4486ef02ceffd8f6f2f041bf6033ce3d6e31e6eefcd517e8d2f001c259ffd",
+      "product_brain_v0.1.1_candidate_5_manifest.json": "184786af4d0a0841ed47591afab9806624186ae067002ae410b92ad944ad7dd5",
+      "release_tests.jsonl": "b07bb36c29d52e2c605ede15439fe3a010c97776ec9241da1bbd8e3cc5472de7"
+    },
+    "immutable": true
+  },
+  "professional_release": {
+    "candidate_id": "MARKETING_CORE_V0.3.1_HARDENED_CONTROL_CANDIDATE",
+    "candidate_version": "0.3.1-candidate.1",
+    "content_hash": "049a86be4ce4bac9f27eab5fc9a1cbabf4479fc56de0c219502b5bd9b2716d8f",
+    "immutable": true
+  },
+  "test_files": [
+    "tests/unit/product-brain-routing-context.test.ts",
+    "tests/unit/product-brain-website-service.test.ts",
+    "tests/unit/product-brain-website-worker.test.ts",
+    "tests/integration/product-brain-candidate-6-contracts.test.ts",
+    "tests/unit/product-brain-candidate-6-release.test.mjs",
+    "supabase/tests/006_product_brain_candidate_6_hardening.test.sql"
+  ],
+  "test_sha256": "fdf742983821b1b4f435be12e9950fbafd01ab0c1e5f70681d74ec47862133b3",
+  "implementation_files": [
+    "app/(protected)/app/actions.ts",
+    "app/(protected)/app/businesses/[businessId]/memory/page.tsx",
+    "lib/product-brain/pb2-website-onboarding.d.mts",
+    "lib/product-brain/server-context-builder.ts",
+    "lib/product-brain/v0.1.1/context-builder.d.mts",
+    "lib/product-brain/v0.1.1/context-builder.mjs",
+    "lib/product-brain/v0.1.1/website-ingestion.d.mts",
+    "lib/product-brain/website-service.ts",
+    "lib/product-brain/website-worker-service.ts",
+    "supabase/migrations/20260829120000_product_brain_candidate_6_hardening.sql",
+    "workers/inngest/product-brain-website.ts"
+  ],
+  "implementation_sha256": "a20dd12dbe8a279db3959468591e0c7a24dbeaa43da016915abfa6835715b486",
+  "status": {
+    "live": false,
+    "deployed": false,
+    "production_customer_ready": false,
+    "ready_for_staged_deployment": false,
+    "ready_for_live_measurement_integration": false,
+    "consequential_actions_enabled": false
+  },
+  "validation_boundaries": {
+    "local_docker_validation": "BLOCKED_DOCKER_UNAVAILABLE",
+    "database_reset_executed": false,
+    "database_pgtap_executed": false,
+    "staged_migration_commit_cycle_executed": false,
+    "generated_database_types_refreshed": false,
+    "authenticated_browser_smoke_executed": false,
+    "export_deletion_complete": false,
+    "required_branch_checks_configured": false,
+    "human_legal_release_gates_passed": false
+  },
+  "content_hash": "d841686a4fb4930e551f11df8a13a0adfdd17d1ca415eb453d838e4327ad2dff"
+}
