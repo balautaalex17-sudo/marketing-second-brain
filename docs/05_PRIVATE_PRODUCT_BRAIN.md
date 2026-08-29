@@ -28,11 +28,16 @@ persisted per-page resume, stable form request tokens, complete independently
 gated related evidence, preserved relationship direction, and one budgeted
 canonical relationship representation.
 
-Candidate.6 has not been applied to any database. Local database reset and
-pgTAP execution are blocked because Docker is unavailable. A staged migration
-commit/rollback cycle, regenerated types, authenticated browser smoke,
-export/deletion, branch checks, human and legal gates, release approval, and
-live measurement integration remain open. Consequential actions are disabled.
+Candidate.6 and the export/erasure lifecycle migration have been applied to the
+authorized nonproduction staging project. The staged enum/migration
+commit-and-rollback cycle passed, Candidate.6 pgTAP passed 66/66, lifecycle
+pgTAP passed 22/22, and database types were regenerated. Authenticated login
+and tenant creation passed browser smoke. Signup confirmation hit the staging
+email rate limit; the remaining journey stopped after two incorrect harness
+redirect assumptions, and local worker execution lacked Inngest dev-mode
+configuration. Repository checks pass; branch-protection inspection, human and
+legal gates, release approval, and live measurement integration remain open.
+Consequential actions are disabled.
 
 ## Universal onboarding inputs
 
@@ -147,7 +152,7 @@ The Product Brain needs:
 - explicit event-definition ownership;
 - expiration for temporal facts;
 - change history;
-- export and deletion controls, which remain an unimplemented Candidate.5 release blocker;
+- implemented export and deletion controls, with retention duration and legal basis still requiring human approval;
 - permissioned access by module and integration.
 
 When a source disconnects, retain authorized historical evidence according to policy but label freshness and collection gaps. Never imply that stale data is live.

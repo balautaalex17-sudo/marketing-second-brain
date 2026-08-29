@@ -39,7 +39,19 @@ jobs:
           package-manager-cache: false
       - run: npm ci
       - run: npm run db:start
-      - run: npm run db:reset
-      - run: npm run db:test
+      - name: Test Candidate 5 at its migration boundary
+        run: |
+          npx supabase db reset --version 20260828211632
+          npx supabase test db supabase/tests/005_product_brain_candidate_5_hardening.test.sql
+      - name: Test the final Candidate 6 schema
+        run: |
+          npm run db:reset
+          npx supabase test db \
+            supabase/tests/001_tenancy_rls.test.sql \
+            supabase/tests/002_memory_foundation_rls.test.sql \
+            supabase/tests/003_marketing_core_phase3.test.sql \
+            supabase/tests/004_product_brain_persistence_rls.test.sql \
+            supabase/tests/006_product_brain_candidate_6_hardening.test.sql \
+            supabase/tests/007_product_brain_export_and_erasure.test.sql
       - if: always()
         run: npm run db:stop

@@ -32,7 +32,7 @@
     "tests/unit/product-brain-candidate-6-release.test.mjs",
     "supabase/tests/006_product_brain_candidate_6_hardening.test.sql"
   ],
-  "test_sha256": "fdf742983821b1b4f435be12e9950fbafd01ab0c1e5f70681d74ec47862133b3",
+  "test_sha256": "3b66ca3b4d33bb3ddff66c4f1c1ce9754a00664e83ec45e42da4563df0384bbc",
   "implementation_files": [
     "app/(protected)/app/actions.ts",
     "app/(protected)/app/businesses/[businessId]/memory/page.tsx",
@@ -66,5 +66,5 @@
     "required_branch_checks_configured": false,
     "human_legal_release_gates_passed": false
   },
-  "content_hash": "d841686a4fb4930e551f11df8a13a0adfdd17d1ca415eb453d838e4327ad2dff"
+  "content_hash": "8779133a175a41d28c2c8a5edae2d5409efb6435eae663d09227946c29f72f5e"
 }

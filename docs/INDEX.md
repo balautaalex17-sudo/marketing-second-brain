@@ -44,6 +44,7 @@ This index is the navigation map for the permanent project workspace. Read `AGEN
 | [23_PHASE_3_RESEARCH_WORKFLOW.md](23_PHASE_3_RESEARCH_WORKFLOW.md) | Separated logical research passes, source discipline, and reproducible artifacts. |
 | [24_MARKETING_CORE_V0_1_RELEASE.md](24_MARKETING_CORE_V0_1_RELEASE.md) | Frozen candidate manifest, blockers, and rollback record. |
 | [25_MEASUREMENT_M0.md](25_MEASUREMENT_M0.md) | Offline provider-neutral measurement contracts, fail-closed quality gates, fixtures, adapters, and immutable snapshots. |
+| [26_PRODUCT_BRAIN_EXPORT_AND_ERASURE.md](26_PRODUCT_BRAIN_EXPORT_AND_ERASURE.md) | Owner/admin Product Brain export, owner-only erasure, audit minimization, retention, and verification. |
 | [LANE_A_MEASUREMENT_DICTIONARY.md](LANE_A_MEASUREMENT_DICTIONARY.md) | Candidate A0 canonical events, transports, attribution, and privacy boundaries. |
 | [LANE_A_IMPLEMENTATION.md](LANE_A_IMPLEMENTATION.md) | Candidate A0 measurement and A1 Google ecosystem artifact contracts, validation, rights boundaries, and release blockers. |
 | [LANE_A_MASTER_SPEC.md](LANE_A_MASTER_SPEC.md) | Governing Lane A platform-coverage, evidence, rights, evaluation, and release specification. |

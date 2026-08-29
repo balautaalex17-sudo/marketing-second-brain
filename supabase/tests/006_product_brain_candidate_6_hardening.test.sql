@@ -199,11 +199,23 @@ select throws_ok(
   'expired route ticket is denied'
 );
 reset role;
+set local role service_role;
+select set_config('request.jwt.claim.role', 'service_role', true);
+select public.register_product_brain_route_plan(
+  '61000000-0000-4000-8000-000000000001',
+  '63000000-0000-4000-8000-000000000001',
+  'Cleanup probe',
+  'expired route ticket cleanup',
+  array['PRICING'],
+  array['MC03-ROUTER-008'],
+  repeat('b', 64)
+);
+reset role;
 select is(
   (select count(*)::integer from public.product_brain_route_plan_tickets
    where id = current_setting('product_brain.c6_ticket')::uuid),
   0,
-  'expired route ticket is deterministically deleted during retrieval'
+  'expired route ticket is deterministically deleted before the next ticket is minted'
 );
 
 set local role authenticated;
@@ -489,26 +501,21 @@ select ok(exists(
 ), 'fact replay is distinguished in the audit log');
 reset role;
 
-select set_config(
-  'product_brain.c6_nonwebsite_run',
-  (
-    with inserted as (
-      insert into public.ingestion_runs (
-        tenant_id, business_id, source_kind, status, requested_by, metadata
-      ) values (
-        '62000000-0000-4000-8000-000000000001',
-        '63000000-0000-4000-8000-000000000001',
-        'MANUAL_IMPORT',
-        'QUEUED',
-        '61000000-0000-4000-8000-000000000001',
-        '{}'::jsonb
-      )
-      returning id
-    )
-    select id::text from inserted
-  ),
-  true
-);
+with inserted as (
+  insert into public.ingestion_runs (
+    tenant_id, business_id, source_kind, status, requested_by, metadata
+  ) values (
+    '62000000-0000-4000-8000-000000000001',
+    '63000000-0000-4000-8000-000000000001',
+    'MANUAL_IMPORT',
+    'QUEUED',
+    '61000000-0000-4000-8000-000000000001',
+    '{}'::jsonb
+  )
+  returning id
+)
+select set_config('product_brain.c6_nonwebsite_run', id::text, true)
+from inserted;
 set local role authenticated;
 select set_config('request.jwt.claim.role', 'authenticated', true);
 select set_config('request.jwt.claim.sub', '61000000-0000-4000-8000-000000000001', true);
@@ -935,33 +942,28 @@ select throws_ok(
 reset role;
 update public.ingestion_runs set status = 'SUCCEEDED'
 where id = current_setting('product_brain.c6_run_b')::uuid;
-select set_config(
-  'product_brain.c6_mismatched_evidence',
-  (
-    with inserted as (
-      insert into public.business_evidence (
-        tenant_id, business_id, evidence_kind, claim_category, source_kind,
-        verification_method, source_version_id, asserted_value, asserted_statement,
-        original_value_hash, corrected_value, target_record_table, target_record_id,
-        reviewer_id, reviewed_at, observed_at, expires_at, metadata, created_by
-      )
-      select
-        evidence.tenant_id, evidence.business_id, evidence.evidence_kind,
-        evidence.claim_category, evidence.source_kind, evidence.verification_method,
-        evidence.source_version_id, evidence.asserted_value, evidence.asserted_statement,
-        evidence.original_value_hash, evidence.corrected_value,
-        evidence.target_record_table,
-        current_setting('product_brain.c6_candidate_b')::uuid,
-        evidence.reviewer_id, evidence.reviewed_at, evidence.observed_at,
-        evidence.expires_at, evidence.metadata, evidence.created_by
-      from public.business_evidence evidence
-      where evidence.id = current_setting('product_brain.c6_evidence_b')::uuid
-      returning id
-    )
-    select id::text from inserted
-  ),
-  true
-);
+with inserted as (
+  insert into public.business_evidence (
+    tenant_id, business_id, evidence_kind, claim_category, source_kind,
+    verification_method, source_version_id, asserted_value, asserted_statement,
+    original_value_hash, corrected_value, target_record_table, target_record_id,
+    reviewer_id, reviewed_at, observed_at, expires_at, metadata, created_by
+  )
+  select
+    evidence.tenant_id, evidence.business_id, evidence.evidence_kind,
+    evidence.claim_category, evidence.source_kind, evidence.verification_method,
+    evidence.source_version_id, evidence.asserted_value, evidence.asserted_statement,
+    evidence.original_value_hash, evidence.corrected_value,
+    evidence.target_record_table,
+    current_setting('product_brain.c6_candidate_b')::uuid,
+    evidence.reviewer_id, evidence.reviewed_at, evidence.observed_at,
+    evidence.expires_at, evidence.metadata, evidence.created_by
+  from public.business_evidence evidence
+  where evidence.id = current_setting('product_brain.c6_evidence_b')::uuid
+  returning id
+)
+select set_config('product_brain.c6_mismatched_evidence', id::text, true)
+from inserted;
 set local role authenticated;
 select set_config('request.jwt.claim.role', 'authenticated', true);
 select set_config('request.jwt.claim.sub', '61000000-0000-4000-8000-000000000001', true);
@@ -1013,19 +1015,29 @@ select public.cancel_product_brain_website_ingestion(
   current_setting('product_brain.c6_cancel_run')::uuid
 );
 reset role;
-set local role service_role;
-select set_config('request.jwt.claim.role', 'service_role', true);
-select throws_ok(
-  $$select public.checkpoint_product_brain_website_page_v2(
+create function pg_temp.product_brain_cancelled_checkpoint_is_denied()
+returns boolean
+language plpgsql
+as $$
+begin
+  perform public.checkpoint_product_brain_website_page_v2(
     current_setting('product_brain.c6_cancel_run')::uuid,
     (current_setting('product_brain.c6_cancel_claim')::jsonb ->> 'lease_token')::uuid,
     'https://candidate6.example/cancelled',
     'https://candidate6.example/cancelled',
     repeat('9',64), 'OTHER', now(), '[]'::jsonb,
     '{"parser_version":"PB11_BOUNDED_WEBSITE_V1"}'::jsonb
-  )$$,
-  '57014',
-  'Cancelled website ingestion cannot continue.',
+  );
+  return false;
+exception
+  when sqlstate '57014' then
+    return sqlerrm = 'Cancelled website ingestion cannot continue.';
+end;
+$$;
+set local role service_role;
+select set_config('request.jwt.claim.role', 'service_role', true);
+select ok(
+  pg_temp.product_brain_cancelled_checkpoint_is_denied(),
   'cancelled run cannot checkpoint another page'
 );
 reset role;
