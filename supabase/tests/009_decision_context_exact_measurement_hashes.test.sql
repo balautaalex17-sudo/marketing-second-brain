@@ -74,9 +74,19 @@ values
 
 insert into public.business_memberships (tenant_id, business_id, user_id, role)
 values
-  ('82000000-0000-4000-8000-000000000001', '83000000-0000-4000-8000-000000000001', '81000000-0000-4000-8000-000000000002', 'viewer'),
-  ('82000000-0000-4000-8000-000000000001', '83000000-0000-4000-8000-000000000001', '81000000-0000-4000-8000-000000000005', 'viewer')
+  ('82000000-0000-4000-8000-000000000001', '83000000-0000-4000-8000-000000000001', '81000000-0000-4000-8000-000000000002', 'viewer')
 on conflict do nothing;
+
+select throws_ok(
+  $$insert into public.business_memberships (tenant_id, business_id, user_id, role)
+    values (
+      '82000000-0000-4000-8000-000000000001',
+      '83000000-0000-4000-8000-000000000001',
+      '81000000-0000-4000-8000-000000000005',
+      'viewer'
+    )$$,
+  '23503', null, 'tenant-membership foreign key rejects an orphan business membership'
+);
 
 insert into public.measurement_quality_assessments (
   id, tenant_id, business_id, window_from, window_to, policy_version,
@@ -205,16 +215,6 @@ select throws_ok(
     '[{"record_kind":"QUALITY_ASSESSMENT","record_id":"84000000-0000-4000-8000-000000000003"}]'
   )$$,
   '42501', null, 'cross-tenant access is denied'
-);
-
-select set_config('request.jwt.claim.sub', '81000000-0000-4000-8000-000000000005', true);
-select throws_ok(
-  $$select * from public.load_measurement_snapshot_record_hashes(
-    '82000000-0000-4000-8000-000000000001',
-    '83000000-0000-4000-8000-000000000001',
-    '[{"record_kind":"QUALITY_ASSESSMENT","record_id":"84000000-0000-4000-8000-000000000001"}]'
-  )$$,
-  '42501', null, 'business membership without tenant membership is denied'
 );
 
 select set_config('request.jwt.claim.sub', '81000000-0000-4000-8000-000000000002', true);
