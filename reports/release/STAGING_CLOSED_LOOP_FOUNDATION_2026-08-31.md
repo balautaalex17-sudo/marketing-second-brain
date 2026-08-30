@@ -112,6 +112,15 @@ release blocker, but should be evaluated as a focused follow-up before productio
 No fifth, unapproved staging migration was introduced. See the Supabase
 [unindexed foreign-key guidance](https://supabase.com/docs/guides/database/database-linter?lint=0001_unindexed_foreign_keys).
 
+An independent compact table audit also emitted `rls_disabled` for
+`experiment_ledger_private.mutation_authorizations`. The table is intentionally outside the public
+API schema, but RLS is disabled. A live privilege query confirmed that `anon`, `authenticated`, and
+`service_role` have neither `USAGE` on `experiment_ledger_private` nor `SELECT`/`INSERT` on the
+table, matching the migration's explicit schema and table revocations. The current direct API path
+is therefore contained, but enabling RLS remains an open defense-in-depth decision that needs its
+own reviewed migration and regression run. It was not silently added as an unauthorized fifth
+migration. See the Supabase [RLS guidance](https://supabase.com/docs/guides/database/postgres/row-level-security).
+
 ## Local parity and concurrency blocker
 
 The Docker and Supabase CLI command surfaces were inspected through their help output before any
