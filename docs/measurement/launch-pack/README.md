@@ -2,58 +2,81 @@
 
 ## Decision status
 
-`DRAFT_OPEN_DECISIONS` as of 2026-08-30. No launch category, real test business,
-data owner, reporting currency, timezone, event mapping, metric threshold, or human
-approval was found in the repository.
+`DRAFT_OPEN_DECISIONS` as of 2026-08-31. The repository does not contain an approved launch
+category, real test business, owner assignment, source authority, provider event mapping, currency,
+timezone, attribution duration, reporting date, minimum usable sample, target, or signature.
 
-The repository gives a prioritized category list, not a selection. It also describes
-Nexas Work only as a possible laboratory hypothesis. The controlling records still say
-to select the first launch category and name its data owner:
+The prioritized category list and the Nexas Work laboratory hypothesis remain evidence about
+possible scope, not a selection. This pack therefore defines what each decision means and records
+every business-specific value as explicitly open instead of guessing it.
 
-- [Project state](../../../STATE.md), Immediate next actions, item 3;
-- [Risks, open questions, and assumptions](../../16_RISKS_OPEN_QUESTIONS_AND_ASSUMPTIONS.md),
-  Main open questions, item 1;
-- [Objectives](../../../OBJECTIVES.md), Initial launch categories;
-- [Decision log](../../../experience/DECISIONS.md), Measurement decision dated 2026-08-29.
+## What is fixed and what is open
 
-Therefore this pack does not name a category or fabricate measured values. It supplies a
-compact approval form, calculation contracts, and deterministic block rules that can be
-completed for the first real business.
+| Fixed contract                                                                                    | Human decision that remains open                                                           |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Behavioral events, financial entries, and derived claims are separate truth domains.              | Real business/category and tenant/business scope.                                          |
+| Customer, qualification, activation, purchase, and retention meanings are versioned per business. | Exact customer unit, provider mappings, clocks, identities, exclusions, and owners.        |
+| Purchase is behavioral evidence and does not prove revenue.                                       | Revenue recognition, refund horizon, included costs, currency, and reconciliation sources. |
+| Attribution is a linked, descriptive, non-causal claim.                                           | Method, model, touchpoint-specific durations, identity version, and reviewer.              |
+| Reporting windows use inclusive start and exclusive end, source cutoff, and late-arrival grace.   | Timezone, dates, cutoff, grace, and snapshot.                                              |
+| Missing evidence blocks only affected uses.                                                       | Decision-specific minimum samples and all approval references.                             |
+| Approved history is immutable; semantic changes create a superseding version.                     | Assignees, effective windows, bridge approvals, and release approval.                      |
 
 ## Pack contents
 
-| Artifact                                                                                         | Purpose                                                                                              |
-| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| [Launch decision form](FIRST_LAUNCH_DECISION_FORM.md)                                            | Records the business/category choice, owners, clocks, sources, mappings, thresholds, and signatures. |
-| [Metric definitions](METRIC_DEFINITIONS.md)                                                      | Defines the stable formula and the still-open business parameters for each required metric.          |
-| [Quality policy](QUALITY_POLICY.md)                                                              | States which downstream uses must stop when data is unsafe.                                          |
-| [Pack schema](../../../schemas/measurement/launch-pack/measurement-launch-pack.schema.json)      | Machine-readable shape for the decision and definition pack.                                         |
-| [Quality-case schema](../../../schemas/measurement/launch-pack/quality-policy-cases.schema.json) | Machine-readable shape for deterministic quality examples.                                           |
-| [Open pack fixture](../../../fixtures/measurement/launch-pack/open-launch-pack.v1.json)          | Truthful unsigned fixture with every unapproved choice still open.                                   |
-| [Quality cases](../../../fixtures/measurement/launch-pack/quality-policy-cases.v1.json)          | Expected blocks and preserved uses for each required failure mode.                                   |
-| [Validation tests](../../../tests/measurement-launch-pack/launch-pack.test.mjs)                  | Checks schemas, fixtures, invariants, quality mappings, and local links.                             |
+| Artifact                                                                                         | Purpose                                                                                                                   |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| [Launch decision form](FIRST_LAUNCH_DECISION_FORM.md)                                            | Captures the exact business choice, owners, sources, mappings, windows, thresholds, and signatures.                       |
+| [Definition registry](METRIC_DEFINITIONS.md)                                                     | Defines customer through contribution margin plus attribution/reporting/sample boundaries and lists every open parameter. |
+| [Quality policy](QUALITY_POLICY.md)                                                              | Defines deterministic blockers, affected uses, preserved independent truth, and resolution evidence.                      |
+| [Approval and change control](APPROVAL_AND_CHANGE_CONTROL.md)                                    | Defines status transitions, immutable versions, effective windows, comparison bridges, and rollback.                      |
+| [Pack schema](../../../schemas/measurement/launch-pack/measurement-launch-pack.schema.json)      | Machine-readable contract for the draft and any future approved copy.                                                     |
+| [Quality-case schema](../../../schemas/measurement/launch-pack/quality-policy-cases.schema.json) | Machine-readable contract for deterministic blocker cases.                                                                |
+| [Open pack fixture](../../../fixtures/measurement/launch-pack/open-launch-pack.v1.json)          | Truthful unsigned fixture with every unresolved human value null, empty, or `OPEN`.                                       |
+| [Quality cases](../../../fixtures/measurement/launch-pack/quality-policy-cases.v1.json)          | One deterministic example for every required blocker.                                                                     |
+| [Validation tests](../../../tests/measurement-launch-pack/launch-pack.test.mjs)                  | Reject guessed choices, partial approvals, hidden parameters, mixed truth domains, and inconsistent gates.                |
 
-## Terms
+## Required definition coverage
 
-- **Definition version:** an immutable identifier for one exact metric meaning. A semantic
-  change creates a new version instead of rewriting history.
-- **Qualified customer:** the approved customer or account unit that satisfies the
-  business-specific eligibility rule. That rule is currently open.
-- **Observation window:** the declared period in which an outcome can occur. A cohort is
-  mature only after its full window and late-arrival cutoff have elapsed.
-- **Minimum sample:** the pre-approved amount of eligible evidence required for a stated
-  decision use. No numeric minimum is approved here.
-- **Affected-use blocking:** unreliable data blocks only the analyses that depend on it;
-  independent verified observations remain usable.
+The machine pack carries explicit versioned records for customer, qualified customer, activation,
+qualified activation, activation rate, purchase, purchase conversion, retention, retention rate,
+revenue, refunds, included costs, contribution margin, and the attribution window. Reporting window,
+minimum usable sample, event mappings, source authority, owner assignments, quality blockers, and
+change control have dedicated records.
+
+A definition can be structurally complete while its business parameters remain open. `DRAFT`
+means every required parameter must also appear in `openParameters`; `APPROVED` is invalid until
+those parameters are resolved, the owner is assigned, an effective window exists, and the exact
+approval subject is signed.
+
+## Truth-domain boundary
+
+- Customer, qualification, activation, purchase, and retention are behavioral observations or
+  states derived from them.
+- Revenue, refunds, and included costs come only from canonical financial entries.
+- Contribution margin is derived from approved financial definitions and complete coverage.
+- Attribution and qualified activation are derived claims. They never replace their inputs or gain
+  causal authority.
+
+A healthy financial source may preserve eligible revenue while broken event tracking blocks funnel
+or retention analysis. Complete behavioral events do not make missing costs equal zero.
 
 ## Promotion gate
 
-The pack remains blocked for launch use until every open field in the decision form is
-resolved, all metric definitions receive immutable approved versions, data-quality owners
-confirm source coverage, minimum samples are pre-registered for the intended decisions, and
-all three human approval roles sign the exact definition-set version.
+The pack stays blocked until the real business is selected; all nine responsibility roles are
+assigned; behavioral and financial sources are approved; all five event mappings and fourteen
+definition records have resolved parameters and non-overlapping effective windows; reporting,
+attribution, sample, quality, eligibility, and change-control policies are approved; and all three
+human approvers sign the same exact version/hash.
 
-This pack extends, but does not replace, [Measurement M0](../../25_MEASUREMENT_M0.md) or the
-[M1 quality and snapshot rules](../M1_QUALITY_AND_SNAPSHOTS.md). Purchase remains a behavioral
-observation, revenue/refunds/costs remain financial entries, and contribution margin remains a
-derived value rather than an event.
+Run:
+
+```text
+npm run measurement:launch-pack:test
+npm run docs:check
+```
+
+Passing checks prove internal consistency only. They do not select a category, approve a definition,
+prove live data quality, authorize diagnosis, or enable any action. This pack extends
+[Measurement M0](../../25_MEASUREMENT_M0.md) and the
+[M1 quality/snapshot contract](../M1_QUALITY_AND_SNAPSHOTS.md); it does not replace them.

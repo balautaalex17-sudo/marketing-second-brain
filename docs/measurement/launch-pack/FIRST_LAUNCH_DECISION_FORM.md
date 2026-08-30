@@ -1,116 +1,184 @@
-# First-launch decision form
+# First-launch human decision form
 
 ## Current disposition
 
-**OPEN. Do not infer or sign on behalf of a human.** No repository record approves a first
-launch category or real test business. Complete this form with the named business data owner
-before collecting a launch baseline or comparing results.
+**OPEN. Do not infer, prefill, or sign on behalf of a human.** This form has no selected category,
+real business, assigned owner, launch date, metric target, denominator, event mapping, attribution
+duration, reporting window, currency, minimum sample, or approval.
 
-## 1. Business decision
+Complete it with the accountable humans before collecting a launch baseline or using a result for a
+comparison, diagnosis, experiment conclusion, or action.
 
-| Required field                                    | Human entry | Status |
-| ------------------------------------------------- | ----------- | ------ |
-| Launch category                                   |             | OPEN   |
-| Real test business legal/display name             |             | OPEN   |
-| Tenant ID                                         |             | OPEN   |
-| Business ID                                       |             | OPEN   |
-| Primary customer job                              |             | OPEN   |
-| Business model and billing model                  |             | OPEN   |
-| Primary launch decision this measurement supports |             | OPEN   |
-| Outcome hierarchy                                 |             | OPEN   |
-| Fixed baseline or comparator                      |             | OPEN   |
+## 1. Business and decision scope
 
-The current prioritized candidates are SaaS/web applications, educational products, mobile
-applications, and subscriptions/digital products. This list is not an approval. “Nexas Work”
-is also not selected; the repository records it only as a possible laboratory hypothesis.
+| Required human decision                          | Entry | Status |
+| ------------------------------------------------ | ----- | ------ |
+| Launch category                                  |       | OPEN   |
+| Real test business legal/display name            |       | OPEN   |
+| Tenant ID                                        |       | OPEN   |
+| Business ID                                      |       | OPEN   |
+| Primary customer job                             |       | OPEN   |
+| Business and billing model                       |       | OPEN   |
+| Decision this measurement may support            |       | OPEN   |
+| Outcome hierarchy                                |       | OPEN   |
+| Baseline or comparator                           |       | OPEN   |
+| Earliest measurement-effective date, if approved |       | OPEN   |
+| Explicitly excluded uses                         |       | OPEN   |
 
-## 2. Owners and source authority
+Prioritized categories in the objectives are candidates, not a selection. Nexas Work remains a
+possible laboratory hypothesis, not the chosen business.
 
-| Required field                          | Human entry | Status |
-| --------------------------------------- | ----------- | ------ |
-| Business decision owner                 |             | OPEN   |
-| Data owner                              |             | OPEN   |
-| Measurement reviewer                    |             | OPEN   |
-| Identity-resolution owner               |             | OPEN   |
-| Financial-coverage owner                |             | OPEN   |
-| Authoritative behavioral source(s)      |             | OPEN   |
-| Authoritative billing/finance source(s) |             | OPEN   |
-| Source reconciliation owner and cadence |             | OPEN   |
+## 2. Responsibility assignments
 
-The data owner approves definitions and data quality. Source/platform labels alone do not
-prove authority; each source must name its grain, key, clock, expected latency, duplicate rule,
-and reconciliation target.
+| Required role               | Human assignee/reference | Status |
+| --------------------------- | ------------------------ | ------ |
+| Business decision owner     |                          | OPEN   |
+| Data owner                  |                          | OPEN   |
+| Measurement reviewer        |                          | OPEN   |
+| Identity-resolution owner   |                          | OPEN   |
+| Financial-coverage owner    |                          | OPEN   |
+| Source-reconciliation owner |                          | OPEN   |
+| Attribution reviewer        |                          | OPEN   |
+| Change-control owner        |                          | OPEN   |
+| Release owner               |                          | OPEN   |
 
-## 3. Clocks, identities, and finance
+The data owner approves business meaning, mappings, clocks, exclusions, and quality acceptance. The
+financial-coverage owner approves revenue/refund/cost semantics and completeness. Source or platform
+labels never assign these responsibilities.
 
-| Required field                                        | Human entry | Status |
-| ----------------------------------------------------- | ----------- | ------ |
-| Business reporting timezone                           |             | OPEN   |
-| Reporting currency                                    |             | OPEN   |
-| Window start/end convention                           |             | OPEN   |
-| Source cutoff and late-arrival grace                  |             | OPEN   |
-| Qualified-customer unit: person, customer, or account |             | OPEN   |
-| Identity-definition version                           |             | OPEN   |
-| Revenue-recognition basis                             |             | OPEN   |
-| Refund observation horizon                            |             | OPEN   |
-| Included cost categories and allocation rules         |             | OPEN   |
-| Exchange-rate source/version, if needed               |             | OPEN   |
+## 3. Source authority
 
-## 4. Business-specific metric parameters
+Complete one row for every source. Add rows rather than combining sources with different grains,
+keys, clocks, or owners.
 
-Use [Metric definitions](METRIC_DEFINITIONS.md) for the formulas. Enter exact event/financial
-mappings and create one immutable approved version for each row.
+| Source class | Provider/source identity | Authority grain | Canonical key | Source clock | Expected latency | Duplicate rule | Reconciliation target/cadence | Owner | Effective window | Status |
+| ------------ | ------------------------ | --------------- | ------------- | ------------ | ---------------- | -------------- | ----------------------------- | ----- | ---------------- | ------ |
+| Behavioral   |                          |                 |               |              |                  |                |                               |       |                  | OPEN   |
+| Financial    |                          |                 |               |              |                  |                |                               |       |                  | OPEN   |
 
-| Metric                           | Exact mappings/parameters | Approved version | Status |
-| -------------------------------- | ------------------------- | ---------------- | ------ |
-| Qualified customer               |                           |                  | OPEN   |
-| Activation                       |                           |                  | OPEN   |
-| Purchase and purchase conversion |                           |                  | OPEN   |
-| Retention                        |                           |                  | OPEN   |
-| Revenue                          |                           |                  | OPEN   |
-| Refund                           |                           |                  | OPEN   |
-| Included costs                   |                           |                  | OPEN   |
-| Contribution margin              |                           |                  | OPEN   |
+## 4. Provider-to-canonical event mappings
 
-## 5. Minimum samples and stopping rules
+A canonical concept without an approved provider mapping remains open. Record every provider event
+name, boolean/state rule, event clock, idempotency key, exclusions, owner, effective window, and
+superseded version.
 
-Do not copy a generic number into this section. Pre-register a threshold for each decision use
-from its baseline, smallest decision-relevant effect, expected variance, exposure unit, horizon,
-and acceptable false-positive/false-negative risk.
+| Canonical concept    | Provider event name(s) | Mapping/state rule | Event clock | Idempotency key | Exclusions | Approved version | Effective window | Status |
+| -------------------- | ---------------------- | ------------------ | ----------- | --------------- | ---------- | ---------------- | ---------------- | ------ |
+| Customer established |                        |                    |             |                 |            |                  |                  | OPEN   |
+| Qualified customer   |                        |                    |             |                 |            |                  |                  | OPEN   |
+| Activation           |                        |                    |             |                 |            |                  |                  | OPEN   |
+| Purchase             |                        |                    |             |                 |            |                  |                  | OPEN   |
+| Retention            |                        |                    |             |                 |            |                  |                  | OPEN   |
 
-| Decision use                 | Eligible unit | Numeric threshold | Method/evidence | Status |
-| ---------------------------- | ------------- | ----------------- | --------------- | ------ |
-| Descriptive launch readout   |               |                   |                 | OPEN   |
-| Funnel/conversion comparison |               |                   |                 | OPEN   |
-| Mature retention cohort      |               |                   |                 | OPEN   |
-| Economics comparison         |               |                   |                 | OPEN   |
-| Experiment conclusion        |               |                   |                 | OPEN   |
+## 5. Definition parameters and immutable versions
 
-Until a threshold is approved, show only clearly labeled descriptive counts and block a
-decision-oriented comparison. A small or immature sample is not evidence of zero effect.
+Use [the definition registry](METRIC_DEFINITIONS.md). Every row needs all listed open parameters,
+an owner, inclusive effective start, optional exclusive end, and `supersedes` when applicable.
 
-## 6. Quality acceptance
+| Definition           | Exact business parameters | Approved version | Effective window | Status |
+| -------------------- | ------------------------- | ---------------- | ---------------- | ------ |
+| Customer             |                           |                  |                  | OPEN   |
+| Qualified customer   |                           |                  |                  | OPEN   |
+| Activation           |                           |                  |                  | OPEN   |
+| Qualified activation |                           |                  |                  | OPEN   |
+| Activation rate      |                           |                  |                  | OPEN   |
+| Purchase             |                           |                  |                  | OPEN   |
+| Purchase conversion  |                           |                  |                  | OPEN   |
+| Retention            |                           |                  |                  | OPEN   |
+| Retention rate       |                           |                  |                  | OPEN   |
+| Revenue              |                           |                  |                  | OPEN   |
+| Refunds              |                           |                  |                  | OPEN   |
+| Included costs       |                           |                  |                  | OPEN   |
+| Contribution margin  |                           |                  |                  | OPEN   |
+| Attribution window   |                           |                  |                  | OPEN   |
 
-Confirm all rules in [Quality policy](QUALITY_POLICY.md). Record the exact quality-policy
-version, definition-set version, source watermark, financial-coverage record, identity version,
-and snapshot hash used for the decision.
+## 6. Attribution boundary
+
+Attribution is optional, versioned, descriptive, and non-causal. It must link to an independently
+observed same-business event or financial entry.
+
+| Required human decision                     | Entry | Status |
+| ------------------------------------------- | ----- | ------ |
+| Eligible linked outcome type(s)             |       | OPEN   |
+| Allowed attribution method(s)               |       | OPEN   |
+| Model/version                               |       | OPEN   |
+| Window anchor/outcome clock                 |       | OPEN   |
+| Eligible touchpoint kinds                   |       | OPEN   |
+| Click-through duration                      |       | OPEN   |
+| View-through duration                       |       | OPEN   |
+| Other touchpoint duration rules             |       | OPEN   |
+| Timezone and late-arrival grace             |       | OPEN   |
+| Identity-definition version                 |       | OPEN   |
+| Confidence basis                            |       | OPEN   |
+| Equivalent active-claim reconciliation rule |       | OPEN   |
+| Effective window and superseded policy      |       | OPEN   |
+| Attribution reviewer                        |       | OPEN   |
+
+No value here may be described as incremental or causal unless a separate approved causal design
+supports that conclusion. This pack grants no such authority.
+
+## 7. Reporting window and finance
+
+| Required human decision                       | Entry | Status |
+| --------------------------------------------- | ----- | ------ |
+| Business reporting timezone                   |       | OPEN   |
+| Window start, inclusive                       |       | OPEN   |
+| Window end, exclusive                         |       | OPEN   |
+| Source cutoff                                 |       | OPEN   |
+| Late-arrival grace                            |       | OPEN   |
+| Immutable snapshot/revision                   |       | OPEN   |
+| Reporting currency                            |       | OPEN   |
+| Revenue-recognition basis and clock           |       | OPEN   |
+| Refund observation horizon and treatment      |       | OPEN   |
+| Included-cost categories and allocation rules |       | OPEN   |
+| Coverage standard                             |       | OPEN   |
+| Exchange-rate source/version, if needed       |       | OPEN   |
+
+## 8. Minimum usable samples
+
+Do not copy a generic number. Pre-register each threshold from the baseline, eligible unit,
+smallest decision-relevant effect, expected variance, outcome horizon, and accepted
+false-positive/false-negative risk.
+
+| Decision use                 | Eligible unit | Numeric threshold | Baseline/effect/variance/horizon | Method evidence | Status |
+| ---------------------------- | ------------- | ----------------- | -------------------------------- | --------------- | ------ |
+| Descriptive launch readout   |               |                   |                                  |                 | OPEN   |
+| Funnel/conversion comparison |               |                   |                                  |                 | OPEN   |
+| Mature retention cohort      |               |                   |                                  |                 | OPEN   |
+| Economics comparison         |               |                   |                                  |                 | OPEN   |
+| Experiment conclusion        |               |                   |                                  |                 | OPEN   |
+
+Until an exact-use threshold is approved and met, show only scoped descriptive counts with the
+observed sample and maturity label.
+
+## 9. Quality and change-control evidence
 
 | Required evidence              | Identifier/version | Status   |
 | ------------------------------ | ------------------ | -------- |
-| Definition set                 | `1.0.0-draft.1`    | UNSIGNED |
-| Quality policy                 | `1.0.0-draft.1`    | UNSIGNED |
-| Identity state                 |                    | OPEN     |
+| Definition set                 | `1.2.0-draft.1`    | UNSIGNED |
+| Quality policy                 | `1.2.0-draft.1`    | UNSIGNED |
+| Attribution policy/window      | `1.2.0-draft.1`    | UNSIGNED |
+| Use-eligibility policy         | `1.2.0-draft.1`    | UNSIGNED |
+| Change-control policy          | `1.2.0-draft.1`    | UNSIGNED |
+| Identity definition/state      |                    | OPEN     |
 | Source watermark(s)            |                    | OPEN     |
 | Financial coverage             |                    | OPEN     |
 | Immutable Measurement snapshot |                    | OPEN     |
+| Approval-subject SHA-256       |                    | OPEN     |
 
-## 7. Human approvals
+Confirm every rule in [the quality policy](QUALITY_POLICY.md) and every immutable-version rule in
+[approval and change control](APPROVAL_AND_CHANGE_CONTROL.md).
 
-Signing means the reviewer inspected the exact versions above. Blank or missing approval means
-not approved.
+## 10. Human approvals
 
-| Role                    | Name | Signature/reference | Signed at | Status   |
-| ----------------------- | ---- | ------------------- | --------- | -------- |
-| Data owner              |      |                     |           | UNSIGNED |
-| Business owner or admin |      |                     |           | UNSIGNED |
-| Measurement reviewer    |      |                     |           | UNSIGNED |
+Each signature must identify the same exact approval-subject hash. Blank or missing means
+unapproved.
+
+| Role                    | Name | Signature/reference | Signed at | Approval-subject hash | Status   |
+| ----------------------- | ---- | ------------------- | --------- | --------------------- | -------- |
+| Data owner              |      |                     |           |                       | UNSIGNED |
+| Business owner or admin |      |                     |           |                       | UNSIGNED |
+| Measurement reviewer    |      |                     |           |                       | UNSIGNED |
+
+A completed form still does not enable spend, publishing, diagnosis, experiment execution, or
+production deployment. Those require their own approved authority and evidence.

@@ -7,17 +7,25 @@
   "required": [
     "schemaRef",
     "packId",
+    "artifactKind",
     "schemaVersion",
     "definitionSetVersion",
     "status",
     "verifiedAt",
+    "approvalSubjectHash",
     "provenance",
     "launchSelection",
+    "authorityAssignments",
+    "sourceAuthorities",
+    "eventDefinitions",
     "humanApprovals",
     "metricDefinitions",
+    "attributionPolicy",
+    "useEligibilityPolicy",
     "reportingWindow",
     "minimumSample",
     "qualityPolicy",
+    "changeControl",
     "releaseGate"
   ],
   "properties": {
@@ -25,18 +33,35 @@
       "const": "schemas/measurement/launch-pack/measurement-launch-pack.schema.json"
     },
     "packId": { "const": "first-launch-measurement-pack" },
-    "schemaVersion": { "const": "1.0.0" },
+    "artifactKind": { "const": "UNSIGNED_OPEN_TEMPLATE_NOT_BUSINESS_EVIDENCE" },
+    "schemaVersion": { "const": "1.2.0" },
     "definitionSetVersion": { "$ref": "#/$defs/version" },
     "status": {
       "enum": ["DRAFT_OPEN_DECISIONS", "READY_FOR_SIGNATURE", "APPROVED"]
     },
     "verifiedAt": { "$ref": "#/$defs/date" },
+    "approvalSubjectHash": { "$ref": "#/$defs/nullableSha256" },
     "provenance": {
       "type": "array",
       "minItems": 4,
       "items": { "$ref": "#/$defs/provenance" }
     },
     "launchSelection": { "$ref": "#/$defs/launchSelection" },
+    "authorityAssignments": {
+      "type": "array",
+      "minItems": 9,
+      "items": { "$ref": "#/$defs/authorityAssignment" }
+    },
+    "sourceAuthorities": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/$defs/sourceAuthority" }
+    },
+    "eventDefinitions": {
+      "type": "array",
+      "minItems": 5,
+      "items": { "$ref": "#/$defs/eventDefinition" }
+    },
     "humanApprovals": {
       "type": "array",
       "minItems": 3,
@@ -44,15 +69,19 @@
     },
     "metricDefinitions": {
       "type": "array",
-      "minItems": 8,
+      "minItems": 14,
       "items": { "$ref": "#/$defs/metricDefinition" }
     },
+    "attributionPolicy": { "$ref": "#/$defs/attributionPolicy" },
+    "useEligibilityPolicy": { "$ref": "#/$defs/useEligibilityPolicy" },
     "reportingWindow": { "$ref": "#/$defs/reportingWindow" },
     "minimumSample": { "$ref": "#/$defs/minimumSample" },
     "qualityPolicy": { "$ref": "#/$defs/qualityPolicy" },
+    "changeControl": { "$ref": "#/$defs/changeControl" },
     "releaseGate": {
       "enum": [
         "BLOCKED_PENDING_SELECTION",
+        "BLOCKED_PENDING_DEFINITION_COMPLETION",
         "BLOCKED_PENDING_HUMAN_APPROVAL",
         "APPROVED_FOR_EXACT_VERSION"
       ]
@@ -63,16 +92,54 @@
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-draft\\.[0-9]+)?$"
     },
+    "nullableVersion": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-draft\\.[0-9]+)?$"
+    },
     "date": {
       "type": "string",
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
     },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
     "nullableString": {
       "type": ["string", "null"]
+    },
+    "nullableTimestamp": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "nullableSha256": {
+      "type": ["string", "null"],
+      "pattern": "^[a-f0-9]{64}$"
     },
     "nonEmptyString": {
       "type": "string",
       "minLength": 1
+    },
+    "authorityRole": {
+      "enum": [
+        "BUSINESS_DECISION_OWNER",
+        "DATA_OWNER",
+        "MEASUREMENT_REVIEWER",
+        "IDENTITY_RESOLUTION_OWNER",
+        "FINANCIAL_COVERAGE_OWNER",
+        "SOURCE_RECONCILIATION_OWNER",
+        "ATTRIBUTION_REVIEWER",
+        "CHANGE_CONTROL_OWNER",
+        "RELEASE_OWNER"
+      ]
+    },
+    "effectiveWindow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["validFromInclusive", "validToExclusive"],
+      "properties": {
+        "validFromInclusive": { "$ref": "#/$defs/nullableTimestamp" },
+        "validToExclusive": { "$ref": "#/$defs/nullableTimestamp" }
+      }
     },
     "use": {
       "enum": [
@@ -151,10 +218,127 @@
         }
       }
     },
+    "authorityAssignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "status", "assignee", "responsibility", "requiredForApproval"],
+      "properties": {
+        "role": { "$ref": "#/$defs/authorityRole" },
+        "status": { "enum": ["OPEN", "ASSIGNED"] },
+        "assignee": { "$ref": "#/$defs/nullableString" },
+        "responsibility": { "$ref": "#/$defs/nonEmptyString" },
+        "requiredForApproval": { "type": "boolean" }
+      }
+    },
+    "sourceAuthority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceClass",
+        "status",
+        "provider",
+        "sourceIdentity",
+        "authorityGrain",
+        "canonicalKeyRule",
+        "sourceClock",
+        "expectedLatency",
+        "duplicateRule",
+        "reconciliationTarget",
+        "ownerRole",
+        "effectiveWindow",
+        "supersedes"
+      ],
+      "properties": {
+        "sourceClass": { "enum": ["BEHAVIORAL", "FINANCIAL"] },
+        "status": { "enum": ["OPEN", "APPROVED"] },
+        "provider": { "$ref": "#/$defs/nullableString" },
+        "sourceIdentity": { "$ref": "#/$defs/nullableString" },
+        "authorityGrain": { "$ref": "#/$defs/nullableString" },
+        "canonicalKeyRule": { "$ref": "#/$defs/nullableString" },
+        "sourceClock": { "$ref": "#/$defs/nullableString" },
+        "expectedLatency": { "$ref": "#/$defs/nullableString" },
+        "duplicateRule": { "$ref": "#/$defs/nullableString" },
+        "reconciliationTarget": { "$ref": "#/$defs/nullableString" },
+        "ownerRole": { "$ref": "#/$defs/authorityRole" },
+        "effectiveWindow": { "$ref": "#/$defs/effectiveWindow" },
+        "supersedes": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "eventDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonicalEventKey",
+        "definitionVersion",
+        "approvalStatus",
+        "ownerRole",
+        "effectiveWindow",
+        "supersedes",
+        "providerEventNames",
+        "mappingRule",
+        "eventClock",
+        "idempotencyKeyRule",
+        "exclusionRule",
+        "requiredParameters",
+        "openParameters",
+        "affectedUses",
+        "changePolicy"
+      ],
+      "properties": {
+        "canonicalEventKey": {
+          "enum": [
+            "CUSTOMER_ESTABLISHED",
+            "QUALIFIED_CUSTOMER",
+            "ACTIVATION",
+            "PURCHASE",
+            "RETENTION"
+          ]
+        },
+        "definitionVersion": { "$ref": "#/$defs/version" },
+        "approvalStatus": { "enum": ["DRAFT", "APPROVED", "REJECTED"] },
+        "ownerRole": { "const": "DATA_OWNER" },
+        "effectiveWindow": { "$ref": "#/$defs/effectiveWindow" },
+        "supersedes": { "$ref": "#/$defs/nullableString" },
+        "providerEventNames": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "mappingRule": { "$ref": "#/$defs/nullableString" },
+        "eventClock": { "$ref": "#/$defs/nullableString" },
+        "idempotencyKeyRule": { "$ref": "#/$defs/nullableString" },
+        "exclusionRule": { "$ref": "#/$defs/nullableString" },
+        "requiredParameters": {
+          "type": "array",
+          "minItems": 5,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "openParameters": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "affectedUses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/use" }
+        },
+        "changePolicy": { "const": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION" }
+      }
+    },
     "humanApproval": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["role", "status", "name", "approvalReference", "approvedAt"],
+      "required": [
+        "role",
+        "status",
+        "name",
+        "approvalReference",
+        "approvedAt",
+        "approvalSubjectHash"
+      ],
       "properties": {
         "role": {
           "enum": ["DATA_OWNER", "BUSINESS_OWNER_OR_ADMIN", "MEASUREMENT_REVIEWER"]
@@ -162,7 +346,8 @@
         "status": { "enum": ["UNSIGNED", "SIGNED"] },
         "name": { "$ref": "#/$defs/nullableString" },
         "approvalReference": { "$ref": "#/$defs/nullableString" },
-        "approvedAt": { "$ref": "#/$defs/nullableString" }
+        "approvedAt": { "$ref": "#/$defs/nullableTimestamp" },
+        "approvalSubjectHash": { "$ref": "#/$defs/nullableSha256" }
       }
     },
     "metricDefinition": {
@@ -173,7 +358,8 @@
         "definitionVersion",
         "approvalStatus",
         "approvedBy",
-        "effectiveAt",
+        "ownerRole",
+        "effectiveWindow",
         "supersedes",
         "m0Kind",
         "mappingStatus",
@@ -188,20 +374,27 @@
       "properties": {
         "metricKey": {
           "enum": [
+            "customer",
             "qualified_customer",
+            "activation",
+            "qualified_activation",
             "activation_rate",
+            "purchase",
             "purchase_conversion",
+            "retention",
             "retention_rate",
             "revenue",
             "refund",
             "included_costs",
-            "contribution_margin"
+            "contribution_margin",
+            "attribution_window"
           ]
         },
         "definitionVersion": { "$ref": "#/$defs/version" },
         "approvalStatus": { "enum": ["DRAFT", "APPROVED", "REJECTED"] },
         "approvedBy": { "$ref": "#/$defs/nullableString" },
-        "effectiveAt": { "$ref": "#/$defs/nullableString" },
+        "ownerRole": { "const": "DATA_OWNER" },
+        "effectiveWindow": { "$ref": "#/$defs/effectiveWindow" },
         "supersedes": { "$ref": "#/$defs/nullableString" },
         "m0Kind": {
           "enum": [
@@ -219,7 +412,10 @@
           "enum": [
             "DIRECT_M0_KIND",
             "PROVISIONAL_QUALIFIED_LEAD_MAPPING",
-            "DERIVED_FROM_REFUND_FINANCIAL_ENTRIES"
+            "DERIVED_FROM_REFUND_FINANCIAL_ENTRIES",
+            "BUSINESS_DEFINITION_ONLY",
+            "DERIVED_FROM_QUALIFIED_CUSTOMER_AND_ACTIVATION",
+            "NON_CAUSAL_ATTRIBUTION_POLICY"
           ]
         },
         "semanticDefinition": { "$ref": "#/$defs/nonEmptyString" },
@@ -247,12 +443,141 @@
         }
       }
     },
+    "attributionPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policyVersion",
+        "approvalStatus",
+        "ownerRole",
+        "effectiveWindow",
+        "supersedes",
+        "claimBoundary",
+        "outcomeLinkRequired",
+        "eligibleOutcomeRecordTypes",
+        "allowedMethods",
+        "modelVersion",
+        "attributionWindowDefinitionVersion",
+        "allowedWindows",
+        "identityDefinitionVersion",
+        "confidenceBasis",
+        "requiredParameters",
+        "openParameters",
+        "equivalentActiveClaimPolicy",
+        "incrementalityAuthority",
+        "affectedUses"
+      ],
+      "properties": {
+        "policyVersion": { "$ref": "#/$defs/version" },
+        "approvalStatus": { "enum": ["DRAFT", "APPROVED"] },
+        "ownerRole": { "const": "ATTRIBUTION_REVIEWER" },
+        "effectiveWindow": { "$ref": "#/$defs/effectiveWindow" },
+        "supersedes": { "$ref": "#/$defs/nullableString" },
+        "claimBoundary": { "const": "DERIVED_NON_CAUSAL_CLAIM_SEPARATE_FROM_OUTCOME" },
+        "outcomeLinkRequired": { "const": true },
+        "eligibleOutcomeRecordTypes": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "enum": ["BEHAVIORAL_EVENT", "FINANCIAL_ENTRY"] }
+        },
+        "allowedMethods": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "modelVersion": { "$ref": "#/$defs/nullableString" },
+        "attributionWindowDefinitionVersion": { "$ref": "#/$defs/nullableVersion" },
+        "allowedWindows": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "identityDefinitionVersion": { "$ref": "#/$defs/nullableString" },
+        "confidenceBasis": { "$ref": "#/$defs/nullableString" },
+        "requiredParameters": {
+          "type": "array",
+          "minItems": 6,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "openParameters": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "equivalentActiveClaimPolicy": {
+          "const": "RECONCILE_OR_SUPERSEDE_BEFORE_USE"
+        },
+        "incrementalityAuthority": { "const": "NONE" },
+        "affectedUses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/use" }
+        }
+      }
+    },
+    "useEligibilityPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policyVersion",
+        "approvalStatus",
+        "scope",
+        "runtimeAssessmentRequired",
+        "missingEvidenceStatus",
+        "decisions"
+      ],
+      "properties": {
+        "policyVersion": { "$ref": "#/$defs/version" },
+        "approvalStatus": { "enum": ["DRAFT", "APPROVED"] },
+        "scope": { "const": "PER_USE_PER_SNAPSHOT" },
+        "runtimeAssessmentRequired": { "const": true },
+        "missingEvidenceStatus": { "const": "BLOCKED" },
+        "decisions": {
+          "type": "array",
+          "minItems": 19,
+          "items": { "$ref": "#/$defs/useEligibilityDecision" }
+        }
+      }
+    },
+    "useEligibilityDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "use",
+        "draftDefaultStatus",
+        "requiredEvidence",
+        "qualityRuleIds",
+        "runtimeDecisionRequired"
+      ],
+      "properties": {
+        "use": { "$ref": "#/$defs/use" },
+        "draftDefaultStatus": { "enum": ["REVIEW_REQUIRED", "BLOCKED"] },
+        "requiredEvidence": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "qualityRuleIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "runtimeDecisionRequired": { "const": true }
+      }
+    },
     "reportingWindow": {
       "type": "object",
       "additionalProperties": false,
       "required": [
         "definitionVersion",
         "approvalStatus",
+        "ownerRole",
+        "semanticDefinition",
         "timezone",
         "windowStartInclusive",
         "windowEndExclusive",
@@ -260,11 +585,14 @@
         "lateArrivalGrace",
         "maturityRule",
         "partialWindowPolicy",
+        "requiredParameters",
         "openParameters"
       ],
       "properties": {
         "definitionVersion": { "$ref": "#/$defs/version" },
         "approvalStatus": { "enum": ["DRAFT", "APPROVED"] },
+        "ownerRole": { "const": "DATA_OWNER" },
+        "semanticDefinition": { "$ref": "#/$defs/nonEmptyString" },
         "timezone": { "$ref": "#/$defs/nullableString" },
         "windowStartInclusive": { "$ref": "#/$defs/nullableString" },
         "windowEndExclusive": { "$ref": "#/$defs/nullableString" },
@@ -273,6 +601,12 @@
         "maturityRule": { "$ref": "#/$defs/nonEmptyString" },
         "partialWindowPolicy": {
           "const": "BLOCK_AFFECTED_COHORTS_AND_COMPARISONS"
+        },
+        "requiredParameters": {
+          "type": "array",
+          "minItems": 5,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
         },
         "openParameters": {
           "type": "array",
@@ -284,14 +618,37 @@
     "minimumSample": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["definitionVersion", "approvalStatus", "method", "policy", "thresholds"],
+      "required": [
+        "definitionVersion",
+        "approvalStatus",
+        "ownerRole",
+        "semanticDefinition",
+        "method",
+        "policy",
+        "requiredParameters",
+        "openParameters",
+        "thresholds"
+      ],
       "properties": {
         "definitionVersion": { "$ref": "#/$defs/version" },
         "approvalStatus": { "enum": ["DRAFT", "APPROVED"] },
+        "ownerRole": { "const": "MEASUREMENT_REVIEWER" },
+        "semanticDefinition": { "$ref": "#/$defs/nonEmptyString" },
         "method": {
           "const": "PRE_REGISTER_PER_DECISION_USE"
         },
         "policy": { "$ref": "#/$defs/nonEmptyString" },
+        "requiredParameters": {
+          "type": "array",
+          "minItems": 5,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "openParameters": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
         "thresholds": {
           "type": "array",
           "minItems": 5,
@@ -322,14 +679,29 @@
     "qualityPolicy": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["policyVersion", "approvalStatus", "scope", "rules"],
+      "required": [
+        "policyVersion",
+        "approvalStatus",
+        "ownerRole",
+        "semanticDefinition",
+        "scope",
+        "openParameters",
+        "rules"
+      ],
       "properties": {
         "policyVersion": { "$ref": "#/$defs/version" },
         "approvalStatus": { "enum": ["DRAFT", "APPROVED"] },
+        "ownerRole": { "const": "DATA_OWNER" },
+        "semanticDefinition": { "$ref": "#/$defs/nonEmptyString" },
         "scope": { "const": "AFFECTED_USE_FAIL_CLOSED" },
+        "openParameters": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
         "rules": {
           "type": "array",
-          "minItems": 10,
+          "minItems": 12,
           "items": { "$ref": "#/$defs/qualityRule" }
         }
       }
@@ -368,6 +740,84 @@
           "type": "array",
           "uniqueItems": true,
           "items": { "$ref": "#/$defs/nonEmptyString" }
+        }
+      }
+    },
+    "changeControl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policyVersion",
+        "approvalStatus",
+        "ownerRole",
+        "immutableHistory",
+        "semanticChangePolicy",
+        "effectiveWindowPolicy",
+        "requiredChangeRecord",
+        "promotionSteps",
+        "rollback"
+      ],
+      "properties": {
+        "policyVersion": { "$ref": "#/$defs/version" },
+        "approvalStatus": { "enum": ["DRAFT", "APPROVED"] },
+        "ownerRole": { "const": "CHANGE_CONTROL_OWNER" },
+        "immutableHistory": { "const": true },
+        "semanticChangePolicy": { "const": "NEW_VERSION_WITH_SUPERSEDES_LINK" },
+        "effectiveWindowPolicy": {
+          "const": "NON_OVERLAPPING_APPROVED_WINDOWS_PER_BUSINESS_KEY"
+        },
+        "requiredChangeRecord": {
+          "type": "array",
+          "minItems": 8,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "promotionSteps": {
+          "type": "array",
+          "minItems": 7,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "PROPOSE_NEW_VERSION",
+              "REPLAY_HISTORICAL_WINDOWS",
+              "COMPARE_OLD_AND_NEW_OUTPUTS",
+              "REVIEW_AFFECTED_USES",
+              "APPROVE_EXACT_VERSION_AND_EFFECTIVE_WINDOW",
+              "ISSUE_NEW_QUALITY_ASSESSMENT_AND_SNAPSHOT",
+              "MONITOR_AND_ROLL_BACK_IF_TRIGGERED"
+            ]
+          }
+        },
+        "rollback": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "triggerConditions",
+            "immediateAction",
+            "recoveryAction",
+            "historyPolicy",
+            "approvalRequired"
+          ],
+          "properties": {
+            "mode": { "const": "NEW_VERSION_RESTORING_PRIOR_APPROVED_SEMANTICS" },
+            "triggerConditions": {
+              "type": "array",
+              "minItems": 4,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/nonEmptyString" }
+            },
+            "immediateAction": {
+              "const": "BLOCK_AFFECTED_USES_AND_FREEZE_CONSEQUENTIAL_ACTIONS"
+            },
+            "recoveryAction": {
+              "const": "APPROVE_REPLACEMENT_VERSION_THEN_REASSESS_AND_RESNAPSHOT"
+            },
+            "historyPolicy": {
+              "const": "NEVER_REWRITE_OR_DELETE_PRIOR_DEFINITIONS_AS_ROLLBACK"
+            },
+            "approvalRequired": { "const": true }
+          }
         }
       }
     }

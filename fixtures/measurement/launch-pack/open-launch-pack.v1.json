@@ -1,39 +1,41 @@
 {
   "schemaRef": "schemas/measurement/launch-pack/measurement-launch-pack.schema.json",
   "packId": "first-launch-measurement-pack",
-  "schemaVersion": "1.0.0",
-  "definitionSetVersion": "1.0.0-draft.1",
+  "artifactKind": "UNSIGNED_OPEN_TEMPLATE_NOT_BUSINESS_EVIDENCE",
+  "schemaVersion": "1.2.0",
+  "definitionSetVersion": "1.2.0-draft.1",
   "status": "DRAFT_OPEN_DECISIONS",
-  "verifiedAt": "2026-08-30",
+  "verifiedAt": "2026-08-31",
+  "approvalSubjectHash": null,
   "provenance": [
     {
       "path": "STATE.md",
       "locator": "Immediate next actions, item 3",
-      "repositoryState": "base eb834346d176525f21293aa03ca83c2e24ac0fef",
+      "repositoryState": "base 6c3717480b5af3c137e296cc70d9da3197839838",
       "conclusion": "The first launch category, data owner, and business-specific definitions still require selection and approval."
     },
     {
       "path": "docs/16_RISKS_OPEN_QUESTIONS_AND_ASSUMPTIONS.md",
       "locator": "Main open questions, item 1",
-      "repositoryState": "base eb834346d176525f21293aa03ca83c2e24ac0fef",
+      "repositoryState": "base 6c3717480b5af3c137e296cc70d9da3197839838",
       "conclusion": "The first launch category is explicitly an open question."
     },
     {
       "path": "OBJECTIVES.md",
       "locator": "Initial launch categories",
-      "repositoryState": "base eb834346d176525f21293aa03ca83c2e24ac0fef",
+      "repositoryState": "base 6c3717480b5af3c137e296cc70d9da3197839838",
       "conclusion": "Four category families are prioritized, but none is selected."
     },
     {
       "path": "docs/00_PRODUCT_VISION.md",
       "locator": "Initial focus and eventual scope",
-      "repositoryState": "base eb834346d176525f21293aa03ca83c2e24ac0fef",
+      "repositoryState": "base 6c3717480b5af3c137e296cc70d9da3197839838",
       "conclusion": "Nexas Work is only a possible laboratory, not an approved test business."
     },
     {
       "path": "experience/DECISIONS.md",
       "locator": "Decision dated 2026-08-29",
-      "repositoryState": "base eb834346d176525f21293aa03ca83c2e24ac0fef",
+      "repositoryState": "base 6c3717480b5af3c137e296cc70d9da3197839838",
       "conclusion": "Measurement M0 awaits data-owner approval of the first business definitions."
     }
   ],
@@ -57,36 +59,396 @@
     "candidateListStatus": "PRIORITY_LIST_NOT_SELECTION",
     "nexasWorkStatus": "HYPOTHESIS_NOT_SELECTION"
   },
+  "authorityAssignments": [
+    {
+      "role": "BUSINESS_DECISION_OWNER",
+      "status": "OPEN",
+      "assignee": null,
+      "responsibility": "Own the launch objective, outcome hierarchy, and decision this pack may support.",
+      "requiredForApproval": true
+    },
+    {
+      "role": "DATA_OWNER",
+      "status": "OPEN",
+      "assignee": null,
+      "responsibility": "Approve business event and metric meanings, mappings, clocks, and data-quality acceptance.",
+      "requiredForApproval": true
+    },
+    {
+      "role": "MEASUREMENT_REVIEWER",
+      "status": "OPEN",
+      "assignee": null,
+      "responsibility": "Independently review formulas, windows, eligibility dependencies, and comparison safety.",
+      "requiredForApproval": true
+    },
+    {
+      "role": "IDENTITY_RESOLUTION_OWNER",
+      "status": "OPEN",
+      "assignee": null,
+      "responsibility": "Own the approved identity unit, resolution rules, conflict treatment, and version.",
+      "requiredForApproval": true
+    },
+    {
+      "role": "FINANCIAL_COVERAGE_OWNER",
+      "status": "OPEN",
+      "assignee": null,
+      "responsibility": "Own revenue recognition, refunds, included-cost categories, allocation, and coverage evidence.",
+      "requiredForApproval": true
+    },
+    {
+      "role": "SOURCE_RECONCILIATION_OWNER",
+      "status": "OPEN",
+      "assignee": null,
+      "responsibility": "Own source authority, watermarks, latency, duplicates, gaps, and reconciliation cadence.",
+      "requiredForApproval": true
+    },
+    {
+      "role": "ATTRIBUTION_REVIEWER",
+      "status": "OPEN",
+      "assignee": null,
+      "responsibility": "Approve descriptive attribution methods and prevent attribution claims from becoming causal claims.",
+      "requiredForApproval": true
+    },
+    {
+      "role": "CHANGE_CONTROL_OWNER",
+      "status": "OPEN",
+      "assignee": null,
+      "responsibility": "Own definition changes, replay evidence, effective windows, rollback triggers, and recovery records.",
+      "requiredForApproval": true
+    },
+    {
+      "role": "RELEASE_OWNER",
+      "status": "OPEN",
+      "assignee": null,
+      "responsibility": "Confirm every gate is closed for the exact approval hash before launch measurement use.",
+      "requiredForApproval": true
+    }
+  ],
+  "sourceAuthorities": [
+    {
+      "sourceClass": "BEHAVIORAL",
+      "status": "OPEN",
+      "provider": null,
+      "sourceIdentity": null,
+      "authorityGrain": null,
+      "canonicalKeyRule": null,
+      "sourceClock": null,
+      "expectedLatency": null,
+      "duplicateRule": null,
+      "reconciliationTarget": null,
+      "ownerRole": "SOURCE_RECONCILIATION_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
+      "supersedes": null
+    },
+    {
+      "sourceClass": "FINANCIAL",
+      "status": "OPEN",
+      "provider": null,
+      "sourceIdentity": null,
+      "authorityGrain": null,
+      "canonicalKeyRule": null,
+      "sourceClock": null,
+      "expectedLatency": null,
+      "duplicateRule": null,
+      "reconciliationTarget": null,
+      "ownerRole": "FINANCIAL_COVERAGE_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
+      "supersedes": null
+    }
+  ],
+  "eventDefinitions": [
+    {
+      "canonicalEventKey": "CUSTOMER_ESTABLISHED",
+      "definitionVersion": "1.2.0-draft.1",
+      "approvalStatus": "DRAFT",
+      "ownerRole": "DATA_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
+      "supersedes": null,
+      "providerEventNames": [],
+      "mappingRule": null,
+      "eventClock": null,
+      "idempotencyKeyRule": null,
+      "exclusionRule": null,
+      "requiredParameters": [
+        "provider_event_names",
+        "mapping_rule",
+        "event_clock",
+        "idempotency_key_rule",
+        "exclusion_rule",
+        "effective_window"
+      ],
+      "openParameters": [
+        "provider_event_names",
+        "mapping_rule",
+        "event_clock",
+        "idempotency_key_rule",
+        "exclusion_rule",
+        "effective_window"
+      ],
+      "affectedUses": [
+        "QUALIFIED_CUSTOMER_COUNT",
+        "ACTIVATION_RATE",
+        "PURCHASE_CONVERSION",
+        "RETENTION_RATE",
+        "IDENTITY_DEPENDENT_FUNNEL",
+        "GROWTH_DIAGNOSIS"
+      ],
+      "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+    },
+    {
+      "canonicalEventKey": "QUALIFIED_CUSTOMER",
+      "definitionVersion": "1.2.0-draft.1",
+      "approvalStatus": "DRAFT",
+      "ownerRole": "DATA_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
+      "supersedes": null,
+      "providerEventNames": [],
+      "mappingRule": null,
+      "eventClock": null,
+      "idempotencyKeyRule": null,
+      "exclusionRule": null,
+      "requiredParameters": [
+        "provider_event_names",
+        "mapping_rule",
+        "event_clock",
+        "idempotency_key_rule",
+        "exclusion_rule",
+        "effective_window"
+      ],
+      "openParameters": [
+        "provider_event_names",
+        "mapping_rule",
+        "event_clock",
+        "idempotency_key_rule",
+        "exclusion_rule",
+        "effective_window"
+      ],
+      "affectedUses": [
+        "QUALIFIED_CUSTOMER_COUNT",
+        "ACTIVATION_RATE",
+        "PURCHASE_CONVERSION",
+        "IDENTITY_DEPENDENT_FUNNEL",
+        "ATTRIBUTION_REPORTING",
+        "GROWTH_DIAGNOSIS"
+      ],
+      "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+    },
+    {
+      "canonicalEventKey": "ACTIVATION",
+      "definitionVersion": "1.2.0-draft.1",
+      "approvalStatus": "DRAFT",
+      "ownerRole": "DATA_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
+      "supersedes": null,
+      "providerEventNames": [],
+      "mappingRule": null,
+      "eventClock": null,
+      "idempotencyKeyRule": null,
+      "exclusionRule": null,
+      "requiredParameters": [
+        "provider_event_names",
+        "mapping_rule",
+        "event_clock",
+        "idempotency_key_rule",
+        "exclusion_rule",
+        "effective_window"
+      ],
+      "openParameters": [
+        "provider_event_names",
+        "mapping_rule",
+        "event_clock",
+        "idempotency_key_rule",
+        "exclusion_rule",
+        "effective_window"
+      ],
+      "affectedUses": [
+        "ACTIVATION_RATE",
+        "RETENTION_RATE",
+        "IDENTITY_DEPENDENT_FUNNEL",
+        "ATTRIBUTION_REPORTING",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS"
+      ],
+      "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+    },
+    {
+      "canonicalEventKey": "PURCHASE",
+      "definitionVersion": "1.2.0-draft.1",
+      "approvalStatus": "DRAFT",
+      "ownerRole": "DATA_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
+      "supersedes": null,
+      "providerEventNames": [],
+      "mappingRule": null,
+      "eventClock": null,
+      "idempotencyKeyRule": null,
+      "exclusionRule": null,
+      "requiredParameters": [
+        "provider_event_names",
+        "mapping_rule",
+        "event_clock",
+        "idempotency_key_rule",
+        "exclusion_rule",
+        "effective_window"
+      ],
+      "openParameters": [
+        "provider_event_names",
+        "mapping_rule",
+        "event_clock",
+        "idempotency_key_rule",
+        "exclusion_rule",
+        "effective_window"
+      ],
+      "affectedUses": [
+        "PURCHASE_CONVERSION",
+        "ATTRIBUTION_REPORTING",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS"
+      ],
+      "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+    },
+    {
+      "canonicalEventKey": "RETENTION",
+      "definitionVersion": "1.2.0-draft.1",
+      "approvalStatus": "DRAFT",
+      "ownerRole": "DATA_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
+      "supersedes": null,
+      "providerEventNames": [],
+      "mappingRule": null,
+      "eventClock": null,
+      "idempotencyKeyRule": null,
+      "exclusionRule": null,
+      "requiredParameters": [
+        "provider_event_names",
+        "mapping_rule",
+        "event_clock",
+        "idempotency_key_rule",
+        "exclusion_rule",
+        "effective_window"
+      ],
+      "openParameters": [
+        "provider_event_names",
+        "mapping_rule",
+        "event_clock",
+        "idempotency_key_rule",
+        "exclusion_rule",
+        "effective_window"
+      ],
+      "affectedUses": [
+        "RETENTION_RATE",
+        "CUSTOMER_LTV",
+        "ATTRIBUTION_REPORTING",
+        "COHORT_COMPARISON",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS"
+      ],
+      "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+    }
+  ],
   "humanApprovals": [
     {
       "role": "DATA_OWNER",
       "status": "UNSIGNED",
       "name": null,
       "approvalReference": null,
-      "approvedAt": null
+      "approvedAt": null,
+      "approvalSubjectHash": null
     },
     {
       "role": "BUSINESS_OWNER_OR_ADMIN",
       "status": "UNSIGNED",
       "name": null,
       "approvalReference": null,
-      "approvedAt": null
+      "approvedAt": null,
+      "approvalSubjectHash": null
     },
     {
       "role": "MEASUREMENT_REVIEWER",
       "status": "UNSIGNED",
       "name": null,
       "approvalReference": null,
-      "approvedAt": null
+      "approvedAt": null,
+      "approvalSubjectHash": null
     }
   ],
   "metricDefinitions": [
     {
-      "metricKey": "qualified_customer",
-      "definitionVersion": "1.0.0-draft.1",
+      "metricKey": "customer",
+      "definitionVersion": "1.2.0-draft.1",
       "approvalStatus": "DRAFT",
       "approvedBy": null,
-      "effectiveAt": null,
+      "ownerRole": "DATA_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
+      "supersedes": null,
+      "m0Kind": null,
+      "mappingStatus": "BUSINESS_DEFINITION_ONLY",
+      "semanticDefinition": "One deduplicated resolved person, customer, or account whose approved business-specific relationship evidence establishes customer status at the event time; a lead, signup, anonymous visitor, or provider label is not automatically a customer.",
+      "formula": "count_distinct(resolved_entity where approved_customer_status_rule is true)",
+      "unit": "resolved person, customer, or account chosen by the business",
+      "requiredParameters": [
+        "entity_unit",
+        "customer_start_evidence",
+        "customer_end_rule",
+        "identity_definition_version",
+        "deduplication_key_rule",
+        "test_internal_and_fraud_exclusions",
+        "effective_window"
+      ],
+      "openParameters": [
+        "entity_unit",
+        "customer_start_evidence",
+        "customer_end_rule",
+        "identity_definition_version",
+        "deduplication_key_rule",
+        "test_internal_and_fraud_exclusions",
+        "effective_window"
+      ],
+      "affectedUses": [
+        "QUALIFIED_CUSTOMER_COUNT",
+        "ACTIVATION_RATE",
+        "PURCHASE_CONVERSION",
+        "RETENTION_RATE",
+        "CUSTOMER_LTV",
+        "IDENTITY_DEPENDENT_FUNNEL",
+        "GROWTH_DIAGNOSIS"
+      ],
+      "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+    },
+    {
+      "metricKey": "qualified_customer",
+      "definitionVersion": "1.2.0-draft.1",
+      "approvalStatus": "DRAFT",
+      "approvedBy": null,
+      "ownerRole": "DATA_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
       "supersedes": null,
       "m0Kind": "QUALIFIED_LEAD",
       "mappingStatus": "PROVISIONAL_QUALIFIED_LEAD_MAPPING",
@@ -94,20 +456,24 @@
       "formula": "count_distinct(resolved_entity where approved_qualification_rule is true)",
       "unit": "resolved person, customer, or account chosen by the business",
       "requiredParameters": [
+        "customer_definition_version",
         "unit_of_analysis",
         "eligibility_rule",
         "qualification_event_or_state",
         "exclusion_rule",
         "identity_definition_version",
-        "qualification_window"
+        "qualification_window",
+        "effective_window"
       ],
       "openParameters": [
+        "customer_definition_version",
         "unit_of_analysis",
         "eligibility_rule",
         "qualification_event_or_state",
         "exclusion_rule",
         "identity_definition_version",
-        "qualification_window"
+        "qualification_window",
+        "effective_window"
       ],
       "affectedUses": [
         "QUALIFIED_CUSTOMER_COUNT",
@@ -119,32 +485,130 @@
       "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
     },
     {
-      "metricKey": "activation_rate",
-      "definitionVersion": "1.0.0-draft.1",
+      "metricKey": "activation",
+      "definitionVersion": "1.2.0-draft.1",
       "approvalStatus": "DRAFT",
       "approvedBy": null,
-      "effectiveAt": null,
+      "ownerRole": "DATA_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
       "supersedes": null,
       "m0Kind": "ACTIVATION",
       "mappingStatus": "DIRECT_M0_KIND",
-      "semanticDefinition": "Share of eligible qualified customers completing at least one unique accepted meaningful first-value event within the approved activation window.",
-      "formula": "distinct_activated_qualified_customers / qualified_customers_with_complete_activation_window",
-      "unit": "rate",
+      "semanticDefinition": "One unique accepted behavioral observation showing that the approved customer unit reached the business-defined first meaningful value state; signup, install, page view, or task completion is not activation unless the data owner approves that meaning.",
+      "formula": "count_distinct(canonical_activation_observation_id where approved_activation_rule is true)",
+      "unit": "accepted behavioral activation observation",
       "requiredParameters": [
-        "cohort_entry_event",
-        "activation_event_names",
-        "activation_window",
-        "eligible_segments",
-        "identity_definition_version",
-        "event_owner"
+        "activation_event_definition_version",
+        "meaningful_value_rule",
+        "required_sequence_or_state",
+        "activation_clock",
+        "duplicate_resolution_rule",
+        "exclusion_rule",
+        "effective_window"
       ],
       "openParameters": [
+        "activation_event_definition_version",
+        "meaningful_value_rule",
+        "required_sequence_or_state",
+        "activation_clock",
+        "duplicate_resolution_rule",
+        "exclusion_rule",
+        "effective_window"
+      ],
+      "affectedUses": [
+        "ACTIVATION_RATE",
+        "RETENTION_RATE",
+        "IDENTITY_DEPENDENT_FUNNEL",
+        "ATTRIBUTION_REPORTING",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS"
+      ],
+      "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+    },
+    {
+      "metricKey": "qualified_activation",
+      "definitionVersion": "1.2.0-draft.1",
+      "approvalStatus": "DRAFT",
+      "approvedBy": null,
+      "ownerRole": "DATA_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
+      "supersedes": null,
+      "m0Kind": null,
+      "mappingStatus": "DERIVED_FROM_QUALIFIED_CUSTOMER_AND_ACTIVATION",
+      "semanticDefinition": "One deduplicated qualified customer linked to an independently accepted activation observation within the approved complete activation window; it is a derived qualification state, not a new provider event or financial outcome.",
+      "formula": "count_distinct(qualified_customer linked_to accepted_activation within complete_activation_window)",
+      "unit": "qualified customer with activation",
+      "requiredParameters": [
+        "qualified_customer_definition_version",
+        "activation_definition_version",
+        "cohort_entry_event",
+        "activation_window",
+        "identity_definition_version",
+        "eligible_segment_and_exclusions",
+        "maturity_rule",
+        "effective_window"
+      ],
+      "openParameters": [
+        "qualified_customer_definition_version",
+        "activation_definition_version",
+        "cohort_entry_event",
+        "activation_window",
+        "identity_definition_version",
+        "eligible_segment_and_exclusions",
+        "maturity_rule",
+        "effective_window"
+      ],
+      "affectedUses": [
+        "ACTIVATION_RATE",
+        "RETENTION_RATE",
+        "CUSTOMER_LTV",
+        "COHORT_COMPARISON",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS"
+      ],
+      "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+    },
+    {
+      "metricKey": "activation_rate",
+      "definitionVersion": "1.2.0-draft.1",
+      "approvalStatus": "DRAFT",
+      "approvedBy": null,
+      "ownerRole": "DATA_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
+      "supersedes": null,
+      "m0Kind": "ACTIVATION",
+      "mappingStatus": "DIRECT_M0_KIND",
+      "semanticDefinition": "Share of mature eligible qualified customers that satisfy the approved qualified-activation definition within the complete activation window.",
+      "formula": "distinct_qualified_activations / qualified_customers_with_complete_activation_window",
+      "unit": "rate",
+      "requiredParameters": [
+        "qualified_activation_definition_version",
         "cohort_entry_event",
         "activation_event_names",
         "activation_window",
         "eligible_segments",
         "identity_definition_version",
-        "event_owner"
+        "event_owner",
+        "effective_window"
+      ],
+      "openParameters": [
+        "qualified_activation_definition_version",
+        "cohort_entry_event",
+        "activation_event_names",
+        "activation_window",
+        "eligible_segments",
+        "identity_definition_version",
+        "event_owner",
+        "effective_window"
       ],
       "affectedUses": [
         "ACTIVATION_RATE",
@@ -155,11 +619,58 @@
       "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
     },
     {
-      "metricKey": "purchase_conversion",
-      "definitionVersion": "1.0.0-draft.1",
+      "metricKey": "purchase",
+      "definitionVersion": "1.2.0-draft.1",
       "approvalStatus": "DRAFT",
       "approvedBy": null,
-      "effectiveAt": null,
+      "ownerRole": "DATA_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
+      "supersedes": null,
+      "m0Kind": "PURCHASE",
+      "mappingStatus": "DIRECT_M0_KIND",
+      "semanticDefinition": "One unique accepted behavioral observation whose approved business state means an exchange was completed; cart, checkout start, order creation, webhook delivery, and platform conversion labels are not purchases without the approved mapping, and a purchase does not prove revenue.",
+      "formula": "count_distinct(canonical_purchase_observation_id where approved_purchase_state_rule is true)",
+      "unit": "accepted purchase observation or transaction unit chosen by the business",
+      "requiredParameters": [
+        "purchase_event_definition_version",
+        "completed_exchange_state_rule",
+        "transaction_identity_rule",
+        "purchase_clock",
+        "cancellation_test_and_fraud_exclusions",
+        "duplicate_resolution_rule",
+        "effective_window"
+      ],
+      "openParameters": [
+        "purchase_event_definition_version",
+        "completed_exchange_state_rule",
+        "transaction_identity_rule",
+        "purchase_clock",
+        "cancellation_test_and_fraud_exclusions",
+        "duplicate_resolution_rule",
+        "effective_window"
+      ],
+      "affectedUses": [
+        "PURCHASE_CONVERSION",
+        "IDENTITY_DEPENDENT_FUNNEL",
+        "ATTRIBUTION_REPORTING",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS"
+      ],
+      "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+    },
+    {
+      "metricKey": "purchase_conversion",
+      "definitionVersion": "1.2.0-draft.1",
+      "approvalStatus": "DRAFT",
+      "approvedBy": null,
+      "ownerRole": "DATA_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
       "supersedes": null,
       "m0Kind": "PURCHASE",
       "mappingStatus": "DIRECT_M0_KIND",
@@ -167,20 +678,24 @@
       "formula": "distinct_qualified_customers_with_purchase / qualified_customers_with_complete_purchase_window",
       "unit": "rate",
       "requiredParameters": [
+        "purchase_definition_version",
         "accepted_purchase_event_names",
         "purchase_state_rule",
         "cancellation_and_test_exclusions",
         "eligible_denominator",
         "purchase_window",
-        "duplicate_resolution_rule"
+        "duplicate_resolution_rule",
+        "effective_window"
       ],
       "openParameters": [
+        "purchase_definition_version",
         "accepted_purchase_event_names",
         "purchase_state_rule",
         "cancellation_and_test_exclusions",
         "eligible_denominator",
         "purchase_window",
-        "duplicate_resolution_rule"
+        "duplicate_resolution_rule",
+        "effective_window"
       ],
       "affectedUses": [
         "PURCHASE_CONVERSION",
@@ -191,11 +706,62 @@
       "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
     },
     {
-      "metricKey": "retention_rate",
-      "definitionVersion": "1.0.0-draft.1",
+      "metricKey": "retention",
+      "definitionVersion": "1.2.0-draft.1",
       "approvalStatus": "DRAFT",
       "approvedBy": null,
-      "effectiveAt": null,
+      "ownerRole": "DATA_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
+      "supersedes": null,
+      "m0Kind": "RETENTION",
+      "mappingStatus": "DIRECT_M0_KIND",
+      "semanticDefinition": "One unique accepted behavioral observation showing that an eligible cohort entity returned to the approved retained-value state in the declared interval; absence before the full horizon and late-arrival grace elapse is incomplete, not non-retention.",
+      "formula": "count_distinct(cohort_entity linked_to accepted_retained_value_observation in approved_interval)",
+      "unit": "eligible cohort entity with retained-value observation",
+      "requiredParameters": [
+        "retention_event_definition_version",
+        "cohort_entry_definition_version",
+        "retained_value_rule",
+        "retention_horizon_and_interval",
+        "identity_definition_version",
+        "cancellation_refund_deletion_treatment",
+        "late_arrival_grace",
+        "maturity_rule",
+        "effective_window"
+      ],
+      "openParameters": [
+        "retention_event_definition_version",
+        "cohort_entry_definition_version",
+        "retained_value_rule",
+        "retention_horizon_and_interval",
+        "identity_definition_version",
+        "cancellation_refund_deletion_treatment",
+        "late_arrival_grace",
+        "maturity_rule",
+        "effective_window"
+      ],
+      "affectedUses": [
+        "RETENTION_RATE",
+        "CUSTOMER_LTV",
+        "COHORT_COMPARISON",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS"
+      ],
+      "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+    },
+    {
+      "metricKey": "retention_rate",
+      "definitionVersion": "1.2.0-draft.1",
+      "approvalStatus": "DRAFT",
+      "approvedBy": null,
+      "ownerRole": "DATA_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
       "supersedes": null,
       "m0Kind": "RETENTION",
       "mappingStatus": "DIRECT_M0_KIND",
@@ -203,20 +769,24 @@
       "formula": "distinct_retained_cohort_entities / mature_eligible_cohort_entities",
       "unit": "rate",
       "requiredParameters": [
+        "retention_definition_version",
         "cohort_entry_event",
         "retained_value_event_names",
         "retention_horizon_and_interval",
         "eligible_segment",
         "identity_definition_version",
-        "late_arrival_grace"
+        "late_arrival_grace",
+        "effective_window"
       ],
       "openParameters": [
+        "retention_definition_version",
         "cohort_entry_event",
         "retained_value_event_names",
         "retention_horizon_and_interval",
         "eligible_segment",
         "identity_definition_version",
-        "late_arrival_grace"
+        "late_arrival_grace",
+        "effective_window"
       ],
       "affectedUses": [
         "RETENTION_RATE",
@@ -229,10 +799,14 @@
     },
     {
       "metricKey": "revenue",
-      "definitionVersion": "1.0.0-draft.1",
+      "definitionVersion": "1.2.0-draft.1",
       "approvalStatus": "DRAFT",
       "approvedBy": null,
-      "effectiveAt": null,
+      "ownerRole": "DATA_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
       "supersedes": null,
       "m0Kind": "REVENUE",
       "mappingStatus": "DIRECT_M0_KIND",
@@ -245,7 +819,10 @@
         "reporting_currency",
         "tax_treatment",
         "exchange_rate_policy",
-        "finance_reconciliation_source"
+        "finance_reconciliation_source",
+        "effective_window",
+        "recognition_clock",
+        "correction_and_reversal_rule"
       ],
       "openParameters": [
         "recognition_basis",
@@ -253,7 +830,10 @@
         "reporting_currency",
         "tax_treatment",
         "exchange_rate_policy",
-        "finance_reconciliation_source"
+        "finance_reconciliation_source",
+        "effective_window",
+        "recognition_clock",
+        "correction_and_reversal_rule"
       ],
       "affectedUses": [
         "REVENUE_ANALYSIS",
@@ -268,10 +848,14 @@
     },
     {
       "metricKey": "refund",
-      "definitionVersion": "1.0.0-draft.1",
+      "definitionVersion": "1.2.0-draft.1",
       "approvalStatus": "DRAFT",
       "approvedBy": null,
-      "effectiveAt": null,
+      "ownerRole": "DATA_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
       "supersedes": null,
       "m0Kind": null,
       "mappingStatus": "DERIVED_FROM_REFUND_FINANCIAL_ENTRIES",
@@ -284,7 +868,9 @@
         "credit_chargeback_and_partial_refund_treatment",
         "recognition_clock",
         "lineage_rule",
-        "reporting_currency"
+        "reporting_currency",
+        "effective_window",
+        "refund_source_and_reconciliation_rule"
       ],
       "openParameters": [
         "included_refund_entry_mappings",
@@ -292,7 +878,9 @@
         "credit_chargeback_and_partial_refund_treatment",
         "recognition_clock",
         "lineage_rule",
-        "reporting_currency"
+        "reporting_currency",
+        "effective_window",
+        "refund_source_and_reconciliation_rule"
       ],
       "affectedUses": [
         "REFUND_ANALYSIS",
@@ -306,10 +894,14 @@
     },
     {
       "metricKey": "included_costs",
-      "definitionVersion": "1.0.0-draft.1",
+      "definitionVersion": "1.2.0-draft.1",
       "approvalStatus": "DRAFT",
       "approvedBy": null,
-      "effectiveAt": null,
+      "ownerRole": "DATA_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
       "supersedes": null,
       "m0Kind": "COST",
       "mappingStatus": "DIRECT_M0_KIND",
@@ -322,7 +914,10 @@
         "direct_and_allocation_rules",
         "tax_and_fee_treatment",
         "reporting_currency",
-        "coverage_owner"
+        "coverage_owner",
+        "effective_window",
+        "cost_source_and_reconciliation_rule",
+        "coverage_standard"
       ],
       "openParameters": [
         "included_cost_categories",
@@ -330,7 +925,10 @@
         "direct_and_allocation_rules",
         "tax_and_fee_treatment",
         "reporting_currency",
-        "coverage_owner"
+        "coverage_owner",
+        "effective_window",
+        "cost_source_and_reconciliation_rule",
+        "coverage_standard"
       ],
       "affectedUses": [
         "CONTRIBUTION_MARGIN_ANALYSIS",
@@ -343,10 +941,14 @@
     },
     {
       "metricKey": "contribution_margin",
-      "definitionVersion": "1.0.0-draft.1",
+      "definitionVersion": "1.2.0-draft.1",
       "approvalStatus": "DRAFT",
       "approvedBy": null,
-      "effectiveAt": null,
+      "ownerRole": "DATA_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
       "supersedes": null,
       "m0Kind": "CONTRIBUTION_MARGIN",
       "mappingStatus": "DIRECT_M0_KIND",
@@ -359,7 +961,10 @@
         "included_cost_definition_version",
         "reporting_currency",
         "allocation_grain",
-        "rate_denominator_policy"
+        "rate_denominator_policy",
+        "effective_window",
+        "reporting_window_definition_version",
+        "coverage_standard"
       ],
       "openParameters": [
         "revenue_definition_version",
@@ -367,7 +972,10 @@
         "included_cost_definition_version",
         "reporting_currency",
         "allocation_grain",
-        "rate_denominator_policy"
+        "rate_denominator_policy",
+        "effective_window",
+        "reporting_window_definition_version",
+        "coverage_standard"
       ],
       "affectedUses": [
         "CONTRIBUTION_MARGIN_ANALYSIS",
@@ -378,11 +986,496 @@
         "SCALE_OR_STOP_ACTION"
       ],
       "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+    },
+    {
+      "metricKey": "attribution_window",
+      "definitionVersion": "1.2.0-draft.1",
+      "approvalStatus": "DRAFT",
+      "approvedBy": null,
+      "ownerRole": "DATA_OWNER",
+      "effectiveWindow": {
+        "validFromInclusive": null,
+        "validToExclusive": null
+      },
+      "supersedes": null,
+      "m0Kind": null,
+      "mappingStatus": "NON_CAUSAL_ATTRIBUTION_POLICY",
+      "semanticDefinition": "The approved time boundary in which an eligible touchpoint may be included in a versioned descriptive attribution claim linked to an independently observed same-business outcome; inclusion never proves causality or incrementality.",
+      "formula": "eligible_touchpoint_time within approved_touchpoint_specific_duration_before_linked_outcome_time",
+      "unit": "duration per approved touchpoint class",
+      "requiredParameters": [
+        "window_anchor_outcome",
+        "eligible_touchpoint_kinds",
+        "click_through_duration",
+        "view_through_duration",
+        "other_touch_duration_rules",
+        "timezone_and_clock",
+        "late_arrival_grace",
+        "identity_definition_version",
+        "attribution_model_version",
+        "effective_window"
+      ],
+      "openParameters": [
+        "window_anchor_outcome",
+        "eligible_touchpoint_kinds",
+        "click_through_duration",
+        "view_through_duration",
+        "other_touch_duration_rules",
+        "timezone_and_clock",
+        "late_arrival_grace",
+        "identity_definition_version",
+        "attribution_model_version",
+        "effective_window"
+      ],
+      "affectedUses": [
+        "ATTRIBUTION_REPORTING",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS",
+        "DECISION_COMPARISON",
+        "SCALE_OR_STOP_ACTION"
+      ],
+      "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
     }
   ],
-  "reportingWindow": {
-    "definitionVersion": "1.0.0-draft.1",
+  "attributionPolicy": {
+    "policyVersion": "1.2.0-draft.1",
     "approvalStatus": "DRAFT",
+    "ownerRole": "ATTRIBUTION_REVIEWER",
+    "effectiveWindow": {
+      "validFromInclusive": null,
+      "validToExclusive": null
+    },
+    "supersedes": null,
+    "claimBoundary": "DERIVED_NON_CAUSAL_CLAIM_SEPARATE_FROM_OUTCOME",
+    "outcomeLinkRequired": true,
+    "eligibleOutcomeRecordTypes": ["BEHAVIORAL_EVENT", "FINANCIAL_ENTRY"],
+    "allowedMethods": [],
+    "modelVersion": null,
+    "attributionWindowDefinitionVersion": null,
+    "allowedWindows": [],
+    "identityDefinitionVersion": null,
+    "confidenceBasis": null,
+    "requiredParameters": [
+      "allowed_methods",
+      "model_version",
+      "attribution_window_definition_version",
+      "allowed_windows",
+      "identity_definition_version",
+      "confidence_basis",
+      "effective_window"
+    ],
+    "openParameters": [
+      "allowed_methods",
+      "model_version",
+      "attribution_window_definition_version",
+      "allowed_windows",
+      "identity_definition_version",
+      "confidence_basis",
+      "effective_window"
+    ],
+    "equivalentActiveClaimPolicy": "RECONCILE_OR_SUPERSEDE_BEFORE_USE",
+    "incrementalityAuthority": "NONE",
+    "affectedUses": [
+      "ATTRIBUTION_REPORTING",
+      "EXPERIMENT_ANALYSIS",
+      "GROWTH_DIAGNOSIS",
+      "DECISION_COMPARISON",
+      "SCALE_OR_STOP_ACTION"
+    ]
+  },
+  "useEligibilityPolicy": {
+    "policyVersion": "1.2.0-draft.1",
+    "approvalStatus": "DRAFT",
+    "scope": "PER_USE_PER_SNAPSHOT",
+    "runtimeAssessmentRequired": true,
+    "missingEvidenceStatus": "BLOCKED",
+    "decisions": [
+      {
+        "use": "QUALIFIED_CUSTOMER_COUNT",
+        "draftDefaultStatus": "BLOCKED",
+        "requiredEvidence": [
+          "APPROVED_QUALIFIED_CUSTOMER_DEFINITION",
+          "APPROVED_QUALIFIED_CUSTOMER_EVENT_MAPPING",
+          "APPROVED_IDENTITY_DEFINITION",
+          "COMPLETE_SOURCE_WATERMARK",
+          "IMMUTABLE_MEASUREMENT_SNAPSHOT"
+        ],
+        "qualityRuleIds": [
+          "HUMAN_APPROVAL_MISSING",
+          "IDENTITY_UNAVAILABLE",
+          "BROKEN_TRACKING",
+          "EVENT_MAPPING_OPEN"
+        ],
+        "runtimeDecisionRequired": true
+      },
+      {
+        "use": "ACTIVATION_RATE",
+        "draftDefaultStatus": "BLOCKED",
+        "requiredEvidence": [
+          "APPROVED_ACTIVATION_DEFINITION",
+          "APPROVED_ACTIVATION_EVENT_MAPPING",
+          "APPROVED_IDENTITY_DEFINITION",
+          "MATURE_ACTIVATION_WINDOW",
+          "COMPLETE_SOURCE_WATERMARK",
+          "IMMUTABLE_MEASUREMENT_SNAPSHOT"
+        ],
+        "qualityRuleIds": [
+          "HUMAN_APPROVAL_MISSING",
+          "IDENTITY_UNAVAILABLE",
+          "INCOMPLETE_OBSERVATION_WINDOW",
+          "BROKEN_TRACKING",
+          "EVENT_MAPPING_OPEN"
+        ],
+        "runtimeDecisionRequired": true
+      },
+      {
+        "use": "PURCHASE_CONVERSION",
+        "draftDefaultStatus": "BLOCKED",
+        "requiredEvidence": [
+          "APPROVED_PURCHASE_DEFINITION",
+          "APPROVED_PURCHASE_EVENT_MAPPING",
+          "APPROVED_IDENTITY_DEFINITION",
+          "COMPLETE_SOURCE_WATERMARK",
+          "RESOLVED_DUPLICATES",
+          "IMMUTABLE_MEASUREMENT_SNAPSHOT"
+        ],
+        "qualityRuleIds": [
+          "HUMAN_APPROVAL_MISSING",
+          "IDENTITY_UNAVAILABLE",
+          "DUPLICATE_RISK",
+          "BROKEN_TRACKING",
+          "EVENT_MAPPING_OPEN"
+        ],
+        "runtimeDecisionRequired": true
+      },
+      {
+        "use": "RETENTION_RATE",
+        "draftDefaultStatus": "BLOCKED",
+        "requiredEvidence": [
+          "APPROVED_RETENTION_DEFINITION",
+          "APPROVED_RETENTION_EVENT_MAPPING",
+          "APPROVED_IDENTITY_DEFINITION",
+          "MATURE_RETENTION_WINDOW",
+          "COMPLETE_SOURCE_WATERMARK",
+          "IMMUTABLE_MEASUREMENT_SNAPSHOT"
+        ],
+        "qualityRuleIds": [
+          "HUMAN_APPROVAL_MISSING",
+          "IDENTITY_UNAVAILABLE",
+          "INCOMPLETE_OBSERVATION_WINDOW",
+          "BROKEN_TRACKING",
+          "EVENT_MAPPING_OPEN"
+        ],
+        "runtimeDecisionRequired": true
+      },
+      {
+        "use": "REVENUE_ANALYSIS",
+        "draftDefaultStatus": "BLOCKED",
+        "requiredEvidence": [
+          "APPROVED_REVENUE_DEFINITION",
+          "APPROVED_FINANCIAL_SOURCE",
+          "COMPLETE_SOURCE_WATERMARK",
+          "RESOLVED_DUPLICATES",
+          "VERSIONED_CURRENCY_PROVENANCE",
+          "IMMUTABLE_MEASUREMENT_SNAPSHOT"
+        ],
+        "qualityRuleIds": [
+          "HUMAN_APPROVAL_MISSING",
+          "DUPLICATE_RISK",
+          "CURRENCY_PROVENANCE_MISSING"
+        ],
+        "runtimeDecisionRequired": true
+      },
+      {
+        "use": "NET_REVENUE_ANALYSIS",
+        "draftDefaultStatus": "BLOCKED",
+        "requiredEvidence": [
+          "ELIGIBLE_REVENUE_ANALYSIS",
+          "APPROVED_REFUND_DEFINITION",
+          "LINKED_REFUND_LINEAGE",
+          "MATURE_REFUND_HORIZON",
+          "IMMUTABLE_MEASUREMENT_SNAPSHOT"
+        ],
+        "qualityRuleIds": [
+          "HUMAN_APPROVAL_MISSING",
+          "DUPLICATE_RISK",
+          "REFUND_INCOMPLETE",
+          "CURRENCY_PROVENANCE_MISSING"
+        ],
+        "runtimeDecisionRequired": true
+      },
+      {
+        "use": "REFUND_ANALYSIS",
+        "draftDefaultStatus": "BLOCKED",
+        "requiredEvidence": [
+          "APPROVED_REFUND_DEFINITION",
+          "LINKED_REFUND_LINEAGE",
+          "MATURE_REFUND_HORIZON",
+          "COMPLETE_SOURCE_WATERMARK",
+          "VERSIONED_CURRENCY_PROVENANCE",
+          "IMMUTABLE_MEASUREMENT_SNAPSHOT"
+        ],
+        "qualityRuleIds": [
+          "HUMAN_APPROVAL_MISSING",
+          "DUPLICATE_RISK",
+          "REFUND_INCOMPLETE",
+          "CURRENCY_PROVENANCE_MISSING"
+        ],
+        "runtimeDecisionRequired": true
+      },
+      {
+        "use": "CONTRIBUTION_MARGIN_ANALYSIS",
+        "draftDefaultStatus": "BLOCKED",
+        "requiredEvidence": [
+          "APPROVED_CONTRIBUTION_MARGIN_DEFINITION",
+          "ELIGIBLE_NET_REVENUE_ANALYSIS",
+          "COMPLETE_INCLUDED_COST_COVERAGE",
+          "VERSIONED_CURRENCY_PROVENANCE",
+          "IMMUTABLE_MEASUREMENT_SNAPSHOT"
+        ],
+        "qualityRuleIds": [
+          "HUMAN_APPROVAL_MISSING",
+          "MISSING_INCLUDED_COSTS",
+          "DUPLICATE_RISK",
+          "REFUND_INCOMPLETE",
+          "CURRENCY_PROVENANCE_MISSING"
+        ],
+        "runtimeDecisionRequired": true
+      },
+      {
+        "use": "UNIT_ECONOMICS",
+        "draftDefaultStatus": "BLOCKED",
+        "requiredEvidence": [
+          "ELIGIBLE_CONTRIBUTION_MARGIN_ANALYSIS",
+          "APPROVED_IDENTITY_DEFINITION",
+          "APPROVED_ALLOCATION_GRAIN",
+          "APPROVED_MINIMUM_SAMPLE",
+          "IMMUTABLE_MEASUREMENT_SNAPSHOT"
+        ],
+        "qualityRuleIds": [
+          "HUMAN_APPROVAL_MISSING",
+          "MISSING_INCLUDED_COSTS",
+          "IDENTITY_UNAVAILABLE",
+          "REFUND_INCOMPLETE",
+          "CURRENCY_PROVENANCE_MISSING",
+          "MINIMUM_SAMPLE_NOT_READY"
+        ],
+        "runtimeDecisionRequired": true
+      },
+      {
+        "use": "CUSTOMER_LTV",
+        "draftDefaultStatus": "BLOCKED",
+        "requiredEvidence": [
+          "ELIGIBLE_RETENTION_RATE",
+          "ELIGIBLE_NET_REVENUE_ANALYSIS",
+          "COMPLETE_INCLUDED_COST_COVERAGE",
+          "APPROVED_IDENTITY_DEFINITION",
+          "MATURE_LTV_WINDOW",
+          "IMMUTABLE_MEASUREMENT_SNAPSHOT"
+        ],
+        "qualityRuleIds": [
+          "HUMAN_APPROVAL_MISSING",
+          "MISSING_INCLUDED_COSTS",
+          "IDENTITY_UNAVAILABLE",
+          "INCOMPLETE_OBSERVATION_WINDOW",
+          "REFUND_INCOMPLETE",
+          "CURRENCY_PROVENANCE_MISSING"
+        ],
+        "runtimeDecisionRequired": true
+      },
+      {
+        "use": "IDENTITY_DEPENDENT_FUNNEL",
+        "draftDefaultStatus": "BLOCKED",
+        "requiredEvidence": [
+          "APPROVED_EVENT_MAPPINGS",
+          "APPROVED_IDENTITY_DEFINITION",
+          "COMPLETE_SOURCE_WATERMARK",
+          "IMMUTABLE_MEASUREMENT_SNAPSHOT"
+        ],
+        "qualityRuleIds": [
+          "HUMAN_APPROVAL_MISSING",
+          "IDENTITY_UNAVAILABLE",
+          "BROKEN_TRACKING",
+          "EVENT_MAPPING_OPEN"
+        ],
+        "runtimeDecisionRequired": true
+      },
+      {
+        "use": "ATTRIBUTION_REPORTING",
+        "draftDefaultStatus": "BLOCKED",
+        "requiredEvidence": [
+          "APPROVED_ATTRIBUTION_POLICY",
+          "LINKED_OBSERVED_OUTCOME",
+          "APPROVED_METHOD_MODEL_AND_WINDOW",
+          "APPROVED_IDENTITY_DEFINITION",
+          "RECONCILED_ACTIVE_CLAIMS",
+          "IMMUTABLE_MEASUREMENT_SNAPSHOT"
+        ],
+        "qualityRuleIds": [
+          "HUMAN_APPROVAL_MISSING",
+          "IDENTITY_UNAVAILABLE",
+          "BROKEN_TRACKING",
+          "ATTRIBUTION_INELIGIBLE",
+          "EVENT_MAPPING_OPEN"
+        ],
+        "runtimeDecisionRequired": true
+      },
+      {
+        "use": "COHORT_COMPARISON",
+        "draftDefaultStatus": "BLOCKED",
+        "requiredEvidence": [
+          "SAME_APPROVED_DEFINITION_VERSIONS",
+          "APPROVED_IDENTITY_DEFINITION",
+          "MATURE_COHORT_WINDOWS",
+          "APPROVED_MINIMUM_SAMPLE",
+          "IMMUTABLE_MEASUREMENT_SNAPSHOTS"
+        ],
+        "qualityRuleIds": [
+          "HUMAN_APPROVAL_MISSING",
+          "IDENTITY_UNAVAILABLE",
+          "INCOMPLETE_OBSERVATION_WINDOW",
+          "DEFINITION_DRIFT",
+          "BROKEN_TRACKING",
+          "MINIMUM_SAMPLE_NOT_READY",
+          "EVENT_MAPPING_OPEN"
+        ],
+        "runtimeDecisionRequired": true
+      },
+      {
+        "use": "PERIOD_COMPARISON",
+        "draftDefaultStatus": "BLOCKED",
+        "requiredEvidence": [
+          "SAME_APPROVED_DEFINITION_VERSIONS",
+          "COMPLETE_COMPARABLE_WINDOWS",
+          "APPROVED_MINIMUM_SAMPLE",
+          "IMMUTABLE_MEASUREMENT_SNAPSHOTS"
+        ],
+        "qualityRuleIds": [
+          "HUMAN_APPROVAL_MISSING",
+          "INCOMPLETE_OBSERVATION_WINDOW",
+          "DEFINITION_DRIFT",
+          "MINIMUM_SAMPLE_NOT_READY"
+        ],
+        "runtimeDecisionRequired": true
+      },
+      {
+        "use": "EXPERIMENT_ANALYSIS",
+        "draftDefaultStatus": "BLOCKED",
+        "requiredEvidence": [
+          "ELIGIBLE_PRIMARY_METRIC",
+          "ELIGIBLE_GUARDRAILS",
+          "SAME_APPROVED_DEFINITION_VERSIONS",
+          "APPROVED_MINIMUM_SAMPLE",
+          "COMPLETE_COMPARABLE_WINDOWS",
+          "IMMUTABLE_MEASUREMENT_SNAPSHOTS"
+        ],
+        "qualityRuleIds": [
+          "HUMAN_APPROVAL_MISSING",
+          "MISSING_INCLUDED_COSTS",
+          "IDENTITY_UNAVAILABLE",
+          "INCOMPLETE_OBSERVATION_WINDOW",
+          "DEFINITION_DRIFT",
+          "DUPLICATE_RISK",
+          "BROKEN_TRACKING",
+          "REFUND_INCOMPLETE",
+          "CURRENCY_PROVENANCE_MISSING",
+          "MINIMUM_SAMPLE_NOT_READY",
+          "ATTRIBUTION_INELIGIBLE",
+          "EVENT_MAPPING_OPEN"
+        ],
+        "runtimeDecisionRequired": true
+      },
+      {
+        "use": "GROWTH_DIAGNOSIS",
+        "draftDefaultStatus": "BLOCKED",
+        "requiredEvidence": [
+          "ELIGIBLE_INPUT_METRICS",
+          "APPROVED_QUALITY_ASSESSMENT",
+          "EXPLICIT_COUNTEREVIDENCE",
+          "IMMUTABLE_MEASUREMENT_SNAPSHOT"
+        ],
+        "qualityRuleIds": [
+          "HUMAN_APPROVAL_MISSING",
+          "MISSING_INCLUDED_COSTS",
+          "IDENTITY_UNAVAILABLE",
+          "INCOMPLETE_OBSERVATION_WINDOW",
+          "DEFINITION_DRIFT",
+          "DUPLICATE_RISK",
+          "BROKEN_TRACKING",
+          "REFUND_INCOMPLETE",
+          "CURRENCY_PROVENANCE_MISSING",
+          "ATTRIBUTION_INELIGIBLE",
+          "EVENT_MAPPING_OPEN"
+        ],
+        "runtimeDecisionRequired": true
+      },
+      {
+        "use": "DECISION_COMPARISON",
+        "draftDefaultStatus": "BLOCKED",
+        "requiredEvidence": [
+          "ELIGIBLE_COMPARISON_METRICS",
+          "APPROVED_MINIMUM_SAMPLE",
+          "APPROVED_QUALITY_ASSESSMENT",
+          "IMMUTABLE_MEASUREMENT_SNAPSHOTS"
+        ],
+        "qualityRuleIds": [
+          "HUMAN_APPROVAL_MISSING",
+          "MISSING_INCLUDED_COSTS",
+          "IDENTITY_UNAVAILABLE",
+          "INCOMPLETE_OBSERVATION_WINDOW",
+          "DEFINITION_DRIFT",
+          "DUPLICATE_RISK",
+          "BROKEN_TRACKING",
+          "REFUND_INCOMPLETE",
+          "CURRENCY_PROVENANCE_MISSING",
+          "MINIMUM_SAMPLE_NOT_READY",
+          "ATTRIBUTION_INELIGIBLE",
+          "EVENT_MAPPING_OPEN"
+        ],
+        "runtimeDecisionRequired": true
+      },
+      {
+        "use": "SCALE_OR_STOP_ACTION",
+        "draftDefaultStatus": "BLOCKED",
+        "requiredEvidence": [
+          "ELIGIBLE_DECISION_COMPARISON",
+          "ELIGIBLE_CONTRIBUTION_MARGIN_ANALYSIS",
+          "APPROVED_ACTION_AUTHORITY_OUTSIDE_MEASUREMENT_PACK",
+          "IMMUTABLE_MEASUREMENT_SNAPSHOT"
+        ],
+        "qualityRuleIds": [
+          "HUMAN_APPROVAL_MISSING",
+          "MISSING_INCLUDED_COSTS",
+          "IDENTITY_UNAVAILABLE",
+          "INCOMPLETE_OBSERVATION_WINDOW",
+          "DEFINITION_DRIFT",
+          "DUPLICATE_RISK",
+          "BROKEN_TRACKING",
+          "REFUND_INCOMPLETE",
+          "CURRENCY_PROVENANCE_MISSING",
+          "MINIMUM_SAMPLE_NOT_READY",
+          "ATTRIBUTION_INELIGIBLE"
+        ],
+        "runtimeDecisionRequired": true
+      },
+      {
+        "use": "STAGING_DIAGNOSTICS",
+        "draftDefaultStatus": "REVIEW_REQUIRED",
+        "requiredEvidence": [
+          "TENANT_AND_BUSINESS_SCOPE",
+          "CLEAR_DRAFT_LABEL",
+          "NO_DECISION_OR_ACTION_AUTHORITY"
+        ],
+        "qualityRuleIds": ["HUMAN_APPROVAL_MISSING"],
+        "runtimeDecisionRequired": true
+      }
+    ]
+  },
+  "reportingWindow": {
+    "definitionVersion": "1.2.0-draft.1",
+    "approvalStatus": "DRAFT",
+    "ownerRole": "DATA_OWNER",
+    "semanticDefinition": "The exact business-time interval for one report, with an inclusive start, exclusive end, authoritative-source cutoff, late-arrival grace, and immutable snapshot revision.",
     "timezone": null,
     "windowStartInclusive": null,
     "windowEndExclusive": null,
@@ -390,6 +1483,13 @@
     "lateArrivalGrace": null,
     "maturityRule": "A metric is complete only after every authoritative source watermark covers the entire window through its cutoff; a cohort denominator also requires its full outcome horizon and late-arrival grace to elapse.",
     "partialWindowPolicy": "BLOCK_AFFECTED_COHORTS_AND_COMPARISONS",
+    "requiredParameters": [
+      "timezone",
+      "window_start_inclusive",
+      "window_end_exclusive",
+      "source_cutoff",
+      "late_arrival_grace"
+    ],
     "openParameters": [
       "timezone",
       "window_start_inclusive",
@@ -399,10 +1499,34 @@
     ]
   },
   "minimumSample": {
-    "definitionVersion": "1.0.0-draft.1",
+    "definitionVersion": "1.2.0-draft.1",
     "approvalStatus": "DRAFT",
+    "ownerRole": "MEASUREMENT_REVIEWER",
+    "semanticDefinition": "The smallest mature, eligible evidence set approved in advance for one exact decision use; the observed sample and the approved minimum are always reported separately.",
     "method": "PRE_REGISTER_PER_DECISION_USE",
     "policy": "Until a numeric threshold is approved and met for the exact decision use, expose only scoped descriptive counts and block comparisons, experiment conclusions, and scale-or-stop actions.",
+    "requiredParameters": [
+      "decision_use",
+      "eligible_unit",
+      "numeric_threshold",
+      "baseline",
+      "smallest_decision_relevant_effect",
+      "expected_variance",
+      "outcome_horizon",
+      "false_positive_and_false_negative_tolerance",
+      "method_evidence"
+    ],
+    "openParameters": [
+      "decision_use",
+      "eligible_unit",
+      "numeric_threshold",
+      "baseline",
+      "smallest_decision_relevant_effect",
+      "expected_variance",
+      "outcome_horizon",
+      "false_positive_and_false_negative_tolerance",
+      "method_evidence"
+    ],
     "thresholds": [
       {
         "decisionUse": "DESCRIPTIVE_REPORT",
@@ -442,7 +1566,7 @@
     ]
   },
   "qualityPolicy": {
-    "policyVersion": "1.0.0-draft.1",
+    "policyVersion": "1.2.0-draft.1",
     "approvalStatus": "DRAFT",
     "scope": "AFFECTED_USE_FAIL_CLOSED",
     "rules": [
@@ -473,6 +1597,32 @@
         "preservedUses": ["STAGING_DIAGNOSTICS"],
         "recordHandling": "Keep records in reviewable staging; do not label the definition approved.",
         "resolution": "Named humans sign the exact definition-set and quality-policy versions.",
+        "m0IssueCodes": ["METRIC_DEFINITION_NOT_APPROVED", "METRIC_DEFINITION_MISSING"]
+      },
+      {
+        "ruleId": "EVENT_MAPPING_OPEN",
+        "trigger": "Any required CUSTOMER_ESTABLISHED, QUALIFIED_CUSTOMER, ACTIVATION, PURCHASE, or RETENTION mapping is draft, missing, ownerless, or lacks provider names, rule, clock, idempotency key, exclusions, and effective window.",
+        "severity": "BLOCK",
+        "blockedUses": [
+          "QUALIFIED_CUSTOMER_COUNT",
+          "ACTIVATION_RATE",
+          "PURCHASE_CONVERSION",
+          "RETENTION_RATE",
+          "IDENTITY_DEPENDENT_FUNNEL",
+          "ATTRIBUTION_REPORTING",
+          "COHORT_COMPARISON",
+          "EXPERIMENT_ANALYSIS",
+          "GROWTH_DIAGNOSIS",
+          "DECISION_COMPARISON"
+        ],
+        "preservedUses": [
+          "REVENUE_ANALYSIS",
+          "NET_REVENUE_ANALYSIS",
+          "REFUND_ANALYSIS",
+          "CONTRIBUTION_MARGIN_ANALYSIS"
+        ],
+        "recordHandling": "Keep event records in reviewable staging and preserve independently reconciled finance; do not guess or infer a canonical business event mapping.",
+        "resolution": "The assigned data owner approves every required provider-to-canonical mapping and its effective version, then a new quality assessment and snapshot are issued.",
         "m0IssueCodes": ["METRIC_DEFINITION_NOT_APPROVED", "METRIC_DEFINITION_MISSING"]
       },
       {
@@ -637,6 +1787,27 @@
         "m0IssueCodes": ["EXCHANGE_RATE_MISSING"]
       },
       {
+        "ruleId": "ATTRIBUTION_INELIGIBLE",
+        "trigger": "An attribution claim lacks a linked observed outcome, an approved method/model/window/identity version, reconciled active-claim state, or is presented as causal or incremental evidence.",
+        "severity": "BLOCK",
+        "blockedUses": [
+          "ATTRIBUTION_REPORTING",
+          "EXPERIMENT_ANALYSIS",
+          "GROWTH_DIAGNOSIS",
+          "DECISION_COMPARISON",
+          "SCALE_OR_STOP_ACTION"
+        ],
+        "preservedUses": [
+          "ACTIVATION_RATE",
+          "PURCHASE_CONVERSION",
+          "REVENUE_ANALYSIS",
+          "REFUND_ANALYSIS"
+        ],
+        "recordHandling": "Preserve the observed outcome separately; quarantine or supersede the ineligible attribution claim without deleting the outcome.",
+        "resolution": "Link an independently observed same-business outcome, approve the exact method/model/window/identity versions, reconcile equivalent active claims, and label the result non-causal.",
+        "m0IssueCodes": ["ATTRIBUTION_OUTCOME_MISSING", "ATTRIBUTION_CLAIM_CONFLICT"]
+      },
+      {
         "ruleId": "MINIMUM_SAMPLE_NOT_READY",
         "trigger": "The minimum sample for the exact decision use is unsigned, unspecified, or not met by mature eligible observations.",
         "severity": "BLOCK",
@@ -652,7 +1823,50 @@
         "resolution": "Pre-register and meet a threshold based on the intended decision, baseline, variance, effect size, unit, horizon, and error tolerance.",
         "m0IssueCodes": []
       }
-    ]
+    ],
+    "ownerRole": "DATA_OWNER",
+    "semanticDefinition": "A deterministic per-use gate: each blocker stops only analyses that require the unsafe evidence, while independently verified behavioral or financial truth remains available under its own eligibility decision.",
+    "openParameters": ["quality_policy_approval_reference"]
+  },
+  "changeControl": {
+    "policyVersion": "1.2.0-draft.1",
+    "approvalStatus": "DRAFT",
+    "ownerRole": "CHANGE_CONTROL_OWNER",
+    "immutableHistory": true,
+    "semanticChangePolicy": "NEW_VERSION_WITH_SUPERSEDES_LINK",
+    "effectiveWindowPolicy": "NON_OVERLAPPING_APPROVED_WINDOWS_PER_BUSINESS_KEY",
+    "requiredChangeRecord": [
+      "change_id",
+      "owner",
+      "reason",
+      "old_and_new_versions",
+      "affected_uses",
+      "historical_replay_result",
+      "approval_reference",
+      "rollback_trigger"
+    ],
+    "promotionSteps": [
+      "PROPOSE_NEW_VERSION",
+      "REPLAY_HISTORICAL_WINDOWS",
+      "COMPARE_OLD_AND_NEW_OUTPUTS",
+      "REVIEW_AFFECTED_USES",
+      "APPROVE_EXACT_VERSION_AND_EFFECTIVE_WINDOW",
+      "ISSUE_NEW_QUALITY_ASSESSMENT_AND_SNAPSHOT",
+      "MONITOR_AND_ROLL_BACK_IF_TRIGGERED"
+    ],
+    "rollback": {
+      "mode": "NEW_VERSION_RESTORING_PRIOR_APPROVED_SEMANTICS",
+      "triggerConditions": [
+        "TRACKING_OR_MAPPING_DEFECT",
+        "RECONCILIATION_OR_COVERAGE_FAILURE",
+        "UNINTENDED_USE_ELIGIBILITY_CHANGE",
+        "MATERIAL_METRIC_RESTATEMENT"
+      ],
+      "immediateAction": "BLOCK_AFFECTED_USES_AND_FREEZE_CONSEQUENTIAL_ACTIONS",
+      "recoveryAction": "APPROVE_REPLACEMENT_VERSION_THEN_REASSESS_AND_RESNAPSHOT",
+      "historyPolicy": "NEVER_REWRITE_OR_DELETE_PRIOR_DEFINITIONS_AS_ROLLBACK",
+      "approvalRequired": true
+    }
   },
   "releaseGate": "BLOCKED_PENDING_SELECTION"
 }

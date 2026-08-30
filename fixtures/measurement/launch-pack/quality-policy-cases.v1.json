@@ -1,7 +1,9 @@
 {
   "schemaRef": "schemas/measurement/launch-pack/quality-policy-cases.schema.json",
-  "schemaVersion": "1.0.0",
-  "policyVersion": "1.0.0-draft.1",
+  "fixtureClassification": "SYNTHETIC_POLICY_TESTS_NOT_BUSINESS_EVIDENCE",
+  "approvalGate": "BLOCKED_TEST_FIXTURE_ONLY",
+  "schemaVersion": "1.2.0",
+  "policyVersion": "1.2.0-draft.1",
   "cases": [
     {
       "caseId": "unsigned-definition-set",
@@ -31,6 +33,32 @@
       "expectedPreservedUses": ["STAGING_DIAGNOSTICS"],
       "forbiddenFallback": "Do not infer approval from a complete form, repository merge, or automated test.",
       "requiredResolution": "Collect all required human signatures for the exact versions."
+    },
+    {
+      "caseId": "required-event-mapping-open",
+      "ruleId": "EVENT_MAPPING_OPEN",
+      "condition": "At least one required customer, qualification, activation, purchase, or retention provider-to-canonical mapping is still open or incomplete.",
+      "expectedStatus": "BLOCKED",
+      "expectedBlockedUses": [
+        "QUALIFIED_CUSTOMER_COUNT",
+        "ACTIVATION_RATE",
+        "PURCHASE_CONVERSION",
+        "RETENTION_RATE",
+        "IDENTITY_DEPENDENT_FUNNEL",
+        "ATTRIBUTION_REPORTING",
+        "COHORT_COMPARISON",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS",
+        "DECISION_COMPARISON"
+      ],
+      "expectedPreservedUses": [
+        "REVENUE_ANALYSIS",
+        "NET_REVENUE_ANALYSIS",
+        "REFUND_ANALYSIS",
+        "CONTRIBUTION_MARGIN_ANALYSIS"
+      ],
+      "forbiddenFallback": "Do not infer a business event mapping from a provider label, common convention, or another business.",
+      "requiredResolution": "The assigned data owner approves every required mapping, clock, idempotency rule, exclusion rule, and effective version."
     },
     {
       "caseId": "missing-included-cost-category",
@@ -212,6 +240,27 @@
       "expectedPreservedUses": ["STAGING_DIAGNOSTICS"],
       "forbiddenFallback": "Do not interpret low power or a small sample as proof of no effect.",
       "requiredResolution": "Pre-register and meet the minimum for the exact decision use."
+    },
+    {
+      "caseId": "attribution-claim-without-eligible-boundary",
+      "ruleId": "ATTRIBUTION_INELIGIBLE",
+      "condition": "An attribution claim lacks a linked observed outcome or approved method/model/window/identity versions, conflicts with an equivalent active claim, or is presented as causal evidence.",
+      "expectedStatus": "BLOCKED",
+      "expectedBlockedUses": [
+        "ATTRIBUTION_REPORTING",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS",
+        "DECISION_COMPARISON",
+        "SCALE_OR_STOP_ACTION"
+      ],
+      "expectedPreservedUses": [
+        "ACTIVATION_RATE",
+        "PURCHASE_CONVERSION",
+        "REVENUE_ANALYSIS",
+        "REFUND_ANALYSIS"
+      ],
+      "forbiddenFallback": "Do not turn platform credit into causal or incremental outcome truth.",
+      "requiredResolution": "Link the observed outcome, approve and version the descriptive method, reconcile equivalent claims, and retain an explicit non-causal label."
     }
   ]
 }
