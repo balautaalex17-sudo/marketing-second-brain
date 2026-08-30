@@ -125,7 +125,10 @@ export function determineRequestedUseEligibility(
     const affectedUses = issueAffectedUses(issue);
     let hasKnownScope = affectedUses.length > 0;
     for (const use of affectedUses) add(use, code, "MEASUREMENT_M1");
-    if (["DEFINITION_CHANGED", "DEFINITION_DRIFT"].includes(code)) {
+    if (
+      code.includes("DEFINITION") &&
+      (code.includes("CHANGED") || code.includes("DRIFT") || code.includes("INCOMPATIBLE"))
+    ) {
       add("PERIOD_COMPARISON", code, "BRIDGE_POLICY");
       hasKnownScope = true;
     }
@@ -147,11 +150,17 @@ export function determineRequestedUseEligibility(
       for (const use of identityUses) add(use, code, "BRIDGE_POLICY");
       hasKnownScope = true;
     }
-    if (code === "TRACKING_BROKEN") {
+    if (
+      (code.includes("TRACKING") || code.includes("SOURCE")) &&
+      (code.includes("BROKEN") || code.includes("FAIL") || code.includes("UNHEALTHY"))
+    ) {
       for (const use of trackingDependentUses) add(use, code, "BRIDGE_POLICY");
       hasKnownScope = true;
     }
-    if (code === "COST_INCOMPLETE") {
+    if (
+      (code.includes("COST") || code.includes("FINANCIAL") || code.includes("COVERAGE")) &&
+      (code.includes("INCOMPLETE") || code.includes("PARTIAL") || code.includes("UNAVAILABLE"))
+    ) {
       for (const use of costDependentUses) add(use, code, "BRIDGE_POLICY");
       hasKnownScope = true;
     }

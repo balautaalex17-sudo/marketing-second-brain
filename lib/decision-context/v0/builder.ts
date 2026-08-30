@@ -100,7 +100,6 @@ function professionalParts(product: ProductDecisionContext): Readonly<{
   ]);
   const contradictions = uniqueRecords([
     ...product.professional_conflicts,
-    ...(product.professional_unresolved_relationships ?? []),
     ...routed.filter((record) =>
       ["PROFESSIONAL_CONTRADICTION", "CONTRADICTS"].includes(
         String(record.kind ?? record.relationship ?? "").toUpperCase(),
@@ -174,6 +173,7 @@ function assertProductScope(
     product.product_context_hash,
     product.product_memory_snapshot_hash,
     product.professional_release_hash,
+    product.professional_evidence_hash,
     ...(product.route_plan_hash ? [product.route_plan_hash] : []),
   ];
   if (hashes.some((hash) => !/^[a-f0-9]{64}$/u.test(hash))) {
@@ -328,6 +328,7 @@ export function createDecisionEvidenceBuilder(ports: DecisionEvidencePorts): Rea
         professional: {
           release_id: product.professional_release_id,
           release_hash: product.professional_release_hash,
+          evidence_hash: product.professional_evidence_hash,
           route_plan_hash: product.route_plan_hash,
           priors: professional.priors,
           qualifications: professional.qualifications,

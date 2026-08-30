@@ -7,9 +7,11 @@
 does not identify a bottleneck, create a diagnosis, recommend an action, execute an action, add a
 connector, or write conclusions into Product, Measurement, Professional, or Experiment memory.
 
-The implementation is under `lib/decision-context/v0/`. The runtime adapter reads existing M1
-tables and requires two read-only server dependencies: a Candidate.6-compatible
-Product/Professional reader and a PostgreSQL-side exact-record-hash reader. It adds no migration.
+The implementation is under `lib/decision-context/v0/`. Its default server entry point now owns
+concrete, read-only Product, Measurement, and Professional readers. Tests may replace only the
+request-scoped transport and clock. Production callers do not inject Product evidence or source
+hashes. One forward migration adds the bounded authenticated PostgreSQL exact-hash reader; it does
+not add a table, mutation path, diagnosis, or action authority.
 
 ## Input
 
@@ -31,9 +33,10 @@ closed; it does not fall back to a latest snapshot.
 ## Server flow
 
 ```text
-authenticated actor
+authenticated actor verified by the server
 → business access through existing RLS
-→ Candidate.6 Product/Professional context
+→ tenant membership and business membership
+→ Candidate.6-compatible Product/Professional context assembled from authenticated selects
 → exact M1 snapshot
 → tenant and business equality
 → SHA-256 snapshot-body verification
@@ -45,14 +48,23 @@ authenticated actor
 → immutable decision-evidence bundle
 ```
 
-The bridge exposes only database `select` operations. It deliberately does not import the current
-Candidate.6 server loader because that loader registers a route ticket with a metadata write. A
-caller must supply a Candidate.6-compatible reader whose implementation is itself read-only. The
-exact-hash reader must compute `sha256(to_jsonb(row)::text)` inside PostgreSQL and return one hash
-for every normalized manifest record. Decoded JavaScript data is never accepted as proof because
-JSON decoding can erase numeric precision and lexical form. Missing, duplicated, or mismatched
-hash proof rejects the snapshot. Candidate.6 remains the Product and Professional authority. M1
-remains the Measurement authority.
+The Product/Professional reader issues authenticated `select` queries through RLS and requires the
+server-derived actor to have both tenant and business membership. It constructs the canonical route
+plan in memory and deliberately does not import the current Candidate.6 server loader because that
+loader registers a route ticket with a metadata write. The reader preserves Candidate.6 Product
+context and memory snapshot hashes, the selected Professional release hash, its frozen
+`contract_hash` as `evidence_hash`, and the canonical route-plan hash.
+
+The Measurement exact-hash reader calls only the read-only
+`load_measurement_snapshot_record_hashes` PostgreSQL boundary. That function must derive
+`auth.uid()`, verify tenant and business membership, reject duplicate or caller-enriched requests,
+compute `sha256(to_jsonb(row)::text)`, and return one hash for every requested normalized manifest
+record. For `FINANCIAL_ENTRY`, it also returns PostgreSQL's `numeric(38,0)` `amount_minor` as text;
+direct aggregates use this exact text instead of a PostgREST-decoded JavaScript number. Each call
+is capped at 200 records and the adapter chunks larger manifests. Decoded JavaScript data is never
+accepted as proof because JSON decoding can erase numeric precision and lexical form. Missing,
+duplicated, inaccessible, or mismatched hash proof rejects the snapshot. Candidate.6 remains the
+Product and Professional authority. M1 remains the Measurement authority.
 
 ## Output
 
@@ -64,7 +76,8 @@ The bundle contains:
   versions, source watermarks, financial coverage, the pinned quality assessment, and per-request
   allowed or blocked uses, plus attribution claims marked by whether their observed outcome is
   present in the exact snapshot;
-- Professional release and route hashes, priors, qualifications, and contradictions;
+- Professional release, frozen evidence, and route hashes, plus priors, qualifications, and
+  contradictions;
 - sorted included record IDs, deterministic omission audit, construction time, and bundle hash.
 
 The bundle is recursively frozen in memory. `bundle_hash` is SHA-256 over the canonical complete
@@ -108,7 +121,18 @@ The bridge surfaces, without reconciliation:
 - `PROFESSIONAL_PRIOR_CONFLICT`.
 
 Every normalized conflict has stable record IDs, a deterministic conflict ID, a summary, and the
-governing local-evidence precedence.
+governing local-evidence precedence. A `BUSINESS_EVIDENCE_CONFLICT` is emitted only when at least
+two distinct underlying evidence-side IDs remain after envelope record and conflict IDs are
+removed.
+
+Stale Product facts and Professional claims that fail review, rights, evidence, or route gates are
+recorded in the omission audit. Inaccessible Professional source rows fail closed instead of being
+silently omitted. Tracking failures, incomplete economics, and incompatible definitions become
+typed Measurement blocking reasons for the uses they affect.
+
+Professional claim lanes must all belong to the current canonical route plan. A contradiction is
+emitted only when both endpoints pass the same release, review, freshness, evidence, rights, and
+route gates; unresolved relationships never become final bundle contradictions.
 
 ## Token policy
 

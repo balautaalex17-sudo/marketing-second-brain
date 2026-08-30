@@ -3691,6 +3691,15 @@ export type Database = {
           user_id: string;
         }[];
       };
+      load_measurement_snapshot_record_hashes: {
+        Args: { p_business_id: string; p_records: Json; p_tenant_id: string };
+        Returns: {
+          amount_minor: string | null;
+          record_hash: string;
+          record_id: string;
+          record_kind: Database["public"]["Enums"]["measurement_snapshot_record_kind"];
+        }[];
+      };
       load_product_brain_context_v2: {
         Args: {
           p_business_id: string;

@@ -105,6 +105,7 @@ export function makeProductContext(
     },
     professional_release_id: overrides.professional_release_id ?? "MC-RELEASE-1",
     professional_release_hash: overrides.professional_release_hash ?? hash("9"),
+    professional_evidence_hash: overrides.professional_evidence_hash ?? hash("6"),
     professional_qualifications: overrides.professional_qualifications ?? [],
     professional_conflicts: overrides.professional_conflicts ?? [
       {
@@ -247,6 +248,8 @@ export function makeMeasurement(options: MeasurementOptions = {}): LoadedMeasure
       record_kind: record.record_kind,
       record_id: record.record_id,
       record_hash: record.record_hash,
+      amount_minor:
+        record.record_kind === "FINANCIAL_ENTRY" ? (options.metricValue ?? "5000") : null,
     })),
     predecessors: options.predecessor ? [options.predecessor] : [],
     definition_versions: [

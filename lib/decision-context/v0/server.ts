@@ -5,7 +5,7 @@ import { z } from "zod";
 import { requireUser } from "@/lib/auth/require-user";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
-import { createDecisionEvidenceBuilder, type DecisionEvidencePorts } from "./builder";
+import { createDecisionEvidenceBuilder } from "./builder";
 import {
   DecisionEvidenceAuthorityError,
   type DecisionEvidenceBundle,
@@ -13,36 +13,54 @@ import {
 } from "./contract";
 import {
   createMeasurementSnapshotRepository,
-  type MeasurementExactRecordHashReader,
   type MeasurementReadClient,
 } from "./measurement-repository";
+import {
+  createProductProfessionalRepository,
+  type DecisionContextReadClient,
+} from "./product-professional-repository";
+import {
+  createSupabaseMeasurementExactRecordHashReader,
+  type DecisionContextHashRpcClient,
+} from "./supabase-hash-reader";
 
 const businessScopeSchema = z.object({
   id: z.string().uuid(),
   tenant_id: z.string().uuid(),
 });
 
-async function authenticatedReadClient(): Promise<MeasurementReadClient> {
-  return (await createSupabaseServerClient()) as unknown as MeasurementReadClient;
+export type DecisionContextSupabaseClient = MeasurementReadClient &
+  DecisionContextReadClient &
+  DecisionContextHashRpcClient;
+
+async function authenticatedReadClient(): Promise<DecisionContextSupabaseClient> {
+  const client = await createSupabaseServerClient();
+  type ReadTable =
+    Parameters<DecisionContextReadClient["from"]>[0] | Parameters<MeasurementReadClient["from"]>[0];
+  const from = (table: ReadTable) => client.from(table);
+  return {
+    from: from as DecisionContextSupabaseClient["from"],
+    rpc: (functionName, args) => client.rpc(functionName, args),
+  };
 }
 
 export interface DecisionEvidenceServerDependencies {
-  /** Candidate.6-compatible reader that performs no registration, mutation, or writeback. */
-  readonly loadProductDecisionContext: DecisionEvidencePorts["loadProductDecisionContext"];
-  /** PostgreSQL-side exact row hashes; no JavaScript reserialization is accepted. */
-  readonly measurementExactRecordHashReader: MeasurementExactRecordHashReader;
+  /** Request-scoped authenticated transport override for deterministic adapter tests. */
+  readonly readClientFactory?: () => Promise<DecisionContextSupabaseClient>;
+  readonly clock?: () => string;
 }
 
 /**
- * Builds an authenticated server entry point from a strictly read-only Product
- * reader. The existing Candidate.6 route-ticket loader is deliberately not
- * imported because route registration writes metadata.
+ * Builds an authenticated server entry point from concrete read-only Product,
+ * Measurement, and Professional adapters. The existing Candidate.6 route-ticket
+ * loader is deliberately not imported because route registration writes metadata.
  */
 export function createDecisionEvidenceServer(
-  dependencies: DecisionEvidenceServerDependencies,
+  dependencies: DecisionEvidenceServerDependencies = {},
 ): Readonly<{
   buildDecisionEvidenceBundle(input: DecisionEvidenceInput): Promise<DecisionEvidenceBundle>;
 }> {
+  const readClientFactory = dependencies.readClientFactory ?? authenticatedReadClient;
   const builder = createDecisionEvidenceBuilder({
     resolveAuthenticatedActor: async () => {
       const user = await requireUser();
@@ -50,7 +68,7 @@ export function createDecisionEvidenceServer(
     },
     verifyBusinessAccess: async ({ businessId }) => {
       const result = await (
-        await authenticatedReadClient()
+        await readClientFactory()
       )
         .from("businesses")
         .select("id, tenant_id")
@@ -66,21 +84,26 @@ export function createDecisionEvidenceServer(
       const business = businessScopeSchema.parse(result.data);
       return { allowed: true, tenantId: business.tenant_id };
     },
-    loadProductDecisionContext: dependencies.loadProductDecisionContext,
+    loadProductDecisionContext: async (input) =>
+      createProductProfessionalRepository(await readClientFactory(), {
+        clock: dependencies.clock,
+      }).loadProductDecisionContext(input),
     loadExactMeasurementSnapshot: async ({ snapshotId, businessId, tenantId, requestedUses }) => {
+      const client = await readClientFactory();
       const repository = createMeasurementSnapshotRepository(
-        await authenticatedReadClient(),
-        dependencies.measurementExactRecordHashReader,
+        client,
+        createSupabaseMeasurementExactRecordHashReader(client),
       );
       return repository.loadExactSnapshot({ snapshotId, businessId, tenantId, requestedUses });
     },
+    clock: dependencies.clock,
   });
   return Object.freeze({ buildDecisionEvidenceBundle: builder.build });
 }
 
 export async function buildDecisionEvidenceBundle(
   input: DecisionEvidenceInput,
-  dependencies: DecisionEvidenceServerDependencies,
+  dependencies: DecisionEvidenceServerDependencies = {},
 ): Promise<DecisionEvidenceBundle> {
   return createDecisionEvidenceServer(dependencies).buildDecisionEvidenceBundle(input);
 }
