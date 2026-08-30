@@ -129,6 +129,11 @@ describe("Lane A A8 SEO and official GEO mechanics", () => {
     expect(stdout).toContain("Refusing to clear a directory outside the fixed A8 output");
     expect(await readFile(sentinel, "utf8")).toBe("preserve this unrelated directory");
   });
+  it("maps display subpack IDs to the lowercase on-disk directory", async () => {
+    const script = `import { laneASubpackDirectory } from ${JSON.stringify(pathToFileURL(builderPath).href)}; console.log(laneASubpackDirectory("A1"));`;
+    const { stdout } = await execFile(process.execPath, ["--input-type=module", "--eval", script]);
+    expect(stdout.trim()).toBe("a1");
+  });
   it("rejects a stale or fabricated current source pin", async () => {
     const directory = await fixtureDirectory();
     await updateJsonl(directory, "sources.jsonl", (record, index) =>
