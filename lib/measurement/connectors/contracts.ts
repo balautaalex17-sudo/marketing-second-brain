@@ -71,10 +71,12 @@ export interface ConnectorContext {
 }
 
 export interface ConnectorAuthenticationState {
-  readonly status: "AUTHENTICATED" | "NOT_CONFIGURED" | "EXPIRED" | "PERMISSION_LOST";
+  readonly status: "AUTHENTICATED" | "NOT_CONFIGURED" | "EXPIRED" | "REVOKED" | "PERMISSION_LOST";
   readonly checkedAt: string;
   readonly grantedScopes: readonly string[];
   readonly missingScopes: readonly string[];
+  readonly expiresAt?: string;
+  readonly revokedAt?: string;
   readonly credentialReference?: OpaqueCredentialReference;
 }
 
@@ -290,7 +292,13 @@ export interface ConnectorConformanceReport {
 }
 
 export class ConnectorFetchError extends Error {
-  readonly code: "TIMEOUT" | "RATE_LIMITED" | "AUTH_EXPIRED" | "PERMISSION_LOST" | "PROVIDER_ERROR";
+  readonly code:
+    | "TIMEOUT"
+    | "RATE_LIMITED"
+    | "AUTH_EXPIRED"
+    | "AUTH_REVOKED"
+    | "PERMISSION_LOST"
+    | "PROVIDER_ERROR";
   readonly retryable: boolean;
   readonly retryAfterSeconds?: number;
 

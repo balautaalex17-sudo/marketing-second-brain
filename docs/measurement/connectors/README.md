@@ -10,9 +10,11 @@ credentials, network transport, database change, action authority, or Product Br
 npm run measurement:connectors:conformance
 ```
 
-The command runs all 24 cases against the three local simulators and prints one line beginning with
-`MEASUREMENT_CONNECTOR_CONFORMANCE_REPORT=`. The remainder of that line is JSON using
-`measurement.connector-conformance-command.v1`.
+The command preserves the 72-case baseline: all 24 provider cases run against the three local
+simulators. It also runs 18 focused adversarial security and operations tests. The command prints
+one line beginning with `MEASUREMENT_CONNECTOR_CONFORMANCE_REPORT=`. The remainder of that line is
+JSON using `measurement.connector-conformance-command.v1`; the machine report covers only the
+stable 72 provider/case executions.
 
 Each case returns exactly one of:
 
@@ -39,6 +41,10 @@ local provider fixture
 The connector stops at the staging envelope. It cannot write canonical rows, approve metric
 definitions, create Product Brain facts or directives, claim causal effects, enable actions, or
 bypass Measurement quality gates.
+
+Connector diagnostics discard connector-provided log values and emit only fixed or typed failure
+messages. This prevents a provider error, credential reference, or unexpected payload from becoming
+persisted machine-report evidence.
 
 See [CONNECTOR_CONTRACT.md](CONNECTOR_CONTRACT.md) for implementation rules and
 [CONFORMANCE_CASES.md](CONFORMANCE_CASES.md) for the case catalog.

@@ -7,6 +7,7 @@ import type {
   ConnectorStagingRecord,
   OpaqueCredentialReference,
 } from "./contracts";
+import { connectorTextRequiresRedaction, isStrictOpaqueCredentialReference } from "./security";
 
 const secretKeyFragments = [
   "accesstoken",
@@ -90,14 +91,12 @@ function walk(
   issues: StagingSecurityIssue[],
 ): void {
   if (typeof value === "string") {
-    for (const sensitiveValue of sensitiveValues) {
-      if (sensitiveValue && value.includes(sensitiveValue)) {
-        issues.push({
-          code: "SECRET_VALUE_PRESENT",
-          path,
-          message: "Staging output contains a configured sensitive sentinel.",
-        });
-      }
+    if (connectorTextRequiresRedaction(value, sensitiveValues)) {
+      issues.push({
+        code: "SECRET_VALUE_PRESENT",
+        path,
+        message: "Staging output contains credential-reference or secret-like material.",
+      });
     }
     const trimmed = value.trim();
     if (
@@ -146,12 +145,7 @@ function walk(
 export function isOpaqueCredentialReference(
   value: OpaqueCredentialReference | undefined,
 ): value is OpaqueCredentialReference {
-  return Boolean(
-    value &&
-    value.kind === "OPAQUE_REFERENCE" &&
-    value.referenceId.startsWith("credential-ref://") &&
-    value.referenceId.length > "credential-ref://".length,
-  );
+  return isStrictOpaqueCredentialReference(value);
 }
 
 export function sha256StagingPayload(value: unknown): string {

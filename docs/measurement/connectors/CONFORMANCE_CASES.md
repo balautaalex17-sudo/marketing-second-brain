@@ -32,3 +32,19 @@ when the corresponding capability is not declared.
 
 The runner blocks common Node network entry points while each case executes. Synthetic timeout,
 rate-limit, authentication, and permission failures are local state transitions, not HTTP calls.
+
+## Adversarial security and operations cases
+
+These focused tests run in addition to, and do not change, the 72 provider/case baseline:
+
+| Boundary             | Adversarial behavior                                                                                   |
+| -------------------- | ------------------------------------------------------------------------------------------------------ |
+| credential grammar   | wrong namespace, extra path, query, fragment, whitespace, secret label, and secret prefix are rejected |
+| credential shape     | extra fields carrying inline material are rejected even when the reference itself is valid             |
+| staging redaction    | bearer material and credential references under harmless keys are rejected                             |
+| diagnostic redaction | references, sentinels, bearer values, JWT-shaped values, and connector log attempts are not retained   |
+| scope authority      | excess and explicitly forbidden provider scopes block fetch                                            |
+| credential lifecycle | wall-clock expiry and explicit revocation independently block fetch                                    |
+| schema drift         | observation may continue, but checkpoint and governed import remain blocked                            |
+| reconciliation       | unresolved count disagreement blocks governed import without inventing a resolution                    |
+| report consistency   | `HEALTHY` or `MATCH` claims that contradict their evidence fail closed                                 |

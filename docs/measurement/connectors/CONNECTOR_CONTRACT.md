@@ -22,9 +22,45 @@ Every connector provides:
 
 An **opaque credential reference** is only a locator such as
 `credential-ref://measurement/connection-123`. It is not the token, password, key, cookie, or
-authorization header itself. Credential references may appear in connector context and
-authentication state. They must not appear in provider responses, staging rows, checkpoints,
+authorization header itself. The runtime grammar is exact:
+
+```text
+credential-ref://measurement/<opaque-id>
+```
+
+`<opaque-id>` is 1-128 ASCII letters, digits, dots, underscores, or hyphens; it must begin and end
+with a letter or digit. Queries, fragments, extra path segments, whitespace, percent encoding,
+userinfo, secret-related labels, secret-shaped values, extra object fields, getters, symbols, and
+non-plain objects are rejected. Credential references may appear only in trusted connector context
+and authentication state. They must not appear in provider responses, staging rows, checkpoints,
 logs, or machine reports.
+
+## Least-privilege connection decision
+
+`assessConnectorOperationalState` joins five reports at one fail-closed boundary:
+
+1. authentication, including explicit expiry and revocation;
+2. a connection-specific scope policy with required, allowed, and forbidden scopes;
+3. connector health;
+4. pinned-versus-observed schema drift;
+5. reconciliation state.
+
+A connection may fetch only when its credential reference matches trusted context, every required
+read scope is granted, no excess or forbidden scope is present, and authentication and health are
+not blocked. Degraded health or schema drift prevents checkpoint advancement. A schema issue or an
+unresolved/unavailable reconciliation report prevents a governed import candidate. Contradictory
+`HEALTHY` or `MATCH` claims fail closed.
+
+`REVOKED` and `AUTH_REVOKED` are distinct from expiry. This keeps intentional credential shutdown
+auditable instead of misclassifying it as an ordinary timeout or permission error.
+
+## Redaction invariant
+
+Connector log calls are intercepted during conformance and their values are discarded rather than
+retained. Machine-report failures use fixed text or typed error codes, never raw provider exception
+messages. Staging rejects credential-reference strings, configured sensitive sentinels,
+credential-shaped keys, and common secret-shaped values even when they appear under harmless field
+names or inside embedded JSON.
 
 ## Staging boundary
 
