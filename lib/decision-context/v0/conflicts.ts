@@ -79,15 +79,23 @@ export function surfaceDecisionEvidenceConflicts(input: {
   const result: DecisionEvidenceConflict[] = [];
 
   for (const existing of input.productConflicts) {
+    const envelopeIds = new Set(
+      [existing.record_id, existing.conflict_id, existing.id]
+        .filter((value): value is string => typeof value === "string")
+        .map((value) => value.trim())
+        .filter(Boolean),
+    );
+    const sideIds = stableUnique(
+      (Array.isArray(existing.record_ids) ? existing.record_ids : [])
+        .filter((value): value is string => typeof value === "string")
+        .map((value) => value.trim())
+        .filter((value) => value.length > 0 && !envelopeIds.has(value)),
+    );
+    if (sideIds.length < 2) continue;
     result.push(
       conflict(
         "BUSINESS_EVIDENCE_CONFLICT",
-        [
-          recordId(existing),
-          ...(Array.isArray(existing.record_ids)
-            ? existing.record_ids.filter((value): value is string => typeof value === "string")
-            : []),
-        ],
+        sideIds,
         String(existing.summary ?? existing.value ?? "Private business evidence conflicts."),
       ),
     );
@@ -114,7 +122,10 @@ export function surfaceDecisionEvidenceConflicts(input: {
         : [];
       if (
         code.includes("DEFINITION") &&
-        (code.includes("CHANGED") || code.includes("DRIFT") || code.includes("CONFLICT"))
+        (code.includes("CHANGED") ||
+          code.includes("DRIFT") ||
+          code.includes("CONFLICT") ||
+          code.includes("INCOMPATIBLE"))
       ) {
         result.push(
           conflict(

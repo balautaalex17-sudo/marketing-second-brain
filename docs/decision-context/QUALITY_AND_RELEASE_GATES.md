@@ -49,22 +49,31 @@ Focused tests live under `tests/decision-context/`:
   denial, tampered hashes, exact-snapshot absence, complete lineage, incomplete lineage, and access
   denial;
 - database contract tests cover existing M1 RLS, append-only snapshots, normalized manifests,
-  read-only adapter behavior, unchanged migration count, and absent diagnosis/action paths.
+  read-only adapter behavior, the exact-hash migration, and absent diagnosis/action paths;
+- adapter tests cover concrete Product/Professional authenticated selects, dual membership,
+  inaccessible Professional sources, frozen evidence-hash preservation, and the exact Measurement
+  hash RPC contract;
+- `009_decision_context_exact_measurement_hashes.test.sql` covers authenticated same-business
+  reads, exact PostgreSQL hashes and large financial text values, same-tenant and cross-tenant
+  denial, dual-membership enforcement, malformed requests, and cross-scope records.
 
-The live M1 database suite remains owned by Track A. This branch must not merge until Track A
-confirms the staging schema and regenerated Supabase TypeScript types. The bridge intentionally
-uses an isolated read-client port until those generated M1 table types are present on the target
-branch.
+Live database verification remains separate from static adapter mocks and migration-source pgTAP.
+This branch does not claim a live pass until the migration is applied to the target schema and an
+authenticated staging run proves the complete same-business path. The checked-in TypeScript
+declaration mirrors the intended RPC signature so the adapter is compile-checked, but authoritative
+live type regeneration is still pending because this worktree has no database runtime.
 
 ## Explicit release blockers
 
-- Track A staging schema confirmation is required.
-- Track A regenerated database types are required.
-- Track A must expose or confirm a read-only PostgreSQL exact-row-hash boundary; JavaScript
-  reserialization is intentionally rejected because it cannot preserve every JSONB/numeric byte.
-- Live authenticated staging execution of the exact read path is required after those types land.
-- The deployment caller must provide a Candidate.6-compatible Product context reader that performs
-  no route-ticket registration or other write. The current Candidate.6 server loader is not used by
-  this bridge because it performs a metadata write.
+- Apply `20260830210000_decision_context_exact_measurement_hashes.sql` to an authorized
+  nonproduction target and regenerate Supabase types from that live schema. Until it is deployed,
+  the concrete adapter rejects the missing RPC; it does not fall back to JavaScript
+  reserialization.
+- Run the new pgTAP suite on PostgreSQL, then execute a live authenticated same-business read.
+  Cross-business, missing-membership, inaccessible-evidence, and tampered-hash paths must remain
+  denied.
+- The current Candidate.6 server loader remains excluded because it performs route-ticket metadata
+  writes. Decision Context instead uses its concrete select-only repository and canonical in-memory
+  composer.
 - Growth Diagnostician remains out of scope and must be built in a later branch.
 - Action authority remains disabled.
