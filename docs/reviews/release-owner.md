@@ -50,8 +50,8 @@ change requires a new pin and a review of affected decisions.
       pre-registered held-out set and receive accountable human scoring.
 - [ ] Any authorized nonproduction import is exact, reversible, tenant-safe, rights-filtered, and
       followed by live Context Builder retrieval, citation, contradiction, expiry, and RLS tests.
-- [ ] No superiority claim is made from the Professional benchmark while 15/40 deterministic query
-      probes match, 25/40 mismatch, and model comparisons are `NOT_EXECUTED`.
+- [ ] No superiority claim is made from the Professional benchmark while 23/40 deterministic query
+      probes match, 17/40 mismatch, and model comparisons are `NOT_EXECUTED`.
 - [ ] Corrected GitHub `offline` and `database` jobs complete at their historical migration
       boundaries.
 - [ ] `main` branch protection requires current pull requests and both checks, dismisses stale

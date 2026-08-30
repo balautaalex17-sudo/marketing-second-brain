@@ -31,16 +31,28 @@ describe("database migration-chain contracts", () => {
     expect(candidate5Index).toBeGreaterThan(enumIndex);
   });
 
-  it("tests Candidate.5 at its boundary before the final schema suite", async () => {
+  it("tests each historical Product boundary before the final source schema suites", async () => {
     const workflow = await source(".github/workflows/ci.yml");
     const candidate5Reset = workflow.indexOf("db reset --version 20260828211632");
     const candidate5Test = workflow.indexOf("005_product_brain_candidate_5_hardening.test.sql");
-    const finalReset = workflow.indexOf("npm run db:reset", candidate5Test);
+    const measurementM1Reset = workflow.indexOf("db reset --version 20260829200000");
     const candidate6Test = workflow.indexOf("006_product_brain_candidate_6_hardening.test.sql");
+    const finalReset = workflow.indexOf("npm run db:reset", candidate6Test);
+    const measurementM2Test = workflow.indexOf("007_measurement_m2_manual_import_ui.test.sql");
+    const advisorTest = workflow.indexOf("008_supabase_advisor_remediation.test.sql");
+    const decisionContextTest = workflow.indexOf(
+      "009_decision_context_exact_measurement_hashes.test.sql",
+    );
+    const experimentLedgerTest = workflow.indexOf("010_experiment_ledger_persistence.test.sql");
 
     expect(candidate5Reset).toBeGreaterThan(-1);
     expect(candidate5Test).toBeGreaterThan(candidate5Reset);
-    expect(finalReset).toBeGreaterThan(candidate5Test);
-    expect(candidate6Test).toBeGreaterThan(finalReset);
+    expect(measurementM1Reset).toBeGreaterThan(candidate5Test);
+    expect(candidate6Test).toBeGreaterThan(measurementM1Reset);
+    expect(finalReset).toBeGreaterThan(candidate6Test);
+    expect(measurementM2Test).toBeGreaterThan(finalReset);
+    expect(advisorTest).toBeGreaterThan(measurementM2Test);
+    expect(decisionContextTest).toBeGreaterThan(advisorTest);
+    expect(experimentLedgerTest).toBeGreaterThan(decisionContextTest);
   });
 });

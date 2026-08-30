@@ -4,83 +4,114 @@ This index is the navigation map for the permanent project workspace. Read `AGEN
 
 ## Root project documents
 
-| Document | Purpose |
-| --- | --- |
-| [README.md](../README.md) | Concise product definition, positioning, formula, and project status. |
-| [AGENTS.md](../AGENTS.md) | Mandatory operating, evidence, privacy, learning, and completion rules for agents. |
-| [OBJECTIVES.md](../OBJECTIVES.md) | Primary objective, strategic goals, scope, success criteria, and non-goals. |
-| [STATE.md](../STATE.md) | Current project stage, accepted decisions, risks, and immediate actions. |
-| [BACKLOG.md](../BACKLOG.md) | Prioritized 30-day work and later, research, and blocked items. |
-| [CHANGELOG.md](../CHANGELOG.md) | Dated record of meaningful workspace changes. |
+| Document                          | Purpose                                                                            |
+| --------------------------------- | ---------------------------------------------------------------------------------- |
+| [README.md](../README.md)         | Concise product definition, positioning, formula, and project status.              |
+| [AGENTS.md](../AGENTS.md)         | Mandatory operating, evidence, privacy, learning, and completion rules for agents. |
+| [OBJECTIVES.md](../OBJECTIVES.md) | Primary objective, strategic goals, scope, success criteria, and non-goals.        |
+| [STATE.md](../STATE.md)           | Current project stage, accepted decisions, risks, and immediate actions.           |
+| [BACKLOG.md](../BACKLOG.md)       | Prioritized 30-day work and later, research, and blocked items.                    |
+| [CHANGELOG.md](../CHANGELOG.md)   | Dated record of meaningful workspace changes.                                      |
 
 ## Product and architecture
 
-| Document | Purpose |
-| --- | --- |
-| [00_PRODUCT_VISION.md](00_PRODUCT_VISION.md) | Product thesis, users, core promise, success measures, boundaries, and moat. |
-| [01_SECOND_BRAIN_ARCHITECTURE.md](01_SECOND_BRAIN_ARCHITECTURE.md) | Governed hierarchical intelligence layers and end-to-end operating flow. |
-| [02_PROFESSIONAL_MARKETING_CORE.md](02_PROFESSIONAL_MARKETING_CORE.md) | Expert knowledge domains, structured playbooks, evidence controls, and license exam. |
-| [03_MEMORY_ARCHITECTURE.md](03_MEMORY_ARCHITECTURE.md) | Memory types, provenance, retrieval, decay, contradictions, and lesson promotion. |
-| [04_EXPERIMENTATION_AND_CAUSAL_LEARNING.md](04_EXPERIMENTATION_AND_CAUSAL_LEARNING.md) | Experiment lifecycle, causal standards, uncertainty, and exploration policy. |
-| [05_PRIVATE_PRODUCT_BRAIN.md](05_PRIVATE_PRODUCT_BRAIN.md) | Tenant-isolated business context, onboarding, fact review, and personalization. |
-| [06_MARKETING_EXECUTION_ENGINE.md](06_MARKETING_EXECUTION_ENGINE.md) | Organic, paid, creative, lifecycle, and controlled execution capabilities. |
-| [07_PRODUCT_AND_GROWTH_DIAGNOSIS.md](07_PRODUCT_AND_GROWTH_DIAGNOSIS.md) | Evidence-based identification of market, product, funnel, and economics bottlenecks. |
-| [08_TECHNICAL_ARCHITECTURE.md](08_TECHNICAL_ARCHITECTURE.md) | Initial stack, modular monolith boundaries, contracts, workflows, and security. |
-| [09_DATA_MODEL.md](09_DATA_MODEL.md) | Core knowledge, business, experiment, learning, governance, and audit entities. |
-| [10_DEVELOPMENT_ROADMAP.md](10_DEVELOPMENT_ROADMAP.md) | Measurement-first development order, 30-day plan, gates, and estimates. |
-| [11_EVALUATION_AND_VALIDATION.md](11_EVALUATION_AND_VALIDATION.md) | Ablations, offline and live metrics, release gates, and self-improvement proof. |
-| [12_PRIVACY_LEGAL_AND_GOVERNANCE.md](12_PRIVACY_LEGAL_AND_GOVERNANCE.md) | Tenant isolation, consent, approvals, data rights, licensing, and rollback. |
-| [13_BUSINESS_MODEL_AND_PROFITABILITY.md](13_BUSINESS_MODEL_AND_PROFITABILITY.md) | Pricing and margin hypotheses, cost controls, and profitability risks. |
-| [14_COMPETITIVE_POSITIONING_OKARA.md](14_COMPETITIVE_POSITIONING_OKARA.md) | Provisional Okara-style comparison and differentiation strategy. |
-| [15_KNOWLEDGE_SOURCES_AND_INGESTION.md](15_KNOWLEDGE_SOURCES_AND_INGESTION.md) | Preferred sources, rights-aware ingestion pipeline, reviews, and releases. |
-| [16_RISKS_OPEN_QUESTIONS_AND_ASSUMPTIONS.md](16_RISKS_OPEN_QUESTIONS_AND_ASSUMPTIONS.md) | Major risks, unresolved choices, assumptions, and validation actions. |
-| [17_SECURITY_AND_ACCESS_MODEL.md](17_SECURITY_AND_ACCESS_MODEL.md) | Phase 1 authentication, tenancy, role, RLS, audit, logging, and job-security implementation. |
-| [17_PHASE_0_1_IMPLEMENTATION.md](17_PHASE_0_1_IMPLEMENTATION.md) | Phase 0/1 implementation summary, route list, verification status, and local runbook. |
-| [18_PHASE_2_MEMORY_FOUNDATION.md](18_PHASE_2_MEMORY_FOUNDATION.md) | Empty authoritative memory schema, RLS, provenance, review, state, and management implementation. |
-| [19_CONTEXT_BUILDER.md](19_CONTEXT_BUILDER.md) | Deterministic stored full-text retrieval, ranking, exclusions, and citation contract. |
-| [20_PHASE_3_PROFESSIONAL_CORE.md](20_PHASE_3_PROFESSIONAL_CORE.md) | Legacy v0.1 and unified v0.3 candidate inventories, evidence boundaries, release gates, and lane coverage. |
-| [21_KNOWLEDGE_INGESTION_POLICY.md](21_KNOWLEDGE_INGESTION_POLICY.md) | Granular source permissions, expiry, and safe intake rules. |
-| [22_MARKETING_LICENSE_EXAM.md](22_MARKETING_LICENSE_EXAM.md) | Held-out scenario contract and truthful evaluation states. |
-| [23_PHASE_3_RESEARCH_WORKFLOW.md](23_PHASE_3_RESEARCH_WORKFLOW.md) | Separated logical research passes, source discipline, and reproducible artifacts. |
-| [24_MARKETING_CORE_V0_1_RELEASE.md](24_MARKETING_CORE_V0_1_RELEASE.md) | Frozen candidate manifest, blockers, and rollback record. |
-| [25_MEASUREMENT_M0.md](25_MEASUREMENT_M0.md) | Offline provider-neutral measurement contracts, fail-closed quality gates, fixtures, adapters, and immutable snapshots. |
-| [measurement/M2_MANUAL_IMPORT.md](measurement/M2_MANUAL_IMPORT.md) | Authenticated bounded JSON/CSV mapping, staging review, governed commit, quality, and optional snapshot workflow. |
-| [26_PRODUCT_BRAIN_EXPORT_AND_ERASURE.md](26_PRODUCT_BRAIN_EXPORT_AND_ERASURE.md) | Owner/admin Product Brain export, owner-only erasure, audit minimization, retention, and verification. |
-| [LANE_A_MEASUREMENT_DICTIONARY.md](LANE_A_MEASUREMENT_DICTIONARY.md) | Candidate A0 canonical events, transports, attribution, and privacy boundaries. |
-| [LANE_A_IMPLEMENTATION.md](LANE_A_IMPLEMENTATION.md) | Candidate A0 measurement and A1 Google ecosystem artifact contracts, validation, rights boundaries, and release blockers. |
-| [LANE_A_MASTER_SPEC.md](LANE_A_MASTER_SPEC.md) | Governing Lane A platform-coverage, evidence, rights, evaluation, and release specification. |
-| [LANE_B_MARKETING_SCIENCE.md](LANE_B_MARKETING_SCIENCE.md) | Candidate marketing-science evidence hierarchy, source set, causal-language boundaries, and unresolved review gates. |
-| [LANE_B_EVALUATION.md](LANE_B_EVALUATION.md) | Lane B held-out scenarios, retrieval-test contract, deterministic checks, and evaluation limits. |
-| [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md) | Beginner-friendly local setup, Supabase, verification, and deployment configuration. |
+| Document                                                                                                 | Purpose                                                                                                                   |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| [00_PRODUCT_VISION.md](00_PRODUCT_VISION.md)                                                             | Product thesis, users, core promise, success measures, boundaries, and moat.                                              |
+| [01_SECOND_BRAIN_ARCHITECTURE.md](01_SECOND_BRAIN_ARCHITECTURE.md)                                       | Governed hierarchical intelligence layers and end-to-end operating flow.                                                  |
+| [02_PROFESSIONAL_MARKETING_CORE.md](02_PROFESSIONAL_MARKETING_CORE.md)                                   | Expert knowledge domains, structured playbooks, evidence controls, and license exam.                                      |
+| [03_MEMORY_ARCHITECTURE.md](03_MEMORY_ARCHITECTURE.md)                                                   | Memory types, provenance, retrieval, decay, contradictions, and lesson promotion.                                         |
+| [04_EXPERIMENTATION_AND_CAUSAL_LEARNING.md](04_EXPERIMENTATION_AND_CAUSAL_LEARNING.md)                   | Experiment lifecycle, causal standards, uncertainty, and exploration policy.                                              |
+| [05_PRIVATE_PRODUCT_BRAIN.md](05_PRIVATE_PRODUCT_BRAIN.md)                                               | Tenant-isolated business context, onboarding, fact review, and personalization.                                           |
+| [06_MARKETING_EXECUTION_ENGINE.md](06_MARKETING_EXECUTION_ENGINE.md)                                     | Organic, paid, creative, lifecycle, and controlled execution capabilities.                                                |
+| [07_PRODUCT_AND_GROWTH_DIAGNOSIS.md](07_PRODUCT_AND_GROWTH_DIAGNOSIS.md)                                 | Evidence-based identification of market, product, funnel, and economics bottlenecks.                                      |
+| [08_TECHNICAL_ARCHITECTURE.md](08_TECHNICAL_ARCHITECTURE.md)                                             | Initial stack, modular monolith boundaries, contracts, workflows, and security.                                           |
+| [09_DATA_MODEL.md](09_DATA_MODEL.md)                                                                     | Core knowledge, business, experiment, learning, governance, and audit entities.                                           |
+| [10_DEVELOPMENT_ROADMAP.md](10_DEVELOPMENT_ROADMAP.md)                                                   | Measurement-first development order, 30-day plan, gates, and estimates.                                                   |
+| [11_EVALUATION_AND_VALIDATION.md](11_EVALUATION_AND_VALIDATION.md)                                       | Ablations, offline and live metrics, release gates, and self-improvement proof.                                           |
+| [12_PRIVACY_LEGAL_AND_GOVERNANCE.md](12_PRIVACY_LEGAL_AND_GOVERNANCE.md)                                 | Tenant isolation, consent, approvals, data rights, licensing, and rollback.                                               |
+| [13_BUSINESS_MODEL_AND_PROFITABILITY.md](13_BUSINESS_MODEL_AND_PROFITABILITY.md)                         | Pricing and margin hypotheses, cost controls, and profitability risks.                                                    |
+| [14_COMPETITIVE_POSITIONING_OKARA.md](14_COMPETITIVE_POSITIONING_OKARA.md)                               | Provisional Okara-style comparison and differentiation strategy.                                                          |
+| [15_KNOWLEDGE_SOURCES_AND_INGESTION.md](15_KNOWLEDGE_SOURCES_AND_INGESTION.md)                           | Preferred sources, rights-aware ingestion pipeline, reviews, and releases.                                                |
+| [16_RISKS_OPEN_QUESTIONS_AND_ASSUMPTIONS.md](16_RISKS_OPEN_QUESTIONS_AND_ASSUMPTIONS.md)                 | Major risks, unresolved choices, assumptions, and validation actions.                                                     |
+| [17_SECURITY_AND_ACCESS_MODEL.md](17_SECURITY_AND_ACCESS_MODEL.md)                                       | Phase 1 authentication, tenancy, role, RLS, audit, logging, and job-security implementation.                              |
+| [17_PHASE_0_1_IMPLEMENTATION.md](17_PHASE_0_1_IMPLEMENTATION.md)                                         | Phase 0/1 implementation summary, route list, verification status, and local runbook.                                     |
+| [18_PHASE_2_MEMORY_FOUNDATION.md](18_PHASE_2_MEMORY_FOUNDATION.md)                                       | Empty authoritative memory schema, RLS, provenance, review, state, and management implementation.                         |
+| [19_CONTEXT_BUILDER.md](19_CONTEXT_BUILDER.md)                                                           | Deterministic stored full-text retrieval, ranking, exclusions, and citation contract.                                     |
+| [20_PHASE_3_PROFESSIONAL_CORE.md](20_PHASE_3_PROFESSIONAL_CORE.md)                                       | Legacy v0.1 and unified v0.3 candidate inventories, evidence boundaries, release gates, and lane coverage.                |
+| [21_KNOWLEDGE_INGESTION_POLICY.md](21_KNOWLEDGE_INGESTION_POLICY.md)                                     | Granular source permissions, expiry, and safe intake rules.                                                               |
+| [22_MARKETING_LICENSE_EXAM.md](22_MARKETING_LICENSE_EXAM.md)                                             | Held-out scenario contract and truthful evaluation states.                                                                |
+| [23_PHASE_3_RESEARCH_WORKFLOW.md](23_PHASE_3_RESEARCH_WORKFLOW.md)                                       | Separated logical research passes, source discipline, and reproducible artifacts.                                         |
+| [24_MARKETING_CORE_V0_1_RELEASE.md](24_MARKETING_CORE_V0_1_RELEASE.md)                                   | Frozen candidate manifest, blockers, and rollback record.                                                                 |
+| [25_MEASUREMENT_M0.md](25_MEASUREMENT_M0.md)                                                             | Offline provider-neutral measurement contracts, fail-closed quality gates, fixtures, adapters, and immutable snapshots.   |
+| [measurement/M2_MANUAL_IMPORT.md](measurement/M2_MANUAL_IMPORT.md)                                       | Authenticated bounded JSON/CSV mapping, staging review, governed commit, quality, and optional snapshot workflow.         |
+| [decision-context/DECISION_EVIDENCE_BUNDLE_V0.md](decision-context/DECISION_EVIDENCE_BUNDLE_V0.md)       | Authenticated read-only Product, Measurement, and Professional evidence bundle and exact-hash boundary.                   |
+| [decision-context/QUALITY_AND_RELEASE_GATES.md](decision-context/QUALITY_AND_RELEASE_GATES.md)           | Decision Context quality, integrity, database, and release gates.                                                         |
+| [growth-diagnostician/README.md](growth-diagnostician/README.md)                                         | Advisory-only deterministic diagnosis integrated with Decision Context.                                                   |
+| [growth-diagnostician/CONTRACT.md](growth-diagnostician/CONTRACT.md)                                     | Growth diagnosis input, output, fail-closed, traceability, and capability contract.                                       |
+| [growth-diagnostician/BENCHMARK.md](growth-diagnostician/BENCHMARK.md)                                   | Synthetic benchmark results and explicit live-evidence limitations.                                                       |
+| [experiment-ledger/README.md](experiment-ledger/README.md)                                               | Offline immutable Experiment Ledger contract and integration boundary.                                                    |
+| [experiment-ledger/persistence-candidate.md](experiment-ledger/persistence-candidate.md)                 | Accepted PostgreSQL/RLS persistence source candidate and unexecuted database gates.                                       |
+| [evaluation/product-brain-extraction/README.md](evaluation/product-brain-extraction/README.md)           | Track H status, weak extraction results, and offline limits.                                                              |
+| [evaluation/product-brain-extraction/methodology.md](evaluation/product-brain-extraction/methodology.md) | Product extraction benchmark metrics, fixtures, scoring, and interpretation.                                              |
+| [evaluation/professional-brain/README.md](evaluation/professional-brain/README.md)                       | Deterministic Professional retrieval and unexecuted model-comparison status.                                              |
+| [evaluation/professional-brain/methodology.md](evaluation/professional-brain/methodology.md)             | Immutable-rubric Professional benchmark methodology and limits.                                                           |
+| [measurement/connectors/README.md](measurement/connectors/README.md)                                     | Synthetic connector conformance and credential-reference safety boundary.                                                 |
+| [measurement/connectors/CONNECTOR_CONTRACT.md](measurement/connectors/CONNECTOR_CONTRACT.md)             | Provider-neutral connector staging, security, retry, drift, and capability contract.                                      |
+| [measurement/launch-pack/README.md](measurement/launch-pack/README.md)                                   | First-launch definitions and quality pack, currently `DRAFT_OPEN_DECISIONS`.                                              |
+| [observability/README.md](observability/README.md)                                                       | Source-only privacy-safe operational event, projection, and SLO contract.                                                 |
+| [reviews/README.md](reviews/README.md)                                                                   | Human review assignments, evidence pins, and unsigned approval forms.                                                     |
+| [release/CURRENT_RELEASE_STATE.md](release/CURRENT_RELEASE_STATE.md)                                     | Current candidate identities, CI boundaries, evidence scope, and production blockers.                                     |
+| [26_PRODUCT_BRAIN_EXPORT_AND_ERASURE.md](26_PRODUCT_BRAIN_EXPORT_AND_ERASURE.md)                         | Owner/admin Product Brain export, owner-only erasure, audit minimization, retention, and verification.                    |
+| [LANE_A_MEASUREMENT_DICTIONARY.md](LANE_A_MEASUREMENT_DICTIONARY.md)                                     | Candidate A0 canonical events, transports, attribution, and privacy boundaries.                                           |
+| [LANE_A_IMPLEMENTATION.md](LANE_A_IMPLEMENTATION.md)                                                     | Candidate A0 measurement and A1 Google ecosystem artifact contracts, validation, rights boundaries, and release blockers. |
+| [LANE_A_MASTER_SPEC.md](LANE_A_MASTER_SPEC.md)                                                           | Governing Lane A platform-coverage, evidence, rights, evaluation, and release specification.                              |
+| [LANE_B_MARKETING_SCIENCE.md](LANE_B_MARKETING_SCIENCE.md)                                               | Candidate marketing-science evidence hierarchy, source set, causal-language boundaries, and unresolved review gates.      |
+| [LANE_B_EVALUATION.md](LANE_B_EVALUATION.md)                                                             | Lane B held-out scenarios, retrieval-test contract, deterministic checks, and evaluation limits.                          |
+| [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md)                                                             | Beginner-friendly local setup, Supabase, verification, and deployment configuration.                                      |
+
+## Reports and release evidence
+
+| Report                                                                                             | Purpose                                                                                  |
+| -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [Product extraction aggregate](../reports/evaluation/product-brain-extraction/aggregate-report.md) | Reproducible Track H scores, reproduced weaknesses, and execution limits.                |
+| [Professional benchmark aggregate](../reports/evaluation/professional-brain/aggregate-report.md)   | Deterministic retrieval metrics, immutable-rubric comparison, and unexecuted model gate. |
+| [Supabase advisor remediation](../reports/security/SUPABASE_ADVISOR_REMEDIATION.md)                | Static function/index changes, deferred findings, and unexecuted live checks.            |
+| [Connector conformance cases](measurement/connectors/CONFORMANCE_CASES.md)                         | Synthetic provider/case and adversarial connector evidence catalog.                      |
+| [First-launch decision form](measurement/launch-pack/FIRST_LAUNCH_DECISION_FORM.md)                | Open business, owner, mapping, threshold, and signature decisions.                       |
+| [Human/release gate roll-up](../reports/release/review-pack/GATE_ROLLUP.md)                        | `OPEN_UNSIGNED` human gates and `HOLD_NO_PRODUCTION_RELEASE` disposition.                |
+| [Observability implementation](../reports/observability/IMPLEMENTATION.md)                         | Delivered source, focused verification, and unwired operational limits.                  |
+| [Experiment Ledger persistence](../reports/experiment-ledger/persistence-candidate-2026-08-30.md)  | Source implementation, focused evidence, review fixes, and unexecuted database gates.    |
+| [CI governance](../reports/repository/CI_GOVERNANCE_2026-08-30.md)                                 | Required GitHub checks and non-weakening administrator procedure.                        |
 
 ## Schemas
 
-| Document | Purpose |
-| --- | --- |
-| [BUSINESS_BRAIN_SCHEMA.md](../schemas/BUSINESS_BRAIN_SCHEMA.md) | Versioned contract and example for private business memory. |
-| [EXPERIMENT_SCHEMA.md](../schemas/EXPERIMENT_SCHEMA.md) | Pre-registration, result, causal-review, and lesson-candidate contract. |
-| [LESSON_SCHEMA.md](../schemas/LESSON_SCHEMA.md) | Contextual lesson, evidence, replication, privacy, and expiration contract. |
-| [MEMORY_STATES.md](../schemas/MEMORY_STATES.md) | State definitions, allowed transitions, promotion evidence, and demotion rules. |
+| Document                                                        | Purpose                                                                         |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [BUSINESS_BRAIN_SCHEMA.md](../schemas/BUSINESS_BRAIN_SCHEMA.md) | Versioned contract and example for private business memory.                     |
+| [EXPERIMENT_SCHEMA.md](../schemas/EXPERIMENT_SCHEMA.md)         | Pre-registration, result, causal-review, and lesson-candidate contract.         |
+| [LESSON_SCHEMA.md](../schemas/LESSON_SCHEMA.md)                 | Contextual lesson, evidence, replication, privacy, and expiration contract.     |
+| [MEMORY_STATES.md](../schemas/MEMORY_STATES.md)                 | State definitions, allowed transitions, promotion evidence, and demotion rules. |
 
 ## Agent prompts
 
-| Document | Purpose |
-| --- | --- |
-| [GROWTH_ORCHESTRATOR.md](../prompts/GROWTH_ORCHESTRATOR.md) | Selects the objective, bottleneck, specialist work, and next governed experiment. |
-| [KNOWLEDGE_CURATOR.md](../prompts/KNOWLEDGE_CURATOR.md) | Extracts sourced claims and creates reviewable playbooks without unsupported promotion. |
-| [RESEARCH_AGENT.md](../prompts/RESEARCH_AGENT.md) | Produces timestamped current-market research with facts separated from hypotheses. |
-| [EXPERIMENT_DESIGNER.md](../prompts/EXPERIMENT_DESIGNER.md) | Designs falsifiable, affordable, measurable experiments with stopping rules. |
-| [CAUSAL_ANALYST.md](../prompts/CAUSAL_ANALYST.md) | Assesses attribution, uncertainty, confounders, and replication needs. |
-| [MEMORY_CURATOR.md](../prompts/MEMORY_CURATOR.md) | Stores, promotes, weakens, expires, and isolates memory under evidence rules. |
+| Document                                                    | Purpose                                                                                 |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| [GROWTH_ORCHESTRATOR.md](../prompts/GROWTH_ORCHESTRATOR.md) | Selects the objective, bottleneck, specialist work, and next governed experiment.       |
+| [KNOWLEDGE_CURATOR.md](../prompts/KNOWLEDGE_CURATOR.md)     | Extracts sourced claims and creates reviewable playbooks without unsupported promotion. |
+| [RESEARCH_AGENT.md](../prompts/RESEARCH_AGENT.md)           | Produces timestamped current-market research with facts separated from hypotheses.      |
+| [EXPERIMENT_DESIGNER.md](../prompts/EXPERIMENT_DESIGNER.md) | Designs falsifiable, affordable, measurable experiments with stopping rules.            |
+| [CAUSAL_ANALYST.md](../prompts/CAUSAL_ANALYST.md)           | Assesses attribution, uncertainty, confounders, and replication needs.                  |
+| [MEMORY_CURATOR.md](../prompts/MEMORY_CURATOR.md)           | Stores, promotes, weakens, expires, and isolates memory under evidence rules.           |
 
 ## Permanent experience
 
-| Document | Purpose |
-| --- | --- |
-| [DECISIONS.md](../experience/DECISIONS.md) | Accepted decisions, alternatives, rationale, consequences, and revisit triggers. |
-| [LESSONS.md](../experience/LESSONS.md) | Reusable evidence-backed lessons and their applicability. |
-| [FAILURES.md](../experience/FAILURES.md) | Failed attempts, root causes, detection, and prevention. |
-| [EXPERIMENTS.md](../experience/EXPERIMENTS.md) | Human-readable experiment summaries linked to durable evidence. |
+| Document                                       | Purpose                                                                          |
+| ---------------------------------------------- | -------------------------------------------------------------------------------- |
+| [DECISIONS.md](../experience/DECISIONS.md)     | Accepted decisions, alternatives, rationale, consequences, and revisit triggers. |
+| [LESSONS.md](../experience/LESSONS.md)         | Reusable evidence-backed lessons and their applicability.                        |
+| [FAILURES.md](../experience/FAILURES.md)       | Failed attempts, root causes, detection, and prevention.                         |
+| [EXPERIMENTS.md](../experience/EXPERIMENTS.md) | Human-readable experiment summaries linked to durable evidence.                  |
 
 ## Reading routes
 

@@ -1,5 +1,10 @@
 # Track A and Parallel-Track Review
 
+> **Historical integration snapshot.** The Track A staging evidence remains valid, but the
+> parallel-track table and findings below describe the earlier baseline identified in this report.
+> Several source tracks were repaired or added afterward. Do not use this file as the current
+> release verdict; use the [current release state](../../docs/release/CURRENT_RELEASE_STATE.md).
+
 ## Review identity
 
 ```yaml

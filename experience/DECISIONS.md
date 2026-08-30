@@ -119,6 +119,20 @@ Accepted project decisions are append-only. If a decision changes, add a new ent
 **Consequences:** M0 can reject unreliable offline data and produce reproducible observation envelopes, but it cannot claim database enforcement, production connector reliability, causal effects, diagnosis, or action readiness.
 **Revisit when:** A data owner approves the first business definitions, a persistence/RLS milestone is authorized, or provider-sandbox evidence exposes a contract gap.
 
+## Decision — 2026-08-30
+
+**Context:** Decision Context must combine private Product, exact Measurement, and routed Professional evidence without letting a caller convert a plausible payload into trusted authority.
+
+**Decision:** Build decision evidence only through authenticated server readers and database-enforced tenant/business scope. Treat canonical hashes as immutable identity and consistency checks, not as authorization, evidence eligibility, review, or action authority.
+
+**Alternatives considered:** Accept a caller-built evidence bundle; trust a matching caller-supplied hash; reconstruct PostgreSQL financial values through JavaScript numbers; let later diagnosis code fetch or reinterpret authority independently.
+
+**Rationale:** A payload can hash consistently while still being unauthorized, incomplete, stale, or numerically lossy. Server-derived membership, RLS, exact PostgreSQL record hashes, and the existing Product/Professional gates keep identity and authority separate.
+
+**Consequences:** Decision Context owns concrete read-only readers; exact `numeric(38,0)` values cross the boundary as text; Growth consumes the verified bundle without replacing its authority; actions remain disabled. Live migration, RLS/hash RPC, and staging evidence are still required.
+
+**Revisit when:** An authorized staging run exposes a boundary gap or a later trusted action system requires a separately reviewed capability contract.
+
 ## Decision — YYYY-MM-DD
 
 **Context:**  

@@ -1,5 +1,9 @@
 # Measurement M1 TERRA Review
 
+> **Historical pre-staging review.** This source-candidate verdict predates M1's later authorized
+> nonproduction staging verification and is retained as review history, not current release state.
+> See the [current release state](../../docs/release/CURRENT_RELEASE_STATE.md).
+
 ## Final verdict
 
 `SHIP_M1_SOURCE_CANDIDATE`

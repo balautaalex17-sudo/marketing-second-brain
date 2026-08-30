@@ -1,16 +1,21 @@
 # Measurement M1 Residual Risks
 
+> **Historical pre-staging snapshot with current corrections.** M1 later passed authorized
+> nonproduction staging verification. The shared Vitest alias issue named in the original snapshot
+> is fixed in the current local integration candidate. See the
+> [current release state](../../docs/release/CURRENT_RELEASE_STATE.md).
+
 ## Release blockers
 
-1. M1 is not deployed. A staged deployment requires a separate reviewed release action after the
-   verified source candidate is merged.
+1. M1 is verified only in authorized nonproduction staging. Production deployment still requires a
+   separate reviewed release action.
 
 ## Environment and operational risks
 
 - Local Docker/Podman database parity is unavailable. The database suite passed in a hosted
   development project inside one transaction that rolled back all M1 DDL and fixtures.
-- The shared bare Vitest scripts omit `@/` alias resolution. The complete alias-aware suite passes;
-  fixing the shared runner is outside Track B and remains repository tooling debt.
+- Resolved after this snapshot: shared Vitest scripts now use the alias-aware runner configuration,
+  and the complete integrated suite passes. This is no longer repository tooling debt.
 - No trusted connector worker exists. Manual owner/admin evidence cannot assert `COMPLETE`; future
   connectors need separately reviewed credentials, scopes, retry behavior, and completeness rules.
 - `ALL_OR_NOTHING` is deliberately unsupported. M1 rejects that policy explicitly and supports only

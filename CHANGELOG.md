@@ -4,6 +4,41 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 
 ## 2026-08-30
 
+### Closed-loop source-candidate integration
+
+- Integrated local source candidates for Measurement M2, selective Supabase advisor remediation,
+  Decision Context, Growth Diagnostician, Product extraction Track H, connector credential
+  hardening, the first-launch pack, the unsigned human/release review pack, operational
+  observability, and the Professional benchmark. Remote `main` remains
+  `eb834346d176525f21293aa03ca83c2e24ac0fef`; nothing was pushed, deployed, tagged, or promoted.
+- Added concrete authenticated read-only Product/Professional readers and an exact PostgreSQL
+  Measurement hash-reader contract to Decision Context, including exact `numeric(38,0)` financial
+  text handling. Integrated Growth as an advisory, read-only, action-disabled consumer. Migration
+  009, live RLS/hash-RPC behavior, type regeneration, and authenticated staging remain unexecuted.
+- Executed Track H reproducibly and recorded weak current extraction: 0.3404 precision, 0.5161
+  recall, zero injection recall, and zero contradiction recall. The benchmark does not prove live,
+  browser-rendered, persisted, or production extraction.
+- Hardened connector credential-reference grammar and focused rejection cases while preserving the
+  72 synthetic provider/case executions. No network or live-provider evidence was added.
+- Repaired Professional benchmark integrity with an immutable frozen comparison rubric and complete
+  run identity. Deterministic retrieval now matches 23/40 query probes, guardrailed critical recall
+  remains 13.43%, model comparisons remain `NOT_EXECUTED`, and no superiority claim is supported.
+- Added a selective advisor migration candidate that hardens 22 function configurations and adds 16
+  evidence-backed indexes. All 51 generic definer warnings are retained/deferred, 37 of 53 original
+  foreign-key notices remain deferred, and live reset, pgTAP, and advisor reruns are unexecuted.
+- Preserved truthful governance states: the first-launch pack is `DRAFT_OPEN_DECISIONS`; the human,
+  legal, and release pack is `OPEN_UNSIGNED` / `HOLD_NO_PRODUCTION_RELEASE`; observability is not
+  wired to a provider, persistence, dashboard, or alerting system.
+- Integrated the accepted Experiment Ledger persistence source candidate after repeated independent
+  review and remediation of strict JSON validation, typed JSON authorization booleans, reviewer
+  erasure, and archive/write lock-order defects. Its 58 focused offline tests pass and its pgTAP
+  source recounts to 136 assertions. The
+  migration, pgTAP, and two-session concurrency harness are not database-executed; actions and spend
+  remain disabled.
+- Passed the final local combined source gate: 63 Vitest files, 705 tests, every explicit Node suite,
+  candidate validators, formatting, lint, strict TypeScript, documentation validation, and the
+  production build. This is local source evidence, not a GitHub database run or deployment.
+
 ### CI governance and release-state reconciliation
 
 - Made the required check identities explicit as `Integration checks / offline` and
@@ -33,10 +68,11 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
   complete fixture cleanup with zero browser errors.
 - Passed the integrated repository gate: 55 Vitest files, 586 tests, candidate validators,
   connector conformance, typecheck, lint, formatting, and the 17-route production build.
-- Reviewed the parallel source candidates. M2, Bridge, Diagnostician, Ledger, connector harness,
-  and Professional benchmark are not release-ready; model comparisons are unexecuted, connector
-  credentials need a stronger reference grammar, and Product extraction benchmark Track H is
-  absent.
+- At that staging checkpoint, reviewed the then-current parallel source candidates. M2, Bridge,
+  Diagnostician, Ledger, connector harness, and Professional benchmark were not release-ready;
+  model comparisons were unexecuted, connector credentials needed a stronger reference grammar,
+  and Product extraction benchmark Track H was absent. The later section above records the accepted
+  local source changes without rewriting this historical checkpoint.
 - Kept remote `main`, production, and consequential actions unchanged. GitHub branch protection,
   the first corrected CI run, advisor disposition, human/rights/legal review, release approval,
   and live model/provider/customer evidence remain open.

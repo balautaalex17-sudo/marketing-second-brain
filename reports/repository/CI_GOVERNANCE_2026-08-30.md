@@ -6,8 +6,8 @@
 
 The workflow defines stable `Integration checks / offline` and `Integration checks / database`
 contexts. Database CI rebuilds the committed migrations at the Candidate.4, Candidate.5/enum, M1
-staging, and final M2 source boundaries instead of running historical contracts only on the latest
-schema.
+staging, and final Experiment Ledger source boundaries instead of running historical contracts only
+on the latest schema.
 
 The first GitHub execution of the corrected workflow is still pending. No CI result, approval, or
 protection state is fabricated in this report.
@@ -19,7 +19,7 @@ protection state is fabricated in this report.
 | Candidate.4 historical contract | `20260825181500`       | `004_product_brain_persistence_rls.test.sql`                        |
 | Candidate.5 historical contract | `20260828211632`       | `005_product_brain_candidate_5_hardening.test.sql`                  |
 | Verified nonproduction staging  | `20260829200000`       | foundation, memory, Marketing Core, Candidate.6, export/erasure, M1 |
-| Final committed source          | `20260830082615`       | M2 manual-import authority/read access                              |
+| Final committed source          | `20260830230000`       | M2, advisor remediation, Decision Context hashes, Experiment Ledger |
 
 Migration `20260828211631_product_brain_user_confirmation_enum.sql` is committed immediately before
 Candidate.5. A reset through `20260828211632` therefore commits `USER_CONFIRMATION` in one migration
@@ -91,9 +91,12 @@ Run this only as a repository administrator after the two CI contexts have compl
 - `npx prettier --check .github/workflows/ci.yml STATE.md BACKLOG.md CHANGELOG.md docs/release/CURRENT_RELEASE_STATE.md reports/repository/CI_GOVERNANCE_2026-08-30.md`: passed; the workflow parses as YAML and all changed governance files match repository formatting.
 - `npm run docs:check`: passed for all 40 required files and local links.
 - Focused CI-boundary assertions: passed for the stable job names and all four migration/test boundaries.
-- `npm run lint` and `npm run typecheck`: passed during the local offline-gate run.
-- Candidate validators passed through Candidate.6; Candidate.5 remained byte-for-byte unchanged; the Product Brain runtime suites passed 13/13 files and 65/65 tests on both invocations reached by the gate.
-- The full repository gate was stopped after focused evidence at the parent integration request; it is not claimed as a new complete run here.
+- The complete local `npm run check` gate passed 63 Vitest files and 705 tests, every explicit Node
+  suite, candidate validator, type check, lint check, documentation check, and production build.
+- Candidate.5 remained byte-for-byte unchanged; the Product Brain runtime suites passed 13/13 files
+  and 65/65 tests on both invocations reached by the gate.
+- This is local source evidence only. The GitHub jobs and the final database migration/pgTAP sequence
+  have not executed.
 - `docker --version` and `podman --version`: both commands are unavailable, so database resets and pgTAP could not execute locally.
 - `git diff --check`: passed.
 

@@ -6,6 +6,10 @@ Items are ordered within each section. Moving an item requires updating `STATE.m
 
 Repository state verified on `main` at `eb834346d176525f21293aa03ca83c2e24ac0fef` on 2026-08-30.
 
+The accepted tracks described below are integrated only on the current local integration branch.
+Remote `main` is unchanged. No push, pull request, GitHub run, tag, production deployment, or branch
+protection change occurred.
+
 - [x] **Phase 0 — Documentation workspace:** required project documentation, documentation checker, Git initialization, and baseline commit are present.
 - [x] **Phase 1 — Secure application foundation implementation:** Next.js modular monolith, strict TypeScript, Supabase auth foundation, tenancy/roles, RLS policy source, audit/logging infrastructure, Inngest wiring, tests, and runbooks are present.
 - [x] **Phase 1 — Hosted database/RLS execution:** all 21 assertions passed against the empty hosted development project.
@@ -16,6 +20,10 @@ Repository state verified on `main` at `eb834346d176525f21293aa03ca83c2e24ac0fef
 - [x] **Lane B — Marketing-science v0.2 candidate:** integrated 29 academic sources and their claim, evidence, counterevidence, scenario, retrieval-test, and review artifacts into `main`. This is not an authorized import or release.
 - [x] **Lanes C, D, E, F, G, and I — v0.2 candidates:** integrated their frozen histories and reproduced every manifest without modifying frozen candidate data.
 - [x] **Marketing Core v0.3 synthesis candidate:** reconciled eight lanes into traceable nodes, semantic clusters, relationships, contradictions, routing, diagnostics, playbooks, anti-playbooks, evaluation artifacts, and one consolidated human review queue. Deterministic and targeted review-remediation gates pass; production import remains unauthorized.
+- [x] **Product extraction Track H:** executed the deterministic offline benchmark and recorded weak current results: 0.3404 fact precision, 0.5161 fact recall, and zero injection and contradiction recall. This is evaluation evidence, not production extraction proof.
+- [x] **Decision Context and Growth Diagnostician source candidates:** integrated concrete authenticated read-only readers, exact financial hash handling, shared evidence-bundle consumption, and action-disabled offline verification. Live migration 009, RLS/hash RPC, staging, model, and customer evidence remain unchecked.
+- [x] **Connector, launch/review, observability, advisor, and Professional benchmark source tracks:** integrated their source/offline artifacts without claiming live provider, model, human approval, advisor, telemetry, or production evidence.
+- [x] **Experiment Ledger persistence source candidate:** integrated the reviewed six-table PostgreSQL/RLS/RPC design, service adapter, exact-shape validators, typed JSON authorization booleans, business-first locking, 58 focused offline tests, 136-assertion pgTAP source, and two-session concurrency harness. Database, pgTAP, and concurrency execution remain unclaimed.
 
 Phase 2 is **structure-only**. It does not browse for marketing sources, scrape content, ingest courses or YouTube transcripts, call research APIs, generate professional claims with an LLM, or populate production knowledge tables with invented marketing knowledge.
 
@@ -102,16 +110,39 @@ Begin only after Phase 2 passes its security, state-transition, retrieval, and e
 
 ### Experiment and learning loop
 
-- [ ] Build the immutable Experiment Ledger.
-- [ ] Support manual cost and outcome entry.
-- [ ] Generate contextual lesson candidates without automatic promotion.
-- [ ] Recommend the next falsifiable experiment.
+- [x] Build the offline immutable Experiment Ledger contract and deterministic state machine.
+- [x] Accept and integrate the PostgreSQL/RLS persistence source candidate after remediation and independent review.
+- [ ] Apply Ledger migration `20260830230000` to an authorized nonproduction database; run its pgTAP and multi-session concurrency harness; regenerate types; inspect advisors; and verify authenticated scope and erasure behavior.
+- [x] Support governed source-level outcome, analysis, and local lesson-candidate recording without automatic promotion or action authority. Live database execution remains unchecked.
+- [x] Produce advisory next-experiment decisions in the deterministic contract. Live customer usefulness and model quality remain unchecked.
 - [ ] Replay the complete belief-to-outcome-to-memory flow on held-out cases.
+
+### Closed-loop source candidates and release gates
+
+- [x] Implement Decision Context concrete Product/Professional readers and exact Measurement snapshot/hash adapter.
+- [x] Integrate Growth Diagnostician with the authenticated Decision Evidence input contract.
+- [ ] Apply migration 009, run its pgTAP suite, regenerate live types, and verify authenticated same-business and denial paths in staging.
+- [x] Harden connector credential references and run the synthetic 72 provider/case matrix plus focused negative cases.
+- [ ] Run a real provider sandbox and network transport; verify retry, drift, latency, reconciliation, and source health before any live connector claim.
+- [x] Execute Product extraction Track H and preserve its weak results as a release blocker.
+- [ ] Improve extraction against the fixed Track H benchmark without weakening its gold labels or safety cases; then test authenticated Inngest, browser-rendered, persistence/RLS, redirect, and live-network behavior separately.
+- [x] Execute deterministic Professional retrieval under an immutable rubric: 23/40 query probes; 13.43% guardrailed critical recall; model comparisons `NOT_EXECUTED`.
+- [ ] Run an explicitly authorized answer/grader model comparison without changing the frozen comparison rubric.
+- [x] Prepare the first-launch Measurement pack as `DRAFT_OPEN_DECISIONS`.
+- [ ] Select the first launch business/category, approve definition versions and thresholds, and obtain the required data-owner signatures.
+- [x] Prepare the human/legal/release pack as `OPEN_UNSIGNED` / `HOLD_NO_PRODUCTION_RELEASE`.
+- [ ] Obtain every required domain, privacy, rights/legal, data-owner, and release-owner signature against exact evidence pins.
+- [x] Implement the source-only observability contract, privacy checks, projections, no-op transport, and SLO evaluation.
+- [ ] Wire approved event producers, retention/access/deletion controls, transport, dashboards, and alerts before any operational observability claim.
+- [x] Statically harden 22 function configurations and add 16 high-value foreign-key indexes in the advisor migration candidate.
+- [ ] Apply the advisor migration and run a real reset, pgTAP, and advisor rerun. Keep the 51 generic definer warnings and 37 deferred index notices visible unless live evidence supports a new disposition.
+- [x] Run the final combined local integration gate: 63 Vitest files and 705 tests, all explicit Node suites, candidate validators, and the production build pass. Run the corrected GitHub jobs separately on a pull request.
 
 ## LATER
 
 - [ ] Define canonical activation, retention, revenue, cost, and contribution-margin events for the first validated launch category.
-- [ ] Build the strategy and bottleneck-diagnosis engine.
+- [x] Build the deterministic, advisory-only Growth Diagnostician source candidate.
+- [ ] Validate Growth Diagnostician against live authenticated evidence, expert labels, customer outcomes, and empirical calibration before production use.
 - [ ] Add the creative and campaign engine.
 - [ ] Integrate one paid channel and one organic channel.
 - [ ] Add account-specific performance policies and contextual bandits.

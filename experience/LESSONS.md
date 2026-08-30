@@ -143,12 +143,28 @@
 ## Lesson — 2026-08-30
 
 **Context:** Several parallel tracks passed deterministic tests and were integrated into one local branch.
-**Observation:** Bridge readers remain injected, Diagnostician labels are synthetic, Ledger lacks database enforcement, connectors are synthetic, and Professional model grading is unexecuted.
+**Observation:** Decision Context and Growth can have concrete integrated source readers while their live database evidence remains absent; Ledger persistence can exist in source while acceptance and execution remain open; connectors and diagnosis labels can remain synthetic; and Professional model grading can remain unexecuted.
 **Lesson:** Source integration, deterministic contract completion, staging deployment, empirical validation, and production release are separate evidence states.
-**Evidence:** The Track A/parallel review, 15/40 Professional query-probe match, `NOT_EXECUTED` model gate, and explicit Bridge/Ledger release limitations.
+**Evidence:** The Track A/parallel review, current 23/40 Professional query-probe match, `NOT_EXECUTED` model gate, Track H weaknesses, and explicit Decision/Growth/Ledger release limitations.
 **Confidence:** LOCAL_LESSON.
 **Applicability:** All future parallel agent tracks and release summaries.
 **Next action:** Require each track to name its deployment adapter, authority boundary, live evidence, and promotion gate before using the word ready.
+
+## Lesson — 2026-08-30
+
+**Context:** A deterministic Professional benchmark originally derived part of its scoring context from artifacts that the run could rewrite.
+
+**Observation:** Reproducible execution and a stable run hash did not by themselves make the comparison independent; an evaluation can consistently grade its own transformed expectations.
+
+**Lesson:** Freeze and hash the comparison rubric outside the system under test, and report corrected operational metrics separately from the immutable historical comparison.
+
+**Evidence:** The repaired immutable rubric, independent run-identity checks, 23/40 query-probe result, and explicit `NOT_EXECUTED` model-comparison state.
+
+**Confidence:** LOCAL_LESSON.
+
+**Applicability:** Retrieval, extraction, diagnosis, experiment, and model benchmarks whose generators can write reports or derived expectations.
+
+**Next action:** Reject any benchmark release whose tested code can rewrite the labels used to support its comparison claim.
 
 ## Lesson — YYYY-MM-DD
 

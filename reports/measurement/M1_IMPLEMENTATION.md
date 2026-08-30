@@ -1,5 +1,9 @@
 # Measurement M1 Implementation Report
 
+> **Historical pre-staging snapshot.** This report preserves the source-candidate evidence and
+> wording recorded before M1's later authorized nonproduction staging verification. It is not the
+> current release verdict. See the [current release state](../../docs/release/CURRENT_RELEASE_STATE.md).
+
 ## Outcome
 
 Track B implements the minimum provider-neutral PostgreSQL and manual-import foundation for

@@ -1,9 +1,9 @@
 # Project State
 
 **Last updated:** 2026-08-30
-**Project stage:** Product Brain Candidate.6 and Measurement M1 pass authorized nonproduction staging verification; parallel Bridge, Diagnostician, Ledger, connector, and benchmark candidates remain source-only; production promotion, human gates, and live evidence remain pending
-**Implementation status:** Candidate.6, lifecycle, and M1 are committed only to nonproduction staging. Hosted database suites, generated types, the full repository gate, and authenticated browser/Inngest/export/erasure smoke pass. Production and consequential actions remain disabled
-**Current source of truth:** This documentation workspace and verified `main` repository state
+**Project stage:** Product Brain Candidate.6 and Measurement M1 retain authorized nonproduction staging verification; M2, Decision Context, Growth Diagnostician, Experiment Ledger persistence, Track H, connector hardening, launch/review packs, observability, advisor remediation, and the Professional benchmark are local source/offline candidates
+**Implementation status:** Candidate.6, lifecycle, and M1 are committed only to nonproduction staging. Their hosted database suites, generated types, authenticated browser/Inngest/export/erasure smoke, and the earlier scoped repository gate passed. The final local combined source gate now passes 63 Vitest files and 705 tests, all explicit Node suites, candidate validators, and the production build. Production and consequential actions remain disabled
+**Current source of truth:** Remote `main` at `eb834346d176525f21293aa03ca83c2e24ac0fef`, plus the explicitly identified local integration candidate described here
 
 ## Current position
 
@@ -21,7 +21,7 @@ Phase 3 adds a structurally validated public-source control candidate, not subst
 
 Lane A `v0.2.0-candidate.1` supplies accepted A0-A13 official-platform mechanics. Lane B supplies marketing science; C effectiveness cases; D practitioner and tacit knowledge; E durable frameworks; F current creative intelligence; G CRO and customer research; and I open-media discovery. Their exact frozen content hashes and source commits are pinned in `data/marketing-core-v0.3-candidate/input_registry.json` and reproduce without frozen-data changes.
 
-`Marketing Core v0.3.0-candidate.1` is the first unified synthesis across those eight lanes. It contains 949 canonical nodes, seven stable semantic-duplicate clusters, 412 typed cross-lane relationships, 16 preserved contradictions, 20 problem routes, 12 diagnostic procedures, 15 operational candidate playbooks, 25 anti-playbooks, 89 cross-lane scenarios, 36 retrieval tests, and seven risk-based human review queues. The independent review returned `FIX_FIRST`; all four release blockers were corrected and 14 focused negative-fixture tests pass, producing `SHIP_AFTER_FIX_FIRST` with release-engineering disposition `SHIP`. No unsupported evidence promotions remain. Model and live Context Builder evaluation are truthfully `NOT_EXECUTED`, production import is not authorized, Lane H is deferred, and Lane J is not started because it requires first-party business experiments.
+`Marketing Core v0.3.0-candidate.1` is the first unified synthesis across those eight lanes. It contains 949 canonical nodes, seven stable semantic-duplicate clusters, 412 typed cross-lane relationships, 16 preserved contradictions, 20 problem routes, 12 diagnostic procedures, 15 operational candidate playbooks, 25 anti-playbooks, 89 cross-lane scenarios, 36 retrieval tests, and seven risk-based human review queues. The independent review returned `FIX_FIRST`; all four release blockers were corrected and 14 focused negative-fixture tests pass, producing `SHIP_AFTER_FIX_FIRST` with release-engineering disposition `SHIP`. No unsupported evidence promotions remain. Model and live Context Builder evaluation are truthfully `NOT_EXECUTED`, production import is not authorized, and Lane J is not started because it requires first-party business experiments. Lane H now exists as an offline Product extraction benchmark, but its weak results are evidence against production-readiness rather than proof of extraction quality.
 
 Private Product Brain Candidate.4 remains immutable historical state. Candidate.5 connects the contract to authenticated PostgreSQL and UI boundaries with tenant-bound business membership, business-role authority, asynchronous 1-25 page website runs, truthful unverified/reference-only provenance, separate candidate review and fact promotion, one server-authorized multi-problem route plan, gated Professional relationships, and deterministic context hashes. Candidate.5 is now part of the committed nonproduction Candidate.6 staging chain. Its historical pgTAP must run at the Candidate.5 migration boundary because Candidate.6 intentionally removes and tightens legacy interfaces; CI records that boundary explicitly.
 
@@ -37,10 +37,14 @@ Measurement M1 adds 14 tenant/business-scoped RLS tables, governed manual import
 quality evidence, attribution claims, and immutable normalized snapshots. Its exact migration is
 committed only to nonproduction staging, 123/123 hosted pgTAP passes, generated types are current,
 and all Measurement tables are empty after verification. M2 manual-import authority/read access
-passes 15/15 only in a rollback overlay and is not deployed. The Product–Measurement bridge,
-Growth Diagnostician, Experiment Ledger, connector conformance harness, and Professional benchmark
-are integrated source candidates, not release-ready systems; Track H Product extraction benchmark
-is absent.
+passes 15/15 only in a rollback overlay and is not deployed. Decision Context now owns concrete
+authenticated read-only Product/Professional readers and an exact PostgreSQL Measurement hash-reader
+contract; Growth Diagnostician consumes that evidence bundle as an advisory, action-disabled source
+candidate. Their migration 009, live RLS/hash RPC, authenticated staging, and customer evidence have
+not executed. Experiment Ledger PostgreSQL/RLS persistence is integrated as an accepted source
+candidate after focused offline tests and repeated independent review. Its 136-assertion pgTAP source
+and two-session concurrency harness have not executed. Connectors, launch/review packs,
+observability, and both benchmarks remain source/offline evidence only.
 
 ## Verified phase status
 
@@ -53,12 +57,15 @@ is absent.
 - **Lane B — Marketing-science v0.2 Candidate:** CANDIDATE; deterministic validation and focused tests pass. Human review, scholarly correction/retraction confirmation, cross-lane evaluation, and authorized live retrieval remain open.
 - **Lanes C, D, E, F, G, and I — v0.2 Candidates:** CANDIDATE; frozen manifests and deterministic validators reproduce after clean source-control integration.
 - **Marketing Core v0.3 unified synthesis:** CANDIDATE; all frozen inputs and references validate, 14/14 synthesis negative fixtures pass, and the review disposition is `SHIP_AFTER_FIX_FIRST`. Human, rights/legal, model, live retrieval, import, and release-owner gates remain open.
-- **Private Product Brain v0.1.1 Candidate.6:** NONPRODUCTION STAGING VERIFIED, NOT PRODUCTION APPROVED; hosted pgTAP, generated types, repository checks, authenticated browser/Inngest ingestion, export, erasure, and cleanup pass. GitHub CI execution, branch protection, advisor disposition, human/legal/release gates, and live integration remain open.
+- **Private Product Brain v0.1.1 Candidate.6:** NONPRODUCTION STAGING VERIFIED, NOT PRODUCTION APPROVED; hosted pgTAP, generated types, the final local combined source gate, authenticated browser/Inngest ingestion, export, erasure, and cleanup pass. GitHub CI execution, branch protection, human/legal/release gates, and live integration remain open.
 - **Marketing Core v0.3.1 hardened control overlay:** CANDIDATE; 103/103 deterministic audit regressions pass and frozen inputs are unchanged. Consequential action authority is not configured, so it is not action-capable or approved for production.
-- **Measurement M0/M1:** M0 CONTRACT COMPLETE; M1 NONPRODUCTION STAGING VERIFIED. The integrated repository gate passes 55 files and 586 tests; M1 hosted pgTAP passes 123/123. M2 and all live connectors remain undeployed.
-- **Bridge, Diagnostician, and Experiment Ledger:** SOURCE CANDIDATES ONLY; deterministic contracts pass, but concrete read-only adapters, shared bundle integration, persistence/RLS/transactions/concurrency, and live/customer evidence remain open.
-- **Connector conformance:** SYNTHETIC HARNESS ONLY; 72 provider/case executions pass. No live provider claim is supported, and credential-reference grammar must be hardened before live use.
-- **Professional Brain benchmark:** DETERMINISTIC RETRIEVAL ONLY; 15/40 query probes match, 25/40 mismatch, model comparisons are `NOT_EXECUTED`, and no superiority claim is supported.
+- **Measurement M0/M1:** M0 CONTRACT COMPLETE; M1 NONPRODUCTION STAGING VERIFIED. The historical integrated gate at that boundary passed 55 files and 586 tests; the final local integration gate passes 63 Vitest files and 705 tests. M1 hosted pgTAP passes 123/123. M2 and all live connectors remain undeployed.
+- **Decision Context and Growth Diagnostician:** SOURCE CANDIDATES ONLY; concrete authenticated read-only adapters, exact financial hash handling, and the shared evidence-bundle integration exist and pass offline tests. Migration 009, live RLS/hash RPC, authenticated staging, model/customer evidence, and action authority remain open.
+- **Experiment Ledger:** PERSISTENCE SOURCE CANDIDATE ACCEPTED; a six-table PostgreSQL/RLS/RPC design, service adapter, 58 focused offline tests, exact-shape payload validation, typed JSON authorization booleans, business-first locking, 136-assertion pgTAP source, and a two-session concurrency harness are integrated locally. Database, pgTAP, concurrency, generated-type, browser, and staging execution are unexecuted. Actions and spend remain disabled.
+- **Connector conformance:** SYNTHETIC HARNESS ONLY; the hardened credential-reference grammar and focused negative cases pass, alongside 72 provider/case executions. No network or live-provider claim is supported.
+- **Product extraction Track H:** OFFLINE BENCHMARK EXECUTED; fact precision is 0.3404, recall is 0.5161, injection recall is 0, and contradiction recall is 0. These reproduced weaknesses are not production extraction proof.
+- **Professional Brain benchmark:** DETERMINISTIC RETRIEVAL ONLY; 23/40 query probes match. Guardrailed critical recall is 13.43%, model comparisons are `NOT_EXECUTED`, and no superiority claim is supported.
+- **Launch, human review, and observability:** the first-launch pack is `DRAFT_OPEN_DECISIONS`; the review pack is `OPEN_UNSIGNED` with `HOLD_NO_PRODUCTION_RELEASE`; observability is a source candidate that is not wired to a provider, persistence, dashboard, or alerts.
 
 ## First engineering milestone
 
@@ -78,8 +85,9 @@ No external marketing source ingestion belongs in this milestone.
 - Local Supabase parity has not yet run because Docker/Podman is unavailable, although the hosted database suites passed.
 - GitHub `main` does not yet have the required offline and database checks enforced through branch protection. This environment has no `gh` executable and no `GH_TOKEN` or `GITHUB_TOKEN`, so current protection could not be re-inspected or strengthened here.
 - The corrected historical-boundary database CI sequence has not yet completed its first real GitHub run.
-- Supabase reports 51 generic authenticated security-definer warnings and 53 informational unindexed foreign keys; these require explicit production disposition even though live denial suites pass.
-- Bridge, Diagnostician, Ledger, and connector work is not operationally integrated or empirically validated; Product extraction benchmark Track H is missing.
+- The advisor source candidate hardens 22 function configurations and adds 16 evidence-backed indexes. All 51 generic authenticated `SECURITY DEFINER` warnings are explicitly retained/deferred, and 37 of the original 53 foreign-key index notices remain deferred. Live reset, pgTAP, and advisor reruns are unexecuted, so predicted counts are not a live pass.
+- Decision Context, Growth, and Ledger are integrated only as offline source candidates. Database execution, live providers/models/customers, and closed-loop outcome evidence remain open.
+- Track H exposes weak static extraction, including zero prompt-injection and contradiction recall. It does not test authenticated Inngest, browser rendering, persistence/RLS, redirects, or live network behavior.
 - Attribution requirements are not yet specified at event level.
 - Measurement M0 does not prove database enforcement or real provider retry, drift, latency, reconciliation, and source-health behavior.
 - There is no evidence yet that this automation outperforms a human-assisted baseline.
@@ -101,7 +109,7 @@ No external marketing source ingestion belongs in this milestone.
 7. Run and record traceable challenge searches before treating high-impact challenge work as complete.
 8. Execute the generic-versus-structured evaluation and live Context Builder/database tests after import is authorized.
 9. Execute the seven risk-based human review queues against the exact v0.3 manifest, then run authorized model and live Context Builder evaluation before any import decision.
-10. Disposition Supabase security-definer and high-value missing-index notices, then implement the bridge's concrete readers and separately approve any M2, live connector, model benchmark, or Ledger persistence milestone.
+10. Separately authorize and execute the advisor, M2, migration 009, Ledger migration `20260830230000`, live connector/model, and authenticated staging/database gates before promoting any source candidate.
 
 ## Known decisions
 
@@ -123,8 +131,9 @@ No external marketing source ingestion belongs in this milestone.
 - Treat v0.3.1 as a separately frozen control candidate pinned to both v0.3 evidence and executable enforcement code; caller assertions cannot substitute for authoritative route/evidence/link/recheck indexes.
 - Keep Measurement M0 provider-neutral and contract-only: separate behavioral and financial records, append linked corrections, fail affected uses closed, and pin immutable snapshots.
 - Represent attribution as versioned derived claims linked to verified outcomes, never as outcome truth or causal incrementality.
-- Treat Measurement M1 as a nonproduction staging candidate, not a production release. M2, live connectors, diagnosis integration, Experiment Ledger persistence, and actions require separately approved milestones.
+- Treat Measurement M1 as a nonproduction staging candidate, not a production release. M2, the advisor migration, Decision Context, Growth Diagnostician, Experiment Ledger persistence, live connectors/models, and actions require separately approved execution and release milestones.
+- Build decision evidence through authenticated server/database readers. Caller-supplied hashes can identify an immutable payload but cannot grant tenant access, evidence eligibility, or action authority.
 
 ## Next review trigger
 
-Update this file when a v0.3/v0.3.1 human or evaluation gate resolves, Product Brain database integration is proposed or verified, any candidate is authorized for import, a Measurement persistence or live-connector milestone is approved, local database parity passes, Lane J gains real first-party experiments, or a major architecture assumption is replaced by evidence.
+Update this file when any pending migration or pgTAP suite executes, a v0.3/v0.3.1 human or evaluation gate resolves, any candidate is authorized for import, a live connector/model/customer milestone is approved, local database parity passes, Lane J gains real first-party experiments, or a major architecture assumption is replaced by evidence.

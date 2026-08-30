@@ -2,8 +2,9 @@
 
 ## Status
 
-`MEASUREMENT_M1_PERSISTENCE_CANDIDATE_1` is a database-source candidate. It is not deployed and is
-not production-ready.
+`MEASUREMENT_M1_PERSISTENCE_CANDIDATE_1` passed authorized nonproduction staging verification. It is
+not production-deployed, production-approved, or production-ready. See the
+[current release state](../release/CURRENT_RELEASE_STATE.md) for the complete evidence boundary.
 
 ## Model
 
