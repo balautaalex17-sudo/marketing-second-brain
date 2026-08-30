@@ -36,6 +36,18 @@ export function providerConfiguration(environment = process.env) {
 }
 
 export function safeModelConfigurationManifest(configuration) {
+  let endpointIdentity = null;
+  if (configuration.baseUrl)
+    try {
+      const endpoint = new URL(configuration.baseUrl);
+      endpoint.username = "";
+      endpoint.password = "";
+      endpoint.search = "";
+      endpoint.hash = "";
+      endpointIdentity = endpoint.toString();
+    } catch {
+      endpointIdentity = "CONFIGURED_INVALID_URL";
+    }
   return {
     manifest_version: "1.0",
     authorization_required: true,
@@ -43,6 +55,7 @@ export function safeModelConfigurationManifest(configuration) {
     execution_status: configuration.executable ? "AUTHORIZED_CONFIGURATION_FOUND" : "NOT_EXECUTED",
     provider_adapter: configuration.provider,
     endpoint_configured: Boolean(configuration.baseUrl),
+    endpoint_identity: endpointIdentity,
     credential_configured: Boolean(configuration.apiKey),
     answer_model: configuration.answerModel ?? null,
     grader_model: configuration.graderModel ?? null,

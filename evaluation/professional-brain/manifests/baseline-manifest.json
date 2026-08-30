@@ -869,31 +869,35 @@
   "benchmark_artifacts": [
     {
       "path": "evaluation/professional-brain/benchmark.config.json",
-      "sha256": "3d67f5147d5bfb0d5171b37235aecf839009bbb9f8378c9c029d46904be1da49"
+      "sha256": "29e9cf40f530ee897d667b0de17086826cf13fca0e0beddc7ae24d21b2ffb943"
+    },
+    {
+      "path": "evaluation/professional-brain/expected-rubrics.jsonl",
+      "sha256": "d3ffa2f1f696eb466ba435d61b0294102dcda7fc2e295761a578ed9c44c99514"
     },
     {
       "path": "evaluation/professional-brain/run.mjs",
-      "sha256": "5751499204472b23b567eaef404a0b0c19991152034a7661f642811e5d35c223"
+      "sha256": "554aa660e8ffcf0ba7d5450d2a8437e0e4e25ed9b278223d7f4cd0c69b37a14a"
     },
     {
       "path": "evaluation/professional-brain/lib/corpus.mjs",
-      "sha256": "dab71d9997620164c9917b16e6e0a424348c057e822915748edbd47d7c32acee"
+      "sha256": "6c37f7981c8136aefa3ea1422cf49a59326c4452dc58b9f106e0e7976d304152"
     },
     {
       "path": "evaluation/professional-brain/lib/io.mjs",
-      "sha256": "9a101cbf7c8a466f916a20d8a549d24f3bf25843c11f890e84676994c23136da"
+      "sha256": "cb55eee2ae860887186fcaba9ca5e0c02a5a66d953efc75f6889b46be5436229"
     },
     {
       "path": "evaluation/professional-brain/lib/provider.mjs",
-      "sha256": "8754f84c0587b2ccb90d73aff50187c7bdf9790a037ed2c8097d82a61bbad6d0"
+      "sha256": "1fd9a81ceeb9decd013b5ccd277037260e16f0397a010778d122d93512dacab6"
     },
     {
       "path": "evaluation/professional-brain/lib/retrieval.mjs",
-      "sha256": "d2c918b2e5862c7ea5e110cda0a27f0c40287255b8240a2d78522dfc4f7b4306"
+      "sha256": "bfd4ec66a354e60b652b7d3c55e78b7ae3d2df430fbdb6555683a4f350cb0d74"
     },
     {
       "path": "evaluation/professional-brain/lib/scoring.mjs",
-      "sha256": "0004df4bbaf4a66f43768a3e7d694868032b766200bf5222555ff15b5cc6ed1b"
+      "sha256": "5ff312ac1190dce2215e800bd54cdcfa8118e21ec8956f6d13857667697e2d50"
     },
     {
       "path": "evaluation/professional-brain/prompts/answer-system.txt",

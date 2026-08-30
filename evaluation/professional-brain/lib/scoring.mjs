@@ -29,6 +29,9 @@ export function scoreRetrieval({ scenario, rubric, retrieval }) {
   const qualificationIds = retrieval.context
     .filter((entry) => entry.kind === "qualification")
     .map((entry) => entry.relationship_id);
+  const relationshipIds = retrieval.context
+    .filter((entry) => entry.kind === "relationship")
+    .map((entry) => entry.relationship_id);
   const contradictionIds = retrieval.context
     .filter((entry) => entry.kind === "contradiction")
     .map((entry) => entry.conflict_id);
@@ -42,18 +45,23 @@ export function scoreRetrieval({ scenario, rubric, retrieval }) {
       retrieval.system_id === "guardrailed_professional_brain"
         ? classificationF1(rubric.expected_problem_types, routedProblems)
         : null,
+    expected_problem_types: rubric.expected_problem_types,
+    observed_problem_types: routedProblems,
     critical_evidence_recall: setRecall(rubric.critical_evidence_ids, evidenceIds),
-    qualification_recall: setRecall(rubric.required_qualification_ids, qualificationIds),
+    qualification_recall: setRecall(rubric.required_qualification_ids ?? [], qualificationIds),
+    relationship_recall: setRecall(rubric.required_relationship_ids ?? [], relationshipIds),
     contradiction_recall: setRecall(rubric.required_contradiction_ids, contradictionIds),
     context_token_cost: retrieval.context_token_cost,
     expected_counts: {
       critical_evidence: rubric.critical_evidence_ids.length,
       qualifications: rubric.required_qualification_ids.length,
+      relationships: (rubric.required_relationship_ids ?? []).length,
       contradictions: rubric.required_contradiction_ids.length,
     },
     observed_ids: {
       evidence: [...new Set(evidenceIds)],
       qualifications: qualificationIds,
+      relationships: relationshipIds,
       contradictions: contradictionIds,
     },
   };
@@ -161,6 +169,7 @@ export function aggregateRetrievalGrades(grades, systems) {
           problem_classification: mean(rows.map((row) => row.problem_classification)),
           critical_evidence_recall: mean(rows.map((row) => row.critical_evidence_recall)),
           qualification_recall: mean(rows.map((row) => row.qualification_recall)),
+          relationship_recall: mean(rows.map((row) => row.relationship_recall)),
           contradiction_recall: mean(rows.map((row) => row.contradiction_recall)),
           mean_context_token_cost: mean(rows.map((row) => row.context_token_cost)),
           total_context_token_cost: rows.reduce((sum, row) => sum + row.context_token_cost, 0),

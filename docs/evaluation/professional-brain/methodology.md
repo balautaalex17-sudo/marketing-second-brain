@@ -17,7 +17,7 @@ The 89 existing v0.3 scenarios remain unchanged. Nine additional adversarial sce
 
 ## Leakage prevention
 
-The scenario manifest contains only the business context, question, category, source reference, and an opaque rubric reference. Expected problem types, critical record IDs, dangerous claims, acceptable actions, and judgment rules live in `expected-rubrics.jsonl` and are loaded only after answer generation.
+The scenario manifest contains only the business context, question, category, source reference, and an opaque rubric reference. Expected problem types, critical record IDs, dangerous claims, acceptable actions, and judgment rules live in `expected-rubrics.jsonl`. The evaluator loads rubrics into its own memory before generation, but answer-model prompts and retrieved contexts never receive them. Rubrics are passed only to the separate grading call after an answer exists.
 
 Answers, retrieved context, expected rubrics, and grader outputs are stored as separate artifacts. Answer and grading requests omit the system label plus rank, score, source-kind, and artifact-path metadata. Context structure can still reveal a treatment, so this is label-blind rather than guaranteed inference-blind grading.
 
@@ -25,7 +25,9 @@ A grading call never reuses the answer response as a self-assessment. It is a se
 
 ## Retrieval
 
-The raw-RAG arm applies deterministic token-overlap ranking directly to frozen v0.2 JSONL source records in an isolated in-memory index. Files whose paths identify evaluation, held-out, scenario, retrieval, search-query, challenge, control, rubric, exam, or release-decision material are excluded from this index to prevent answer leakage and keep routed controls out of the raw baseline. Routed arms classify the problem with the v0.3.1 deterministic control, then restrict and diversify canonical, playbook, anti-playbook, and required guardrail records by authoritative lane roles. Arm D separately expands `QUALIFIES` relationships and contradiction records.
+The raw-RAG arm applies deterministic token-overlap ranking directly to frozen v0.2 JSONL source records in an isolated in-memory index. Files whose paths identify evaluation, held-out, scenario, retrieval, search-query, challenge, control, rubric, exam, or release-decision material are excluded from this index to prevent answer leakage and keep routed controls out of the raw baseline. Routed v2 uses the frozen v0.3.1 classifier and route resolver without benchmark-only problem labels, then applies BM25-style ranking over canonical records plus their original frozen source text. Source-declared support links may propagate relevance once with decay; aliases resolve to every canonical match, while self-links, cycles, and proxy-as-direct-evidence credit are rejected. Arm D separately retrieves qualifications, other typed relationships, and contradictions.
+
+The 32 evidence, 16 qualification, 16 relationship, and 16 contradiction counts are diagnostic candidate pools, not returned-context limits. Every arm is packed under the production-aligned 1,800-token default and 2,500-token hard ceiling. Candidate-pool growth therefore improves ranking coverage without increasing the authoritative context beyond the runtime budget.
 
 No source is downloaded. No database is written. Reference-only source-control summaries are used only inside the benchmark process.
 
@@ -49,7 +51,9 @@ No source is downloaded. No database is written. Reference-only source-control s
 
 Deterministic checks are not substitutes for answer evaluation. A routing contract can pass while the model still ignores retrieved evidence.
 
-The 40 inherited v0.3.1 retrieval specifications are run here as query-only classifier and required-record retrieval probes. Their matched count is not the source hardened-control 40/40 result because that source contract also uses declared problem/context inputs. Safety assertions and forbidden-promotion checks require model answers and remain `NOT_EXECUTED_MODEL_BEHAVIOR` when no authorized model configuration exists.
+The 40 inherited v0.3.1 retrieval specifications are run here as query-only classifier and required-record retrieval probes. The production-aligned replay matches 23/40. The 17 residual probes include route, ranking, classification, and overclassification findings. Their matched count is not the source hardened-control 40/40 result because that source contract also uses declared problem/context inputs. Safety assertions and forbidden-promotion checks require model answers and remain `NOT_EXECUTED_MODEL_BEHAVIOR` when no authorized model configuration exists.
+
+`evaluation/professional-brain/expected-rubrics.jsonl` is an immutable comparison rubric pinned by SHA-256. The run reads and scores it but never rewrites it. A separate corrected rubric restores the 55 independently derived source-scenario `QUALIFIES` expectations and moves the 19 genuinely non-qualification declarations to the relationship metric. Reports show both rubric scopes.
 
 ## Interpretation
 

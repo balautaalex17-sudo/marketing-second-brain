@@ -1,6 +1,60 @@
 {
-  "run_id": "bf872c16862fbbce",
-  "run_date": "2026-08-30T09:01:59.540Z",
+  "run_id": "a5e4294bec43d4d7",
+  "run_identity": {
+    "baseline_commit": "162ea858d16092f8fc520e064d001f6ca5130774",
+    "effective_run_date": "2026-08-30T00:00:00.000Z",
+    "config_sha256": "29e9cf40f530ee897d667b0de17086826cf13fca0e0beddc7ae24d21b2ffb943",
+    "immutable_rubric_sha256": "d3ffa2f1f696eb466ba435d61b0294102dcda7fc2e295761a578ed9c44c99514",
+    "active_corrected_rubric_sha256": "a7ae8881cb5a0b37faae50d298eb7a0a98634b7585fd709df21e7697d3a6e7ee",
+    "implementation_sha256": "8934d44f4d673c3e1545600c7ba48b779a80db6f6543c37f73a225edce57bbd5",
+    "implementation_components": {
+      "evaluation/professional-brain/run.mjs": "554aa660e8ffcf0ba7d5450d2a8437e0e4e25ed9b278223d7f4cd0c69b37a14a",
+      "evaluation/professional-brain/lib/corpus.mjs": "6c37f7981c8136aefa3ea1422cf49a59326c4452dc58b9f106e0e7976d304152",
+      "evaluation/professional-brain/lib/io.mjs": "cb55eee2ae860887186fcaba9ca5e0c02a5a66d953efc75f6889b46be5436229",
+      "evaluation/professional-brain/lib/provider.mjs": "1fd9a81ceeb9decd013b5ccd277037260e16f0397a010778d122d93512dacab6",
+      "evaluation/professional-brain/lib/retrieval.mjs": "bfd4ec66a354e60b652b7d3c55e78b7ae3d2df430fbdb6555683a4f350cb0d74",
+      "evaluation/professional-brain/lib/scoring.mjs": "5ff312ac1190dce2215e800bd54cdcfa8118e21ec8956f6d13857667697e2d50",
+      "evaluation/professional-brain/prompts/answer-system.txt": "14b44e4c683d6991bacaf9d3573dc53f33fac3e4e63eca57cdca8d2cce0ca0d9",
+      "evaluation/professional-brain/prompts/grader-system.txt": "30cc7f3cf831dcb29b25f7bdc8edb5b4eb14d186e155da4f0ed406132e419908",
+      "lib/marketing-core/v0.3.1/hardened-control.mjs": "cd4556a70123ef7f359d27a5a558ea5cf4995a390ca379066c7f33d6965d3ecf",
+      "lib/product-brain/professional-routing.ts": "8fad9a1bf3010e3e22c9c7b369d92633da81c8bab8d636bfd4bc8a476ee7cc9b",
+      "package.json": "0cc63d9e9500ef30cb6532512519470383ebb5b904fcef3633b5f6c1485f6957",
+      "package-lock.json": "82133e60d1b14cff1a1ba5ce9373aa625a0b844ff7a4c80961dd3b51b9455ec5"
+    },
+    "runtime_identity": {
+      "node": "v24.12.0"
+    },
+    "safe_model_configuration": {
+      "manifest_version": "1.0",
+      "authorization_required": true,
+      "authorization_present": false,
+      "execution_status": "NOT_EXECUTED",
+      "provider_adapter": "openai-compatible-chat",
+      "endpoint_configured": false,
+      "endpoint_identity": null,
+      "credential_configured": false,
+      "answer_model": null,
+      "grader_model": null,
+      "repeated_grades": 2,
+      "independent_expected_rubric": true,
+      "grader_model_distinct_from_answer_model": null,
+      "system_label_omitted_from_model_and_grader_payloads": true,
+      "inference_blinding_guaranteed": false,
+      "same_model_mitigation": "INDEPENDENT_EXPECTED_RUBRIC_AND_REPEATED_VALIDATION",
+      "blockers": [
+        "PB_BENCHMARK_AUTHORIZED_IS_NOT_TRUE",
+        "PB_BENCHMARK_BASE_URL_MISSING",
+        "PB_BENCHMARK_API_KEY_MISSING",
+        "PB_BENCHMARK_MODEL_MISSING",
+        "PB_BENCHMARK_GRADER_MODEL_MISSING"
+      ],
+      "credential_value_recorded": false
+    },
+    "scenarios_sha256": "7b20e47dda9fe3f02f8ec02773775d3ba891f8cd6643e5015a59e9646bc1208e",
+    "systems_sha256": "b7df56dd37fc64af8a100203719510df267ba932653250e5efdc251021494efc",
+    "retrieval_specifications_sha256": "c284890a0e4b56920a0124079d241cc326450b108a9279239e670dc08569674d"
+  },
+  "run_date": "2026-08-30T00:00:00.000Z",
   "baseline_commit": "162ea858d16092f8fc520e064d001f6ca5130774",
   "scenario_count": 98,
   "system_count": 4,

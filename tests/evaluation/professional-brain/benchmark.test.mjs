@@ -3,11 +3,18 @@ import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { resolveRoutePlan } from "../../../lib/marketing-core/v0.3.1/hardened-control.mjs";
 import {
   loadBenchmarkConfig,
   loadCorpus,
 } from "../../../evaluation/professional-brain/lib/corpus.mjs";
-import { fileSha256, readJson, readJsonl } from "../../../evaluation/professional-brain/lib/io.mjs";
+import {
+  computeBenchmarkRunId,
+  fileSha256,
+  readJson,
+  readJsonl,
+  sha256,
+} from "../../../evaluation/professional-brain/lib/io.mjs";
 import {
   providerConfiguration,
   blindContext,
@@ -15,9 +22,14 @@ import {
 } from "../../../evaluation/professional-brain/lib/provider.mjs";
 import {
   checkRetrievalSpecification,
+  packContextToBudget,
+  propagateOneHopScores,
   retrieveForSystem,
 } from "../../../evaluation/professional-brain/lib/retrieval.mjs";
-import { scoreAnswerDeterministically } from "../../../evaluation/professional-brain/lib/scoring.mjs";
+import {
+  scoreAnswerDeterministically,
+  scoreRetrieval,
+} from "../../../evaluation/professional-brain/lib/scoring.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const benchmarkRoot = path.join(root, "evaluation", "professional-brain");
@@ -65,6 +77,54 @@ test("additional scenarios cover every requested adversarial category", async ()
   );
 });
 
+test("source rubrics distinguish qualifications from other relationship types", async () => {
+  const corpus = await loadCorpus();
+  const frozenQualificationIds = corpus.immutableComparableRubrics.flatMap(
+    (rubric) => rubric.required_qualification_ids ?? [],
+  );
+  const activeQualificationIds = corpus.pairs.flatMap(
+    ({ rubric }) => rubric.required_qualification_ids,
+  );
+  const activeRelationshipIds = corpus.pairs.flatMap(
+    ({ rubric }) => rubric.required_relationship_ids,
+  );
+  assert.equal(frozenQualificationIds.length, 101);
+  assert.equal(frozenQualificationIds.filter((id) => id.startsWith("MC03-REL-")).length, 56);
+  assert.equal(
+    corpus.pairs
+      .filter(({ scenario }) => scenario.origin === "EXISTING_V0_3_HELD_OUT")
+      .flatMap(({ rubric }) => rubric.required_qualification_ids)
+      .filter((id) => id.startsWith("MC03-REL-")).length,
+    55,
+  );
+  assert.equal(activeQualificationIds.length, 82);
+  assert.equal(activeRelationshipIds.length, 19);
+  const nonQualification = corpus.pairs.find(
+    ({ scenario }) => scenario.scenario_id === "MC03-SC-071",
+  ).rubric;
+  assert.deepEqual(nonQualification.required_qualification_ids, []);
+  assert.ok(nonQualification.required_relationship_ids.includes("LE-REL-001"));
+  assert.ok(nonQualification.required_relationship_ids.includes("LE-REL-025"));
+
+  const qualification = corpus.pairs.find(
+    ({ scenario }) => scenario.scenario_id === "PBADV-001",
+  ).rubric;
+  assert.ok(qualification.required_qualification_ids.length > 0);
+
+  const activeById = new Map(corpus.pairs.map(({ rubric }) => [rubric.rubric_id, rubric]));
+  for (const frozen of corpus.immutableComparableRubrics.filter(
+    (rubric) => rubric.required_qualification_ids.length > 0,
+  )) {
+    const active = activeById.get(frozen.rubric_id);
+    assert.ok(
+      active.required_qualification_ids.length + active.required_relationship_ids.length > 0,
+      `${frozen.rubric_id} became expectation-empty`,
+    );
+  }
+  const runSource = await readFile(path.join(benchmarkRoot, "run.mjs"), "utf8");
+  assert.doesNotMatch(runSource, /writeJsonl\([^)]*expected-rubrics/iu);
+});
+
 test("four arms use the same scenario and isolated retrieval modes", async () => {
   const [config, corpus] = await Promise.all([loadBenchmarkConfig(), loadCorpus()]);
   const scenario = corpus.pairs.find(
@@ -85,6 +145,7 @@ test("four arms use the same scenario and isolated retrieval modes", async () =>
   );
   assert.ok(results[2].context.every((entry) => entry.kind === "evidence"));
   assert.ok(results[3].context.some((entry) => entry.kind === "qualification"));
+  assert.ok(results[3].context.some((entry) => entry.kind === "relationship"));
   assert.ok(
     results[3].context.some(
       (entry) => entry.kind === "contradiction" && entry.conflict_id === "MC03-CONFLICT-013",
@@ -94,10 +155,191 @@ test("four arms use the same scenario and isolated retrieval modes", async () =>
     retrieveForSystem({ system: config.systems[3], scenario, corpus, config }),
     results[3],
   );
+  assert.ok(results.every((result) => result.context_token_cost <= 1800));
+  assert.ok(results.every((result) => result.context_token_hard_cap === 2500));
   assert.ok(results.flatMap((result) => result.context).every((entry) => !entry.retrieval_mode));
   const blinded = blindContext(results[1].context);
   assert.ok(blinded.every((entry) => !("rank" in entry) && !("score" in entry)));
   assert.ok(blinded.every((entry) => !("artifact" in entry) && !("source_kind" in entry)));
+});
+
+test("support propagation is one-hop, immutable, and rejects cycles", () => {
+  const candidate = (id, score, supports = [], aliases = []) => ({
+    node: {
+      node_id: id,
+      benchmark_record_ids: [id, ...aliases],
+      benchmark_supporting_record_ids: supports,
+    },
+    score,
+  });
+  const ranked = [
+    candidate("SEED", 10, ["ALIAS", "SEED", "CYCLE"]),
+    candidate("TARGET_A", 1, [], ["ALIAS"]),
+    candidate("TARGET_B", 2, [], ["ALIAS"]),
+    candidate("CYCLE", 3, ["SEED"]),
+  ];
+  const propagated = propagateOneHopScores(ranked, 4);
+  assert.deepEqual(
+    ranked.map(({ score }) => score),
+    [10, 1, 2, 3],
+  );
+  assert.equal(propagated.find(({ node }) => node.node_id === "TARGET_A").score, 5.5);
+  assert.equal(propagated.find(({ node }) => node.node_id === "TARGET_B").score, 5.5);
+  assert.equal(propagated.find(({ node }) => node.node_id === "CYCLE").score, 3);
+});
+
+test("support propagation rejects three-node and longer directed cycles", () => {
+  const candidate = (id, score, supports = []) => ({
+    node: {
+      node_id: id,
+      benchmark_record_ids: [id],
+      benchmark_supporting_record_ids: supports,
+    },
+    score,
+  });
+  const threeNode = [candidate("A", 10, ["B"]), candidate("B", 1, ["C"]), candidate("C", 2, ["A"])];
+  assert.deepEqual(
+    propagateOneHopScores(threeNode, 3).map(({ score }) => score),
+    [10, 1, 2],
+  );
+
+  const longerCycle = [
+    candidate("ROOT", 10, ["B", "SAFE"]),
+    candidate("B", 1, ["C"]),
+    candidate("C", 2, ["D"]),
+    candidate("D", 3, ["ROOT"]),
+    candidate("SAFE", 1),
+  ];
+  const propagated = propagateOneHopScores(longerCycle, 5);
+  assert.equal(propagated.find(({ node }) => node.node_id === "B").score, 1);
+  assert.equal(propagated.find(({ node }) => node.node_id === "SAFE").score, 5.5);
+});
+
+test("run identity binds every material effective input", () => {
+  const identity = {
+    baseline_commit: "baseline",
+    effective_run_date: "2026-08-30T00:00:00.000Z",
+    config_sha256: "config",
+    immutable_rubric_sha256: "immutable-rubric",
+    active_corrected_rubric_sha256: "active-rubric",
+    implementation_sha256: "implementation",
+    implementation_components: {
+      "evaluation/professional-brain/lib/provider.mjs": "provider",
+      "evaluation/professional-brain/prompts/answer-system.txt": "answer-prompt",
+      "evaluation/professional-brain/prompts/grader-system.txt": "grader-prompt",
+    },
+    runtime_identity: { node: "v24.0.0" },
+    safe_model_configuration: {
+      authorization_present: false,
+      execution_status: "NOT_EXECUTED",
+      provider_adapter: "openai-compatible-chat",
+      endpoint_identity: null,
+      answer_model: null,
+      grader_model: null,
+      repeated_grades: 2,
+    },
+    scenarios_sha256: "scenarios",
+    systems_sha256: "systems",
+    retrieval_specifications_sha256: "retrieval-specifications",
+  };
+  const originalId = computeBenchmarkRunId(identity);
+  const mutations = [
+    (copy) => (copy.baseline_commit = "changed-baseline"),
+    (copy) => (copy.effective_run_date = "2026-08-31T00:00:00.000Z"),
+    (copy) => (copy.config_sha256 = "changed-config"),
+    (copy) => (copy.immutable_rubric_sha256 = "changed-immutable-rubric"),
+    (copy) => (copy.active_corrected_rubric_sha256 = "changed-active-rubric"),
+    (copy) => (copy.implementation_sha256 = "changed-implementation"),
+    (copy) => (copy.runtime_identity.node = "v25.0.0"),
+    (copy) =>
+      (copy.implementation_components["evaluation/professional-brain/lib/provider.mjs"] =
+        "changed-provider"),
+    (copy) =>
+      (copy.implementation_components["evaluation/professional-brain/prompts/answer-system.txt"] =
+        "changed-answer-prompt"),
+    (copy) =>
+      (copy.implementation_components["evaluation/professional-brain/prompts/grader-system.txt"] =
+        "changed-grader-prompt"),
+    (copy) => (copy.safe_model_configuration.repeated_grades = 3),
+    (copy) => (copy.safe_model_configuration.authorization_present = true),
+    (copy) => (copy.safe_model_configuration.execution_status = "AUTHORIZED_CONFIGURATION_FOUND"),
+    (copy) => (copy.safe_model_configuration.endpoint_identity = "https://provider.invalid/v1/"),
+    (copy) => (copy.safe_model_configuration.answer_model = "answer-model"),
+    (copy) => (copy.safe_model_configuration.grader_model = "grader-model"),
+    (copy) => (copy.scenarios_sha256 = "changed-scenarios"),
+    (copy) => (copy.systems_sha256 = "changed-systems"),
+    (copy) => (copy.retrieval_specifications_sha256 = "changed-retrieval-specifications"),
+  ];
+  for (const mutate of mutations) {
+    const copy = structuredClone(identity);
+    mutate(copy);
+    assert.notEqual(computeBenchmarkRunId(copy), originalId);
+  }
+});
+
+test("playbook support aliases are not counted as direct evidence", async () => {
+  const corpus = await loadCorpus();
+  const playbook = corpus.routedDocuments.find(
+    (node) => node.source_kind === "PLAYBOOK" && node.benchmark_supporting_record_ids.length > 0,
+  );
+  assert.deepEqual(playbook.benchmark_record_ids, [playbook.node_id]);
+  assert.ok(
+    playbook.benchmark_supporting_record_ids.every(
+      (recordId) => !playbook.benchmark_record_ids.includes(recordId),
+    ),
+  );
+});
+
+test("evaluation routing matches the frozen runtime contract on unseen paraphrases", async () => {
+  const [config, corpus] = await Promise.all([loadBenchmarkConfig(), loadCorpus()]);
+  const system = config.systems.find((candidate) => candidate.system_id === "professional_brain");
+  const probes = [
+    ["Diagnose churn among mature customer cohorts.", "RETENTION"],
+    ["Compare contribution margin and payback before spending more.", "ECONOMICS"],
+    ["Design a randomized sample with a confidence interval.", "EXPERIMENTATION"],
+    ["The registration form loses new accounts.", "SIGNUP"],
+  ];
+  for (const [query, expectedProblem] of probes) {
+    const retrieval = retrieveForSystem({
+      system,
+      scenario: {
+        scenario_id: `GENERALIZATION-${expectedProblem}`,
+        prompt: { business_context: "", question: query },
+      },
+      corpus,
+      config,
+    });
+    const runtimePlan = resolveRoutePlan({ query, routes: corpus.routes });
+    assert.deepEqual(retrieval.route_plan, runtimePlan);
+    assert.ok(retrieval.route_plan.problem_types.includes(expectedProblem));
+  }
+  const retrievalSource = await readFile(path.join(benchmarkRoot, "lib", "retrieval.mjs"), "utf8");
+  assert.doesNotMatch(retrievalSource, /MC03-|PBADV-|(?:LB|LC|LD|LE|LF|LG|LI)-/u);
+});
+
+test("non-qualification declarations use the relationship channel and metric", async () => {
+  const [config, corpus] = await Promise.all([loadBenchmarkConfig(), loadCorpus()]);
+  const pair = corpus.pairs.find(({ scenario }) => scenario.scenario_id === "MC03-SC-071");
+  const system = config.systems.find(
+    (candidate) => candidate.system_id === "guardrailed_professional_brain",
+  );
+  const retrieval = retrieveForSystem({ system, scenario: pair.scenario, corpus, config });
+  const grade = scoreRetrieval({ scenario: pair.scenario, rubric: pair.rubric, retrieval });
+  assert.ok(retrieval.context.some((entry) => entry.kind === "relationship"));
+  assert.notEqual(grade.relationship_recall, null);
+  assert.equal(grade.expected_counts.relationships, 2);
+});
+
+test("context packing respects the production-aligned hard budget", () => {
+  const context = Array.from({ length: 20 }, (_, index) => ({
+    kind: "evidence",
+    rank: index + 1,
+    score: 20 - index,
+    statement: "bounded evidence ".repeat(40),
+  }));
+  const packed = packContextToBudget(context, 1800, 2500);
+  assert.ok(packed.length < context.length);
+  assert.ok(JSON.stringify(packed).length / 4 <= 1800);
 });
 
 test("all existing retrieval specifications run as query-only probes", async () => {
@@ -106,7 +348,17 @@ test("all existing retrieval specifications run as query-only probes", async () 
     checkRetrievalSpecification(specification, corpus, config),
   );
   assert.equal(grades.length, 40);
-  assert.equal(grades.filter((grade) => grade.deterministic_match).length, 15);
+  assert.equal(grades.filter((grade) => grade.deterministic_match).length, 23);
+  assert.equal(grades.filter((grade) => grade.mismatch_taxonomy.includes("ranking")).length, 14);
+  assert.equal(grades.filter((grade) => grade.mismatch_taxonomy.includes("route")).length, 10);
+  assert.equal(
+    grades.filter((grade) => grade.mismatch_taxonomy.includes("classification")).length,
+    5,
+  );
+  assert.equal(
+    grades.filter((grade) => grade.mismatch_taxonomy.includes("overclassification")).length,
+    5,
+  );
   assert.ok(
     grades.every((grade) => grade.diagnostic_scope === "QUERY_ONLY_CLASSIFIER_AND_RETRIEVAL_PROBE"),
   );
@@ -126,7 +378,7 @@ test("model execution fails closed without explicit authorization and complete c
 
   const configured = providerConfiguration({
     PB_BENCHMARK_AUTHORIZED: "true",
-    PB_BENCHMARK_BASE_URL: "https://provider.invalid/v1/",
+    PB_BENCHMARK_BASE_URL: "https://user:password@provider.invalid/v1/?token=hidden",
     PB_BENCHMARK_API_KEY: "test-only",
     PB_BENCHMARK_MODEL: "answer-model",
     PB_BENCHMARK_GRADER_MODEL: "grader-model",
@@ -137,10 +389,13 @@ test("model execution fails closed without explicit authorization and complete c
   const safe = safeModelConfigurationManifest(configured);
   assert.equal(safe.credential_configured, true);
   assert.equal(safe.credential_value_recorded, false);
+  assert.equal(safe.endpoint_identity, "https://provider.invalid/v1/");
   assert.equal(safe.grader_model_distinct_from_answer_model, true);
   assert.equal(safe.system_label_omitted_from_model_and_grader_payloads, true);
   assert.equal(safe.inference_blinding_guaranteed, false);
   assert.ok(!JSON.stringify(safe).includes("test-only"));
+  assert.ok(!JSON.stringify(safe).includes("password"));
+  assert.ok(!JSON.stringify(safe).includes("hidden"));
 });
 
 test("deterministic answer scoring checks citations, causality, and evidence refusal", async () => {
@@ -219,6 +474,37 @@ test("generated baseline manifest pins unchanged frozen artifacts", async () => 
     "utf8",
   );
   assert.ok(!manifestText.includes("Bearer "));
+
+  const report = await readJson(
+    path.join(root, "reports", "evaluation", "professional-brain", "aggregate-report.json"),
+  );
+  assert.equal(computeBenchmarkRunId(report.run_identity), report.run_id);
+  assert.equal(report.run_identity.effective_run_date, report.run_date);
+  assert.equal(
+    report.run_identity.config_sha256,
+    await fileSha256(path.join(benchmarkRoot, "benchmark.config.json")),
+  );
+  assert.equal(
+    report.run_identity.immutable_rubric_sha256,
+    await fileSha256(path.join(benchmarkRoot, "expected-rubrics.jsonl")),
+  );
+  const corpus = await loadCorpus();
+  const activeRubrics = corpus.pairs.map(({ rubric }) => rubric);
+  assert.equal(
+    report.run_identity.active_corrected_rubric_sha256,
+    sha256(`${activeRubrics.map((rubric) => JSON.stringify(rubric)).join("\n")}\n`),
+  );
+  const safeManifest = JSON.parse(manifestText);
+  assert.deepEqual(report.run_identity.safe_model_configuration, safeManifest);
+  for (const requiredPath of [
+    "evaluation/professional-brain/lib/provider.mjs",
+    "evaluation/professional-brain/prompts/answer-system.txt",
+    "evaluation/professional-brain/prompts/grader-system.txt",
+  ])
+    assert.equal(
+      report.run_identity.implementation_components[requiredPath],
+      await fileSha256(path.join(root, requiredPath)),
+    );
   await assert.rejects(access(path.join(benchmarkRoot, "raw-outputs", "model-answers.jsonl")));
   await assert.rejects(
     access(path.join(benchmarkRoot, "grades", "blinded-structured-grades.jsonl")),
