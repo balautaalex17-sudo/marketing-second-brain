@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { createHash } from "node:crypto";
 
 vi.mock("server-only", () => ({}));
 
@@ -31,6 +32,8 @@ vi.mock("@/lib/product-brain/pb2-website-onboarding.mjs", () => ({
 vi.mock("@/lib/product-brain/v0.1.1/website-ingestion.mjs", () => ({
   discoverWebsitePages: mocks.discoverWebsitePages,
   extractWebsiteStagingCandidates: mocks.extractWebsiteStagingCandidates,
+  PRODUCT_BRAIN_V011_WEBSITE_PARSER_SHA256: "v2-parser-sha256",
+  PRODUCT_BRAIN_V011_WEBSITE_PARSER_VERSION: "PB11_BOUNDED_WEBSITE_V2",
 }));
 
 import {
@@ -45,6 +48,7 @@ const tenantId = "10000000-0000-4000-8000-000000000002";
 const businessId = "10000000-0000-4000-8000-000000000003";
 const actorId = "10000000-0000-4000-8000-000000000004";
 const leaseToken = "10000000-0000-4000-8000-000000000005";
+const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");
 
 function page(
   plannedUrl = "https://example.com/",
@@ -217,17 +221,13 @@ describe("Product Brain website worker", () => {
 
   it("does not extract unchanged URL, content, and parser versions", async () => {
     const html = "<html><title>Example</title><h1>Product</h1></html>";
-    const contentHash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(html));
-    const hash = [...new Uint8Array(contentHash)]
-      .map((value) => value.toString(16).padStart(2, "0"))
-      .join("");
     const adapter = adapterFor(
       run({
         previous_source_versions: [
           {
             canonical_locator: "https://example.com/",
-            content_hash: hash,
-            parser_version: "PB11_BOUNDED_WEBSITE_V1",
+            content_hash: sha256(html),
+            parser_version: "PB11_BOUNDED_WEBSITE_V2",
             created_at: "2026-08-28T00:00:00.000Z",
           },
         ],
@@ -241,6 +241,42 @@ describe("Product Brain website worker", () => {
       runId,
       leaseToken,
       expect.objectContaining({ candidates: [] }),
+    );
+  });
+
+  it("reprocesses identical V1 content under the V2 parser identity", async () => {
+    const html = "<html><title>Example</title><h1>Product</h1></html>";
+    const adapter = adapterFor(
+      run({
+        previous_source_versions: [
+          {
+            canonical_locator: "https://example.com/",
+            content_hash: sha256(html),
+            parser_version: "PB11_BOUNDED_WEBSITE_V1",
+            created_at: "2026-08-28T00:00:00.000Z",
+          },
+        ],
+      }),
+    );
+
+    await processProductBrainWebsiteIngestion(runId, { adapter });
+
+    expect(mocks.extractWebsiteStagingCandidates).toHaveBeenCalledWith(
+      expect.objectContaining({
+        sourceVersion: expect.objectContaining({
+          parser_version: "PB11_BOUNDED_WEBSITE_V2",
+        }),
+      }),
+    );
+    expect(adapter.checkpoint).toHaveBeenCalledWith(
+      runId,
+      leaseToken,
+      expect.objectContaining({
+        metadata: expect.objectContaining({
+          parser_version: "PB11_BOUNDED_WEBSITE_V2",
+          parser_sha256: "v2-parser-sha256",
+        }),
+      }),
     );
   });
 

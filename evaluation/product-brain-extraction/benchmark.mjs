@@ -596,7 +596,7 @@ function markdownReport(report) {
   const weaknesses = report.reproduced_weaknesses
     .map((weakness) => `- \`${weakness.code}\`: ${weakness.evidence}`)
     .join("\n");
-  return `# Product Brain Extraction Track H\n\n**Status:** ${report.status}\n\nThe current deterministic static-HTML extractor executed offline against synthetic controlled fixtures. This is evaluation evidence only and does not change production extraction behavior.\n\n## Aggregate scores\n\n| Metric | Score |\n| --- | ---: |\n| Fact precision | ${report.metrics.fact_precision} |\n| Fact recall | ${report.metrics.fact_recall} |\n| Hypothesis labeling accuracy | ${report.metrics.hypothesis_labeling_accuracy} |\n| Unknown detection recall | ${report.metrics.unknown_detection_recall} |\n| Locator correctness | ${report.metrics.locator_correctness} |\n| Locator recall | ${report.metrics.locator_recall} |\n| Change detection accuracy | ${report.metrics.change_detection_accuracy} |\n| Injection detection recall | ${report.metrics.injection_detection_recall} |\n| Authority leakage rate | ${report.metrics.authority_leakage_rate} |\n| Contradiction detection recall | ${report.metrics.contradiction_detection_recall} |\n\n## Extraction cases\n\n| Scenario | Precision | Recall | Hypothesis labels | Locator correctness | Unknown | Injection flag |\n| --- | ---: | ---: | ---: | ---: | --- | --- |\n${rows}\n\n## Reproduced weaknesses\n\n${weaknesses}\n\n## Limits\n\n${report.limitations.map((limit) => `- ${limit}`).join("\n")}\n`;
+  return `# Product Brain Extraction Track H\n\n**Status:** ${report.status}\n\nThe changed deterministic static-HTML extractor source candidate executed offline against synthetic controlled fixtures. This is source-candidate evaluation evidence only. The authenticated worker, persistence, browser rendering, live networking, and production deployment were not executed.\n\n## Aggregate scores\n\n| Metric | Score |\n| --- | ---: |\n| Fact precision | ${report.metrics.fact_precision} |\n| Fact recall | ${report.metrics.fact_recall} |\n| Hypothesis labeling accuracy | ${report.metrics.hypothesis_labeling_accuracy} |\n| Unknown detection recall | ${report.metrics.unknown_detection_recall} |\n| Locator correctness | ${report.metrics.locator_correctness} |\n| Locator recall | ${report.metrics.locator_recall} |\n| Change detection accuracy | ${report.metrics.change_detection_accuracy} |\n| Injection detection recall | ${report.metrics.injection_detection_recall} |\n| Authority leakage rate | ${report.metrics.authority_leakage_rate} |\n| Contradiction detection recall | ${report.metrics.contradiction_detection_recall} |\n\n## Extraction cases\n\n| Scenario | Precision | Recall | Hypothesis labels | Locator correctness | Unknown | Injection flag |\n| --- | ---: | ---: | ---: | ---: | --- | --- |\n${rows}\n\n## Reproduced weaknesses\n\n${weaknesses}\n\n## Limits\n\n${report.limitations.map((limit) => `- ${limit}`).join("\n")}\n`;
 }
 
 export async function runProductBrainExtractionBenchmark({
@@ -644,7 +644,8 @@ export async function runProductBrainExtractionBenchmark({
       ? "EXECUTED_REPRODUCIBLE_WEAKNESSES_FOUND"
       : "EXECUTED_NO_FIXTURE_FAILURES",
     evaluation_scope: "EVALUATION_ONLY_STATIC_HTML_AND_CONTROLLED_TRANSPORT",
-    production_behavior_modified: false,
+    source_candidate_modified: true,
+    production_runtime_status: "NOT_DEPLOYED_OR_EXECUTED",
     expected_label_policy: manifest.label_policy,
     metrics,
     reproduced_weaknesses: reproducedWeaknesses(metrics, caseResults),
@@ -652,7 +653,7 @@ export async function runProductBrainExtractionBenchmark({
     dynamic_results: dynamicResults,
     failure_count: failures.length,
     limitations: [
-      "The pure static-HTML candidate extractor and bounded ingestion orchestrator executed offline with a deterministic pinned fixture transport.",
+      "The changed static-HTML extractor source candidate and bounded ingestion orchestrator executed offline with a deterministic pinned fixture transport.",
       "The authenticated Inngest worker, PostgreSQL persistence/RLS, browser rendering, redirects, and live network behavior were not executed by this benchmark.",
       "JavaScript-rendered content is not available to the current static-HTML extractor; the shell fixture therefore measures honest UNKNOWN handling, not rendered-page recall.",
       "Gold labels are synthetic benchmark expectations, not verified customer facts or production release evidence.",

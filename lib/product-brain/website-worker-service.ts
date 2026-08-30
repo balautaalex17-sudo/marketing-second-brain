@@ -10,10 +10,9 @@ import {
 import {
   discoverWebsitePages,
   extractWebsiteStagingCandidates,
+  PRODUCT_BRAIN_V011_WEBSITE_PARSER_SHA256 as PARSER_SHA256,
+  PRODUCT_BRAIN_V011_WEBSITE_PARSER_VERSION as PARSER_VERSION,
 } from "@/lib/product-brain/v0.1.1/website-ingestion.mjs";
-
-const PARSER_VERSION = "PB11_BOUNDED_WEBSITE_V1";
-const PARSER_SHA256 = sha256(PARSER_VERSION);
 
 export type WebsiteIngestionStatus =
   "QUEUED" | "RUNNING" | "SUCCEEDED" | "FAILED" | "CANCELLED" | "LEASE_HELD";

@@ -16,3 +16,7 @@ The first command measures candidate fact precision and recall, hypothesis label
 locator correctness, content change handling, distinct-URL identity, prompt-injection detection,
 contradiction detection, and authority leakage. See the methodology document for exact definitions
 and offline limits.
+
+The frozen fixtures and labels must remain unchanged when the extractor evolves. The benchmark test
+also contains separate non-gold structure, paraphrase, false-conflict, unsupported-assumption, and
+processing-bound regressions; those cases do not enter the frozen metric denominators.
