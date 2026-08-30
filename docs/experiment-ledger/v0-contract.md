@@ -109,7 +109,9 @@ OBSERVATION
 ```
 
 Every lesson retains `tenant_id`, `business_id`, applicable conditions, excluded conditions, experiment
-IDs, and analysis IDs. Reviewed states require a human reviewer. Replication requires at least two
+IDs, and analysis IDs. Reviewed states require a human reviewer. Persistence records that reviewer only
+in an erasable foreign-key transition column, never as a caller-supplied or projected JSON field.
+Replication requires at least two
 distinct, immutable, hash-valid local experiment and analysis records with comparable lesson scope.
 The evidence must predate promotion and carry the same causal classification. Arbitrary IDs are not
 replication evidence. Industry and global states are not part of the enum and are rejected.
@@ -126,11 +128,33 @@ replication evidence. Industry and global states are not part of the enum and ar
 
 ## Deferred work
 
-- PostgreSQL schema, RLS, transaction, and append-only enforcement;
-- authenticated ownership and reviewer authority;
+- local or hosted PostgreSQL execution of the source-complete persistence candidate;
+- an authenticated application adapter over the narrow persistence RPCs;
+- authenticated API/browser verification of ownership and reviewer authority;
 - Measurement snapshot lookup instead of caller-supplied offline references;
 - Growth Diagnostician v0 typed reference reconciliation;
 - duplicate-result enforcement across concurrent processes;
 - statistical estimation services;
 - campaign execution, monitoring, optimization, and action adapters;
 - industry or global learning.
+
+## Persistence candidate boundary
+
+Migration `20260830230000_experiment_ledger_persistence.sql` supplies a source-complete PostgreSQL
+candidate for this contract. It uses the existing `business_memberships` role model, RLS reads,
+actor-bound write RPCs, immutable evidence tables, serialized state projections, and append-only
+transition histories. `record_experiment_ledger_result_and_analysis` records the final result,
+conservative analysis, and optional scoped observation in one transaction.
+
+This is not deployment evidence. The migration and pgTAP source must execute against the intended
+PostgreSQL migration chain before database behavior is called verified. The database preserves
+caller-supplied offline SHA-256 contract hashes, checks their format, and compares immutable JSON
+payloads and pins exactly on retries. It independently hashes database-owned retry/projection payloads,
+but it does not recompute or claim cryptographic verification of the TypeScript canonical JSON hashes
+inside PostgreSQL. The create RPC independently rejects malformed safety-bearing definition fields,
+including invalid randomized/quasi designs, allocations, exposure, budgets, metric pins, guardrails,
+stop conditions, analysis plans, and action/spend authority. The same fail-closed check runs before
+causal classification. Strict database validators also mirror the allowed keys and nested shapes for
+transition evidence, results, analyses, and initial lessons, rejecting caller identity and authority
+extras rather than relying on the server-side schema. Every write RPC locks and revalidates the active
+business before locking its experiment or lesson, so archive updates serialize with Ledger writes.
