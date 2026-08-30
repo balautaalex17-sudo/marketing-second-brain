@@ -298,6 +298,9 @@ export class ConnectorFetchError extends Error {
     | "AUTH_EXPIRED"
     | "AUTH_REVOKED"
     | "PERMISSION_LOST"
+    | "QUOTA_EXHAUSTED"
+    | "SCHEMA_DRIFT"
+    | "INVALID_REQUEST"
     | "PROVIDER_ERROR";
   readonly retryable: boolean;
   readonly retryAfterSeconds?: number;

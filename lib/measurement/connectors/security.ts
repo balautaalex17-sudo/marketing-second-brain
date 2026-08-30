@@ -9,7 +9,8 @@ import type {
 
 const credentialReferencePrefix = "credential-ref://measurement/";
 const opaqueIdentifierPattern = /^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,126}[A-Za-z0-9])?$/;
-const scopePattern = /^[a-z0-9](?:[a-z0-9._:-]{0,126}[a-z0-9])?$/;
+const scopePattern =
+  /^(?:[a-z0-9](?:[a-z0-9._:-]{0,126}[a-z0-9])?|https:\/\/www\.googleapis\.com\/auth\/[a-z0-9](?:[a-z0-9._-]{0,126}[a-z0-9])?)$/;
 
 const secretLikePatterns = [
   /\b(?:bearer|basic)\s+[A-Za-z0-9._~+/=-]{8,}/gi,

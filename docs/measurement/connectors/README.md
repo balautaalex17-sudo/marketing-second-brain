@@ -48,3 +48,13 @@ persisted machine-report evidence.
 
 See [CONNECTOR_CONTRACT.md](CONNECTOR_CONTRACT.md) for implementation rules and
 [CONFORMANCE_CASES.md](CONFORMANCE_CASES.md) for the case catalog.
+
+## Provider candidates
+
+- [Stripe read-only billing](STRIPE_READONLY_V1.md): bounded list adapters with an injected
+  transport, append-only refund lineage, and synthetic official-shape verification.
+- [GA4 Data API read-only](providers/GA4_READ_ONLY.md): bounded `runReport` adapter with injected
+  auth/transport, deterministic pagination, aggregate-only staging, and synthetic official-shape
+  verification. It is not a live connector.
+- [Meta read-only paid media](META_READ_ONLY.md): bounded GET-only account, campaign, ad set, ad,
+  and daily-spend adapter with an injected transport and synthetic official-shape verification.
