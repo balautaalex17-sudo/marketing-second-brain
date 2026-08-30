@@ -995,7 +995,7 @@ begin
      or jsonb_typeof(v_exposure -> 'eligibility_conditions') is distinct from 'array'
      or jsonb_array_length(v_exposure -> 'eligibility_conditions') = 0
      or jsonb_typeof(v_exposure -> 'exclusion_conditions') is distinct from 'array'
-     or v_exposure ->> 'action_authorized' is distinct from 'false' then
+     or v_exposure -> 'action_authorized' is distinct from 'false'::jsonb then
     return false;
   end if;
   v_numeric := (v_exposure ->> 'minimum_exposure')::numeric;
@@ -1034,7 +1034,7 @@ begin
      or jsonb_typeof(v_budget -> 'total_cap_minor') is distinct from 'number'
      or jsonb_typeof(v_budget -> 'daily_cap_minor') is distinct from 'number'
      or char_length(btrim(coalesce(v_budget ->> 'approval_reference_id', ''))) not between 1 and 200
-     or v_budget ->> 'spend_authorized' is distinct from 'false' then
+     or v_budget -> 'spend_authorized' is distinct from 'false'::jsonb then
     return false;
   end if;
   if (v_budget ->> 'total_cap_minor')::numeric < 0
@@ -1084,7 +1084,7 @@ begin
        or char_length(btrim(coalesce(v_guardrail ->> 'observation_window', ''))) not between 1 and 2000
        or coalesce(v_guardrail ->> 'harm_operator', '') not in ('LT', 'LTE', 'GT', 'GTE')
        or jsonb_typeof(v_guardrail -> 'harm_threshold') is distinct from 'number'
-       or v_guardrail ->> 'required_for_scaling' is distinct from 'true' then
+       or v_guardrail -> 'required_for_scaling' is distinct from 'true'::jsonb then
       return false;
     end if;
     if (v_guardrail ->> 'definition_version')::numeric <= 0
@@ -1290,8 +1290,8 @@ create table public.experiment_ledger_experiments (
   ), false)),
   constraint experiment_ledger_no_action_authority check (coalesce((
     definition #>> '{design,intervention,execution_mode}' = 'OFFLINE_CONTRACT_ONLY'
-    and definition #>> '{design,exposure,action_authorized}' = 'false'
-    and definition #>> '{budget,spend_authorized}' = 'false'
+    and definition #> '{design,exposure,action_authorized}' = 'false'::jsonb
+    and definition #> '{budget,spend_authorized}' = 'false'::jsonb
   ), false)),
   constraint experiment_ledger_created_at_matches check (
     definition ->> 'created_at' = created_at::text
@@ -1405,7 +1405,7 @@ create table public.experiment_ledger_analyses (
   ), false)),
   constraint experiment_ledger_analysis_advisory_only check (coalesce((
     analysis #>> '{next_decision,advisory_only}' = 'true'
-    and analysis #>> '{next_decision,action_authorized}' = 'false'
+    and analysis #> '{next_decision,action_authorized}' = 'false'::jsonb
   ), false)),
   constraint experiment_ledger_analysis_scope check (coalesce((
     analysis ->> 'analysis_id' = id::text
@@ -1839,8 +1839,8 @@ begin
      or p_definition ->> 'schema_version' is distinct from 'experiment-ledger.v0.1'
      or p_definition ->> 'privacy_classification' is distinct from 'TENANT_PRIVATE'
      or p_definition #>> '{design,intervention,execution_mode}' is distinct from 'OFFLINE_CONTRACT_ONLY'
-     or p_definition #>> '{design,exposure,action_authorized}' is distinct from 'false'
-     or p_definition #>> '{budget,spend_authorized}' is distinct from 'false' then
+     or p_definition #> '{design,exposure,action_authorized}' is distinct from 'false'::jsonb
+     or p_definition #> '{budget,spend_authorized}' is distinct from 'false'::jsonb then
     raise exception using errcode = '22023', message = 'Experiment definition violates the v0 contract or no-action boundary.';
   end if;
 
@@ -2688,7 +2688,7 @@ begin
           - array['status', 'causal_commercial_effect_claimed']
         is distinct from p_result -> 'commercial_effect'
      or p_analysis #>> '{next_decision,advisory_only}' is distinct from 'true'
-     or p_analysis #>> '{next_decision,action_authorized}' is distinct from 'false'
+     or p_analysis #> '{next_decision,action_authorized}' is distinct from 'false'::jsonb
      or p_analysis ->> 'analysis_validity'
         is distinct from case when v_expected_causal = 'INVALID_MEASUREMENT' then 'INVALID' else 'VALID' end then
     raise exception using errcode = '22023', message = 'Analysis overclaims evidence strength, validity, causality, or action authority.';

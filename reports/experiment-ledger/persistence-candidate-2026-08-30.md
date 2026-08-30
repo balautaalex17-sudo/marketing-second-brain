@@ -1,6 +1,6 @@
 # Experiment Ledger v0 Persistence Candidate Report
 
-**Date:** 2026-08-30  
+**Date:** 2026-08-30
 **Status:** SOURCE COMPLETE, DATABASE NOT EXECUTED
 
 ## Delivered source
@@ -12,7 +12,7 @@
   RPCs and derives the actor from the authenticated session.
 - Immutable-row and protected-projection triggers compatible with the existing owner-only business
   erasure authorization.
-- A rollback-only 133-assertion pgTAP suite and deterministic static integration coverage.
+- A rollback-only 136-assertion pgTAP suite and deterministic static integration coverage.
 - Database-side fail-closed validation for direct definition RPCs, shared with causal classification.
 - Strict database shape validation for transition evidence, results, analyses, and initial lessons.
 - Reviewer identity stored only in an erasable transition foreign key, with no projected JSON copy.

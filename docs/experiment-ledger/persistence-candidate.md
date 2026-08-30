@@ -90,7 +90,7 @@ exceed assigned for assigned designs, and exposed cannot exceed the immutable ma
 Source-complete evidence:
 
 - migration source, RLS policies, grants, triggers, functions, constraints, and indexes;
-- 133 rollback-only pgTAP assertions in the database test source, including direct helper regression
+- 136 rollback-only pgTAP assertions in the database test source, including direct helper regression
   cases and strict direct-RPC JSON,
   malformed definitions, lock order, archived-business writes, reviewer erasure, and complete
   evidence-graph erasure;

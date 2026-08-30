@@ -12,7 +12,7 @@ roles, immutability, transition guards, retries, uniqueness, pins, causal bounda
 lessons, foreign-key indexes, sample coherence, bounded future clocks, direct-RPC definition safety,
 strict nested result/analysis/lesson/evidence shapes, business-first lock order, archived-business
 write rejection, reviewer erasure, and complete evidence-graph business erasure. Its source contains
-133 planned assertions. The separate two-session archive race harness is source-only and unexecuted. It remains
+136 planned assertions. The separate two-session archive race harness is source-only and unexecuted. It remains
 `NOT_EXECUTED` until run against a real migrated PostgreSQL database; the offline scenarios in this
 directory remain database-free.
 
