@@ -1,8 +1,11 @@
 # Staging closed-loop foundation verification
 
-Date: 2026-08-31  
-Target: `Marketing Second Brain` (`izrpnbtvucviexrnezco`)  
-Environment: authorized nonproduction Supabase staging only  
+Date: 2026-08-31
+
+Target: `Marketing Second Brain` (`izrpnbtvucviexrnezco`)
+
+Environment: authorized nonproduction Supabase staging only
+
 Database at verification: PostgreSQL `17.6.1.155`, project status `ACTIVE_HEALTHY`
 
 ## Result
