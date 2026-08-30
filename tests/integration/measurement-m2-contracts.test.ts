@@ -41,6 +41,19 @@ describe("Measurement M2 manual import integration contracts", () => {
     expect(service).toContain('client.rpc("create_measurement_quality_assessment"');
     expect(service).toContain('client.rpc("create_measurement_snapshot"');
     expect(service).toContain('client.rpc("get_business_role"');
+    expect(service).toContain("inputHash: workflowInputHash");
+    expect(service).toContain("`manual-${workflowInputHash}`");
+  });
+
+  it("preserves explicit timezone authority for quality and snapshot windows", async () => {
+    const actions = await source(
+      "app/(protected)/app/businesses/[businessId]/measurement/actions.ts",
+    );
+    const review = await source("components/measurement/import-review.tsx");
+    expect(actions).toContain("normalizeMeasurementWindowTimestamp");
+    expect(review).not.toContain('type="datetime-local"');
+    expect(review).toContain("defaultValue={exactDateTime(importView.windowFrom)}");
+    expect(review).toContain("Keep the Z suffix or an explicit UTC offset.");
   });
 
   it("keeps commit, definition approval, quality, and snapshot controls owner/admin-only", async () => {

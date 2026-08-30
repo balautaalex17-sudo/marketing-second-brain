@@ -13,8 +13,8 @@ interface ImportReviewProps {
   readonly role: TenantRole;
 }
 
-function localDateTime(iso: string | undefined): string {
-  return iso ? iso.slice(0, 16) : "";
+function exactDateTime(iso: string | undefined): string {
+  return iso ?? "";
 }
 
 function RowTable({
@@ -144,22 +144,26 @@ export function ImportReview({ businessId, importView, role }: ImportReviewProps
           </div>
           <div className="two-column">
             <label className="field">
-              Window start
+              Window start (ISO-8601 with timezone)
               <input
-                defaultValue={localDateTime(importView.windowFrom)}
+                defaultValue={exactDateTime(importView.windowFrom)}
                 name="windowFrom"
+                placeholder="2026-08-29T10:00:00.000Z"
                 required
-                type="datetime-local"
+                type="text"
               />
+              <span className="field-help">Keep the Z suffix or an explicit UTC offset.</span>
             </label>
             <label className="field">
-              Window end
+              Window end (ISO-8601 with timezone)
               <input
-                defaultValue={localDateTime(importView.windowTo)}
+                defaultValue={exactDateTime(importView.windowTo)}
                 name="windowTo"
+                placeholder="2026-08-29T10:01:00.000Z"
                 required
-                type="datetime-local"
+                type="text"
               />
+              <span className="field-help">Keep the Z suffix or an explicit UTC offset.</span>
             </label>
           </div>
           <label className="checkbox-field measurement-checkbox">
