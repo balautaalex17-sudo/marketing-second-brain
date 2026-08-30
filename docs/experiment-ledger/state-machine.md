@@ -68,3 +68,13 @@ failure may invalidate an otherwise completed record. History remains preserved.
 The state projection and its history are deeply frozen. Before transition, result submission, or
 analysis, the complete history is replayed from `DRAFT`; every edge, timestamp, experiment ID, evidence
 guard, and final projected state must reconcile. The previous projection is never mutated.
+
+## PostgreSQL mapping
+
+The persistence candidate stores the current experiment state only as a read projection. Every RPC
+locks the experiment row, verifies the next edge and its evidence, appends one immutable transition,
+then advances the projection in the same transaction. Direct projection updates and history changes
+are denied, including for `service_role`; only the existing owner-authorized business-erasure
+transaction may delete the history. Callers also send the state they read; a changed projection fails
+with a retryable concurrency error instead of interpreting a stale command against a newer state.
+Lifecycle timestamps more than five minutes ahead of the database clock are rejected.
