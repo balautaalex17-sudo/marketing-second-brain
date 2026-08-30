@@ -2,20 +2,35 @@
 
 ## Status
 
-Growth Diagnostician v0 is an offline, deterministic candidate. It accepts a typed evidence bundle,
-runs fail-closed gates before bottleneck ranking, returns a hash-pinned diagnosis, and exposes an
-explanation-only model context. It does not access a database, call a model, execute an experiment,
-change a product, spend money, or perform a marketing action.
+Growth Diagnostician v0 is a deterministic, server-safe advisory service. Its production entry
+point, `diagnoseGrowthFromDecisionEvidence`, accepts `DecisionEvidenceInput` only on the server and
+uses the authenticated Decision Context builder before diagnosis. The internal projector verifies
+the resulting concrete `DecisionEvidenceBundle`, preserves every available Product, Measurement,
+quality, and Professional pin, and runs fail-closed gates before bottleneck ranking. It does not
+write to a database, call a model, execute an experiment, change a product, spend money, or perform
+a marketing action.
 
 The implementation lives in `../../lib/growth-diagnostician/v0/`. Focused tests live in
 `../../tests/growth-diagnostician/`, and the synthetic benchmark lives in
 `../../evaluation/growth-diagnostician/`.
 
-## Boundary
+## Integration boundary
 
-The finalized Product–Measurement bridge and its authoritative `DecisionEvidenceBundleV0` are not
-present on baseline commit `162ea858d16092f8fc520e064d001f6ca5130774`. This candidate therefore
-defines a strict provisional consumer port with the minimum facts needed by the rule engine:
+The Decision Context bridge remains the authority for bundle construction, exact snapshot
+integrity, tenant/business scope, quality eligibility, omissions, and precedence. The diagnostician
+imports that contract but does not modify or duplicate its readers. The integration result retains:
+
+- the exact Decision Evidence bundle hash;
+- Product context and memory snapshot hashes;
+- Measurement snapshot identity and hash;
+- every quality-assessment identity, input hash, policy version, status, and comparability value;
+- allowed uses, blocked uses, and every blocking reason;
+- Professional release, combined evidence, and route-plan hashes;
+- `advisory_only: true`, `read_only: true`, and `actions_enabled: false`.
+
+The older provisional consumer port remains the deterministic rule-engine input and benchmark
+fixture format. The adapter maps the concrete bundle into that internal port with the following
+minimum facts:
 
 - immutable Measurement snapshot identity and hash;
 - per-use diagnosis eligibility, tracking state, and quality issue codes;
@@ -27,15 +42,29 @@ defines a strict provisional consumer port with the minimum facts needed by the 
 - normalized diagnostic signals with declared sample minima;
 - explicit authoritative business-fact conflicts.
 
-Do not merge this branch until the bridge contract is finalized. Rebase the branch, add a narrow
-adapter from the finalized bridge bundle into this consumer port, and adapt the diagnostician if
-the final semantics differ. Do not change Product Brain, Measurement, or the bridge to fit this
-candidate.
+Measurement M1 intentionally does not materialize retention, CAC, ROAS, contribution margin, or
+diagnostic rates. The adapter therefore never derives those values from raw observations or treats
+attribution as an outcome. Business model is accepted only from one verified
+`GROWTH_BUSINESS_MODEL` / `growth-business-model.v0.1` Product fact; missing, invalid, or multiple
+values fail closed. The objective is fixed to `GROWTH` because this entry point is specifically
+Growth Diagnosis. Diagnostic signals use `GROWTH_DIAGNOSTIC_SIGNAL` /
+`growth-diagnostic-signal.v0.1`, and direct customer evidence uses
+`GROWTH_CUSTOMER_RESEARCH` / `growth-customer-research.v0.1`. If no weak eligible signal exists,
+the unchanged engine returns `UNKNOWN`, not an invented diagnosis.
+
+These typed Product-fact conventions are an upstream integration dependency. Candidate.6 can
+already carry each object in a verified fact's `value`, but neither Candidate.6 nor Decision Context
+defines the semantic keys. A later owning lane must approve the conventions or expose equivalent
+typed fields. This branch does not change either module to fit the diagnostician. The accepted
+Decision Context contract supplies a combined Professional evidence hash, which the adapter
+validates and pins alongside the release and route-plan hashes.
 
 ## Deterministic flow
 
 ```text
-strict bundle validation
+Decision Evidence bundle hash and capability verification
+→ preserve authority and quality pins
+→ extract only typed, verified diagnostic facts
 → canonical ordering and SHA-256 bundle hash
 → authoritative business-fact conflict gate
 → tracking gate
@@ -110,5 +139,6 @@ npm run typecheck
 npm run lint
 ```
 
-The current focused result is 24/24 tests and 64/64 synthetic scenarios. See `BENCHMARK.md` for
-coverage and limitations.
+The current focused result is 44/44 tests, 64/64 synthetic benchmark scenarios, all eight required
+concrete-bundle outcomes, and fail-closed authority regressions. See `BENCHMARK.md` for coverage and
+limitations.
