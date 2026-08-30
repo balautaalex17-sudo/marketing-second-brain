@@ -530,7 +530,9 @@ async function run() {
     };
     await writeJsonl(
       path.join(rawOutputRoot, "model-answers.jsonl"),
-      modelRows.map(({ deterministic_grade: _grade, ...row }) => row),
+      modelRows.map((row) =>
+        Object.fromEntries(Object.entries(row).filter(([key]) => key !== "deterministic_grade")),
+      ),
     );
     await writeJsonl(
       path.join(gradeRoot, "deterministic-model-grades.jsonl"),

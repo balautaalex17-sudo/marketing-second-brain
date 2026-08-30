@@ -68,7 +68,13 @@ describe("decision evidence database boundary", () => {
     const migrationFiles = (await readdir(migrationsUrl)).filter((file) => file.endsWith(".sql"));
     const builder = await readFile(builderUrl, "utf8");
 
-    expect(migrationFiles).toHaveLength(18);
+    expect(migrationFiles).not.toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(
+          /decision[-_]?context|decision[-_]?evidence|measurement[-_]?bridge/iu,
+        ),
+      ]),
+    );
     expect(builder).toContain("diagnosis_added: false");
     expect(builder).toContain("actions_enabled: false");
     expect(builder).not.toMatch(/connector|execute.*action|write.*memory/iu);

@@ -61,15 +61,10 @@ export function safeModelConfigurationManifest(configuration) {
 }
 
 export function blindContext(context) {
-  return context.map(
-    ({
-      rank: _rank,
-      score: _score,
-      retrieval_mode: _mode,
-      source_kind: _sourceKind,
-      artifact: _artifact,
-      ...entry
-    }) => entry,
+  const blindedFields = new Set(["rank", "score", "retrieval_mode", "source_kind", "artifact"]);
+
+  return context.map((entry) =>
+    Object.fromEntries(Object.entries(entry).filter(([key]) => !blindedFields.has(key))),
   );
 }
 
