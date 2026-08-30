@@ -48,6 +48,13 @@ test.describe.serial("Measurement M2 staging workflow", () => {
         received_at: received.toISOString(),
         user_id: `m2-user-${randomUUID()}`,
       },
+      {
+        record_id: randomUUID(),
+        source_record_id: `m2-invalid-${randomUUID()}`,
+        event_name: eventName,
+        occurred_at: "not-an-iso-time",
+        received_at: received.toISOString(),
+      },
     ]);
     await page.getByLabel("Select file").setInputFiles({
       name: "measurement-m2-event.json",
@@ -66,6 +73,8 @@ test.describe.serial("Measurement M2 staging workflow", () => {
 
     await expect(page.getByText("Rows were staged and validated")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Accepted rows" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Rejected rows" })).toBeVisible();
+    await expect(page.getByText("M0_SCHEMA_INVALID", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: /Commit 1 accepted row/ }).click();
 
     await expect(page.getByText("Accepted rows were committed")).toBeVisible();

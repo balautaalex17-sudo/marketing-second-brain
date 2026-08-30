@@ -148,10 +148,19 @@ class MockMeasurementClient implements MeasurementDatabaseClient {
       const existing = this.tables.measurement_import_runs.find(
         (row) => row.idempotency_key === args.p_idempotency_key,
       );
-      if (existing) return { data: existing.id, error: null };
+      if (existing) {
+        if (typeof existing.input_hash === "string" && existing.input_hash !== args.p_input_hash) {
+          return {
+            data: null,
+            error: { message: "Idempotency key was already used with different input." },
+          };
+        }
+        return { data: existing.id, error: null };
+      }
       this.tables.measurement_import_runs.push({
         id: importId,
         business_id: businessId,
+        input_hash: args.p_input_hash,
         input_format: args.p_input_format,
         idempotency_key: args.p_idempotency_key,
         status: "OPEN",
@@ -300,6 +309,32 @@ function chunkedFinancialInput() {
   };
 }
 
+function behavioralInput(eventDefinitionId: string) {
+  return {
+    businessId,
+    format: "JSON" as const,
+    mappingKind: "BEHAVIORAL_EVENT" as const,
+    source: JSON.stringify([
+      {
+        event_id: "event-1",
+        event: "signup",
+        occurred: "2026-08-29T10:00:00.000Z",
+        received: "2026-08-29T10:00:01.000Z",
+      },
+    ]),
+    mapping: {
+      source_record_id: "event_id",
+      event_name: "event",
+      occurred_at: "occurred",
+      received_at: "received",
+    },
+    sourceProvider: "MANUAL",
+    sourceIdentity: "behavior-export",
+    importIdempotencyKey: "behavior-import-1",
+    eventDefinitionId,
+  };
+}
+
 describe("Measurement M2 server workflow", () => {
   let client: MockMeasurementClient;
 
@@ -333,14 +368,68 @@ describe("Measurement M2 server workflow", () => {
     expect(client.rpc).not.toHaveBeenCalledWith("commit_measurement_import", expect.anything());
   });
 
-  it("keeps owner/admin commit explicit and returns canonical result IDs", async () => {
-    client.role = "owner";
-    await createMeasurementWorkflow(client).createAndValidateImport(financialInput());
+  it.each(["owner", "admin"] as const)(
+    "keeps %s commit explicit and returns canonical result IDs",
+    async (role) => {
+      client.role = role;
+      await createMeasurementWorkflow(client).createAndValidateImport(financialInput());
 
-    const result = await createMeasurementWorkflow(client).commitImport(businessId, importId);
+      const result = await createMeasurementWorkflow(client).commitImport(businessId, importId);
 
-    expect(result.status).toBe("COMMITTED");
-    expect(result.acceptedRows[0]?.canonicalId).toBe(canonicalId);
+      expect(result.status).toBe("COMMITTED");
+      expect(result.acceptedRows[0]?.canonicalId).toBe(canonicalId);
+    },
+  );
+
+  it("binds replay identity to the selected approved event-definition version", async () => {
+    const firstDefinitionId = "82000000-0000-4000-8000-000000000010";
+    const secondDefinitionId = "82000000-0000-4000-8000-000000000011";
+    client.tables.measurement_event_definitions.push(
+      {
+        id: firstDefinitionId,
+        business_id: businessId,
+        canonical_event_name: "signup",
+        version: 1,
+        status: "APPROVED",
+        effective_from: "2026-01-01T00:00:00.000Z",
+      },
+      {
+        id: secondDefinitionId,
+        business_id: businessId,
+        canonical_event_name: "signup",
+        version: 2,
+        status: "APPROVED",
+        effective_from: "2026-01-01T00:00:00.000Z",
+      },
+    );
+    const workflow = createMeasurementWorkflow(client);
+
+    await workflow.createAndValidateImport(behavioralInput(firstDefinitionId));
+
+    await expect(
+      workflow.createAndValidateImport(behavioralInput(secondDefinitionId)),
+    ).rejects.toMatchObject({ code: "IDEMPOTENCY_CONFLICT" });
+    expect(client.stageCallCount).toBe(1);
+  });
+
+  it("derives a stable retry key and resumes when the browser did not supply one", async () => {
+    client.failStageCall = 2;
+    const workflow = createMeasurementWorkflow(client);
+    const { importIdempotencyKey, ...input } = chunkedFinancialInput();
+    expect(importIdempotencyKey).toBe("finance-import-chunked");
+
+    await expect(workflow.createAndValidateImport(input)).rejects.toMatchObject({
+      code: "DATABASE_UNAVAILABLE",
+    });
+    expect(client.tables.measurement_import_runs[0]?.idempotency_key).toMatch(
+      /^manual-[a-f0-9]{64}$/,
+    );
+
+    const result = await workflow.createAndValidateImport(input);
+
+    expect(result.status).toBe("READY");
+    expect(result.rowCount).toBe(1001);
+    expect(client.tables.measurement_import_runs).toHaveLength(1);
   });
 
   it("denies editor commit even when the import is ready", async () => {

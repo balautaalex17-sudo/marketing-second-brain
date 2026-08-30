@@ -41,7 +41,6 @@ export function ManualImportWizard({
   const [inspection, setInspection] = useState<MeasurementSourceInspection | null>(null);
   const [mapping, setMapping] = useState<MeasurementColumnMapping>({});
   const [previewError, setPreviewError] = useState<string | null>(null);
-  const [idempotencyKey, setIdempotencyKey] = useState("");
   const fields =
     mappingKind === "BEHAVIORAL_EVENT" ? behavioralMappingFields : financialMappingFields;
 
@@ -63,7 +62,6 @@ export function ManualImportWizard({
       const nextInspection = inspectMeasurementSource(format, await file.text());
       setInspection(nextInspection);
       setMapping(suggestMeasurementMapping(nextInspection.columns, mappingKind));
-      if (!idempotencyKey) setIdempotencyKey(`manual-${crypto.randomUUID()}`);
     } catch (error) {
       setPreviewError(error instanceof Error ? error.message : "The file could not be previewed.");
     }
@@ -268,16 +266,11 @@ export function ManualImportWizard({
         ) : null}
 
         <label className="field">
-          Import idempotency key
-          <input
-            maxLength={200}
-            name="importIdempotencyKey"
-            onChange={(event) => setIdempotencyKey(event.target.value)}
-            required
-            value={idempotencyKey}
-          />
+          Import retry key (optional)
+          <input maxLength={200} name="importIdempotencyKey" />
           <span className="field-help">
-            Keep this key to retry the identical mapped import without creating a second run.
+            Leave blank to derive a stable key from the mapped input and approved definition. A
+            custom key can label a planned replay.
           </span>
         </label>
 

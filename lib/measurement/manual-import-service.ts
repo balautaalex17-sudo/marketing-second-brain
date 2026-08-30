@@ -140,7 +140,7 @@ export interface CreateMeasurementImportInput {
   readonly mapping: MeasurementColumnMapping;
   readonly sourceProvider: string;
   readonly sourceIdentity: string;
-  readonly importIdempotencyKey: string;
+  readonly importIdempotencyKey?: string;
   readonly eventDefinitionId?: string;
 }
 
@@ -257,6 +257,31 @@ function deterministicUuid(seed: string): string {
   bytes[8] = (bytes[8] & 0x3f) | 0x80;
   const hex = bytes.toString("hex");
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
+function measurementWorkflowInputHash(input: {
+  readonly format: MeasurementManualFormat;
+  readonly mappingKind: MeasurementMappingKind;
+  readonly preparedInputHash: string;
+  readonly eventDefinition?: z.infer<typeof eventDefinitionSchema>;
+}): string {
+  return createHash("sha256")
+    .update(
+      JSON.stringify({
+        format: input.format,
+        mappingKind: input.mappingKind,
+        preparedInputHash: input.preparedInputHash,
+        eventDefinition: input.eventDefinition
+          ? {
+              id: input.eventDefinition.id,
+              version: input.eventDefinition.version,
+              canonicalEventName: input.eventDefinition.canonical_event_name,
+            }
+          : null,
+      }),
+      "utf8",
+    )
+    .digest("hex");
 }
 
 function occurredAt(recordData: Readonly<Record<string, unknown>>): string | undefined {
@@ -547,7 +572,7 @@ export function createMeasurementWorkflow(client: MeasurementDatabaseClient) {
         mapping: mappingSchema,
         sourceProvider: sourceProviderSchema,
         sourceIdentity: stableTextSchema,
-        importIdempotencyKey: stableTextSchema,
+        importIdempotencyKey: z.string().trim().max(200).optional(),
         eventDefinitionId: z.string().uuid().optional(),
       })
       .parse(input);
@@ -643,10 +668,18 @@ export function createMeasurementWorkflow(client: MeasurementDatabaseClient) {
       const message = error instanceof Error ? error.message : "The mapped rows are invalid.";
       throw new MeasurementWorkflowError("INPUT_INVALID", message);
     }
+    const workflowInputHash = measurementWorkflowInputHash({
+      format: values.format,
+      mappingKind: values.mappingKind,
+      preparedInputHash: preparation.inputHash,
+      ...(eventDefinition ? { eventDefinition } : {}),
+    });
     const stagingRecords = preparation.stagingRecords.map((record, index) => ({
       ...record,
+      inputHash: workflowInputHash,
       rowNumber: mappedRows[index]?.rowNumber ?? record.rowNumber,
     }));
+    const importIdempotencyKey = values.importIdempotencyKey || `manual-${workflowInputHash}`;
 
     const importId = z
       .string()
@@ -655,9 +688,9 @@ export function createMeasurementWorkflow(client: MeasurementDatabaseClient) {
         await resultData(
           client.rpc("create_measurement_import", {
             p_business_id: scope.business.id,
-            p_input_hash: preparation.inputHash,
+            p_input_hash: workflowInputHash,
             p_input_format: values.format,
-            p_idempotency_key: values.importIdempotencyKey,
+            p_idempotency_key: importIdempotencyKey,
             p_atomicity_policy: "ROW_ISOLATED",
           }),
         ),

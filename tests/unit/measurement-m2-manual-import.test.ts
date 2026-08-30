@@ -8,6 +8,7 @@ import {
   MEASUREMENT_M2_MAX_FIELD_LENGTH,
   MEASUREMENT_M2_MAX_FILE_BYTES,
   MeasurementSourceError,
+  normalizeMeasurementWindowTimestamp,
   suggestMeasurementMapping,
 } from "@/lib/measurement/manual-import-mapping";
 import { prepareMeasurementManualImport } from "@/lib/measurement/persistence";
@@ -257,6 +258,18 @@ describe("Measurement M2 manual source mapping", () => {
       }),
     ).toThrowError(
       expect.objectContaining<Partial<MeasurementSourceError>>({ code: "MAPPING_REQUIRED" }),
+    );
+  });
+
+  it("preserves explicit Measurement window timezones and rejects timezone-less values", () => {
+    expect(normalizeMeasurementWindowTimestamp("2026-08-29T10:00:00.000Z")).toBe(
+      "2026-08-29T10:00:00.000Z",
+    );
+    expect(normalizeMeasurementWindowTimestamp("2026-08-29T10:00:00+03:00")).toBe(
+      "2026-08-29T07:00:00.000Z",
+    );
+    expect(() => normalizeMeasurementWindowTimestamp("2026-08-29T10:00")).toThrowError(
+      "Measurement windows require a valid ISO-8601 timestamp with Z or an explicit offset.",
     );
   });
 });

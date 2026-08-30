@@ -289,6 +289,22 @@ export class MeasurementSourceError extends Error {
   }
 }
 
+export class MeasurementWindowTimestampError extends Error {
+  constructor() {
+    super("Measurement windows require a valid ISO-8601 timestamp with Z or an explicit offset.");
+    this.name = "MeasurementWindowTimestampError";
+  }
+}
+
+export function normalizeMeasurementWindowTimestamp(value: string): string {
+  const timestamp = value.trim();
+  const parsed = new Date(timestamp);
+  if (!/(?:Z|[+-]\d{2}:\d{2})$/i.test(timestamp) || Number.isNaN(parsed.valueOf())) {
+    throw new MeasurementWindowTimestampError();
+  }
+  return parsed.toISOString();
+}
+
 interface ParsedSource {
   readonly columns: readonly string[];
   readonly rows: readonly {

@@ -2,9 +2,9 @@
 
 ## Status
 
-Measurement M2 is a source candidate built on verified baseline
-`162ea858d16092f8fc520e064d001f6ca5130774`. Track A's post-rebase schema gate was already closed
-at that baseline. M2 is not deployed and its staging browser gate is not executed.
+Measurement M2 is a hardened source candidate based on
+`eb834346d176525f21293aa03ca83c2e24ac0fef`. It is not deployed, its M2 database overlay has not
+run in this worktree, and its authenticated staging browser gate is not executed.
 
 ## Authenticated route
 
@@ -64,6 +64,16 @@ Chunk retries are resumable. Before each bounded batch, the server reads the alr
 numbers for that batch, submits only missing rows, and confirms the full batch before validation.
 An interrupted upload therefore cannot silently validate a partial import on replay.
 
+The replay input hash binds the original format, mapped canonical rows, record kind, and selected
+approved event-definition ID, immutable version, and canonical name. Reusing a custom key with a
+different binding fails as an idempotency conflict before staging. When the browser leaves the
+optional retry key blank, the server derives a stable `manual-<sha256>` key from that complete
+workflow hash, so a navigation or transient failure does not make a partial import unrecoverable.
+
+Quality and snapshot windows retain an explicit ISO-8601 timezone. The review form keeps the exact
+`Z` timestamp or accepts an explicit offset; timezone-less values are rejected instead of being
+reinterpreted in the browser or server's local timezone.
+
 ## Exceptional schema correction
 
 M1 had two reproduced authority defects that prevented the required M2 role workflow:
@@ -83,6 +93,11 @@ or cross-business isolation. The rollback-only pgTAP source is
 ## Verification boundary
 
 Unit tests use pure mapping and mocked database services first. Integration tests pin route, role,
-RPC, limit, and schema-source contracts. The Playwright suite requires an explicitly authorized
-staging deployment and credentials for owner and viewer business roles. It intentionally skips
-without those inputs and creates synthetic canonical staging data when executed.
+RPC, limit, replay-hash, timezone, and schema-source contracts. The focused M2 suite passes 32/32
+tests at this source state. The Playwright suite covers accepted and rejected review, owner commit,
+canonical IDs, quality, snapshot creation, and viewer denial. It requires an explicitly authorized
+staging deployment and owner/viewer credentials, and intentionally skips without them.
+
+This worktree has no `MEASUREMENT_E2E_*` values, Supabase application credentials, linked Supabase
+project reference, Docker, or Podman. Therefore no migration, pgTAP, authenticated browser, or live
+database smoke was executed here. Those checks remain blockers, not passing evidence.

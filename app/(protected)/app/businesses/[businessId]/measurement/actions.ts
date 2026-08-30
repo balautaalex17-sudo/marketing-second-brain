@@ -4,7 +4,11 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
-import { MEASUREMENT_M2_MAX_FILE_BYTES } from "@/lib/measurement/manual-import-mapping";
+import {
+  MEASUREMENT_M2_MAX_FILE_BYTES,
+  MeasurementWindowTimestampError,
+  normalizeMeasurementWindowTimestamp,
+} from "@/lib/measurement/manual-import-mapping";
 import {
   approveMeasurementDefinition,
   commitMeasurementImport,
@@ -22,6 +26,7 @@ function text(data: FormData, name: string): string {
 
 function errorCode(error: unknown): string {
   if (error instanceof MeasurementWorkflowError) return error.code;
+  if (error instanceof MeasurementWindowTimestampError) return "INPUT_INVALID";
   if (error instanceof z.ZodError) return "INPUT_INVALID";
   return "DATABASE_UNAVAILABLE";
 }
@@ -44,10 +49,7 @@ function mappedColumns(data: FormData): Readonly<Record<string, string>> {
 }
 
 function isoTimestamp(data: FormData, name: string): string {
-  const value = text(data, name);
-  const date = new Date(value);
-  if (!value || Number.isNaN(date.valueOf())) throw new z.ZodError([]);
-  return date.toISOString();
+  return normalizeMeasurementWindowTimestamp(text(data, name));
 }
 
 export async function validateMeasurementImportAction(data: FormData): Promise<void> {
