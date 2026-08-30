@@ -1,8 +1,8 @@
 # Current Release State
 
-**Verified:** 2026-08-30  
+**Verified:** 2026-08-30
 **Remote `main`:** `eb834346d176525f21293aa03ca83c2e24ac0fef`; the current work exists only on a local integration branch
-**Production deployment:** No  
+**Production deployment:** No
 **Consequential actions:** Disabled
 
 No push, pull request, merge to `main`, GitHub run, tag, production deployment, branch-protection
