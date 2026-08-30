@@ -1,12 +1,16 @@
 # Current Release State
 
-**Verified:** 2026-08-30
-**Remote `main`:** `eb834346d176525f21293aa03ca83c2e24ac0fef`; the current work exists only on a local integration branch
+**Verified:** 2026-08-31
+**Remote `main`:** `6c3717480b5af3c137e296cc70d9da3197839838`, confirmed with a read-only
+`git ls-remote` query
 **Production deployment:** No
 **Consequential actions:** Disabled
 
-No push, pull request, merge to `main`, GitHub run, tag, production deployment, branch-protection
-change, or signed human approval occurred during this integration.
+The previously local integration candidate is now on remote `main`. This release-truth pass made no
+push, pull request, merge, workflow dispatch, tag, production deployment, branch-protection change,
+or signed human approval. Corrected workflow run
+[`33334499302`](https://github.com/balautaalex17-sudo/marketing-second-brain/actions/runs/33334499302)
+executed on `main`; both required jobs failed. Current branch-protection state remains unverified.
 
 ## Release identity
 
@@ -40,7 +44,7 @@ The stable required-check contexts are:
 - `Integration checks / offline`
 - `Integration checks / database`
 
-The local integration candidate's database check reconstructs history at four boundaries:
+The workflow committed on remote `main` reconstructs history at four boundaries:
 
 1. Candidate.4 through migration `20260825181500`;
 2. Candidate.5 through migration `20260828211632`, after the separate committed enum migration
@@ -49,15 +53,27 @@ The local integration candidate's database check reconstructs history at four bo
 4. the final local source boundary through Ledger migration `20260830230000`, with M2, advisor,
    Decision Context, and Ledger tests 007, 008, 009, and 010 after the final reset.
 
-This CI source sequence is configured and statically checked, but it is not evidence that the new
-migrations or pgTAP suites executed.
+This CI source sequence is configured and statically checked. Candidate.4 is bounded immediately
+before the Candidate.5 enum/migration pair, and the current Candidate.5 migration blob matches its
+frozen final implementation commit. Run `33334499302` reached the final source reset, confirming that
+the historical boundary steps ran before the final Ledger migration failed; this is not a database
+pass.
 
-The complete local `npm run check` gate passes 63 Vitest files and 705 tests, all explicit Node
-suites, candidate validators, and the production build. The first real GitHub execution of the
-offline and database jobs remains a separate open gate.
+The recorded complete local `npm run check` gate at direct parent `520480b` passed 63 Vitest files
+and 705 tests, all explicit Node suites, candidate validators, and the production build. Commit
+`6c371748` changed only this release document's whitespace.
 
-The first real GitHub run of this corrected sequence remains pending. Branch protection is not yet
-confirmed or enforced; see the [CI governance report](../../reports/repository/CI_GOVERNANCE_2026-08-30.md).
+A verified successful GitHub run of both corrected jobs remains an open release gate:
+
+- `offline` stopped after 693 of 705 tests passed and 12 were skipped because the A8 builder tried
+  to read uppercase `A1`/`A5` directory names on Linux while Git tracks lowercase `a1`/`a5` paths;
+- `database` reached the final reset, then failed while applying the Experiment Ledger migration at
+  the SQL alias `authorization`, before the final pgTAP suites could pass.
+
+These are source defects outside the workflow orchestration; no `.github/workflows/ci.yml` change is
+supported by the failure evidence. Branch protection is still unverified because the private
+repository's protection endpoint requires authenticated administration access. See the
+[CI governance report](../../reports/repository/CI_GOVERNANCE_2026-08-30.md).
 
 ## Evidence boundaries
 
