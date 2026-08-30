@@ -28,6 +28,7 @@ import {
   validateStagingForM0,
   validateStagingSecurity,
 } from "./staging";
+import { connectorTextRequiresRedaction } from "./security";
 
 const requiredCapabilities: Partial<
   Readonly<Record<ConnectorConformanceCaseId, ConnectorCapability>>
@@ -45,7 +46,7 @@ const requiredCapabilities: Partial<
 
 interface RuntimeGuard {
   readonly networkAttempts: () => number;
-  readonly capturedLogs: () => string;
+  readonly secretLogAttempts: () => number;
   restore(): void;
 }
 
@@ -53,17 +54,22 @@ function assertConformance(condition: unknown, message: string): asserts conditi
   if (!condition) throw new Error(message);
 }
 
-function sanitizedMessage(error: unknown, sensitiveValues: readonly string[]): string {
-  let message = error instanceof Error ? error.message : "Unknown conformance error.";
-  for (const sensitiveValue of sensitiveValues) {
-    if (sensitiveValue) message = message.replaceAll(sensitiveValue, "[REDACTED]");
+function sanitizedMessage(error: unknown): string {
+  if (error instanceof ConnectorFetchError) {
+    return `Connector fetch failed with typed code ${error.code}.`;
   }
-  return message.slice(0, 500);
+  if (error instanceof ConnectorCheckpointRefusedError) {
+    return "Connector checkpoint was refused.";
+  }
+  if (error instanceof ConnectorProviderBlockedError) {
+    return "Synthetic provider blocked the conformance case.";
+  }
+  return "Connector conformance assertion failed.";
 }
 
-function installRuntimeGuard(): RuntimeGuard {
+function installRuntimeGuard(sensitiveValues: readonly string[]): RuntimeGuard {
   let networkAttempts = 0;
-  const capturedLogs: string[] = [];
+  let secretLogAttempts = 0;
   const restorers: (() => void)[] = [];
 
   const blockMethod = (target: object, key: string) => {
@@ -97,17 +103,15 @@ function installRuntimeGuard(): RuntimeGuard {
     const original = consoleRecord[method];
     if (typeof original !== "function") continue;
     consoleRecord[method] = (...values: unknown[]) => {
-      capturedLogs.push(
-        values
-          .map((value) => {
-            try {
-              return typeof value === "string" ? value : canonicalJson(value);
-            } catch {
-              return "[UNSERIALIZABLE_LOG_VALUE]";
-            }
-          })
-          .join(" "),
-      );
+      values.forEach((value) => {
+        try {
+          const serialized = typeof value === "string" ? value : canonicalJson(value);
+          if (connectorTextRequiresRedaction(serialized, sensitiveValues)) secretLogAttempts += 1;
+        } catch {
+          // Unserializable connector logs are discarded. Conformance never
+          // prints or retains connector-provided log values.
+        }
+      });
     };
     restorers.push(() => {
       consoleRecord[method] = original;
@@ -116,7 +120,7 @@ function installRuntimeGuard(): RuntimeGuard {
 
   return {
     networkAttempts: () => networkAttempts,
-    capturedLogs: () => capturedLogs.join("\n"),
+    secretLogAttempts: () => secretLogAttempts,
     restore() {
       restorers.reverse().forEach((restore) => restore());
     },
@@ -541,7 +545,7 @@ async function runCase<TRawRecord>(
     };
   }
 
-  const guard = installRuntimeGuard();
+  const guard = installRuntimeGuard(fixture.sensitiveValues);
   let result: ConnectorConformanceCaseResult;
   try {
     await fixture.activateScenario(caseId);
@@ -560,7 +564,7 @@ async function runCase<TRawRecord>(
       id: caseId,
       status,
       ...(requiredCapability ? { requiredCapability } : {}),
-      evidence: sanitizedMessage(error, fixture.sensitiveValues),
+      evidence: sanitizedMessage(error),
     };
   } finally {
     guard.restore();
@@ -575,8 +579,7 @@ async function runCase<TRawRecord>(
     };
   }
 
-  const logs = guard.capturedLogs();
-  if (fixture.sensitiveValues.some((value) => value && logs.includes(value))) {
+  if (guard.secretLogAttempts() > 0) {
     result = {
       id: caseId,
       status: "FAIL",
@@ -605,6 +608,13 @@ export async function runConnectorConformance<TRawRecord>(
     "Conformance must run against a synthetic local fixture.",
   );
   const identityConnector = fixture.createConnector();
+  assertConformance(
+    !connectorTextRequiresRedaction(
+      canonicalJson(identityConnector.identity),
+      fixture.sensitiveValues,
+    ),
+    "Connector identity contains credential-reference or secret-like material.",
+  );
   const cases: ConnectorConformanceCaseResult[] = [];
   for (const caseId of connectorConformanceCaseValues) {
     cases.push(await runCase(caseId, fixture, identityConnector));

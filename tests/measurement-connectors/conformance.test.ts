@@ -10,11 +10,21 @@ import {
 } from "@/lib/measurement";
 import {
   connectorConformanceCaseValues,
+  assessConnectorOperationalState,
+  connectorTextRequiresRedaction,
   createGovernedImportCandidate,
+  redactConnectorText,
   runConnectorConformance,
+  validateOpaqueCredentialReference,
   validateStagingForM0,
   validateStagingSecurity,
+  type ConnectorAuthenticationState,
+  type ConnectorConformanceFixture,
   type ConnectorConformanceReport,
+  type ConnectorHealthReport,
+  type ConnectorReconciliationReport,
+  type ConnectorSchemaDriftReport,
+  type ConnectorScopePolicy,
   type ConnectorStagingRecord,
 } from "@/lib/measurement/connectors";
 import { prepareMeasurementManualImport } from "@/lib/measurement/persistence";
@@ -219,6 +229,269 @@ describe("Connector security boundary", () => {
     expect(security.issues.map((issue) => issue.code)).toEqual(
       expect.arrayContaining(["SCOPE_MISMATCH", "TOMBSTONE_HAS_M0_ROW"]),
     );
+  });
+
+  it.each([
+    "credential-ref://other/connection-1",
+    "credential-ref://measurement/connection-1/child",
+    "credential-ref://measurement/connection-1?token=inline",
+    "credential-ref://measurement/connection-1#fragment",
+    "credential-ref://measurement/connection secret",
+    "credential-ref://measurement/secret-value-1",
+    "credential-ref://measurement/sk-abcdefghijklmnop",
+  ])("rejects non-opaque credential reference %s", (referenceId) => {
+    expect(
+      validateOpaqueCredentialReference({ kind: "OPAQUE_REFERENCE", referenceId }),
+    ).toMatchObject({ status: "FAIL" });
+  });
+
+  it("requires an exact inert credential-reference object shape", () => {
+    const referenceId = "credential-ref://measurement/connection-123";
+    expect(validateOpaqueCredentialReference({ kind: "OPAQUE_REFERENCE", referenceId })).toEqual({
+      status: "PASS",
+    });
+    expect(
+      validateOpaqueCredentialReference({
+        kind: "OPAQUE_REFERENCE",
+        referenceId,
+        accessToken: "synthetic-inline-material",
+      }),
+    ).toMatchObject({ status: "FAIL", code: "INVALID_SHAPE" });
+    const hiddenMaterial = { kind: "OPAQUE_REFERENCE", referenceId };
+    Object.defineProperty(hiddenMaterial, "hiddenToken", {
+      value: "synthetic-inline-material",
+      enumerable: false,
+    });
+    expect(validateOpaqueCredentialReference(hiddenMaterial)).toMatchObject({
+      status: "FAIL",
+      code: "INVALID_SHAPE",
+    });
+  });
+
+  it("rejects secret-like values even when their field names look harmless", async () => {
+    const normalized = await firstNormalizedPage(productAnalyticsSimulator);
+    const valid = normalized.records[0];
+    const malicious = {
+      ...valid,
+      m0Row: {
+        ...valid.m0Row,
+        harmless_note: "Bearer abcdefghijklmnopqrstuvwxyz",
+        locator: "credential-ref://measurement/connection-123",
+      },
+    } as ConnectorStagingRecord;
+    const security = validateStagingSecurity([malicious], productAnalyticsSimulator.context);
+    expect(security.status).toBe("FAIL");
+    expect(security.issues.map((issue) => issue.code)).toContain("SECRET_VALUE_PRESENT");
+  });
+
+  it("redacts references, configured sentinels, bearer values, and JWT-shaped material", () => {
+    const sentinel = "synthetic-secret-sentinel-never-retain";
+    const unsafe = [
+      "credential-ref://measurement/connection-123",
+      sentinel,
+      "Bearer abcdefghijklmnopqrstuvwxyz",
+      "eyJabcdefghijk.abcdefghijk.abcdefghijk",
+    ].join(" ");
+    expect(connectorTextRequiresRedaction(unsafe, [sentinel])).toBe(true);
+    const redacted = redactConnectorText(unsafe, [sentinel]);
+    expect(redacted).not.toContain("credential-ref://");
+    expect(redacted).not.toContain(sentinel);
+    expect(redacted).not.toContain("abcdefghijklmnopqrstuvwxyz");
+    expect(redacted).not.toContain("eyJabcdefghijk");
+  });
+
+  it("records a secret log attempt as a failure without retaining the material", async () => {
+    const sentinel = productAnalyticsSimulator.sensitiveValues[0];
+    const fixture: ConnectorConformanceFixture<SyntheticRawRecord> = {
+      fixtureMode: "SYNTHETIC_LOCAL",
+      context: productAnalyticsSimulator.context,
+      sensitiveValues: productAnalyticsSimulator.sensitiveValues,
+      activateScenario: (caseId) => productAnalyticsSimulator.activateScenario(caseId),
+      createConnector() {
+        const connector = productAnalyticsSimulator.createConnector();
+        return new Proxy(connector, {
+          get(target, property, receiver) {
+            const value = Reflect.get(target, property, receiver) as unknown;
+            if (property === "fetchPage") {
+              return async (...args: Parameters<typeof connector.fetchPage>) => {
+                console.error(`unsafe=${sentinel}`);
+                return connector.fetchPage(...args);
+              };
+            }
+            return typeof value === "function" ? value.bind(target) : value;
+          },
+        });
+      },
+    };
+    const report = await runConnectorConformance(fixture, { evaluatedAt });
+    const serialized = JSON.stringify(report);
+    expect(report.summary.FAIL).toBeGreaterThan(0);
+    expect(report.cases.some((result) => result.evidence.includes("logged"))).toBe(true);
+    expect(serialized).not.toContain(sentinel);
+  });
+});
+
+const strictScopePolicy: ConnectorScopePolicy = {
+  requiredScopes: ["measurement.read"],
+  allowedScopes: ["measurement.read"],
+  forbiddenScopes: ["measurement.write", "account.admin"],
+  requireExpiry: true,
+};
+
+const healthyAuthentication: ConnectorAuthenticationState = {
+  status: "AUTHENTICATED",
+  checkedAt: evaluatedAt,
+  grantedScopes: ["measurement.read"],
+  missingScopes: [],
+  expiresAt: "2026-08-31T02:00:00.000Z",
+  credentialReference: productAnalyticsSimulator.context.credentialReference,
+};
+
+const healthyReport: ConnectorHealthReport = {
+  status: "HEALTHY",
+  checkedAt: evaluatedAt,
+  issues: [],
+};
+
+const stableSchemaReport: ConnectorSchemaDriftReport = {
+  status: "STABLE",
+  expected: { name: "synthetic", version: "1", fingerprint: "expected" },
+  observed: { name: "synthetic", version: "1", fingerprint: "expected" },
+  issues: [],
+};
+
+const matchingReconciliation: ConnectorReconciliationReport = {
+  status: "MATCH",
+  expectedCount: 10,
+  observedCount: 10,
+  difference: 0,
+  checkedAt: evaluatedAt,
+  issues: [],
+};
+
+function assessConnection(
+  overrides: {
+    authentication?: ConnectorAuthenticationState;
+    health?: ConnectorHealthReport;
+    schemaDrift?: ConnectorSchemaDriftReport;
+    reconciliation?: ConnectorReconciliationReport;
+  } = {},
+) {
+  return assessConnectorOperationalState({
+    context: productAnalyticsSimulator.context,
+    authentication: overrides.authentication ?? healthyAuthentication,
+    scopePolicy: strictScopePolicy,
+    health: overrides.health ?? healthyReport,
+    schemaDrift: overrides.schemaDrift ?? stableSchemaReport,
+    reconciliation: overrides.reconciliation ?? matchingReconciliation,
+    evaluatedAt,
+  });
+}
+
+describe("Least-privilege connector operations", () => {
+  it("allows a healthy, unexpired, read-only connection", () => {
+    expect(assessConnection()).toMatchObject({
+      status: "HEALTHY",
+      fetchAllowed: true,
+      checkpointAllowed: true,
+      governedImportAllowed: true,
+      issueCodes: [],
+    });
+  });
+
+  it("blocks excess or forbidden provider scopes", () => {
+    const authentication = {
+      ...healthyAuthentication,
+      grantedScopes: ["measurement.read", "measurement.write"],
+    };
+    expect(assessConnection({ authentication })).toMatchObject({
+      status: "BLOCKED",
+      fetchAllowed: false,
+      issueCodes: expect.arrayContaining(["SCOPE_EXCESS", "SCOPE_FORBIDDEN"]),
+    });
+  });
+
+  it.each([
+    {
+      label: "expired",
+      authentication: {
+        ...healthyAuthentication,
+        expiresAt: "2026-08-30T01:59:59.000Z",
+      } satisfies ConnectorAuthenticationState,
+      issue: "AUTHENTICATION_EXPIRED",
+    },
+    {
+      label: "revoked",
+      authentication: {
+        ...healthyAuthentication,
+        status: "REVOKED",
+        revokedAt: "2026-08-30T01:00:00.000Z",
+      } satisfies ConnectorAuthenticationState,
+      issue: "AUTHENTICATION_REVOKED",
+    },
+  ])("blocks an $label connection", ({ authentication, issue }) => {
+    expect(assessConnection({ authentication })).toMatchObject({
+      status: "BLOCKED",
+      fetchAllowed: false,
+      issueCodes: expect.arrayContaining([issue]),
+    });
+  });
+
+  it("permits observation but blocks checkpoints and imports under schema drift", () => {
+    const health: ConnectorHealthReport = {
+      status: "DEGRADED",
+      checkedAt: evaluatedAt,
+      issues: ["schema drift"],
+    };
+    const schemaDrift: ConnectorSchemaDriftReport = {
+      ...stableSchemaReport,
+      status: "DRIFTED",
+      observed: { name: "synthetic", version: "2", fingerprint: "observed" },
+      issues: ["field changed"],
+    };
+    expect(assessConnection({ health, schemaDrift })).toMatchObject({
+      status: "DEGRADED",
+      fetchAllowed: true,
+      checkpointAllowed: false,
+      governedImportAllowed: false,
+      issueCodes: expect.arrayContaining(["HEALTH_DEGRADED", "SCHEMA_DRIFT"]),
+    });
+  });
+
+  it("blocks governed import while a reconciliation disagreement is unresolved", () => {
+    const reconciliation: ConnectorReconciliationReport = {
+      status: "DISAGREEMENT",
+      expectedCount: 10,
+      observedCount: 9,
+      difference: -1,
+      checkedAt: evaluatedAt,
+      issues: ["one row unresolved"],
+    };
+    expect(assessConnection({ reconciliation })).toMatchObject({
+      status: "DEGRADED",
+      fetchAllowed: true,
+      checkpointAllowed: true,
+      governedImportAllowed: false,
+      issueCodes: ["RECONCILIATION_DISAGREEMENT"],
+    });
+  });
+
+  it("fails closed when healthy and reconciliation reports contradict their evidence", () => {
+    const authentication: ConnectorAuthenticationState = {
+      ...healthyAuthentication,
+      status: "REVOKED",
+      revokedAt: "2026-08-30T01:00:00.000Z",
+    };
+    const reconciliation: ConnectorReconciliationReport = {
+      ...matchingReconciliation,
+      observedCount: 9,
+      difference: -1,
+    };
+    expect(assessConnection({ authentication, reconciliation })).toMatchObject({
+      status: "BLOCKED",
+      fetchAllowed: false,
+      issueCodes: expect.arrayContaining(["REPORT_CONTRADICTION"]),
+    });
   });
 });
 
