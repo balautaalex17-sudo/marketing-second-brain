@@ -72,7 +72,7 @@ begin
       or not (item.value ? 'record_id')
       or jsonb_typeof(item.value -> 'record_kind') <> 'string'
       or jsonb_typeof(item.value -> 'record_id') <> 'string'
-      or jsonb_object_length(item.value) <> 2
+      or item.value - array['record_kind', 'record_id']::text[] <> '{}'::jsonb
   ) then
     raise exception using
       errcode = '22023',

@@ -101,7 +101,10 @@ describe("decision evidence database boundary", () => {
     expect(migration).toContain("public.measurement_sha256(to_jsonb(source_row)::text)");
     expect(migration).toContain("source_row.amount_minor::text");
     expect(migration).toContain("jsonb_array_length(p_records) > 200");
-    expect(migration).toContain("jsonb_object_length(item.value) <> 2");
+    expect(migration).toContain(
+      "item.value - array['record_kind', 'record_id']::text[] <> '{}'::jsonb",
+    );
+    expect(migration).not.toContain("jsonb_object_length");
     expect(migration).not.toMatch(/\b(?:insert|update|delete)\b/iu);
   });
 
