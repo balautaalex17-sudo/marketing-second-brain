@@ -7,7 +7,9 @@ export interface ErrorReporter {
 
 export const errorReporter: ErrorReporter = {
   capture(error, context) {
-    const message = error instanceof Error ? error.message : "Unknown application error";
-    logger.error(message, context);
+    logger.error("application.error.captured", {
+      ...context,
+      errorCode: error instanceof Error ? error.name : "UnknownError",
+    });
   },
 };
