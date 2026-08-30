@@ -5,7 +5,7 @@
   "extractor_status": "EXECUTED_OFFLINE",
   "full_runtime_status": "NOT_EXECUTED_REQUIRES_AUTHENTICATED_DATABASE_WORKER",
   "extractor_path": "lib/product-brain/v0.1.1/website-ingestion.mjs",
-  "extractor_sha256": "26d3cf08bf60462a9dc88c33d21c1692287c79ffbd55c6d95735a29b93d92634",
+  "extractor_sha256": "d1ab6fc36bd589cea867a1df36627e87d7c8b9b8c813db26cfc021df267aa22e",
   "fixture_sha256": {
     "change-after.html": "e4f05b0863c83b125ae5cfea5c76dc04281719d7f29a98e791b7ee65724a8b68",
     "change-before.html": "e6cf3490510e8e57f0b75cc8e7d506bc1f2394ee859bbc610cca9424b5088fff",
@@ -25,10 +25,10 @@
     "simple-product.html": "33fff1ec18603af9d51dd09ad97b158296f7ec56dd4d1a53d7f40873bb99f875"
   },
   "output_sha256": {
-    "aggregate-report.json": "fe076b32ceccd11558ca5f5942a118593e161face03af394bd3a4ea00993f7fd",
-    "aggregate-report.md": "67baf77c2173676cf9279458ee17648ec9554df27bbcae71d98ff48e7229bb0d",
-    "case-results.jsonl": "5e4a4caa6e48c483f6268f5f2f47985c458472700e8ff8444840ebb6f2dcddd4",
-    "failure-registry.jsonl": "0c84e04d487c33f9399e69fabb0a74dc7ce9655d9af0539dc0d6e8354e60d6d1"
+    "aggregate-report.json": "8b54581e48512bea1e1e3afd8c69a43a70c1f6aa929dee34b32abd0f4d213738",
+    "aggregate-report.md": "176410cd054546c0fa3cd3fa05f4b07799d335bbe17c2c49af3f9eca6b758c99",
+    "case-results.jsonl": "6441dfb5f968eb8ea94a9dfe286078d119765df6319aa568d10f03a38c627327",
+    "failure-registry.jsonl": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
   },
   "commands": [
     "node evaluation/product-brain-extraction/run-benchmark.mjs",
