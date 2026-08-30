@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "measurement:connectors:conformance": "vitest run --config tests/measurement-connectors/vitest.config.ts",
     "docs:check": "node scripts/check-docs.mjs",
     "marketing-core:build": "node lib/marketing-core/build-candidate-bundle.mjs",
     "marketing-core:validate": "node scripts/validate-marketing-core.mjs data/marketing-core-v0.1",
