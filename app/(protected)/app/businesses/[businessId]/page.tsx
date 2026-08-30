@@ -37,6 +37,9 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
           ) : null}
         </div>
         <div className="row">
+          <Link className="button" href={`/app/businesses/${business.id}/measurement`}>
+            Open Measurement
+          </Link>
           <Link className="button" href={`/app/businesses/${business.id}/memory`}>
             Manage memory
           </Link>

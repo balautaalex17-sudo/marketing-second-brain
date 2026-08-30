@@ -16,6 +16,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "measurement:connectors:conformance": "vitest run --config tests/measurement-connectors/vitest.config.ts",
+    "test:browser": "playwright test",
     "docs:check": "node scripts/check-docs.mjs",
     "marketing-core:build": "node lib/marketing-core/build-candidate-bundle.mjs",
     "marketing-core:validate": "node scripts/validate-marketing-core.mjs data/marketing-core-v0.1",
@@ -69,6 +70,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@playwright/test": "1.62.1",
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
