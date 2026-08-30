@@ -2,7 +2,7 @@ begin;
 
 -- Fictional rollback-only fixtures. The plan is checked by a deterministic
 -- Vitest contract so source drift fails before any hosted execution.
-select plan(133);
+select plan(136);
 
 select set_config('request.jwt.claim.role', 'service_role', true);
 
@@ -517,6 +517,18 @@ select throws_ok(
 select throws_ok(
   $$select public.create_experiment_ledger_experiment(jsonb_set(jsonb_set(pg_temp.ledger_definition('84100000-0000-0000-0000-000000000012', '82000000-0000-0000-0000-000000000001', '83000000-0000-0000-0000-000000000001'), '{design,exposure,action_authorized}', 'true'::jsonb), '{budget,spend_authorized}', 'true'::jsonb), repeat('c',64))$$,
   '22023', null, 'direct create rejects action and spend authority'
+);
+select throws_ok(
+  $$select public.create_experiment_ledger_experiment(jsonb_set(pg_temp.ledger_definition('84100000-0000-0000-0000-000000000016', '82000000-0000-0000-0000-000000000001', '83000000-0000-0000-0000-000000000001'), '{design,exposure,action_authorized}', '"false"'::jsonb), repeat('1',64))$$,
+  '22023', null, 'direct create rejects string false for action_authorized'
+);
+select throws_ok(
+  $$select public.create_experiment_ledger_experiment(jsonb_set(pg_temp.ledger_definition('84100000-0000-0000-0000-000000000017', '82000000-0000-0000-0000-000000000001', '83000000-0000-0000-0000-000000000001'), '{budget,spend_authorized}', '"false"'::jsonb), repeat('2',64))$$,
+  '22023', null, 'direct create rejects string false for spend_authorized'
+);
+select throws_ok(
+  $$select public.create_experiment_ledger_experiment(jsonb_set(pg_temp.ledger_definition('84100000-0000-0000-0000-000000000018', '82000000-0000-0000-0000-000000000001', '83000000-0000-0000-0000-000000000001'), '{guardrail_metrics,0,required_for_scaling}', '"true"'::jsonb), repeat('3',64))$$,
+  '22023', null, 'direct create rejects string true for required_for_scaling'
 );
 select throws_ok(
   $$select public.create_experiment_ledger_experiment(jsonb_set(pg_temp.ledger_definition('84100000-0000-0000-0000-000000000013', '82000000-0000-0000-0000-000000000001', '83000000-0000-0000-0000-000000000001'), '{design,assignment,allocation_by_variant,control}', '0.4'::jsonb), repeat('d',64))$$,

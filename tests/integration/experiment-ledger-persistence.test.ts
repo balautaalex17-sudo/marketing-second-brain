@@ -28,7 +28,7 @@ describe("Experiment Ledger v0 persistence source contract", () => {
     const plan = Number(sql.match(/select plan\((\d+)\);/u)?.[1]);
     const assertions = sql.match(/\b(?:ok|is|throws_ok)\s*\(/gu) ?? [];
 
-    expect(plan).toBe(133);
+    expect(plan).toBe(136);
     expect(assertions).toHaveLength(plan);
     expect(sql).toContain("same-tenant wrong-business definition write is denied");
     expect(sql).toContain("exact transition retry is idempotent after state advances");
@@ -167,8 +167,30 @@ describe("Experiment Ledger v0 persistence source contract", () => {
     expect(migration).toContain("p_definition - array[");
     expect(migration).toContain("v_assignment ->> 'method' is distinct from 'RANDOM'");
     expect(migration).toContain("abs(v_allocation_total - 1) > 0.000000001");
-    expect(migration).toContain("v_budget ->> 'spend_authorized' is distinct from 'false'");
-    expect(migration).toContain("v_exposure ->> 'action_authorized' is distinct from 'false'");
+    expect(migration).toContain("v_budget -> 'spend_authorized' is distinct from 'false'::jsonb");
+    expect(migration).toContain(
+      "v_exposure -> 'action_authorized' is distinct from 'false'::jsonb",
+    );
+    expect(migration).toContain(
+      "v_guardrail -> 'required_for_scaling' is distinct from 'true'::jsonb",
+    );
+    expect(migration).toContain(
+      "definition #> '{design,exposure,action_authorized}' = 'false'::jsonb",
+    );
+    expect(migration).toContain("definition #> '{budget,spend_authorized}' = 'false'::jsonb");
+    expect(migration).toContain(
+      "p_definition #> '{design,exposure,action_authorized}' is distinct from 'false'::jsonb",
+    );
+    expect(migration).toContain(
+      "p_definition #> '{budget,spend_authorized}' is distinct from 'false'::jsonb",
+    );
+    expect(migration).toContain("analysis #> '{next_decision,action_authorized}' = 'false'::jsonb");
+    expect(migration).toContain(
+      "p_analysis #> '{next_decision,action_authorized}' is distinct from 'false'::jsonb",
+    );
+    expect(migration).not.toMatch(
+      /(?:->>\s*'(?:action_authorized|spend_authorized|required_for_scaling)'|#>>\s*'\{[^}]*,(?:action_authorized|spend_authorized|required_for_scaling)\}')/u,
+    );
     expect(migration).toContain("array_position(v_guardrail_keys, v_guardrail_key)");
     expect(migration).toContain("array_position(v_stop_ids, v_stop_id)");
     expect(createBody).toContain("experiment_ledger_definition_is_safe(p_definition)");
@@ -216,6 +238,9 @@ describe("Experiment Ledger v0 persistence source contract", () => {
       "v_decision -> 'action_authorized' is distinct from 'false'::jsonb",
     );
     expect(tap).toContain("transition evidence rejects caller-supplied actor_id");
+    expect(tap).toContain("direct create rejects string false for action_authorized");
+    expect(tap).toContain("direct create rejects string false for spend_authorized");
+    expect(tap).toContain("direct create rejects string true for required_for_scaling");
     expect(tap).toContain("result commercial effect rejects injected action authority");
     expect(tap).toContain("analysis commercial effect rejects reviewer_user_id");
     expect(tap).toContain("initial lesson rejects injected spend authority");
