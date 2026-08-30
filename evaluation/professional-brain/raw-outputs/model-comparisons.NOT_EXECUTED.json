@@ -1,0 +1,18 @@
+{
+  "status": "NOT_EXECUTED",
+  "reason": "PB_BENCHMARK_AUTHORIZED_IS_NOT_TRUE, PB_BENCHMARK_BASE_URL_MISSING, PB_BENCHMARK_API_KEY_MISSING, PB_BENCHMARK_MODEL_MISSING, PB_BENCHMARK_GRADER_MODEL_MISSING",
+  "systems": {
+    "generic_model": {
+      "status": "NOT_EXECUTED"
+    },
+    "raw_rag": {
+      "status": "NOT_EXECUTED"
+    },
+    "professional_brain": {
+      "status": "NOT_EXECUTED"
+    },
+    "guardrailed_professional_brain": {
+      "status": "NOT_EXECUTED"
+    }
+  }
+}

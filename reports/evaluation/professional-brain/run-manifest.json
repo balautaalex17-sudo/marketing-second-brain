@@ -1,0 +1,12 @@
+{
+  "run_id": "bf872c16862fbbce",
+  "run_date": "2026-08-30T09:01:59.540Z",
+  "baseline_commit": "162ea858d16092f8fc520e064d001f6ca5130774",
+  "scenario_count": 98,
+  "system_count": 4,
+  "deterministic_context_count": 392,
+  "model_execution_status": "NOT_EXECUTED",
+  "production_import": false,
+  "corpus_modified": false,
+  "source_integrity_verified_against_baseline": true
+}

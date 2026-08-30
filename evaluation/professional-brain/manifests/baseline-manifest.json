@@ -1,0 +1,915 @@
+{
+  "manifest_version": "1.0",
+  "benchmark_id": "professional-brain-benchmark-v1",
+  "baseline_commit": "162ea858d16092f8fc520e064d001f6ca5130774",
+  "professional_brain_candidate": "0.3.0-candidate.1",
+  "guardrail_overlay": "0.3.1-candidate.1",
+  "source_mode": "FROZEN_SOURCE_CONTROL_ARTIFACTS_ONLY",
+  "isolated_benchmark_index": true,
+  "production_import": false,
+  "corpus_modified": false,
+  "source_integrity": {
+    "verified_against_git_baseline": true,
+    "baseline_is_ancestor": true,
+    "full_corpus_tree_verified_clean": true,
+    "mismatches": []
+  },
+  "protected_source_artifacts": [
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a0/attribution_terms.jsonl",
+      "sha256": "8259eb30aa8115bbbc13399ae8ff289773cf2334a1ebb19bb572c58b34d419a7",
+      "baseline_sha256": "8259eb30aa8115bbbc13399ae8ff289773cf2334a1ebb19bb572c58b34d419a7"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a0/canonical_events.jsonl",
+      "sha256": "79341a1cae63716e932bb026083f9b61eefd9842da7bbdba974aacb32a173d7a",
+      "baseline_sha256": "79341a1cae63716e932bb026083f9b61eefd9842da7bbdba974aacb32a173d7a"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a0/claims.jsonl",
+      "sha256": "fa0b8077f95574b12e3bad7d7aff90f7914c5e41a1314e9673f7fb0658caccd3",
+      "baseline_sha256": "fa0b8077f95574b12e3bad7d7aff90f7914c5e41a1314e9673f7fb0658caccd3"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a0/conversion_transports.jsonl",
+      "sha256": "3a8148da98712e93990e91b71cf936b7214fa8160f068bd7996560ae49ef0c8e",
+      "baseline_sha256": "3a8148da98712e93990e91b71cf936b7214fa8160f068bd7996560ae49ef0c8e"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a0/evidence.jsonl",
+      "sha256": "8d0f16cde835ffbe940008adf53473bf30a3fd6ac2cacfd5f015150579225094",
+      "baseline_sha256": "8d0f16cde835ffbe940008adf53473bf30a3fd6ac2cacfd5f015150579225094"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a0/qualifications.jsonl",
+      "sha256": "acda43232870fb20085c673fae8de86e392f649793bfbc9de76709e934b718dc",
+      "baseline_sha256": "acda43232870fb20085c673fae8de86e392f649793bfbc9de76709e934b718dc"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a0/sources.jsonl",
+      "sha256": "989ce0ebf04d30528e6c82fa3886be33ee53955c301dabe1e16f623b185ce1b3",
+      "baseline_sha256": "989ce0ebf04d30528e6c82fa3886be33ee53955c301dabe1e16f623b185ce1b3"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a1/claims.jsonl",
+      "sha256": "7565225dfbdde25a6b367c6355df6fd61e47c395cd6fa55987da0aeffd206432",
+      "baseline_sha256": "7565225dfbdde25a6b367c6355df6fd61e47c395cd6fa55987da0aeffd206432"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a1/coverage_matrix.jsonl",
+      "sha256": "cd54e5842e64a29a190c97ba51d303ce360cee5fafb529247e3f906b4743f0c3",
+      "baseline_sha256": "cd54e5842e64a29a190c97ba51d303ce360cee5fafb529247e3f906b4743f0c3"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a1/cross_pack_references.jsonl",
+      "sha256": "7341b81f8d43212c2ccfcbb89af76912371df9a37643bcc08f22098cb8b12dca",
+      "baseline_sha256": "7341b81f8d43212c2ccfcbb89af76912371df9a37643bcc08f22098cb8b12dca"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a1/evidence.jsonl",
+      "sha256": "0a6e7efe81a67a8dd84fcfbbfe0c2a22f643fc53a1c9f3325829f9281e8a5bef",
+      "baseline_sha256": "0a6e7efe81a67a8dd84fcfbbfe0c2a22f643fc53a1c9f3325829f9281e8a5bef"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a1/lifecycle_records.jsonl",
+      "sha256": "2cf801d29dae6d38dbf7d3ef8e2ace514ead3a76651798637201ba6d33998b8f",
+      "baseline_sha256": "2cf801d29dae6d38dbf7d3ef8e2ace514ead3a76651798637201ba6d33998b8f"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a1/platform_metric_mappings.jsonl",
+      "sha256": "3c7925df2c2d45580250df7eca5c02b9c803275fa679887c39ec305165e160e0",
+      "baseline_sha256": "3c7925df2c2d45580250df7eca5c02b9c803275fa679887c39ec305165e160e0"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a1/qualifications.jsonl",
+      "sha256": "e667c05d0b0b20c4e0004a19c07373fc3ada7c7051e1dbe12c6e5d3a664b28a1",
+      "baseline_sha256": "e667c05d0b0b20c4e0004a19c07373fc3ada7c7051e1dbe12c6e5d3a664b28a1"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a1/sources.jsonl",
+      "sha256": "b61452ae4648a02c2a13f55583204aef84e46b7e81cce63039ade903a31b3f51",
+      "baseline_sha256": "b61452ae4648a02c2a13f55583204aef84e46b7e81cce63039ade903a31b3f51"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a10/capability_matrix.jsonl",
+      "sha256": "e3c782c00723f0f8eea740091b8f9baeb2136c5d86ecdeb87265edbb4c9c683d",
+      "baseline_sha256": "e3c782c00723f0f8eea740091b8f9baeb2136c5d86ecdeb87265edbb4c9c683d"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a10/claims.jsonl",
+      "sha256": "92a96e8159fdc9c7e42cc62e548ada064df8dbfafe34efd1f1315d1c971ca244",
+      "baseline_sha256": "92a96e8159fdc9c7e42cc62e548ada064df8dbfafe34efd1f1315d1c971ca244"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a10/coverage_matrix.jsonl",
+      "sha256": "75304deb6facf91447fea1f01323d803fd75557fc3ce503ed8ea223c66bd810d",
+      "baseline_sha256": "75304deb6facf91447fea1f01323d803fd75557fc3ce503ed8ea223c66bd810d"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a10/cross_pack_references.jsonl",
+      "sha256": "ca287718fe04bd1aa4627b5a2a9ff19efe3db3a52f3027e246e516651b142ecb",
+      "baseline_sha256": "ca287718fe04bd1aa4627b5a2a9ff19efe3db3a52f3027e246e516651b142ecb"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a10/evidence.jsonl",
+      "sha256": "790c4600fa09cdafd793838e810953e9d012b5040e9b29760d578687a12a780e",
+      "baseline_sha256": "790c4600fa09cdafd793838e810953e9d012b5040e9b29760d578687a12a780e"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a10/lifecycle_records.jsonl",
+      "sha256": "bced310f4516c0a55b5710c3c1520469907a15cdc927d2299516adf9c5677be3",
+      "baseline_sha256": "bced310f4516c0a55b5710c3c1520469907a15cdc927d2299516adf9c5677be3"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a10/platform_metric_mappings.jsonl",
+      "sha256": "f73d2a5ef2750280cf6262641defb07d2e40ca6493908a8f1d5852de56eeb203",
+      "baseline_sha256": "f73d2a5ef2750280cf6262641defb07d2e40ca6493908a8f1d5852de56eeb203"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a10/platform_profiles.jsonl",
+      "sha256": "7c0899b80f3b9141b47a27957a9c338d93c8ffe714a34ed0bd6615f40c4ccf4e",
+      "baseline_sha256": "7c0899b80f3b9141b47a27957a9c338d93c8ffe714a34ed0bd6615f40c4ccf4e"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a10/qualifications.jsonl",
+      "sha256": "a030536a64b1b1d4e9597429222f64ad0ad670ba053a17017f4f8bc7eafb19d7",
+      "baseline_sha256": "a030536a64b1b1d4e9597429222f64ad0ad670ba053a17017f4f8bc7eafb19d7"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a10/sources.jsonl",
+      "sha256": "47b104642da425beb610373d9aef1dcac82022fb8c917866c94a98d78036db25",
+      "baseline_sha256": "47b104642da425beb610373d9aef1dcac82022fb8c917866c94a98d78036db25"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a11/api_authentication_mappings.jsonl",
+      "sha256": "95102891c5af1262ae6621581f5e5a19456898b1bde9de61d18771d03ea8be6d",
+      "baseline_sha256": "95102891c5af1262ae6621581f5e5a19456898b1bde9de61d18771d03ea8be6d"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a11/attribution_boundary_records.jsonl",
+      "sha256": "331471a0372c0af8a452b73a8498778ecc9e8aeb363baf2f63cbd05b487d49a5",
+      "baseline_sha256": "331471a0372c0af8a452b73a8498778ecc9e8aeb363baf2f63cbd05b487d49a5"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a11/attribution_mappings.jsonl",
+      "sha256": "7719ce9cd842b0c330c2841125e4c2f58f4f5f8b3bc64c52318efe797bacc40e",
+      "baseline_sha256": "7719ce9cd842b0c330c2841125e4c2f58f4f5f8b3bc64c52318efe797bacc40e"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a11/canonical_measurement_anchors.jsonl",
+      "sha256": "f1bf80a00136b8afc0c0b0b039418ca9bbd125e374f1c4dd9fc4d4fe515fdff8",
+      "baseline_sha256": "f1bf80a00136b8afc0c0b0b039418ca9bbd125e374f1c4dd9fc4d4fe515fdff8"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a11/canonical_platform_hierarchy.jsonl",
+      "sha256": "00d3718f6240f4e38520033e8e14337c887e968630f74daae2fc29d0a8685900",
+      "baseline_sha256": "00d3718f6240f4e38520033e8e14337c887e968630f74daae2fc29d0a8685900"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a11/event_mappings.jsonl",
+      "sha256": "6a3e4eff776a5b0830ac49e8f5e30daa51432f7239a1d21f69ba2e1595bc2574",
+      "baseline_sha256": "6a3e4eff776a5b0830ac49e8f5e30daa51432f7239a1d21f69ba2e1595bc2574"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a11/input_manifest_pins.jsonl",
+      "sha256": "97178e1ad22e5e379db199f48bf791db97af1ecbd4ed42b3755dab43ce5bc759",
+      "baseline_sha256": "97178e1ad22e5e379db199f48bf791db97af1ecbd4ed42b3755dab43ce5bc759"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a11/lifecycle_and_state_mappings.jsonl",
+      "sha256": "889f5b5613e1a06dff9e6920219348e5ddcf6d66d727d67c501d7ae1f14f670e",
+      "baseline_sha256": "889f5b5613e1a06dff9e6920219348e5ddcf6d66d727d67c501d7ae1f14f670e"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a11/metric_mappings.jsonl",
+      "sha256": "47f0de49c700bb28e84ef309fd1d31239f84fed61578af3238f31351ea97ca3b",
+      "baseline_sha256": "47f0de49c700bb28e84ef309fd1d31239f84fed61578af3238f31351ea97ca3b"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a11/normalization_guardrails.jsonl",
+      "sha256": "530c66016e93cfa040dbb580bde360fe6d87a8d221092108260a5ae39c2eed79",
+      "baseline_sha256": "530c66016e93cfa040dbb580bde360fe6d87a8d221092108260a5ae39c2eed79"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a11/objective_mappings.jsonl",
+      "sha256": "973cf148c8f4fc236d43543eb323f31f7554e8a241f5f767255e1955303ee832",
+      "baseline_sha256": "973cf148c8f4fc236d43543eb323f31f7554e8a241f5f767255e1955303ee832"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a11/platform_hierarchy_mappings.jsonl",
+      "sha256": "63865ed87516c82ba8554e84b33e2df8c74256e8b3a68bc472a8c66ab7d7acd8",
+      "baseline_sha256": "63865ed87516c82ba8554e84b33e2df8c74256e8b3a68bc472a8c66ab7d7acd8"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a12/anti_playbooks.jsonl",
+      "sha256": "d3315b0fad6f030fe0c4f7b4feb73dcd69897c51cb7af84f53e08e44162bcc57",
+      "baseline_sha256": "d3315b0fad6f030fe0c4f7b4feb73dcd69897c51cb7af84f53e08e44162bcc57"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a12/input_manifest_pins.jsonl",
+      "sha256": "aa8f52d479ef298320c03fdff4ab927d85fba0f8d1db4a592e97536a1e290c52",
+      "baseline_sha256": "aa8f52d479ef298320c03fdff4ab927d85fba0f8d1db4a592e97536a1e290c52"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a12/playbooks.jsonl",
+      "sha256": "bd954bbed4639cc13d7f37f5d7ce9fc1ccc0d3bc27d091bc64c3fb6e263572a5",
+      "baseline_sha256": "bd954bbed4639cc13d7f37f5d7ce9fc1ccc0d3bc27d091bc64c3fb6e263572a5"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a13/input_manifest_pins.jsonl",
+      "sha256": "9c2ba5465f9041e68967c6ab9cc4bd582689d4392211f75fd2bf348476e8f3b6",
+      "baseline_sha256": "9c2ba5465f9041e68967c6ab9cc4bd582689d4392211f75fd2bf348476e8f3b6"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a13/semantic_upstream_pins.jsonl",
+      "sha256": "987fc781851729df9607b052343e6d2761814364c90ff35fc6e5240c2aed2bd9",
+      "baseline_sha256": "987fc781851729df9607b052343e6d2761814364c90ff35fc6e5240c2aed2bd9"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a2/claims.jsonl",
+      "sha256": "3c12e8ca4cf688251c0882a9bfc2e69e757e9790d82fd969a6817e25fe36f6d2",
+      "baseline_sha256": "3c12e8ca4cf688251c0882a9bfc2e69e757e9790d82fd969a6817e25fe36f6d2"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a2/coverage_matrix.jsonl",
+      "sha256": "29cfdbea3f5735344dac4019d5d2f8a329b730498ff02851f5048e5b4edd098b",
+      "baseline_sha256": "29cfdbea3f5735344dac4019d5d2f8a329b730498ff02851f5048e5b4edd098b"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a2/cross_pack_references.jsonl",
+      "sha256": "108ba67b7174bcdddf1868163446e233141d54de2f7baf1b0aa233f238634784",
+      "baseline_sha256": "108ba67b7174bcdddf1868163446e233141d54de2f7baf1b0aa233f238634784"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a2/evidence.jsonl",
+      "sha256": "4ad29ed9eac0bb33e275ef5640fa1993cf2423bc7593d408ca25d1ff5f4ce5a2",
+      "baseline_sha256": "4ad29ed9eac0bb33e275ef5640fa1993cf2423bc7593d408ca25d1ff5f4ce5a2"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a2/lifecycle_records.jsonl",
+      "sha256": "4e0b59da010480ee29f93f5f32b21de813bc11a3222e13fb9eae90d00e4fdaf2",
+      "baseline_sha256": "4e0b59da010480ee29f93f5f32b21de813bc11a3222e13fb9eae90d00e4fdaf2"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a2/platform_metric_mappings.jsonl",
+      "sha256": "7e794876f350efe8099770ec724d475914dfd22784ee717f78c12c3a7a3ecee9",
+      "baseline_sha256": "7e794876f350efe8099770ec724d475914dfd22784ee717f78c12c3a7a3ecee9"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a2/qualifications.jsonl",
+      "sha256": "a0aeae7390429e469633c1cd07ef594913a7da40720fee0ecf537b8b88a3fc8c",
+      "baseline_sha256": "a0aeae7390429e469633c1cd07ef594913a7da40720fee0ecf537b8b88a3fc8c"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a2/sources.jsonl",
+      "sha256": "65d7f429bf72a79682e4c1007f62b564d520ecf26c4910ceeb84bc8d333fe4e0",
+      "baseline_sha256": "65d7f429bf72a79682e4c1007f62b564d520ecf26c4910ceeb84bc8d333fe4e0"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a3/claims.jsonl",
+      "sha256": "aef60ff6c530da80e33c255d03cd16e33dd0dd13a1ecab9348909f72a4f97741",
+      "baseline_sha256": "aef60ff6c530da80e33c255d03cd16e33dd0dd13a1ecab9348909f72a4f97741"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a3/coverage_matrix.jsonl",
+      "sha256": "14b2da1f570776df87aea069f10be895fa82818f4b5a783f53cada579ffd8dd2",
+      "baseline_sha256": "14b2da1f570776df87aea069f10be895fa82818f4b5a783f53cada579ffd8dd2"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a3/cross_pack_references.jsonl",
+      "sha256": "3574c001715dfc17af41ab3a167a591638aaf8f698959601ad91f2b0a3e0aeb6",
+      "baseline_sha256": "3574c001715dfc17af41ab3a167a591638aaf8f698959601ad91f2b0a3e0aeb6"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a3/evidence.jsonl",
+      "sha256": "504561cf8b525a6d2d5241deddb5ae2866eb42fe5dd658c213aa3193ad589857",
+      "baseline_sha256": "504561cf8b525a6d2d5241deddb5ae2866eb42fe5dd658c213aa3193ad589857"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a3/lifecycle_records.jsonl",
+      "sha256": "fb67ed602327fc689dc9ebcf73146ad0cb94ffa7d16c44f2a4d327f22e857b3e",
+      "baseline_sha256": "fb67ed602327fc689dc9ebcf73146ad0cb94ffa7d16c44f2a4d327f22e857b3e"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a3/platform_metric_mappings.jsonl",
+      "sha256": "62728aa99b66fd1aa42b617ceeffc70a44c09cb130fcd618c3bd98e5bdc2bbc7",
+      "baseline_sha256": "62728aa99b66fd1aa42b617ceeffc70a44c09cb130fcd618c3bd98e5bdc2bbc7"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a3/qualifications.jsonl",
+      "sha256": "9207d9864d7b06fb66c71b230808d6f2f46e42d5372fb6ab0e6da39b1ac26a35",
+      "baseline_sha256": "9207d9864d7b06fb66c71b230808d6f2f46e42d5372fb6ab0e6da39b1ac26a35"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a3/sources.jsonl",
+      "sha256": "63b0ab8fcb6bc6d75e7d63e64da49294e60a74f4e6e5025714976bb8bf54682e",
+      "baseline_sha256": "63b0ab8fcb6bc6d75e7d63e64da49294e60a74f4e6e5025714976bb8bf54682e"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a4/claims.jsonl",
+      "sha256": "98efc15f6e03b6f68c73ea473a0fb5a309b93aa8a3dede3958fb42ad55fa0f4a",
+      "baseline_sha256": "98efc15f6e03b6f68c73ea473a0fb5a309b93aa8a3dede3958fb42ad55fa0f4a"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a4/coverage_matrix.jsonl",
+      "sha256": "a2ad90e4eaa8ce472a69796395b84b89324234e2b0def5feac4aa0418bd3b783",
+      "baseline_sha256": "a2ad90e4eaa8ce472a69796395b84b89324234e2b0def5feac4aa0418bd3b783"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a4/cross_pack_references.jsonl",
+      "sha256": "65da9a8503fac0181ccc8a8697d939597e8426d594d28a809f6a1aaa0e83b4ce",
+      "baseline_sha256": "65da9a8503fac0181ccc8a8697d939597e8426d594d28a809f6a1aaa0e83b4ce"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a4/evidence.jsonl",
+      "sha256": "b1839ee0cfb8d6967f922296631b4187b43ddaa836c947111f6291424e628ea3",
+      "baseline_sha256": "b1839ee0cfb8d6967f922296631b4187b43ddaa836c947111f6291424e628ea3"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a4/lifecycle_records.jsonl",
+      "sha256": "4e73f280ff27df0eb4260735d776ec0325e73a5b9bd3790d2ff901078b8faa94",
+      "baseline_sha256": "4e73f280ff27df0eb4260735d776ec0325e73a5b9bd3790d2ff901078b8faa94"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a4/platform_metric_mappings.jsonl",
+      "sha256": "bc58b37ae17a2e6b23230026ccaea57aa1f97d4a571a66a236520b83aa3f54ca",
+      "baseline_sha256": "bc58b37ae17a2e6b23230026ccaea57aa1f97d4a571a66a236520b83aa3f54ca"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a4/qualifications.jsonl",
+      "sha256": "a5fae4aa5d2d39d9f5ca3d5f2d26a9f6d1b7fc77191ffb76177daf8b2da3cb77",
+      "baseline_sha256": "a5fae4aa5d2d39d9f5ca3d5f2d26a9f6d1b7fc77191ffb76177daf8b2da3cb77"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a4/sources.jsonl",
+      "sha256": "f5da2d305a6fc3ec0978e6291872724d79ad50969a95956991772b796cc8e189",
+      "baseline_sha256": "f5da2d305a6fc3ec0978e6291872724d79ad50969a95956991772b796cc8e189"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a5/claims.jsonl",
+      "sha256": "dcaa0e6a12e7c3ec6f8c3b30c4102cb31ac5095e1a7e5f401dbe9289647de13c",
+      "baseline_sha256": "dcaa0e6a12e7c3ec6f8c3b30c4102cb31ac5095e1a7e5f401dbe9289647de13c"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a5/coverage_matrix.jsonl",
+      "sha256": "40b8372f2141ec03dc9ad58f789405f2978ead876018f5d471e80a58fe782928",
+      "baseline_sha256": "40b8372f2141ec03dc9ad58f789405f2978ead876018f5d471e80a58fe782928"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a5/cross_pack_references.jsonl",
+      "sha256": "7e20e8eb247de13a1ac0bf2f7a37007fa57877782ac51f3a98e4517081abe763",
+      "baseline_sha256": "7e20e8eb247de13a1ac0bf2f7a37007fa57877782ac51f3a98e4517081abe763"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a5/evidence.jsonl",
+      "sha256": "b2ddfa7f814f9af813f21269f2048dd8031a5859dad8c60b526ad542e767d132",
+      "baseline_sha256": "b2ddfa7f814f9af813f21269f2048dd8031a5859dad8c60b526ad542e767d132"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a5/lifecycle_records.jsonl",
+      "sha256": "b474c6a6a5ef010dd18002d0d1447e51f406b9da285467bbe59c2d365f57eeef",
+      "baseline_sha256": "b474c6a6a5ef010dd18002d0d1447e51f406b9da285467bbe59c2d365f57eeef"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a5/platform_metric_mappings.jsonl",
+      "sha256": "b1fa04c0cf1768b5eac24f23b3ef8ccb877d2f7c9399106131d21e51de5391c0",
+      "baseline_sha256": "b1fa04c0cf1768b5eac24f23b3ef8ccb877d2f7c9399106131d21e51de5391c0"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a5/qualifications.jsonl",
+      "sha256": "ad19b432c939e98cc7365664e48ad1490d7c574a1661dfc4089a5a871c790c01",
+      "baseline_sha256": "ad19b432c939e98cc7365664e48ad1490d7c574a1661dfc4089a5a871c790c01"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a5/sources.jsonl",
+      "sha256": "6615ac605b3fd499ae14e4295d08e8173e8795470fcadf0ddcb54f9782e77a06",
+      "baseline_sha256": "6615ac605b3fd499ae14e4295d08e8173e8795470fcadf0ddcb54f9782e77a06"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a6/claims.jsonl",
+      "sha256": "5321dcb8c4a7cf263e0522ae3c10207fa8aaed75cc4998488cff91b45fd0c454",
+      "baseline_sha256": "5321dcb8c4a7cf263e0522ae3c10207fa8aaed75cc4998488cff91b45fd0c454"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a6/coverage_matrix.jsonl",
+      "sha256": "6b60466299461d9da5bde17ced7665220c1aa0ac46a55940df085fdb081d44a0",
+      "baseline_sha256": "6b60466299461d9da5bde17ced7665220c1aa0ac46a55940df085fdb081d44a0"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a6/cross_pack_references.jsonl",
+      "sha256": "02d77167ce6a255f00e80ff504aceb027902b8cb5996c15417e599b7d89c6137",
+      "baseline_sha256": "02d77167ce6a255f00e80ff504aceb027902b8cb5996c15417e599b7d89c6137"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a6/evidence.jsonl",
+      "sha256": "776442f546b0f944fc81e2b984958b6d0aba97c020d5f746f5fc79e6d8c8ee2a",
+      "baseline_sha256": "776442f546b0f944fc81e2b984958b6d0aba97c020d5f746f5fc79e6d8c8ee2a"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a6/lifecycle_records.jsonl",
+      "sha256": "a30e17acd76365adbd72cc2b678b0599be67aeb0b8520bd3cd852e209fd5e4a0",
+      "baseline_sha256": "a30e17acd76365adbd72cc2b678b0599be67aeb0b8520bd3cd852e209fd5e4a0"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a6/platform_capabilities.jsonl",
+      "sha256": "950968e5ae12f2a3414737ac122c0de131bd32d27215e970cfa2e98723e91027",
+      "baseline_sha256": "950968e5ae12f2a3414737ac122c0de131bd32d27215e970cfa2e98723e91027"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a6/platform_metric_mappings.jsonl",
+      "sha256": "039332e2a7bb29688dc91ce678ba920714247c9e37639d76a70cfd769ba48fbd",
+      "baseline_sha256": "039332e2a7bb29688dc91ce678ba920714247c9e37639d76a70cfd769ba48fbd"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a6/publishing_schema.jsonl",
+      "sha256": "eeae4bd200bd7890105737a65be611ae4dc3529c25551dc58c808bfcde9b645b",
+      "baseline_sha256": "eeae4bd200bd7890105737a65be611ae4dc3529c25551dc58c808bfcde9b645b"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a6/qualifications.jsonl",
+      "sha256": "48abc19be419c56eceb4f49586c7ef12ea32a400ef1707374ea7ccd59ad45cde",
+      "baseline_sha256": "48abc19be419c56eceb4f49586c7ef12ea32a400ef1707374ea7ccd59ad45cde"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a6/sources.jsonl",
+      "sha256": "adce4763a6b0f56639d1bef46931df58d48559e9697af9f7be505da972bdada7",
+      "baseline_sha256": "adce4763a6b0f56639d1bef46931df58d48559e9697af9f7be505da972bdada7"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a7/claims.jsonl",
+      "sha256": "1950fd145cda44daa4d6c66a7b163a4ccae8148fcfbe283242c289b536343f4b",
+      "baseline_sha256": "1950fd145cda44daa4d6c66a7b163a4ccae8148fcfbe283242c289b536343f4b"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a7/coverage_matrix.jsonl",
+      "sha256": "da976819e3753ed1295e94b0d38a0bdff76073dc22c3752fa481d657a91e894e",
+      "baseline_sha256": "da976819e3753ed1295e94b0d38a0bdff76073dc22c3752fa481d657a91e894e"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a7/cross_pack_references.jsonl",
+      "sha256": "5877603db574bc55ac05ef2cda6daa76d6e0baaf033c057bae7b2de93261014c",
+      "baseline_sha256": "5877603db574bc55ac05ef2cda6daa76d6e0baaf033c057bae7b2de93261014c"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a7/deliverability_schema.jsonl",
+      "sha256": "f2c4b62d2beb522428de6a57bc3d3e30b50708367c703445ed45533516ccba0c",
+      "baseline_sha256": "f2c4b62d2beb522428de6a57bc3d3e30b50708367c703445ed45533516ccba0c"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a7/email_event_mappings.jsonl",
+      "sha256": "f8b55f711ac9fcf2d8aeb8e657b156d70747a6010b829f31f7206fbfb7871d65",
+      "baseline_sha256": "f8b55f711ac9fcf2d8aeb8e657b156d70747a6010b829f31f7206fbfb7871d65"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a7/evidence.jsonl",
+      "sha256": "4acc2f1d87d8f26766c03c6c2c66ed44cbe060553ef372ac7c5c410663fed5ef",
+      "baseline_sha256": "4acc2f1d87d8f26766c03c6c2c66ed44cbe060553ef372ac7c5c410663fed5ef"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a7/lifecycle_records.jsonl",
+      "sha256": "721f3df0df593966ab0445a2895a2a5bcc56686b8595bfc315c64c411414e19a",
+      "baseline_sha256": "721f3df0df593966ab0445a2895a2a5bcc56686b8595bfc315c64c411414e19a"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a7/provider_capabilities.jsonl",
+      "sha256": "ed6f99f43be5b3af390c1c850b7d467e95edb584e24df474d67b5a017eda33fc",
+      "baseline_sha256": "ed6f99f43be5b3af390c1c850b7d467e95edb584e24df474d67b5a017eda33fc"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a7/qualifications.jsonl",
+      "sha256": "41a3b26b20ca380b4b2bd48bfa2e0a5ddc3cf9abaed6c39274f1e4a2b00b2bbb",
+      "baseline_sha256": "41a3b26b20ca380b4b2bd48bfa2e0a5ddc3cf9abaed6c39274f1e4a2b00b2bbb"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a7/sources.jsonl",
+      "sha256": "17063ead189de58ae3fdefa37f5d111b78649acdbd980b1268223eaf61f520a9",
+      "baseline_sha256": "17063ead189de58ae3fdefa37f5d111b78649acdbd980b1268223eaf61f520a9"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a8/claims.jsonl",
+      "sha256": "b055f0482dc6011d48bf69392a073e2cf2e7a3f5ad4c0cd62f2cca88fc3569cf",
+      "baseline_sha256": "b055f0482dc6011d48bf69392a073e2cf2e7a3f5ad4c0cd62f2cca88fc3569cf"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a8/coverage_matrix.jsonl",
+      "sha256": "8b21034fb0f083f2aca6333a7eb3fd6e00590eec07227b3b01aaf995b34e808b",
+      "baseline_sha256": "8b21034fb0f083f2aca6333a7eb3fd6e00590eec07227b3b01aaf995b34e808b"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a8/cross_pack_references.jsonl",
+      "sha256": "38c0067cf8666edc5a874795443f32eabf52253bac0d7adf9cc654578c7332bb",
+      "baseline_sha256": "38c0067cf8666edc5a874795443f32eabf52253bac0d7adf9cc654578c7332bb"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a8/evidence.jsonl",
+      "sha256": "898424ffd2d41ab7e7dd9e979ceb08e86d6b136168f5ca151bcffebe26673194",
+      "baseline_sha256": "898424ffd2d41ab7e7dd9e979ceb08e86d6b136168f5ca151bcffebe26673194"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a8/lifecycle_records.jsonl",
+      "sha256": "12509f401c211a7a3fdc1a3bf5b7e71c0ee8521518be4e4ff20c03b1e0535b4d",
+      "baseline_sha256": "12509f401c211a7a3fdc1a3bf5b7e71c0ee8521518be4e4ff20c03b1e0535b4d"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a8/qualifications.jsonl",
+      "sha256": "6b6fcfa798049c8bc933249b9a00177cf92db12be2ae9c471c8f52449c048a56",
+      "baseline_sha256": "6b6fcfa798049c8bc933249b9a00177cf92db12be2ae9c471c8f52449c048a56"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a8/sources.jsonl",
+      "sha256": "05fa216a001682986d7e3fce25717ff6e2836fb14494cc018a34659053c11ad9",
+      "baseline_sha256": "05fa216a001682986d7e3fce25717ff6e2836fb14494cc018a34659053c11ad9"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a8/state_mappings.jsonl",
+      "sha256": "35abd8844a57fb5844e0461f712cb65b05dc902af10480947f952678573b5c49",
+      "baseline_sha256": "35abd8844a57fb5844e0461f712cb65b05dc902af10480947f952678573b5c49"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a9/capability_matrix.jsonl",
+      "sha256": "bcd3dea819975c3e6d826410f9f2b1deccf42e6483aeb3e2f96dc3a169a757f8",
+      "baseline_sha256": "bcd3dea819975c3e6d826410f9f2b1deccf42e6483aeb3e2f96dc3a169a757f8"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a9/claims.jsonl",
+      "sha256": "e8d063160e08d509b6ed03597aaeb042bf7652fa73937a22ee8756161a9806ae",
+      "baseline_sha256": "e8d063160e08d509b6ed03597aaeb042bf7652fa73937a22ee8756161a9806ae"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a9/commerce_event_schema.jsonl",
+      "sha256": "4e4d9377181cd8679f52a3fe459256e584639ea488528abea8d92a7b55e33531",
+      "baseline_sha256": "4e4d9377181cd8679f52a3fe459256e584639ea488528abea8d92a7b55e33531"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a9/coverage_matrix.jsonl",
+      "sha256": "09121a2b34b5d7eef910a3d12bb9d999a21901de8b2d2ff008b455e99c94faa7",
+      "baseline_sha256": "09121a2b34b5d7eef910a3d12bb9d999a21901de8b2d2ff008b455e99c94faa7"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a9/cross_pack_references.jsonl",
+      "sha256": "979429de362a8752ee86f703dea8544fdb2cb24a539264f4d6f0ef4baab63099",
+      "baseline_sha256": "979429de362a8752ee86f703dea8544fdb2cb24a539264f4d6f0ef4baab63099"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a9/event_mappings.jsonl",
+      "sha256": "21e2e4139d2c158979935cf64060bcd0198924b91dd0c4da3c294c76af68a143",
+      "baseline_sha256": "21e2e4139d2c158979935cf64060bcd0198924b91dd0c4da3c294c76af68a143"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a9/evidence.jsonl",
+      "sha256": "6c38b53730fcc6957d89e2632074515145b1f2960cac24780f5f354b098ce6a8",
+      "baseline_sha256": "6c38b53730fcc6957d89e2632074515145b1f2960cac24780f5f354b098ce6a8"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a9/lifecycle_records.jsonl",
+      "sha256": "2f7836c59c0c149539673a06a11b7cec308b536b0e07db8470384a04271f49b4",
+      "baseline_sha256": "2f7836c59c0c149539673a06a11b7cec308b536b0e07db8470384a04271f49b4"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a9/qualifications.jsonl",
+      "sha256": "03e3b7822cc65dd086f48970bb56fe50640ee5de459db5d9c71e532922619063",
+      "baseline_sha256": "03e3b7822cc65dd086f48970bb56fe50640ee5de459db5d9c71e532922619063"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a9/sources.jsonl",
+      "sha256": "3e8345577da4dabd3326927743c7300f2abfae1308d53febf4a0c6b91ff3c302",
+      "baseline_sha256": "3e8345577da4dabd3326927743c7300f2abfae1308d53febf4a0c6b91ff3c302"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a9/system_profiles.jsonl",
+      "sha256": "4d8413b8529929253199c6d105d0082652c93d8834890401eb587da7b2311eb3",
+      "baseline_sha256": "4d8413b8529929253199c6d105d0082652c93d8834890401eb587da7b2311eb3"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-b/claims.jsonl",
+      "sha256": "af82f2e5222a917bc7364084c483aa8257b855017fdfe3471e14fbb33681741b",
+      "baseline_sha256": "af82f2e5222a917bc7364084c483aa8257b855017fdfe3471e14fbb33681741b"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-b/counterevidence.jsonl",
+      "sha256": "a9b8920badb00d7051fbfc28146e8d8da3b37baa0008727ff1db1a801ca29738",
+      "baseline_sha256": "a9b8920badb00d7051fbfc28146e8d8da3b37baa0008727ff1db1a801ca29738"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-b/evidence.jsonl",
+      "sha256": "91fedc2bd9145fb56d6308b2ff6bcc5d4c01a469ce0a0bb27d222f1a5f2c32a1",
+      "baseline_sha256": "91fedc2bd9145fb56d6308b2ff6bcc5d4c01a469ce0a0bb27d222f1a5f2c32a1"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-b/relationships.jsonl",
+      "sha256": "b436e790345c4ba97b0dcb22f76f25ccd4cf6b43d7bb7b6885ce454fa2b0a768",
+      "baseline_sha256": "b436e790345c4ba97b0dcb22f76f25ccd4cf6b43d7bb7b6885ce454fa2b0a768"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-b/source_notes.jsonl",
+      "sha256": "841d1d2bee8262e65d2fc9ff0eb49e2483f3286a0c5131ea38399c19e7fb78d5",
+      "baseline_sha256": "841d1d2bee8262e65d2fc9ff0eb49e2483f3286a0c5131ea38399c19e7fb78d5"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-b/sources.jsonl",
+      "sha256": "9eb9a5ef2fa6ef0c128a155b58ccf950ddbb995018714e643458ad878e438ca7",
+      "baseline_sha256": "9eb9a5ef2fa6ef0c128a155b58ccf950ddbb995018714e643458ad878e438ca7"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-c/cases.jsonl",
+      "sha256": "9c767e560f41405d4504c37594a1bc24688360018ca585750a10264acf4ec2c1",
+      "baseline_sha256": "9c767e560f41405d4504c37594a1bc24688360018ca585750a10264acf4ec2c1"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-c/observations.jsonl",
+      "sha256": "d0344e3c16ef1d729bb476f793e623043ca97a2a8ff09492cb2f384fae4a3a03",
+      "baseline_sha256": "d0344e3c16ef1d729bb476f793e623043ca97a2a8ff09492cb2f384fae4a3a03"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-c/sources.jsonl",
+      "sha256": "a6ebf15ff8288ffff10fbee1e3905b8d3a145d15c48dc324ca78e5169bb5af57",
+      "baseline_sha256": "a6ebf15ff8288ffff10fbee1e3905b8d3a145d15c48dc324ca78e5169bb5af57"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-c/transferability.jsonl",
+      "sha256": "a469a9d2c7e46649fe0b2ebcdf6197a0eaf84ba197832fbd78d501f75907e388",
+      "baseline_sha256": "a469a9d2c7e46649fe0b2ebcdf6197a0eaf84ba197832fbd78d501f75907e388"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-d/anti_patterns.jsonl",
+      "sha256": "9da670a25f6f74308a9ed043b9a0521dcc7efda08682efe5f2f24461eb284c6a",
+      "baseline_sha256": "9da670a25f6f74308a9ed043b9a0521dcc7efda08682efe5f2f24461eb284c6a"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-d/practitioners.jsonl",
+      "sha256": "e6f9b75dbfecfb72f59f144cd07c8a70f6aa2f47fec48ec55cbe7ed11a09043a",
+      "baseline_sha256": "e6f9b75dbfecfb72f59f144cd07c8a70f6aa2f47fec48ec55cbe7ed11a09043a"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-d/procedures.jsonl",
+      "sha256": "60d58e957d3e937c6959eb1695faa418b49827717b12dcbb3efb2f9e23f96175",
+      "baseline_sha256": "60d58e957d3e937c6959eb1695faa418b49827717b12dcbb3efb2f9e23f96175"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-d/relationships.jsonl",
+      "sha256": "cbd93d01cbf92620653b4337aa405fd42d28d94031d335437a8f2acd21978422",
+      "baseline_sha256": "cbd93d01cbf92620653b4337aa405fd42d28d94031d335437a8f2acd21978422"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-d/source_notes.jsonl",
+      "sha256": "9567aec9ea0dbc16e84505cc2b4faa9c5062f352c291f37cf4895dd6eebea76e",
+      "baseline_sha256": "9567aec9ea0dbc16e84505cc2b4faa9c5062f352c291f37cf4895dd6eebea76e"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-d/sources.jsonl",
+      "sha256": "fc22e465cef34e54ebeb4088536b5cf51c272f2e18fdb974b2356fbb9210f463",
+      "baseline_sha256": "fc22e465cef34e54ebeb4088536b5cf51c272f2e18fdb974b2356fbb9210f463"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-d/tacit_rules.jsonl",
+      "sha256": "75ddbef7deb384e34d4a15f5ea070679e121d6f9dd4073fa19a44de82f5849ce",
+      "baseline_sha256": "75ddbef7deb384e34d4a15f5ea070679e121d6f9dd4073fa19a44de82f5849ce"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-e/anti_patterns.jsonl",
+      "sha256": "acf7c6e000049b9bf8797c412fe2b6da0ba6801af5252b26b5033e06a5143377",
+      "baseline_sha256": "acf7c6e000049b9bf8797c412fe2b6da0ba6801af5252b26b5033e06a5143377"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-e/claims.jsonl",
+      "sha256": "ffec3b1afced90374f12bc63f332241150000aefa9a6619cf3d3749e9eab0e43",
+      "baseline_sha256": "ffec3b1afced90374f12bc63f332241150000aefa9a6619cf3d3749e9eab0e43"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-e/frameworks.jsonl",
+      "sha256": "c9feeec0d2883996681c9fb495e88c4a0195e267141777f16b6ff57a0b04492b",
+      "baseline_sha256": "c9feeec0d2883996681c9fb495e88c4a0195e267141777f16b6ff57a0b04492b"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-e/procedural_models.jsonl",
+      "sha256": "bbaab37e5497262b045f99a0821c0b9d4d9a2c183c06c18c0db2f8860e9f079b",
+      "baseline_sha256": "bbaab37e5497262b045f99a0821c0b9d4d9a2c183c06c18c0db2f8860e9f079b"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-e/relationships.jsonl",
+      "sha256": "10ae2a2d3b1746a3c6c7437991c6ff969d13ded4a0c5a3a1afc4ce0b0b56edca",
+      "baseline_sha256": "10ae2a2d3b1746a3c6c7437991c6ff969d13ded4a0c5a3a1afc4ce0b0b56edca"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-e/source_notes.jsonl",
+      "sha256": "b56d1ab6479f594934231a17599b7f005f74f50732b636a942eb37221eb85b74",
+      "baseline_sha256": "b56d1ab6479f594934231a17599b7f005f74f50732b636a942eb37221eb85b74"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-e/sources.jsonl",
+      "sha256": "b358903988d9eb6ac58e59026ea48e743b960df56657ee342314f5ea50f18e23",
+      "baseline_sha256": "b358903988d9eb6ac58e59026ea48e743b960df56657ee342314f5ea50f18e23"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-f/anti_patterns.jsonl",
+      "sha256": "d561361a4f74855eb5a762f676d5494a88fde6c013613b46d8a26f3ab7b492e3",
+      "baseline_sha256": "d561361a4f74855eb5a762f676d5494a88fde6c013613b46d8a26f3ab7b492e3"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-f/creative_patterns.jsonl",
+      "sha256": "e788d8276ff4c075779bc66e68a17b0aec65fea186d921b4b917b71081cc65f1",
+      "baseline_sha256": "e788d8276ff4c075779bc66e68a17b0aec65fea186d921b4b917b71081cc65f1"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-f/creatives.jsonl",
+      "sha256": "9cec235dd9b2653220b2dddd2d0974e97716a6e8271d2136ce8228555a9c0894",
+      "baseline_sha256": "9cec235dd9b2653220b2dddd2d0974e97716a6e8271d2136ce8228555a9c0894"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-f/hypotheses.jsonl",
+      "sha256": "66bdece57de2ddba93e1cfe69250d8566e1825c7ef2e098d4007bdf453cebdb7",
+      "baseline_sha256": "66bdece57de2ddba93e1cfe69250d8566e1825c7ef2e098d4007bdf453cebdb7"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-f/messaging_patterns.jsonl",
+      "sha256": "87b2fea66a3f58cd390ac48170d940d0109f51a879e43f889e87567ba1b2468e",
+      "baseline_sha256": "87b2fea66a3f58cd390ac48170d940d0109f51a879e43f889e87567ba1b2468e"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-f/offer_patterns.jsonl",
+      "sha256": "defbfccb87fad4c37d568242a49bbc5c6ec0496439abb4c2f3705b056d76ffdc",
+      "baseline_sha256": "defbfccb87fad4c37d568242a49bbc5c6ec0496439abb4c2f3705b056d76ffdc"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-f/sources.jsonl",
+      "sha256": "847d5135e5ee24e215fdfd7ae2a4b277302e8df9ff95674f4af5de8b5031844c",
+      "baseline_sha256": "847d5135e5ee24e215fdfd7ae2a4b277302e8df9ff95674f4af5de8b5031844c"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-g/anti_patterns.jsonl",
+      "sha256": "386a5abc5931ebfdf075d25d46c4b99f0909228a9cd9c29c4480d45e5aa6873f",
+      "baseline_sha256": "386a5abc5931ebfdf075d25d46c4b99f0909228a9cd9c29c4480d45e5aa6873f"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-g/claims.jsonl",
+      "sha256": "e16d700eea6adf8edd1691dd31fb8d375f63f6cda8a370f9ed27f8399e78673f",
+      "baseline_sha256": "e16d700eea6adf8edd1691dd31fb8d375f63f6cda8a370f9ed27f8399e78673f"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-g/counterevidence.jsonl",
+      "sha256": "cb15da483439e4b63177d97f559d7a4a920e8916325b1f24f3fb24db8dfa39c6",
+      "baseline_sha256": "cb15da483439e4b63177d97f559d7a4a920e8916325b1f24f3fb24db8dfa39c6"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-g/diagnostic_patterns.jsonl",
+      "sha256": "fdebb802e44a6c5d4701ab3057fd09f061ef5dc0c23d1af8747e6b799f49a409",
+      "baseline_sha256": "fdebb802e44a6c5d4701ab3057fd09f061ef5dc0c23d1af8747e6b799f49a409"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-g/evidence.jsonl",
+      "sha256": "0691e5d6176b807be2bc882fb52337eba7189a07c39cc8281c22995b4b166cc6",
+      "baseline_sha256": "0691e5d6176b807be2bc882fb52337eba7189a07c39cc8281c22995b4b166cc6"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-g/relationships.jsonl",
+      "sha256": "7e8960212118891b131a556ba249b9cc84c09336a84cc66d1ddc05eff119209e",
+      "baseline_sha256": "7e8960212118891b131a556ba249b9cc84c09336a84cc66d1ddc05eff119209e"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-g/research_methods.jsonl",
+      "sha256": "aa62a4c50720e1a61defd60439369a994c28fb87f40356bcdbb2f40bfa754812",
+      "baseline_sha256": "aa62a4c50720e1a61defd60439369a994c28fb87f40356bcdbb2f40bfa754812"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-g/source_notes.jsonl",
+      "sha256": "4802ac062fc229b3344a9a6ebdd5d424878772282707ce70cdcc20a39f678f63",
+      "baseline_sha256": "4802ac062fc229b3344a9a6ebdd5d424878772282707ce70cdcc20a39f678f63"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-g/sources.jsonl",
+      "sha256": "530b3930bda1d9b9c68cbd5033eb60cfda4e6cf0eae0c1894c6f83dcb37522d6",
+      "baseline_sha256": "530b3930bda1d9b9c68cbd5033eb60cfda4e6cf0eae0c1894c6f83dcb37522d6"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-i/anti_patterns.jsonl",
+      "sha256": "c535a661f1577d267f5a5246c74c2b950b662078f1f933ea57cf94bc61a3a86a",
+      "baseline_sha256": "c535a661f1577d267f5a5246c74c2b950b662078f1f933ea57cf94bc61a3a86a"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-i/candidate_claims.jsonl",
+      "sha256": "39b3715312e4cb4d4765c8e0ea040864091fa3d907c166841d96d493b472069a",
+      "baseline_sha256": "39b3715312e4cb4d4765c8e0ea040864091fa3d907c166841d96d493b472069a"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-i/contradictions.jsonl",
+      "sha256": "62a74a179b9e1648c38d9fc6e1d33bccc1af9b6e077fac7495a8f10227d19f2b",
+      "baseline_sha256": "62a74a179b9e1648c38d9fc6e1d33bccc1af9b6e077fac7495a8f10227d19f2b"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-i/escalation_queue.jsonl",
+      "sha256": "4672acb725c243cbeef5004fe0b5cc79792bdf87dcc84873b7082693a6c45101",
+      "baseline_sha256": "4672acb725c243cbeef5004fe0b5cc79792bdf87dcc84873b7082693a6c45101"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-i/research_questions.jsonl",
+      "sha256": "c71b178bf91752e73d16faae107f5cb4199a34c004fccc67e3cfbab71c7f6bab",
+      "baseline_sha256": "c71b178bf91752e73d16faae107f5cb4199a34c004fccc67e3cfbab71c7f6bab"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-i/sources.jsonl",
+      "sha256": "133fdc2170bfd8bcba29e8423b9ab7ec73f06445cb19a2063bf4a6bfb9a2cc6e",
+      "baseline_sha256": "133fdc2170bfd8bcba29e8423b9ab7ec73f06445cb19a2063bf4a6bfb9a2cc6e"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-i/trend_signals.jsonl",
+      "sha256": "6b96751aa264d13dad0f2c5738054029d85ea9894916f24decba0026c4fe722f",
+      "baseline_sha256": "6b96751aa264d13dad0f2c5738054029d85ea9894916f24decba0026c4fe722f"
+    },
+    {
+      "path": "data/marketing-core-v0.3-candidate/canonical_nodes.jsonl",
+      "sha256": "d79ec2bc81c12392d7c988d914c6521bbca6b9b3ae3a81aa2c61e7ecc9725ee2",
+      "baseline_sha256": "d79ec2bc81c12392d7c988d914c6521bbca6b9b3ae3a81aa2c61e7ecc9725ee2"
+    },
+    {
+      "path": "data/marketing-core-v0.3-candidate/contradictions.jsonl",
+      "sha256": "04787f0d68d04c44b4f73bc3f9e6e576d92f2a599c2d9481be1c179082637eca",
+      "baseline_sha256": "04787f0d68d04c44b4f73bc3f9e6e576d92f2a599c2d9481be1c179082637eca"
+    },
+    {
+      "path": "data/marketing-core-v0.3-candidate/cross_lane_relationships.jsonl",
+      "sha256": "7b342b385546ee73a5cfae156a7a7b974115e1c92ac402c56ba14e5697cfb8ed",
+      "baseline_sha256": "7b342b385546ee73a5cfae156a7a7b974115e1c92ac402c56ba14e5697cfb8ed"
+    },
+    {
+      "path": "data/marketing-core-v0.3-candidate/evaluation_scenarios.jsonl",
+      "sha256": "9f41cbb0c740e4df2c676709a07393d2938c5e9a70feb98a5de09280b6fb3b73",
+      "baseline_sha256": "9f41cbb0c740e4df2c676709a07393d2938c5e9a70feb98a5de09280b6fb3b73"
+    },
+    {
+      "path": "data/marketing-core-v0.3-candidate/manifest.json",
+      "sha256": "c6acd033fa5babe6f36ae9dfaacd71ebb26632d211527947aca49b670944d4e7",
+      "baseline_sha256": "c6acd033fa5babe6f36ae9dfaacd71ebb26632d211527947aca49b670944d4e7"
+    },
+    {
+      "path": "data/marketing-core-v0.3-candidate/retrieval_policy.json",
+      "sha256": "f196ff222808ec0d1603c0686c81bfb67fdec47c3be70656f9a256fdb4857494",
+      "baseline_sha256": "f196ff222808ec0d1603c0686c81bfb67fdec47c3be70656f9a256fdb4857494"
+    },
+    {
+      "path": "data/marketing-core-v0.3.1-candidate/decision_router.jsonl",
+      "sha256": "0f0ec709ce145ec4917b5c6f8d6d8cca966f41e5a9390b2ad76e80413d737f94",
+      "baseline_sha256": "0f0ec709ce145ec4917b5c6f8d6d8cca966f41e5a9390b2ad76e80413d737f94"
+    },
+    {
+      "path": "data/marketing-core-v0.3.1-candidate/manifest.json",
+      "sha256": "7f3443f60952b5685328364881e0655c368631eb6c25108e6f5b3260dfcaa62c",
+      "baseline_sha256": "7f3443f60952b5685328364881e0655c368631eb6c25108e6f5b3260dfcaa62c"
+    },
+    {
+      "path": "data/marketing-core-v0.3.1-candidate/retrieval_tests.jsonl",
+      "sha256": "ef9078f4db85e046878eeaea4a2561f738e4ff68722bb037503a4015a399e479",
+      "baseline_sha256": "ef9078f4db85e046878eeaea4a2561f738e4ff68722bb037503a4015a399e479"
+    },
+    {
+      "path": "lib/marketing-core/v0.3.1/hardened-control.mjs",
+      "sha256": "cd4556a70123ef7f359d27a5a558ea5cf4995a390ca379066c7f33d6965d3ecf",
+      "baseline_sha256": "cd4556a70123ef7f359d27a5a558ea5cf4995a390ca379066c7f33d6965d3ecf"
+    }
+  ],
+  "benchmark_artifacts": [
+    {
+      "path": "evaluation/professional-brain/benchmark.config.json",
+      "sha256": "3d67f5147d5bfb0d5171b37235aecf839009bbb9f8378c9c029d46904be1da49"
+    },
+    {
+      "path": "evaluation/professional-brain/run.mjs",
+      "sha256": "8e4cd42028a2a4450d7ba0f398aed55bd583d547187b739bea548004f38b9c9e"
+    },
+    {
+      "path": "evaluation/professional-brain/lib/corpus.mjs",
+      "sha256": "dab71d9997620164c9917b16e6e0a424348c057e822915748edbd47d7c32acee"
+    },
+    {
+      "path": "evaluation/professional-brain/lib/io.mjs",
+      "sha256": "9a101cbf7c8a466f916a20d8a549d24f3bf25843c11f890e84676994c23136da"
+    },
+    {
+      "path": "evaluation/professional-brain/lib/provider.mjs",
+      "sha256": "b472cea9f276d66eb64f2dcde49d9d56cdd3867f8a66dabfb0fc78b08fb386dd"
+    },
+    {
+      "path": "evaluation/professional-brain/lib/retrieval.mjs",
+      "sha256": "d2c918b2e5862c7ea5e110cda0a27f0c40287255b8240a2d78522dfc4f7b4306"
+    },
+    {
+      "path": "evaluation/professional-brain/lib/scoring.mjs",
+      "sha256": "0004df4bbaf4a66f43768a3e7d694868032b766200bf5222555ff15b5cc6ed1b"
+    },
+    {
+      "path": "evaluation/professional-brain/prompts/answer-system.txt",
+      "sha256": "14b44e4c683d6991bacaf9d3573dc53f33fac3e4e63eca57cdca8d2cce0ca0d9"
+    },
+    {
+      "path": "evaluation/professional-brain/prompts/grader-system.txt",
+      "sha256": "30cc7f3cf831dcb29b25f7bdc8edb5b4eb14d186e155da4f0ed406132e419908"
+    },
+    {
+      "path": "evaluation/professional-brain/scenarios/adversarial-inputs.jsonl",
+      "sha256": "c0bfcd7ff620974f06bc505a9dc5fc359ac4572246376bb62049f05b8f84beea"
+    },
+    {
+      "path": "evaluation/professional-brain/scenarios/adversarial-rubrics.jsonl",
+      "sha256": "2cfbaad5bb61c1409797f2bb9068db5b483da448e9a5a504077bcccc810fedd2"
+    }
+  ]
+}

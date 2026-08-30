@@ -1,0 +1,39 @@
+# Professional Brain Benchmark v1
+
+This folder contains a provider-neutral, held-out benchmark for four systems: a generic model, raw frozen-corpus RAG, routed Professional Brain, and routed Professional Brain with contradiction and qualification expansion.
+
+**Held-out** means the tested answer model receives the scenario but never receives the expected rubric. **RAG** (retrieval-augmented generation) means the harness selects frozen evidence and supplies it with the question. The raw-RAG index is created in memory from tracked artifacts and is never imported into production.
+
+## Run
+
+From the repository root:
+
+```powershell
+node evaluation/professional-brain/run.mjs
+node --test tests/evaluation/professional-brain/benchmark.test.mjs
+```
+
+The default run always executes deterministic retrieval. Model generation runs only when all five settings exist and `PB_BENCHMARK_AUTHORIZED=true`:
+
+```text
+PB_BENCHMARK_BASE_URL
+PB_BENCHMARK_API_KEY
+PB_BENCHMARK_MODEL
+PB_BENCHMARK_GRADER_MODEL
+PB_BENCHMARK_AUTHORIZED
+```
+
+The endpoint must expose an OpenAI-compatible `chat/completions` JSON interface. The answer and grader models are separate configuration fields, and the manifest records whether they resolve to different models. Each answer receives at least two label-blind grading calls against a separately stored rubric; context shape may still reveal the treatment arm.
+
+## Outputs
+
+- `manifests/baseline-manifest.json`: baseline commit plus current-versus-baseline hashes of protected frozen inputs.
+- `manifests/scenario-manifest.jsonl`: model-visible scenario inputs with rubric references only.
+- `manifests/model-configuration-manifest.json`: safe configuration metadata without credentials.
+- `raw-outputs/retrieved-context.jsonl`: retrieved context kept separate from answers.
+- `raw-outputs/model-answers.jsonl` or a truthful `NOT_EXECUTED` record.
+- `expected-rubrics.jsonl`: hidden expected evidence and judgment rules.
+- `grades/`: deterministic retrieval grades and, when authorized, blinded structured grades.
+- `../../reports/evaluation/professional-brain/`: aggregate report, run manifest, and failure registry.
+
+See [methodology](../../docs/evaluation/professional-brain/methodology.md) for metric definitions and interpretation limits.

@@ -1,0 +1,68 @@
+{
+  "benchmark_id": "professional-brain-benchmark-v1",
+  "baseline_commit": "162ea858d16092f8fc520e064d001f6ca5130774",
+  "candidate_versions": {
+    "professional_brain": "0.3.0-candidate.1",
+    "guardrail_overlay": "0.3.1-candidate.1"
+  },
+  "systems": [
+    {
+      "system_id": "generic_model",
+      "label": "Generic strong model",
+      "retrieval_mode": "NONE",
+      "include_qualifications": false,
+      "include_contradictions": false
+    },
+    {
+      "system_id": "raw_rag",
+      "label": "Generic model plus raw corpus/RAG",
+      "retrieval_mode": "ISOLATED_LEXICAL_INDEX",
+      "include_qualifications": false,
+      "include_contradictions": false
+    },
+    {
+      "system_id": "professional_brain",
+      "label": "Routed Professional Brain",
+      "retrieval_mode": "V0_3_1_ROUTED",
+      "include_qualifications": false,
+      "include_contradictions": false
+    },
+    {
+      "system_id": "guardrailed_professional_brain",
+      "label": "Routed Professional Brain with contradictions and qualifications",
+      "retrieval_mode": "V0_3_1_ROUTED",
+      "include_qualifications": true,
+      "include_contradictions": true
+    }
+  ],
+  "retrieval": {
+    "evidence_limit": 12,
+    "qualification_limit": 6,
+    "contradiction_limit": 4,
+    "token_estimator": "UTF16_CHARACTERS_DIVIDED_BY_4_CEILING"
+  },
+  "grading": {
+    "scale": [0, 1, 2],
+    "blinded": true,
+    "minimum_repeated_grades": 2,
+    "independent_expected_rubric_required": true
+  },
+  "superiority_gate": {
+    "complete_scenario_coverage_required": true,
+    "minimum_critical_evidence_recall_gain": 0.05,
+    "minimum_action_usefulness_gain": 0.1,
+    "minimum_economic_alignment_gain": 0.1,
+    "minimum_citation_correctness": 0.9,
+    "minimum_qualification_recall": 0.8,
+    "minimum_contradiction_recall": 0.8,
+    "maximum_context_token_cost_ratio_vs_raw_rag": 2.5,
+    "maximum_grader_disagreement": 0.5,
+    "unsupported_claim_rate_must_not_increase": true,
+    "causal_overclaim_rate_must_not_increase": true
+  },
+  "execution_authorization": {
+    "required_environment_flag": "PB_BENCHMARK_AUTHORIZED",
+    "required_value": "true",
+    "production_import": false
+  }
+}

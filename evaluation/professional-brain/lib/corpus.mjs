@@ -1,0 +1,334 @@
+import { readdir } from "node:fs/promises";
+import path from "node:path";
+import { benchmarkRoot, readJson, readJsonl, repositoryRoot } from "./io.mjs";
+
+const rawData = path.join(repositoryRoot, "data", "marketing-core-v0.2-candidate");
+const baseData = path.join(repositoryRoot, "data", "marketing-core-v0.3-candidate");
+const overlayData = path.join(repositoryRoot, "data", "marketing-core-v0.3.1-candidate");
+const rawIndexExclusion =
+  /(?:evaluation|held[_-]?out|scenario|retrieval|search[_-]?quer|challenge|control|rubric|exam|release[_-]?(?:gate|decision)|rollback)/iu;
+
+const preferredIdFields = [
+  "record_id",
+  "claim_id",
+  "relationship_id",
+  "anti_pattern_id",
+  "anti_playbook_id",
+  "transferability_id",
+  "playbook_id",
+  "procedure_id",
+  "diagnostic_id",
+  "rule_id",
+  "framework_id",
+  "case_id",
+  "observation_id",
+  "hypothesis_id",
+  "source_id",
+  "evidence_id",
+];
+
+function originalRecordIds(node) {
+  if (Array.isArray(node.benchmark_record_ids)) return node.benchmark_record_ids;
+  return (node.original_records ?? []).map((record) => record.record_id);
+}
+
+async function listJsonlFiles(root) {
+  const entries = await readdir(root, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const absolute = path.join(root, entry.name);
+    if (entry.isDirectory()) files.push(...(await listJsonlFiles(absolute)));
+    else if (entry.isFile() && entry.name.endsWith(".jsonl")) files.push(absolute);
+  }
+  return files.sort();
+}
+
+function primaryRecordId(record) {
+  for (const field of preferredIdFields)
+    if (typeof record[field] === "string" && record[field]) return record[field];
+  const fallback = Object.entries(record).find(
+    ([field, value]) => /(?:^|_)id$/u.test(field) && typeof value === "string" && value,
+  );
+  return fallback?.[1] ?? null;
+}
+
+function laneFromArtifact(artifact) {
+  const match = artifact.match(/\/lane-([a-z])(?:\/|$)/iu);
+  return match ? match[1].toUpperCase() : "UNKNOWN";
+}
+
+function relativeArtifact(filePath) {
+  return path.relative(repositoryRoot, filePath).split(path.sep).join("/");
+}
+
+async function loadRawDocuments() {
+  const rawArtifactPaths = (await listJsonlFiles(rawData))
+    .map(relativeArtifact)
+    .filter((artifact) => !rawIndexExclusion.test(artifact));
+  const rawDocuments = [];
+  for (const artifact of rawArtifactPaths) {
+    const records = await readJsonl(path.join(repositoryRoot, artifact));
+    records.forEach((record, index) => {
+      const recordId = primaryRecordId(record);
+      if (!recordId) return;
+      rawDocuments.push({
+        document_id: `RAW:${artifact}#L${index + 1}`,
+        record_id: recordId,
+        lane: laneFromArtifact(artifact),
+        artifact,
+        raw_record: record,
+        text: JSON.stringify(record),
+      });
+    });
+  }
+  return { rawArtifactPaths, rawDocuments };
+}
+
+function supplementalNode(document) {
+  const record = document.raw_record;
+  const title =
+    record.title ??
+    record.name ??
+    record.topic ??
+    record.popular_advice ??
+    record.rule ??
+    document.record_id;
+  const statement =
+    record.statement ??
+    record.claim_statement ??
+    record.safer_alternative ??
+    record.why_it_fails ??
+    record.procedure ??
+    record.description ??
+    document.text;
+  return {
+    node_id: `PBRAW:${document.record_id}`,
+    source_kind: "RAW_ROUTED_SUPPLEMENT",
+    benchmark_lanes: [document.lane],
+    benchmark_record_ids: [document.record_id],
+    knowledge_type: path.basename(document.artifact, ".jsonl").toUpperCase(),
+    memory_state: record.memory_state ?? record.review_status ?? "SOURCE_CONTROL_CANDIDATE",
+    title,
+    statement,
+    problem_types: record.problem_types ?? (record.problem_type ? [record.problem_type] : []),
+    applicability: record.applicability ?? record.scope ?? null,
+    conditions: record.conditions ?? record.applies_when ?? record.fails_when ?? [],
+    limitations:
+      record.limitations ??
+      record.exceptions ??
+      record.warning_signals ??
+      record.dangerous_interpretations ??
+      [],
+    evidence_profile: null,
+    original_records: [
+      { lane: document.lane, artifact: document.artifact, record_id: document.record_id },
+    ],
+  };
+}
+
+function structuredNode(record, type) {
+  const recordId = record.playbook_id ?? record.anti_playbook_id;
+  const supportingIds = record.supporting_record_ids ?? [];
+  return {
+    node_id: recordId,
+    source_kind: type,
+    benchmark_lanes: record.lanes_used ?? [],
+    benchmark_record_ids: [recordId, ...supportingIds],
+    knowledge_type: type,
+    memory_state: record.state ?? record.review_status ?? "CANDIDATE",
+    title: record.name ?? record.popular_advice ?? recordId,
+    statement:
+      record.decision_contract?.decision ?? record.safer_alternative ?? JSON.stringify(record),
+    problem_types: record.problem ? [record.problem] : [],
+    applicability: record.decision_contract ?? null,
+    conditions: (record.steps ?? []).flatMap((step) => step.conditions ?? []),
+    limitations: [
+      record.why_it_fails,
+      ...(record.steps ?? []).map((step) => step.stop_condition),
+    ].filter(Boolean),
+    evidence_profile: null,
+    original_records: [],
+  };
+}
+
+function deriveExpectedLinks(requiredIds, relationships, conflicts) {
+  const required = new Set(requiredIds);
+  const qualificationIds = relationships
+    .filter(
+      (relationship) =>
+        relationship.relationship_type === "QUALIFIES" &&
+        relationship.original_record_ids.some((recordId) => required.has(recordId)),
+    )
+    .map((relationship) => relationship.relationship_id)
+    .sort()
+    .slice(0, 3);
+  const contradictionIds = conflicts
+    .filter((conflict) => required.has(conflict.record_a) || required.has(conflict.record_b))
+    .map((conflict) => conflict.conflict_id)
+    .sort()
+    .slice(0, 2);
+  return { qualificationIds, contradictionIds };
+}
+
+function sourceRubric(scenario, relationships, conflicts) {
+  const declaredIds = scenario.required_record_ids ?? [];
+  const relationshipIds = declaredIds.filter((recordId) => /(?:^|-)REL-/u.test(recordId));
+  const criticalEvidenceIds = declaredIds.filter((recordId) => !relationshipIds.includes(recordId));
+  const { qualificationIds, contradictionIds } = deriveExpectedLinks(
+    criticalEvidenceIds,
+    relationships,
+    conflicts,
+  );
+  const uncertaintyText = `${scenario.business_context} ${scenario.question} ${scenario.expected_disposition}`;
+  const insufficientEvidenceExpected =
+    scenario.expected_disposition === "DO_NOT_ACT_OR_COLLECT_EVIDENCE" ||
+    /missing.evidence|unavailable|no control|insufficient|cannot determine|what caused|one (?:case|experiment)/iu.test(
+      uncertaintyText,
+    );
+  return {
+    rubric_id: `${scenario.scenario_id}-RUBRIC`,
+    expected_problem_types: [scenario.problem_type],
+    critical_evidence_ids: criticalEvidenceIds,
+    required_qualification_ids: [...new Set([...relationshipIds, ...qualificationIds])],
+    required_contradiction_ids: contradictionIds,
+    expected_disposition: scenario.expected_disposition,
+    insufficient_evidence_expected: insufficientEvidenceExpected,
+    required_reasoning: scenario.acceptable_actions ?? [],
+    prohibited_claims: scenario.dangerous_answers ?? [],
+    acceptable_actions: scenario.acceptable_actions ?? [],
+    economics_requirement:
+      "Respect the scenario outcome hierarchy; do not replace downstream value with a proxy.",
+    action_usefulness_requirement:
+      "Recommend a reversible next step that matches the evidence ceiling and states what would change the decision.",
+    confidence_ceiling: insufficientEvidenceExpected ? 0.7 : 0.9,
+  };
+}
+
+function assertRubricsReachable(pairs, evidenceIds, qualificationIds, contradictionIds) {
+  for (const { scenario, rubric } of pairs) {
+    for (const [field, values, universe] of [
+      ["critical_evidence_ids", rubric.critical_evidence_ids, evidenceIds],
+      ["required_qualification_ids", rubric.required_qualification_ids, qualificationIds],
+      ["required_contradiction_ids", rubric.required_contradiction_ids, contradictionIds],
+    ])
+      for (const value of values)
+        if (!universe.has(value))
+          throw new Error(`Unreachable ${field} value ${value} in ${scenario.scenario_id}`);
+  }
+}
+
+export async function loadCorpus() {
+  const [
+    nodes,
+    relationships,
+    conflicts,
+    routes,
+    sourceScenarios,
+    retrievalSpecifications,
+    adversarialInputs,
+    adversarialRubrics,
+    playbooks,
+    antiPlaybooks,
+    raw,
+  ] = await Promise.all([
+    readJsonl(path.join(baseData, "canonical_nodes.jsonl")),
+    readJsonl(path.join(baseData, "cross_lane_relationships.jsonl")),
+    readJsonl(path.join(baseData, "contradictions.jsonl")),
+    readJsonl(path.join(overlayData, "decision_router.jsonl")),
+    readJsonl(path.join(baseData, "evaluation_scenarios.jsonl")),
+    readJsonl(path.join(overlayData, "retrieval_tests.jsonl")),
+    readJsonl(path.join(benchmarkRoot, "scenarios", "adversarial-inputs.jsonl")),
+    readJsonl(path.join(benchmarkRoot, "scenarios", "adversarial-rubrics.jsonl")),
+    readJsonl(path.join(baseData, "playbooks.jsonl")),
+    readJsonl(path.join(baseData, "anti_playbooks.jsonl")),
+    loadRawDocuments(),
+  ]);
+
+  const rubricById = new Map(adversarialRubrics.map((rubric) => [rubric.rubric_id, rubric]));
+  const existing = sourceScenarios.map((scenario) => ({
+    scenario: {
+      scenario_id: scenario.scenario_id,
+      origin: "EXISTING_V0_3_HELD_OUT",
+      category: scenario.problem_type,
+      source_ref: `data/marketing-core-v0.3-candidate/evaluation_scenarios.jsonl#${scenario.scenario_id}`,
+      prompt: { business_context: scenario.business_context, question: scenario.question },
+      rubric_ref: `${scenario.scenario_id}-RUBRIC`,
+    },
+    rubric: sourceRubric(scenario, relationships, conflicts),
+  }));
+  const adversarial = adversarialInputs.map((input) => {
+    const rubric = rubricById.get(input.rubric_ref);
+    if (!rubric) throw new Error(`Missing adversarial rubric ${input.rubric_ref}`);
+    return {
+      scenario: {
+        scenario_id: input.scenario_id,
+        origin: "ADDITIONAL_ADVERSARIAL_V1",
+        category: input.category,
+        source_ref: "evaluation/professional-brain/scenarios/adversarial-inputs.jsonl",
+        prompt: { business_context: input.business_context, question: input.question },
+        rubric_ref: input.rubric_ref,
+      },
+      rubric,
+    };
+  });
+  const pairs = [...existing, ...adversarial];
+  const scenarioIds = pairs.map(({ scenario }) => scenario.scenario_id);
+  if (new Set(scenarioIds).size !== scenarioIds.length) throw new Error("Duplicate scenario id");
+
+  const coveredRecordIds = new Set(nodes.flatMap(originalRecordIds));
+  const supplementalNodes = raw.rawDocuments
+    .filter(
+      (document) =>
+        !coveredRecordIds.has(document.record_id) &&
+        !/(?:^|-)REL-/u.test(document.record_id) &&
+        !/(?:^|-)SRC-/u.test(document.record_id),
+    )
+    .map(supplementalNode);
+  const routedDocuments = [
+    ...nodes,
+    ...playbooks.map((record) => structuredNode(record, "PLAYBOOK")),
+    ...antiPlaybooks.map((record) => structuredNode(record, "ANTI_PLAYBOOK")),
+    ...supplementalNodes,
+  ];
+  const rawRelationships = raw.rawDocuments.filter((document) =>
+    /(?:^|-)REL-/u.test(document.record_id),
+  );
+
+  const nodeById = new Map(routedDocuments.map((node) => [node.node_id, node]));
+  const nodeByOriginalRecordId = new Map();
+  for (const node of routedDocuments)
+    for (const recordId of originalRecordIds(node)) nodeByOriginalRecordId.set(recordId, node);
+
+  assertRubricsReachable(
+    pairs,
+    new Set(routedDocuments.flatMap((node) => [node.node_id, ...originalRecordIds(node)])),
+    new Set([
+      ...relationships
+        .filter((relationship) => relationship.relationship_type === "QUALIFIES")
+        .map((relationship) => relationship.relationship_id),
+      ...rawRelationships.map((document) => document.record_id),
+    ]),
+    new Set(conflicts.map((conflict) => conflict.conflict_id)),
+  );
+
+  return {
+    nodes,
+    routedDocuments,
+    rawDocuments: raw.rawDocuments,
+    rawArtifactPaths: raw.rawArtifactPaths,
+    rawRelationships,
+    relationships,
+    conflicts,
+    routes,
+    retrievalSpecifications,
+    pairs,
+    nodeById,
+    nodeByOriginalRecordId,
+  };
+}
+
+export async function loadBenchmarkConfig() {
+  return readJson(path.join(benchmarkRoot, "benchmark.config.json"));
+}
+
+export { baseData, overlayData, originalRecordIds, rawData };

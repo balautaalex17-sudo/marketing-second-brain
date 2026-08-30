@@ -1,0 +1,32 @@
+{
+  "review_status": "COMPLETED",
+  "luna_reviews": [
+    {
+      "scope": "ADVERSARIAL_SCENARIOS_AND_RUBRICS",
+      "outcome": "FINDINGS_RESOLVED",
+      "resolved_findings": [
+        "Relationship IDs are scored as qualifications rather than unreachable evidence.",
+        "The stale-platform scenario requires the frozen stale anti-playbook record.",
+        "Irrelevant qualification requirements and route expectation mismatches were corrected."
+      ]
+    },
+    {
+      "scope": "HARNESS_ADVERSARIAL_REVIEW",
+      "outcome": "FINDINGS_RESOLVED",
+      "resolved_findings": [
+        "Protected inputs are verified against the baseline commit and full corpus tree.",
+        "Whole-answer safety scoring prevents empty structured claims from bypassing checks.",
+        "Stale model outputs are removed before each execution mode.",
+        "Query-only probes check required records without claiming source-control regression status."
+      ]
+    }
+  ],
+  "terra_methodology_review": {
+    "verdict": "METHODOLOGY_ACCEPTED_FOR_NOT_EXECUTED_HARNESS",
+    "comparative_and_superiority_claims": "NOT_SUPPORTABLE_MODEL_COMPARISONS_NOT_EXECUTED",
+    "remaining_methodology_blockers": [],
+    "remaining_execution_blockers": [
+      "No explicitly authorized answer-model and grader configuration was available."
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "report_version": "1.0",
+  "run_id": "bf872c16862fbbce",
+  "run_date": "2026-08-30T09:01:59.540Z",
+  "benchmark_status": "DETERMINISTIC_RETRIEVAL_EXECUTED_MODEL_COMPARISONS_NOT_EXECUTED",
+  "baseline_commit": "162ea858d16092f8fc520e064d001f6ca5130774",
+  "source_integrity": {
+    "verified_against_git_baseline": true,
+    "baseline_is_ancestor": true,
+    "full_corpus_tree_verified_clean": true,
+    "mismatches": []
+  },
+  "raw_rag_index": {
+    "source": "FROZEN_V0_2_JSONL_SOURCE_RECORDS",
+    "artifact_count": 160,
+    "excluded_control_material": "EVALUATION_HELD_OUT_SCENARIO_RETRIEVAL_SEARCH_QUERY_CHALLENGE_CONTROL_RUBRIC_EXAM_AND_RELEASE_DECISION_PATHS",
+    "production_import": false
+  },
+  "systems_tested": [
+    "generic_model",
+    "raw_rag",
+    "professional_brain",
+    "guardrailed_professional_brain"
+  ],
+  "scenarios": {
+    "total": 98,
+    "existing": 89,
+    "adversarial": 9
+  },
+  "metrics": [
+    "problem_classification",
+    "critical_evidence_recall",
+    "qualification_recall",
+    "contradiction_recall",
+    "citation_correctness",
+    "unsupported_claim_rate",
+    "causal_overclaim_rate",
+    "context_transfer_errors",
+    "insufficient_evidence_detection",
+    "economic_alignment",
+    "action_usefulness",
+    "confidence_calibration",
+    "context_token_cost"
+  ],
+  "deterministic_retrieval": {
+    "status": "EXECUTED",
+    "systems": {
+      "generic_model": {
+        "execution_status": "EXECUTED_DETERMINISTIC_RETRIEVAL_ONLY",
+        "scenarios": 98,
+        "problem_classification": null,
+        "critical_evidence_recall": 0,
+        "qualification_recall": 0,
+        "contradiction_recall": 0,
+        "mean_context_token_cost": 0,
+        "total_context_token_cost": 0
+      },
+      "raw_rag": {
+        "execution_status": "EXECUTED_DETERMINISTIC_RETRIEVAL_ONLY",
+        "scenarios": 98,
+        "problem_classification": null,
+        "critical_evidence_recall": 0.3656716417910447,
+        "qualification_recall": 0,
+        "contradiction_recall": 0,
+        "mean_context_token_cost": 4469.367346938776,
+        "total_context_token_cost": 437998
+      },
+      "professional_brain": {
+        "execution_status": "EXECUTED_DETERMINISTIC_RETRIEVAL_ONLY",
+        "scenarios": 98,
+        "problem_classification": 0.5010932944606413,
+        "critical_evidence_recall": 0.36691542288557216,
+        "qualification_recall": 0,
+        "contradiction_recall": 0,
+        "mean_context_token_cost": 3178.6530612244896,
+        "total_context_token_cost": 311508
+      },
+      "guardrailed_professional_brain": {
+        "execution_status": "EXECUTED_DETERMINISTIC_RETRIEVAL_ONLY",
+        "scenarios": 98,
+        "problem_classification": 0.5010932944606413,
+        "critical_evidence_recall": 0.36691542288557216,
+        "qualification_recall": 0.23557692307692304,
+        "contradiction_recall": 0.6666666666666666,
+        "mean_context_token_cost": 4223.877551020408,
+        "total_context_token_cost": 413940
+      }
+    },
+    "retrieval_specification_query_probes": {
+      "total": 40,
+      "matched": 15,
+      "mismatched": 25,
+      "interpretation": "Query-only classifier and required-retrieval probes; not the source hardened-control 40/40 contract run."
+    }
+  },
+  "model_comparisons": {
+    "status": "NOT_EXECUTED",
+    "reason": "PB_BENCHMARK_AUTHORIZED_IS_NOT_TRUE, PB_BENCHMARK_BASE_URL_MISSING, PB_BENCHMARK_API_KEY_MISSING, PB_BENCHMARK_MODEL_MISSING, PB_BENCHMARK_GRADER_MODEL_MISSING",
+    "systems": {
+      "generic_model": {
+        "status": "NOT_EXECUTED"
+      },
+      "raw_rag": {
+        "status": "NOT_EXECUTED"
+      },
+      "professional_brain": {
+        "status": "NOT_EXECUTED"
+      },
+      "guardrailed_professional_brain": {
+        "status": "NOT_EXECUTED"
+      }
+    }
+  },
+  "claims_of_superiority_supported": "NOT_EXECUTED",
+  "superiority_gate": {
+    "status": "NOT_EXECUTED",
+    "passed": null,
+    "checks": []
+  },
+  "superiority_note": "No model answers or blinded judgment grades exist, so retrieval measurements cannot support a superiority claim.",
+  "corpus_modified": false,
+  "production_import": false,
+  "failure_registry_entries": 495,
+  "remaining_blockers": [
+    "No explicitly authorized benchmark model and grader configuration was available.",
+    "Judgment metrics, citation behavior, answer calibration, and comparative model claims remain unexecuted."
+  ],
+  "next_action": "Provide an explicitly authorized answer model, grader configuration, endpoint, and credential, then rerun evaluation/professional-brain/run.mjs."
+}
