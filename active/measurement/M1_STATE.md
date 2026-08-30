@@ -3,10 +3,10 @@
 ## Candidate
 
 - label: `MEASUREMENT_M1_PERSISTENCE_CANDIDATE_1`
-- source status: `DATABASE_SOURCE_CANDIDATE_NOT_DEPLOYED`
-- branch: `feat/measurement-m1-persistence`
-- baseline: `fca95475a35730b0e64fa260819a845b950aa2f5`
-- source freeze: post-Track-A rebase and complete rerun passed
+- source status: `NONPRODUCTION_STAGING_VERIFIED_NOT_PRODUCTION_DEPLOYED`
+- verification branch: `release/staging-verification-c6-m1`
+- integration baseline: `ed15b4e5e6e6ea736325d555b108d50b0e22a723`
+- hosted migration: `20260830140231 measurement_m1_persistence`
 
 ## Scope status
 
@@ -22,7 +22,7 @@
 - Measurement M0 plus M1 application tests: 26/26 passed.
 - Measurement M1 pgTAP: 123/123 passed against the hosted development database inside one
   rollback-only transaction.
-- Full configured TypeScript runtime suite after Candidate.6 rebase: 45 files and 455 tests passed.
+- Full configured repository suite after integration: 55 files and 586 tests passed.
 - TypeScript, lint, formatting, documentation validation, and production build passed.
 - Fourteen private tables have RLS and business/tenant scope, including governed identity
   definitions and normalized immutable snapshot records.
@@ -34,8 +34,13 @@
 
 ## Post-Track-A gate
 
-Track A is present in `origin/main`. Track B rebased onto verification commit `0e26218`, moved the
-Measurement migration after Candidate.6's final lifecycle migration, and passed the post-rebase
-repository, Product Brain, Measurement, database, and production-build checks. Candidate.6 owner
-erasure is proven to cascade through Measurement without weakening ordinary append-only behavior.
-No database migration has been deployed.
+Track A applied the exact M1 migration after Candidate.6's lifecycle migration to authorized
+nonproduction staging. M1 pgTAP passed 123/123 on the committed schema, generated types include all
+14 RLS tables and RPCs, and every Measurement table is empty after rollback fixtures and browser
+cleanup. Candidate.6 owner erasure remains proven to cascade through Measurement without weakening
+ordinary append-only behavior.
+
+Measurement M2 passed 15/15 pgTAP only inside a rollback overlay. M2 is absent from hosted migration
+history and `measurement_m2_require_import_editor()` is absent from staging. Neither M1 nor M2 is a
+production deployment; live connectors, diagnosis integration, Experiment Ledger persistence, and
+consequential actions remain unapproved.

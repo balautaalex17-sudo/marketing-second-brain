@@ -10,7 +10,7 @@ const roleSchema = z.enum(["owner", "admin", "editor", "viewer"]);
 const memberSchema = z.object({
   user_id: z.string().uuid(),
   role: roleSchema,
-  created_at: z.string().datetime(),
+  created_at: z.string().datetime({ offset: true }),
 });
 
 interface BusinessMembershipRpcClient {

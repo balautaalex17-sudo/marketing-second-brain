@@ -1,5 +1,7 @@
 import "server-only";
 
+import { randomUUID } from "node:crypto";
+
 import { z } from "zod";
 
 import { canManageKnowledge } from "@/lib/auth/permissions";
@@ -735,21 +737,29 @@ export async function createBusiness(input: {
     })
     .parse(input);
   const service = await context(true);
-  const { data, error } = await service.client
+  const businessId = randomUUID();
+  const { error: insertError } = await service.client.from("businesses").insert({
+    id: businessId,
+    tenant_id: service.tenantId,
+    name: values.name,
+    slug: values.slug,
+    description: values.description ?? null,
+    industry: values.industry ?? null,
+    website_url: values.websiteUrl ?? null,
+    created_by: service.userId,
+    updated_by: service.userId,
+  });
+  if (insertError) databaseError();
+
+  // The business-scoped SELECT policy becomes true only after the insert trigger
+  // commits the creator's business membership, so read the row in a second request.
+  const { data, error: selectError } = await service.client
     .from("businesses")
-    .insert({
-      tenant_id: service.tenantId,
-      name: values.name,
-      slug: values.slug,
-      description: values.description ?? null,
-      industry: values.industry ?? null,
-      website_url: values.websiteUrl ?? null,
-      created_by: service.userId,
-      updated_by: service.userId,
-    })
     .select()
+    .eq("id", businessId)
+    .eq("tenant_id", service.tenantId)
     .single();
-  if (error || !data) databaseError();
+  if (selectError || !data) databaseError();
   await audit(service, "business.created", "business", data.id);
   return data;
 }

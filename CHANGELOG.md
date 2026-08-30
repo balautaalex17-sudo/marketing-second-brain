@@ -2,6 +2,32 @@
 
 All meaningful changes to the permanent project workspace are recorded here. Dates use ISO 8601.
 
+## 2026-08-30
+
+### Track A staging and integrated-candidate review
+
+- Applied Product Brain Candidate.6, lifecycle, and Measurement M1 to authorized nonproduction
+  staging. Hosted pgTAP passed 21/21 foundation, 57/57 memory, 10/10 Marketing Core, 66/66
+  Candidate.6, 22/22 lifecycle, and 123/123 M1 assertions. M2 passed 15/15 only in a rollback
+  overlay and remains undeployed.
+- Fixed deterministic release blockers: a date-decaying M1 fixture, wrong historical pgTAP schema
+  boundaries, Node/npm lockfile drift, the business-create `RETURNING`/RLS membership timing bug,
+  and PostgreSQL `+00:00` membership timestamp validation.
+- Regenerated hosted Supabase types, standardized CI on Node 22, and corrected database CI to test
+  Candidate.4 and Candidate.5 at their own migration boundaries before the final schema.
+- Passed authenticated production-build browser smoke through onboarding, business creation,
+  Inngest website ingestion, three staged candidates, raw-HTML-free export, governed erasure, and
+  complete fixture cleanup with zero browser errors.
+- Passed the integrated repository gate: 55 Vitest files, 586 tests, candidate validators,
+  connector conformance, typecheck, lint, formatting, and the 17-route production build.
+- Reviewed the parallel source candidates. M2, Bridge, Diagnostician, Ledger, connector harness,
+  and Professional benchmark are not release-ready; model comparisons are unexecuted, connector
+  credentials need a stronger reference grammar, and Product extraction benchmark Track H is
+  absent.
+- Kept remote `main`, production, and consequential actions unchanged. GitHub branch protection,
+  the first corrected CI run, advisor disposition, human/rights/legal review, release approval,
+  and live model/provider/customer evidence remain open.
+
 ## 2026-08-29
 
 ### Private Product Brain v0.1.1 Candidate.6 hardening

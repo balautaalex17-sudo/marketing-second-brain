@@ -1,10 +1,10 @@
 # Product Brain Candidate.6 State
 
 ```yaml
-track: TRACK_A_PRIVATE_PRODUCT_BRAIN
-baseline_commit: fca95475a35730b0e64fa260819a845b950aa2f5
-baseline_branch: origin/main
-working_branch: fix/product-brain-candidate-6
+track: TRACK_A_STAGING_AND_RELEASE_VERIFICATION
+baseline_commit: ed15b4e5e6e6ea736325d555b108d50b0e22a723
+baseline_branch: chore/push-everything-main-20260830
+working_branch: release/staging-verification-c6-m1
 candidate_5:
   contract_id: PRIVATE_PRODUCT_BRAIN_V0_1_1_CANDIDATE_5
   freeze_commit: 621bb6ac7ae2c159e0dc140f1c6aa20d4afc4b8b
@@ -18,7 +18,7 @@ candidate_6:
   implementation_hash: a20dd12dbe8a279db3959468591e0c7a24dbeaa43da016915abfa6835715b486
   implementation_commit: 2a758d6c495c08564d80c8efd788a40d6ab34376
   manifest_hash: d841686a4fb4930e551f11df8a13a0adfdd17d1ca415eb453d838e4327ad2dff
-  status: INTERNAL_BETA_CANDIDATE_NOT_DEPLOYED
+  status: NONPRODUCTION_STAGING_VERIFIED_NOT_PRODUCTION_APPROVED
 scope:
   measurement_m0_modified: false
   professional_lane_data_modified: false
@@ -29,7 +29,7 @@ verification:
   candidate_5_byte_freeze: PASS
   candidate_6_release_controls: 18/18 PASS
   candidate_6_freeze_tests: 3/3 PASS
-  product_runtime: 58/58 PASS
+  repository_vitest: 55 files / 586 tests PASS
   professional_synthesis: 14/14 PASS
   professional_hardening: 103/103 PASS
   typecheck: PASS
@@ -37,15 +37,19 @@ verification:
   formatting: PASS
   integration_check: PASS
   production_build: PASS
-  repository_check: BLOCKED_191_PASS_242_FAIL_LANE_A_CHILD_PROCESS_OUTPUT
+  repository_check: PASS
   database_reset: BLOCKED_DOCKER_UNAVAILABLE
-  database_pgtap: BLOCKED_LOCAL_POSTGRES_UNAVAILABLE
+  hosted_database_pgtap: 21/21 + 57/57 + 10/10 + 66/66 + 22/22 + 123/123 PASS
+  authenticated_browser_inngest_export_erasure: PASS
 agents:
   luna: COMPLETE_FINDINGS_REPRODUCED_AND_FIXED
   terra: COMPLETE_READ_ONLY_NO_HIGH_CRITICAL
   terra_verdict: SHIP_INTERNAL_BETA
 deployment:
-  hosted_schema_committed: false
+  hosted_schema_committed: true
+  hosted_environment: NONPRODUCTION_STAGING_ONLY
+  measurement_m1_committed: true
+  measurement_m2_committed: false
   production_customer_ready: false
 ```
 
@@ -82,13 +86,14 @@ source, first-use source race, crash recovery, and RPC-scope findings were
 reproduced and fixed by the parent. One parser-only supersession proposal was
 rejected because identical content must remain unsuperseded.
 
-The fresh read-only Terra review found no evidence-backed HIGH or CRITICAL
-blocker and returned `SHIP_INTERNAL_BETA`. Database migration execution,
-pgTAP, generated types, authenticated browser smoke, and the remaining release
-gates are still required before staged deployment.
+Candidate.6, lifecycle, and Measurement M1 are now committed to the authorized
+nonproduction staging project. Hosted pgTAP, regenerated types, an authenticated
+production-build browser journey, Inngest processing, export, erasure, and fixture cleanup pass.
+The smoke also reproduced and fixed the business-creation RLS timing bug and PostgreSQL
+timezone-offset parsing bug.
 
-The repository-wide gate reaches the full test suite after documentation,
-formatting, lint, TypeScript, candidate validation, Product, and Professional
-checks pass. It then reproduces the baseline Lane A mutation-harness failure:
-191 tests pass and 242 fail because validator child processes return empty
-output. No Lane A or Measurement file is changed by Candidate.6.
+The repository-wide gate passes documentation, formatting, lint, TypeScript, candidate validation,
+55 Vitest files with 586 tests, connector conformance, and the 17-route production build. Production
+release is still blocked by the first real corrected GitHub database job, branch protection,
+Supabase-advisor disposition, human/rights/legal and release-owner approval, and live
+model/provider/customer evidence. Consequential actions remain disabled.

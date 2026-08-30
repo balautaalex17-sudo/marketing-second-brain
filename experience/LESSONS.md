@@ -120,6 +120,36 @@
 **Applicability:** Future Context Builder packets, Product Brain evidence, approvals, action executors, and any versioned control overlay.
 **Next action:** Keep live integration fail-closed until authorized model/RAG, tenant, human, and rights gates pass.
 
+## Lesson — 2026-08-30
+
+**Context:** Hosted rollback suites span several immutable Product Brain candidates and a Measurement fixture with date windows.
+**Observation:** Final-schema execution broke a historical RPC contract by design, while wall-clock-relative fixture data drifted outside a fixed validity window.
+**Lesson:** Determinism requires both fixed inputs and the correct historical schema boundary.
+**Evidence:** Candidate.4's public RPC failure on Candidate.6, the corrected version-bounded CI resets, and M1's restored 123/123 fixed-timestamp pass.
+**Confidence:** LOCAL_LESSON.
+**Applicability:** Every migration chain with frozen candidates, enums, time windows, or rollback fixtures.
+**Next action:** Keep version-bounded suites in CI and reject `now()` in fixtures unless the clock behavior itself is under test.
+
+## Lesson — 2026-08-30
+
+**Context:** A new business must be immediately private to its explicit business members.
+**Observation:** The INSERT policy allowed a tenant owner, but an immediate returned-row SELECT needed a membership that an after-insert trigger had not made visible to that check yet.
+**Lesson:** RLS, triggers, and `RETURNING` form one transaction-order contract; a policy can be correct while a combined insert-and-select API call is impossible.
+**Evidence:** Live 403/Postgres RLS logs, the two-request UUID creation fix, and the passing authenticated browser journey.
+**Confidence:** LOCAL_LESSON.
+**Applicability:** Any PostgREST/Supabase insert whose SELECT authority is seeded by a trigger.
+**Next action:** Add an authenticated regression path for every trigger-created authority edge rather than relying only on service-role pgTAP setup.
+
+## Lesson — 2026-08-30
+
+**Context:** Several parallel tracks passed deterministic tests and were integrated into one local branch.
+**Observation:** Bridge readers remain injected, Diagnostician labels are synthetic, Ledger lacks database enforcement, connectors are synthetic, and Professional model grading is unexecuted.
+**Lesson:** Source integration, deterministic contract completion, staging deployment, empirical validation, and production release are separate evidence states.
+**Evidence:** The Track A/parallel review, 15/40 Professional query-probe match, `NOT_EXECUTED` model gate, and explicit Bridge/Ledger release limitations.
+**Confidence:** LOCAL_LESSON.
+**Applicability:** All future parallel agent tracks and release summaries.
+**Next action:** Require each track to name its deployment adapter, authority boundary, live evidence, and promotion gate before using the word ready.
+
 ## Lesson — YYYY-MM-DD
 
 **Context:**  

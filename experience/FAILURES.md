@@ -81,6 +81,42 @@
 **Prevention:** Give release or CI worktrees their own dependency installation when Turbopack is required; keep the Webpack build as a truthful local fallback rather than changing application code for an environment-only junction.
 **Reusable lesson:** A worktree-shared dependency junction can satisfy Node, lint, tests, and Webpack while still violating a build tool's filesystem-root policy.
 
+## Failure — 2026-08-30
+
+**What was attempted:** Re-run Measurement M1's deterministic hosted pgTAP fixture on the current date.
+**What failed:** Five imports returned `CAST_INVALID` because the fixture generated records with `now() - interval '1 day'` while its event definition ended on a fixed earlier date.
+**Root cause:** A supposedly deterministic fixture mixed a fixed definition window with wall-clock-relative records, so it decayed over time.
+**Detection:** The import error and record timestamps were compared with the fixed event-definition validity window; replacing them with a fixed in-window timestamp restored 123/123.
+**Prevention:** Keep all dates in deterministic database fixtures fixed and internally ordered unless the behavior under test is explicitly clock-relative.
+**Reusable lesson:** A migration can remain correct while a rollback fixture becomes invalid as calendar time advances.
+
+## Failure — 2026-08-30
+
+**What was attempted:** Run historical Product Brain pgTAP suites only after rebuilding the latest schema.
+**What failed:** Candidate.4 test 004 called the public legacy context RPC that Candidate.6 intentionally moved out of the public API.
+**Root cause:** The CI sequence treated historical contract tests as final-schema tests instead of testing each frozen candidate at its migration boundary.
+**Detection:** The same final-schema failure reproduced twice while Candidate.6's own 66/66 and lifecycle 22/22 suites passed.
+**Prevention:** Reset through Candidate.4 and Candidate.5 separately, run their suites, then rebuild the final Candidate.6/M1/M2 schema.
+**Reusable lesson:** Forward hardening may intentionally invalidate an old public interface; historical tests need historical schemas, not weakened assertions.
+
+## Failure — 2026-08-30
+
+**What was attempted:** Refresh the lockfile with the machine's npm 11 before validating the Node 22 CI toolchain.
+**What failed:** npm 11 produced malformed empty-version optional-peer entries and `npm ci` rejected the lockfile.
+**Root cause:** The local package-manager version differed from the stable npm 10 toolchain bundled with the selected CI runtime.
+**Detection:** A clean npm 10.9.4 lockfile generation and install resolved the exact missing peer packages and passed the complete gate.
+**Prevention:** Pin release lockfile generation to the same supported Node/npm family used by CI.
+**Reusable lesson:** A lockfile is tool output; verify it with a clean install under the target runtime before treating it as source truth.
+
+## Failure — 2026-08-30
+
+**What was attempted:** Complete authenticated Product Brain browser verification against Candidate.6 staging.
+**What failed:** Business creation first returned 403/500, then the memory page rejected a valid PostgreSQL `+00:00` timestamp. An M2 rollback fixture also duplicated the owner membership already created by the business trigger.
+**Root cause:** PostgREST's immediate returned-row check ran before the after-insert business-membership trigger made the Candidate.6 SELECT policy true; the Zod schema accepted `Z` but not equivalent timezone offsets; the M2 fixture ignored automatic owner seeding.
+**Detection:** Supabase API/Postgres logs identified the RLS violation, the production server trace identified the datetime path, and the M2 unique-key error identified the duplicate owner row.
+**Prevention:** Insert a client-generated business UUID without `RETURNING`, read it after the trigger commits, accept ISO timezone offsets, and model automatic trigger side effects in fixtures.
+**Reusable lesson:** End-to-end staging tests reveal transaction-order and wire-format assumptions that unit contracts and service-role pgTAP fixtures can miss.
+
 ## Failure — YYYY-MM-DD
 
 **What was attempted:**  

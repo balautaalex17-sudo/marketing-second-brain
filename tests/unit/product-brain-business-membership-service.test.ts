@@ -42,7 +42,13 @@ describe("Product Brain business membership service", () => {
       .fn()
       .mockResolvedValueOnce({ data: "admin", error: null })
       .mockResolvedValueOnce({
-        data: [{ user_id: targetId, role: "viewer", created_at: "2026-08-29T00:00:00.000Z" }],
+        data: [
+          {
+            user_id: targetId,
+            role: "viewer",
+            created_at: "2026-08-29T00:00:00.000+00:00",
+          },
+        ],
         error: null,
       });
     createSupabaseServerClient.mockResolvedValue({ rpc });

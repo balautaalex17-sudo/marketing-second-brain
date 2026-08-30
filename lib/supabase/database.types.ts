@@ -1519,6 +1519,1150 @@ export type Database = {
           },
         ];
       };
+      measurement_attribution_claims: {
+        Row: {
+          business_id: string;
+          campaign_id: string | null;
+          channel: string | null;
+          claim_hash: string;
+          confidence: number;
+          created_at: string;
+          created_by: string;
+          id: string;
+          method: string;
+          model_version: string;
+          outcome_record_id: string;
+          outcome_record_type: Database["public"]["Enums"]["measurement_outcome_type"];
+          source_identity: string | null;
+          source_provider: string | null;
+          status: Database["public"]["Enums"]["measurement_attribution_status"];
+          supersedes_claim_id: string | null;
+          tenant_id: string;
+          touchpoint_ids: Json;
+          weight: number | null;
+          window_days: number;
+          window_kind: string;
+        };
+        Insert: {
+          business_id: string;
+          campaign_id?: string | null;
+          channel?: string | null;
+          claim_hash?: string;
+          confidence: number;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          method: string;
+          model_version: string;
+          outcome_record_id: string;
+          outcome_record_type: Database["public"]["Enums"]["measurement_outcome_type"];
+          source_identity?: string | null;
+          source_provider?: string | null;
+          status?: Database["public"]["Enums"]["measurement_attribution_status"];
+          supersedes_claim_id?: string | null;
+          tenant_id: string;
+          touchpoint_ids?: Json;
+          weight?: number | null;
+          window_days?: number;
+          window_kind: string;
+        };
+        Update: {
+          business_id?: string;
+          campaign_id?: string | null;
+          channel?: string | null;
+          claim_hash?: string;
+          confidence?: number;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          method?: string;
+          model_version?: string;
+          outcome_record_id?: string;
+          outcome_record_type?: Database["public"]["Enums"]["measurement_outcome_type"];
+          source_identity?: string | null;
+          source_provider?: string | null;
+          status?: Database["public"]["Enums"]["measurement_attribution_status"];
+          supersedes_claim_id?: string | null;
+          tenant_id?: string;
+          touchpoint_ids?: Json;
+          weight?: number | null;
+          window_days?: number;
+          window_kind?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "measurement_attribution_claim_supersedes_claim_id_tenant_i_fkey";
+            columns: ["supersedes_claim_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "measurement_attribution_claims";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+          {
+            foreignKeyName: "measurement_attribution_claims_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+        ];
+      };
+      measurement_event_definitions: {
+        Row: {
+          approved_at: string | null;
+          approved_by: string | null;
+          business_id: string;
+          canonical_event_name: string;
+          created_at: string;
+          created_by: string;
+          definition_hash: string;
+          effective_from: string;
+          effective_until: string | null;
+          id: string;
+          mapping_rule: Json;
+          required_fields: Json;
+          source_constraints: Json;
+          status: Database["public"]["Enums"]["measurement_definition_status"];
+          supersedes_definition_id: string | null;
+          tenant_id: string;
+          updated_at: string;
+          version: number;
+        };
+        Insert: {
+          approved_at?: string | null;
+          approved_by?: string | null;
+          business_id: string;
+          canonical_event_name: string;
+          created_at?: string;
+          created_by: string;
+          definition_hash?: string;
+          effective_from: string;
+          effective_until?: string | null;
+          id?: string;
+          mapping_rule?: Json;
+          required_fields?: Json;
+          source_constraints?: Json;
+          status?: Database["public"]["Enums"]["measurement_definition_status"];
+          supersedes_definition_id?: string | null;
+          tenant_id: string;
+          updated_at?: string;
+          version: number;
+        };
+        Update: {
+          approved_at?: string | null;
+          approved_by?: string | null;
+          business_id?: string;
+          canonical_event_name?: string;
+          created_at?: string;
+          created_by?: string;
+          definition_hash?: string;
+          effective_from?: string;
+          effective_until?: string | null;
+          id?: string;
+          mapping_rule?: Json;
+          required_fields?: Json;
+          source_constraints?: Json;
+          status?: Database["public"]["Enums"]["measurement_definition_status"];
+          supersedes_definition_id?: string | null;
+          tenant_id?: string;
+          updated_at?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "measurement_event_definitions_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+          {
+            foreignKeyName: "measurement_event_definitions_supersedes_definition_id_ten_fkey";
+            columns: ["supersedes_definition_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "measurement_event_definitions";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+        ];
+      };
+      measurement_events: {
+        Row: {
+          business_id: string;
+          canonical_idempotency_key: string;
+          created_at: string;
+          created_by: string;
+          duplicate_status: Database["public"]["Enums"]["measurement_duplicate_status"];
+          event_definition_id: string;
+          event_definition_version: number;
+          event_name: string;
+          event_version: string;
+          id: string;
+          identifiers: Json;
+          input_hash: string;
+          lineage_kind: Database["public"]["Enums"]["measurement_lineage_kind"];
+          lineage_reason: string | null;
+          lineage_target_id: string | null;
+          metadata: Json;
+          occurred_at: string;
+          properties: Json;
+          provider_event_id: string | null;
+          received_at: string;
+          source_identity: string;
+          source_provider: string;
+          source_record_id: string;
+          tenant_id: string;
+        };
+        Insert: {
+          business_id: string;
+          canonical_idempotency_key: string;
+          created_at?: string;
+          created_by: string;
+          duplicate_status?: Database["public"]["Enums"]["measurement_duplicate_status"];
+          event_definition_id: string;
+          event_definition_version: number;
+          event_name: string;
+          event_version?: string;
+          id: string;
+          identifiers?: Json;
+          input_hash: string;
+          lineage_kind?: Database["public"]["Enums"]["measurement_lineage_kind"];
+          lineage_reason?: string | null;
+          lineage_target_id?: string | null;
+          metadata?: Json;
+          occurred_at: string;
+          properties?: Json;
+          provider_event_id?: string | null;
+          received_at: string;
+          source_identity: string;
+          source_provider: string;
+          source_record_id: string;
+          tenant_id: string;
+        };
+        Update: {
+          business_id?: string;
+          canonical_idempotency_key?: string;
+          created_at?: string;
+          created_by?: string;
+          duplicate_status?: Database["public"]["Enums"]["measurement_duplicate_status"];
+          event_definition_id?: string;
+          event_definition_version?: number;
+          event_name?: string;
+          event_version?: string;
+          id?: string;
+          identifiers?: Json;
+          input_hash?: string;
+          lineage_kind?: Database["public"]["Enums"]["measurement_lineage_kind"];
+          lineage_reason?: string | null;
+          lineage_target_id?: string | null;
+          metadata?: Json;
+          occurred_at?: string;
+          properties?: Json;
+          provider_event_id?: string | null;
+          received_at?: string;
+          source_identity?: string;
+          source_provider?: string;
+          source_record_id?: string;
+          tenant_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "measurement_events_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+          {
+            foreignKeyName: "measurement_events_event_definition_id_tenant_id_business__fkey";
+            columns: ["event_definition_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "measurement_event_definitions";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+          {
+            foreignKeyName: "measurement_events_lineage_target_id_tenant_id_business_id_fkey";
+            columns: ["lineage_target_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "measurement_events";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+        ];
+      };
+      measurement_financial_coverage: {
+        Row: {
+          business_id: string;
+          component_statuses: Json;
+          created_at: string;
+          created_by: string;
+          evaluated_at: string;
+          id: string;
+          included_cost_categories: Json;
+          metric_definition_id: string | null;
+          metric_definition_version: number | null;
+          missing_cost_categories: Json;
+          reporting_currency: string;
+          source: string;
+          status: Database["public"]["Enums"]["measurement_coverage_status"];
+          tenant_id: string;
+        };
+        Insert: {
+          business_id: string;
+          component_statuses?: Json;
+          created_at?: string;
+          created_by: string;
+          evaluated_at: string;
+          id?: string;
+          included_cost_categories?: Json;
+          metric_definition_id?: string | null;
+          metric_definition_version?: number | null;
+          missing_cost_categories?: Json;
+          reporting_currency: string;
+          source?: string;
+          status: Database["public"]["Enums"]["measurement_coverage_status"];
+          tenant_id: string;
+        };
+        Update: {
+          business_id?: string;
+          component_statuses?: Json;
+          created_at?: string;
+          created_by?: string;
+          evaluated_at?: string;
+          id?: string;
+          included_cost_categories?: Json;
+          metric_definition_id?: string | null;
+          metric_definition_version?: number | null;
+          missing_cost_categories?: Json;
+          reporting_currency?: string;
+          source?: string;
+          status?: Database["public"]["Enums"]["measurement_coverage_status"];
+          tenant_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "measurement_financial_coverag_metric_definition_id_tenant__fkey";
+            columns: ["metric_definition_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "measurement_metric_definitions";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+          {
+            foreignKeyName: "measurement_financial_coverage_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+        ];
+      };
+      measurement_financial_entries: {
+        Row: {
+          amount_minor: number;
+          business_id: string;
+          campaign_id: string | null;
+          canonical_idempotency_key: string;
+          channel_id: string | null;
+          cost_category: string | null;
+          created_at: string;
+          created_by: string;
+          currency: string;
+          duplicate_status: Database["public"]["Enums"]["measurement_duplicate_status"];
+          entry_kind: Database["public"]["Enums"]["measurement_financial_entry_kind"];
+          exchange_rate: Json | null;
+          id: string;
+          identifiers: Json;
+          input_hash: string;
+          lineage_kind: Database["public"]["Enums"]["measurement_lineage_kind"];
+          lineage_reason: string | null;
+          lineage_target_id: string | null;
+          occurred_at: string;
+          provider_entry_id: string | null;
+          received_at: string;
+          recognition_metadata: Json;
+          related_outcome_id: string | null;
+          related_outcome_type: Database["public"]["Enums"]["measurement_outcome_type"] | null;
+          source_identity: string;
+          source_provider: string;
+          source_record_id: string;
+          tenant_id: string;
+        };
+        Insert: {
+          amount_minor: number;
+          business_id: string;
+          campaign_id?: string | null;
+          canonical_idempotency_key: string;
+          channel_id?: string | null;
+          cost_category?: string | null;
+          created_at?: string;
+          created_by: string;
+          currency: string;
+          duplicate_status?: Database["public"]["Enums"]["measurement_duplicate_status"];
+          entry_kind: Database["public"]["Enums"]["measurement_financial_entry_kind"];
+          exchange_rate?: Json | null;
+          id: string;
+          identifiers?: Json;
+          input_hash: string;
+          lineage_kind?: Database["public"]["Enums"]["measurement_lineage_kind"];
+          lineage_reason?: string | null;
+          lineage_target_id?: string | null;
+          occurred_at: string;
+          provider_entry_id?: string | null;
+          received_at: string;
+          recognition_metadata?: Json;
+          related_outcome_id?: string | null;
+          related_outcome_type?: Database["public"]["Enums"]["measurement_outcome_type"] | null;
+          source_identity: string;
+          source_provider: string;
+          source_record_id: string;
+          tenant_id: string;
+        };
+        Update: {
+          amount_minor?: number;
+          business_id?: string;
+          campaign_id?: string | null;
+          canonical_idempotency_key?: string;
+          channel_id?: string | null;
+          cost_category?: string | null;
+          created_at?: string;
+          created_by?: string;
+          currency?: string;
+          duplicate_status?: Database["public"]["Enums"]["measurement_duplicate_status"];
+          entry_kind?: Database["public"]["Enums"]["measurement_financial_entry_kind"];
+          exchange_rate?: Json | null;
+          id?: string;
+          identifiers?: Json;
+          input_hash?: string;
+          lineage_kind?: Database["public"]["Enums"]["measurement_lineage_kind"];
+          lineage_reason?: string | null;
+          lineage_target_id?: string | null;
+          occurred_at?: string;
+          provider_entry_id?: string | null;
+          received_at?: string;
+          recognition_metadata?: Json;
+          related_outcome_id?: string | null;
+          related_outcome_type?: Database["public"]["Enums"]["measurement_outcome_type"] | null;
+          source_identity?: string;
+          source_provider?: string;
+          source_record_id?: string;
+          tenant_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "measurement_financial_entries_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+          {
+            foreignKeyName: "measurement_financial_entries_lineage_target_id_tenant_id__fkey";
+            columns: ["lineage_target_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "measurement_financial_entries";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+        ];
+      };
+      measurement_identity_definitions: {
+        Row: {
+          approved_at: string | null;
+          approved_by: string | null;
+          business_id: string;
+          created_at: string;
+          created_by: string;
+          definition_hash: string;
+          effective_from: string;
+          effective_until: string | null;
+          id: string;
+          identity_key: string;
+          identity_kinds: Json;
+          resolution_rules: Json;
+          status: Database["public"]["Enums"]["measurement_definition_status"];
+          supersedes_definition_id: string | null;
+          tenant_id: string;
+          updated_at: string;
+          version: number;
+        };
+        Insert: {
+          approved_at?: string | null;
+          approved_by?: string | null;
+          business_id: string;
+          created_at?: string;
+          created_by: string;
+          definition_hash?: string;
+          effective_from: string;
+          effective_until?: string | null;
+          id?: string;
+          identity_key: string;
+          identity_kinds?: Json;
+          resolution_rules?: Json;
+          status?: Database["public"]["Enums"]["measurement_definition_status"];
+          supersedes_definition_id?: string | null;
+          tenant_id: string;
+          updated_at?: string;
+          version: number;
+        };
+        Update: {
+          approved_at?: string | null;
+          approved_by?: string | null;
+          business_id?: string;
+          created_at?: string;
+          created_by?: string;
+          definition_hash?: string;
+          effective_from?: string;
+          effective_until?: string | null;
+          id?: string;
+          identity_key?: string;
+          identity_kinds?: Json;
+          resolution_rules?: Json;
+          status?: Database["public"]["Enums"]["measurement_definition_status"];
+          supersedes_definition_id?: string | null;
+          tenant_id?: string;
+          updated_at?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "measurement_identity_definiti_supersedes_definition_id_ten_fkey";
+            columns: ["supersedes_definition_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "measurement_identity_definitions";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+          {
+            foreignKeyName: "measurement_identity_definitions_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+        ];
+      };
+      measurement_identity_links: {
+        Row: {
+          business_id: string;
+          confidence: number | null;
+          created_at: string;
+          created_by: string;
+          id: string;
+          identity_definition_id: string;
+          identity_definition_version: number;
+          identity_kind: Database["public"]["Enums"]["measurement_identity_kind"];
+          identity_value_hash: string;
+          provenance_hash: string;
+          resolution_method: string;
+          resolved_entity_id: string | null;
+          resolved_entity_kind: string | null;
+          source_identity: string | null;
+          source_provider: string | null;
+          status: Database["public"]["Enums"]["measurement_identity_status"];
+          supersedes_link_id: string | null;
+          tenant_id: string;
+          valid_from: string | null;
+          valid_until: string | null;
+          version: number;
+        };
+        Insert: {
+          business_id: string;
+          confidence?: number | null;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          identity_definition_id: string;
+          identity_definition_version: number;
+          identity_kind: Database["public"]["Enums"]["measurement_identity_kind"];
+          identity_value_hash: string;
+          provenance_hash: string;
+          resolution_method: string;
+          resolved_entity_id?: string | null;
+          resolved_entity_kind?: string | null;
+          source_identity?: string | null;
+          source_provider?: string | null;
+          status?: Database["public"]["Enums"]["measurement_identity_status"];
+          supersedes_link_id?: string | null;
+          tenant_id: string;
+          valid_from?: string | null;
+          valid_until?: string | null;
+          version: number;
+        };
+        Update: {
+          business_id?: string;
+          confidence?: number | null;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          identity_definition_id?: string;
+          identity_definition_version?: number;
+          identity_kind?: Database["public"]["Enums"]["measurement_identity_kind"];
+          identity_value_hash?: string;
+          provenance_hash?: string;
+          resolution_method?: string;
+          resolved_entity_id?: string | null;
+          resolved_entity_kind?: string | null;
+          source_identity?: string | null;
+          source_provider?: string | null;
+          status?: Database["public"]["Enums"]["measurement_identity_status"];
+          supersedes_link_id?: string | null;
+          tenant_id?: string;
+          valid_from?: string | null;
+          valid_until?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "measurement_identity_links_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+          {
+            foreignKeyName: "measurement_identity_links_identity_definition_id_tenant_i_fkey";
+            columns: ["identity_definition_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "measurement_identity_definitions";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+          {
+            foreignKeyName: "measurement_identity_links_supersedes_link_id_tenant_id_bu_fkey";
+            columns: ["supersedes_link_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "measurement_identity_links";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+        ];
+      };
+      measurement_import_runs: {
+        Row: {
+          accepted_count: number;
+          atomicity_policy: string;
+          business_id: string;
+          committed_at: string | null;
+          committed_count: number;
+          created_at: string;
+          duplicate_count: number;
+          error_message: string | null;
+          id: string;
+          idempotency_key: string;
+          input_format: string;
+          input_hash: string;
+          rejected_count: number;
+          requested_by: string;
+          row_count: number;
+          status: Database["public"]["Enums"]["measurement_import_status"];
+          tenant_id: string;
+          updated_at: string;
+        };
+        Insert: {
+          accepted_count?: number;
+          atomicity_policy?: string;
+          business_id: string;
+          committed_at?: string | null;
+          committed_count?: number;
+          created_at?: string;
+          duplicate_count?: number;
+          error_message?: string | null;
+          id?: string;
+          idempotency_key: string;
+          input_format?: string;
+          input_hash: string;
+          rejected_count?: number;
+          requested_by: string;
+          row_count?: number;
+          status?: Database["public"]["Enums"]["measurement_import_status"];
+          tenant_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          accepted_count?: number;
+          atomicity_policy?: string;
+          business_id?: string;
+          committed_at?: string | null;
+          committed_count?: number;
+          created_at?: string;
+          duplicate_count?: number;
+          error_message?: string | null;
+          id?: string;
+          idempotency_key?: string;
+          input_format?: string;
+          input_hash?: string;
+          rejected_count?: number;
+          requested_by?: string;
+          row_count?: number;
+          status?: Database["public"]["Enums"]["measurement_import_status"];
+          tenant_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "measurement_import_runs_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+        ];
+      };
+      measurement_metric_definitions: {
+        Row: {
+          approved_at: string | null;
+          approved_by: string | null;
+          business_id: string;
+          cohort_window: Json | null;
+          created_at: string;
+          created_by: string;
+          definition_hash: string;
+          definition_payload: Json;
+          effective_from: string;
+          effective_until: string | null;
+          event_names: Json;
+          financial_entry_kinds: Json;
+          id: string;
+          included_cost_categories: Json;
+          kind: Database["public"]["Enums"]["measurement_metric_kind"];
+          metric_key: string;
+          owner_id: string;
+          reporting_currency: string | null;
+          status: Database["public"]["Enums"]["measurement_definition_status"];
+          supersedes_definition_id: string | null;
+          tenant_id: string;
+          updated_at: string;
+          version: number;
+        };
+        Insert: {
+          approved_at?: string | null;
+          approved_by?: string | null;
+          business_id: string;
+          cohort_window?: Json | null;
+          created_at?: string;
+          created_by: string;
+          definition_hash?: string;
+          definition_payload?: Json;
+          effective_from: string;
+          effective_until?: string | null;
+          event_names?: Json;
+          financial_entry_kinds?: Json;
+          id?: string;
+          included_cost_categories?: Json;
+          kind: Database["public"]["Enums"]["measurement_metric_kind"];
+          metric_key: string;
+          owner_id: string;
+          reporting_currency?: string | null;
+          status?: Database["public"]["Enums"]["measurement_definition_status"];
+          supersedes_definition_id?: string | null;
+          tenant_id: string;
+          updated_at?: string;
+          version: number;
+        };
+        Update: {
+          approved_at?: string | null;
+          approved_by?: string | null;
+          business_id?: string;
+          cohort_window?: Json | null;
+          created_at?: string;
+          created_by?: string;
+          definition_hash?: string;
+          definition_payload?: Json;
+          effective_from?: string;
+          effective_until?: string | null;
+          event_names?: Json;
+          financial_entry_kinds?: Json;
+          id?: string;
+          included_cost_categories?: Json;
+          kind?: Database["public"]["Enums"]["measurement_metric_kind"];
+          metric_key?: string;
+          owner_id?: string;
+          reporting_currency?: string | null;
+          status?: Database["public"]["Enums"]["measurement_definition_status"];
+          supersedes_definition_id?: string | null;
+          tenant_id?: string;
+          updated_at?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "measurement_metric_definition_supersedes_definition_id_ten_fkey";
+            columns: ["supersedes_definition_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "measurement_metric_definitions";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+          {
+            foreignKeyName: "measurement_metric_definitions_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+        ];
+      };
+      measurement_quality_assessments: {
+        Row: {
+          business_id: string;
+          comparability: Database["public"]["Enums"]["measurement_comparability"];
+          created_at: string;
+          created_by: string;
+          evaluated_at: string;
+          id: string;
+          input_hash: string;
+          issues: Json;
+          policy_version: string;
+          status: Database["public"]["Enums"]["measurement_quality_status"];
+          tenant_id: string;
+          use_eligibility: Json;
+          window_from: string;
+          window_to: string;
+        };
+        Insert: {
+          business_id: string;
+          comparability: Database["public"]["Enums"]["measurement_comparability"];
+          created_at?: string;
+          created_by: string;
+          evaluated_at?: string;
+          id?: string;
+          input_hash: string;
+          issues?: Json;
+          policy_version: string;
+          status: Database["public"]["Enums"]["measurement_quality_status"];
+          tenant_id: string;
+          use_eligibility: Json;
+          window_from: string;
+          window_to: string;
+        };
+        Update: {
+          business_id?: string;
+          comparability?: Database["public"]["Enums"]["measurement_comparability"];
+          created_at?: string;
+          created_by?: string;
+          evaluated_at?: string;
+          id?: string;
+          input_hash?: string;
+          issues?: Json;
+          policy_version?: string;
+          status?: Database["public"]["Enums"]["measurement_quality_status"];
+          tenant_id?: string;
+          use_eligibility?: Json;
+          window_from?: string;
+          window_to?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "measurement_quality_assessments_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+        ];
+      };
+      measurement_snapshot_records: {
+        Row: {
+          business_id: string;
+          created_at: string;
+          id: string;
+          record_hash: string;
+          record_id: string;
+          record_kind: Database["public"]["Enums"]["measurement_snapshot_record_kind"];
+          record_order: number;
+          record_version: number | null;
+          snapshot_id: string;
+          tenant_id: string;
+        };
+        Insert: {
+          business_id: string;
+          created_at?: string;
+          id?: string;
+          record_hash: string;
+          record_id: string;
+          record_kind: Database["public"]["Enums"]["measurement_snapshot_record_kind"];
+          record_order: number;
+          record_version?: number | null;
+          snapshot_id: string;
+          tenant_id: string;
+        };
+        Update: {
+          business_id?: string;
+          created_at?: string;
+          id?: string;
+          record_hash?: string;
+          record_id?: string;
+          record_kind?: Database["public"]["Enums"]["measurement_snapshot_record_kind"];
+          record_order?: number;
+          record_version?: number | null;
+          snapshot_id?: string;
+          tenant_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "measurement_snapshot_records_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+          {
+            foreignKeyName: "measurement_snapshot_records_snapshot_id_tenant_id_busines_fkey";
+            columns: ["snapshot_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "measurement_snapshots";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+        ];
+      };
+      measurement_snapshots: {
+        Row: {
+          attribution_refs: Json;
+          behavioral_events: Json;
+          business_id: string;
+          comparability: Database["public"]["Enums"]["measurement_comparability"];
+          content_hash: string;
+          content_hash_algorithm: string;
+          coverage_refs: Json;
+          created_at: string;
+          created_by: string;
+          definition_refs: Json;
+          effective_at: string;
+          event_definition_refs: Json;
+          financial_entries: Json;
+          id: string;
+          identity_definition_refs: Json;
+          identity_refs: Json;
+          quality_assessment_id: string;
+          replaces_snapshot_id: string | null;
+          revision: number;
+          tenant_id: string;
+          watermark_refs: Json;
+          window_from: string;
+          window_to: string;
+        };
+        Insert: {
+          attribution_refs?: Json;
+          behavioral_events?: Json;
+          business_id: string;
+          comparability: Database["public"]["Enums"]["measurement_comparability"];
+          content_hash: string;
+          content_hash_algorithm?: string;
+          coverage_refs?: Json;
+          created_at?: string;
+          created_by: string;
+          definition_refs?: Json;
+          effective_at: string;
+          event_definition_refs?: Json;
+          financial_entries?: Json;
+          id?: string;
+          identity_definition_refs?: Json;
+          identity_refs?: Json;
+          quality_assessment_id: string;
+          replaces_snapshot_id?: string | null;
+          revision: number;
+          tenant_id: string;
+          watermark_refs?: Json;
+          window_from: string;
+          window_to: string;
+        };
+        Update: {
+          attribution_refs?: Json;
+          behavioral_events?: Json;
+          business_id?: string;
+          comparability?: Database["public"]["Enums"]["measurement_comparability"];
+          content_hash?: string;
+          content_hash_algorithm?: string;
+          coverage_refs?: Json;
+          created_at?: string;
+          created_by?: string;
+          definition_refs?: Json;
+          effective_at?: string;
+          event_definition_refs?: Json;
+          financial_entries?: Json;
+          id?: string;
+          identity_definition_refs?: Json;
+          identity_refs?: Json;
+          quality_assessment_id?: string;
+          replaces_snapshot_id?: string | null;
+          revision?: number;
+          tenant_id?: string;
+          watermark_refs?: Json;
+          window_from?: string;
+          window_to?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "measurement_snapshots_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+          {
+            foreignKeyName: "measurement_snapshots_quality_assessment_id_tenant_id_busi_fkey";
+            columns: ["quality_assessment_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "measurement_quality_assessments";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+          {
+            foreignKeyName: "measurement_snapshots_replaces_snapshot_id_tenant_id_busin_fkey";
+            columns: ["replaces_snapshot_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "measurement_snapshots";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+        ];
+      };
+      measurement_source_watermarks: {
+        Row: {
+          business_id: string;
+          captured_at: string;
+          created_at: string;
+          created_by: string;
+          definition_version: string | null;
+          expected_delay_seconds: number;
+          id: string;
+          known_gaps: Json;
+          last_successful_import: string | null;
+          late_data_threshold_seconds: number;
+          occurred_through: string;
+          received_through: string;
+          source_health: string;
+          source_identity: string;
+          source_provider: string;
+          source_status: Database["public"]["Enums"]["measurement_watermark_status"];
+          tenant_id: string;
+        };
+        Insert: {
+          business_id: string;
+          captured_at: string;
+          created_at?: string;
+          created_by: string;
+          definition_version?: string | null;
+          expected_delay_seconds?: number;
+          id?: string;
+          known_gaps?: Json;
+          last_successful_import?: string | null;
+          late_data_threshold_seconds?: number;
+          occurred_through: string;
+          received_through: string;
+          source_health?: string;
+          source_identity: string;
+          source_provider: string;
+          source_status: Database["public"]["Enums"]["measurement_watermark_status"];
+          tenant_id: string;
+        };
+        Update: {
+          business_id?: string;
+          captured_at?: string;
+          created_at?: string;
+          created_by?: string;
+          definition_version?: string | null;
+          expected_delay_seconds?: number;
+          id?: string;
+          known_gaps?: Json;
+          last_successful_import?: string | null;
+          late_data_threshold_seconds?: number;
+          occurred_through?: string;
+          received_through?: string;
+          source_health?: string;
+          source_identity?: string;
+          source_provider?: string;
+          source_status?: Database["public"]["Enums"]["measurement_watermark_status"];
+          tenant_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "measurement_source_watermarks_business_id_tenant_id_fkey";
+            columns: ["business_id", "tenant_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id", "tenant_id"];
+          },
+        ];
+      };
+      measurement_staging_records: {
+        Row: {
+          business_id: string;
+          canonical_event_id: string | null;
+          canonical_event_name: string | null;
+          canonical_financial_entry_id: string | null;
+          created_at: string;
+          duplicate_status: Database["public"]["Enums"]["measurement_duplicate_status"];
+          error_code: string | null;
+          error_message: string | null;
+          event_definition_id: string | null;
+          event_definition_version: number | null;
+          id: string;
+          import_run_id: string;
+          input_hash: string;
+          record_data: Json;
+          record_type: Database["public"]["Enums"]["measurement_record_type"] | null;
+          row_number: number;
+          status: Database["public"]["Enums"]["measurement_staging_status"];
+          tenant_id: string;
+          updated_at: string;
+        };
+        Insert: {
+          business_id: string;
+          canonical_event_id?: string | null;
+          canonical_event_name?: string | null;
+          canonical_financial_entry_id?: string | null;
+          created_at?: string;
+          duplicate_status?: Database["public"]["Enums"]["measurement_duplicate_status"];
+          error_code?: string | null;
+          error_message?: string | null;
+          event_definition_id?: string | null;
+          event_definition_version?: number | null;
+          id?: string;
+          import_run_id: string;
+          input_hash: string;
+          record_data?: Json;
+          record_type?: Database["public"]["Enums"]["measurement_record_type"] | null;
+          row_number: number;
+          status?: Database["public"]["Enums"]["measurement_staging_status"];
+          tenant_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          business_id?: string;
+          canonical_event_id?: string | null;
+          canonical_event_name?: string | null;
+          canonical_financial_entry_id?: string | null;
+          created_at?: string;
+          duplicate_status?: Database["public"]["Enums"]["measurement_duplicate_status"];
+          error_code?: string | null;
+          error_message?: string | null;
+          event_definition_id?: string | null;
+          event_definition_version?: number | null;
+          id?: string;
+          import_run_id?: string;
+          input_hash?: string;
+          record_data?: Json;
+          record_type?: Database["public"]["Enums"]["measurement_record_type"] | null;
+          row_number?: number;
+          status?: Database["public"]["Enums"]["measurement_staging_status"];
+          tenant_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "measurement_staging_event_target_fkey";
+            columns: ["canonical_event_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "measurement_events";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+          {
+            foreignKeyName: "measurement_staging_financial_target_fkey";
+            columns: ["canonical_financial_entry_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "measurement_financial_entries";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+          {
+            foreignKeyName: "measurement_staging_records_import_run_id_tenant_id_busine_fkey";
+            columns: ["import_run_id", "tenant_id", "business_id"];
+            isOneToOne: false;
+            referencedRelation: "measurement_import_runs";
+            referencedColumns: ["id", "tenant_id", "business_id"];
+          },
+        ];
+      };
       memory_records: {
         Row: {
           applicability: Json;
@@ -2202,6 +3346,18 @@ export type Database = {
         };
         Returns: string;
       };
+      approve_measurement_event_definition: {
+        Args: { p_definition_id: string };
+        Returns: string;
+      };
+      approve_measurement_identity_definition: {
+        Args: { p_definition_id: string };
+        Returns: string;
+      };
+      approve_measurement_metric_definition: {
+        Args: { p_definition_id: string };
+        Returns: string;
+      };
       can_edit_own_memory_draft: {
         Args: {
           row_created_by: string;
@@ -2335,12 +3491,118 @@ export type Database = {
         Args: { p_ingestion_run_id: string; p_lease_owner: string };
         Returns: Json;
       };
+      commit_measurement_import: {
+        Args: { p_import_run_id: string };
+        Returns: Json;
+      };
       confirm_product_fact_from_evidence: {
         Args: {
           p_evidence_id: string;
           p_fact_key: string;
           p_label: string;
           p_subject_entity_id?: string;
+        };
+        Returns: string;
+      };
+      create_measurement_attribution_claim: {
+        Args: {
+          p_business_id: string;
+          p_campaign_id?: string;
+          p_channel?: string;
+          p_confidence?: number;
+          p_method: string;
+          p_model_version: string;
+          p_outcome_record_id: string;
+          p_outcome_record_type: string;
+          p_source_identity?: string;
+          p_source_provider?: string;
+          p_supersedes_claim_id?: string;
+          p_touchpoint_ids?: Json;
+          p_weight?: number;
+          p_window_days?: number;
+          p_window_kind: string;
+        };
+        Returns: string;
+      };
+      create_measurement_financial_coverage: {
+        Args: {
+          p_business_id: string;
+          p_component_statuses?: Json;
+          p_evaluated_at?: string;
+          p_included_cost_categories?: Json;
+          p_metric_definition_id?: string;
+          p_metric_definition_version?: number;
+          p_missing_cost_categories?: Json;
+          p_reporting_currency?: string;
+          p_source?: string;
+          p_status?: string;
+        };
+        Returns: string;
+      };
+      create_measurement_identity_link: {
+        Args: {
+          p_business_id: string;
+          p_confidence?: number;
+          p_identity_definition_id?: string;
+          p_identity_kind: string;
+          p_identity_value_hash: string;
+          p_resolution_method?: string;
+          p_resolved_entity_id?: string;
+          p_resolved_entity_kind?: string;
+          p_source_identity?: string;
+          p_source_provider?: string;
+          p_status?: string;
+          p_supersedes_link_id?: string;
+          p_valid_from?: string;
+          p_valid_until?: string;
+          p_version: number;
+        };
+        Returns: string;
+      };
+      create_measurement_import: {
+        Args: {
+          p_atomicity_policy?: string;
+          p_business_id: string;
+          p_idempotency_key?: string;
+          p_input_format?: string;
+          p_input_hash: string;
+        };
+        Returns: string;
+      };
+      create_measurement_quality_assessment: {
+        Args: {
+          p_business_id: string;
+          p_policy_version: string;
+          p_window_from: string;
+          p_window_to: string;
+        };
+        Returns: string;
+      };
+      create_measurement_snapshot: {
+        Args: {
+          p_business_id: string;
+          p_effective_at?: string;
+          p_quality_assessment_id: string;
+          p_window_from: string;
+          p_window_to: string;
+        };
+        Returns: string;
+      };
+      create_measurement_source_watermark: {
+        Args: {
+          p_business_id: string;
+          p_captured_at?: string;
+          p_definition_version?: string;
+          p_expected_delay_seconds?: number;
+          p_known_gaps?: Json;
+          p_last_successful_import?: string;
+          p_late_data_threshold_seconds?: number;
+          p_occurred_through: string;
+          p_received_through: string;
+          p_source_health?: string;
+          p_source_identity: string;
+          p_source_provider: string;
+          p_source_status?: string;
         };
         Returns: string;
       };
@@ -2447,6 +3709,36 @@ export type Database = {
         Args: { p_business_id: string };
         Returns: Json;
       };
+      measurement_business_erasure_authorized: {
+        Args: { p_business_id: string };
+        Returns: boolean;
+      };
+      measurement_coverage_components_valid: {
+        Args: { component_statuses: Json };
+        Returns: boolean;
+      };
+      measurement_exchange_rate_valid: {
+        Args: { value: Json };
+        Returns: boolean;
+      };
+      measurement_has_required_fields: {
+        Args: { required_fields: Json; value: Json };
+        Returns: boolean;
+      };
+      measurement_identity_kinds_valid: {
+        Args: { identity_kinds: Json };
+        Returns: boolean;
+      };
+      measurement_identity_refs_valid: {
+        Args: { identity_refs: Json };
+        Returns: boolean;
+      };
+      measurement_required_fields_valid: {
+        Args: { required_fields: Json };
+        Returns: boolean;
+      };
+      measurement_sha256: { Args: { value: string }; Returns: string };
+      measurement_uuid: { Args: never; Returns: string };
       plan_product_brain_website_ingestion_pages: {
         Args: {
           p_ingestion_run_id: string;
@@ -2535,6 +3827,10 @@ export type Database = {
         };
         Returns: string;
       };
+      stage_measurement_records: {
+        Args: { p_import_run_id: string; p_records: Json };
+        Returns: number;
+      };
       stage_product_brain_extraction_candidate: {
         Args: {
           p_candidate_type: string;
@@ -2551,6 +3847,51 @@ export type Database = {
           p_business_id: string;
           p_metadata?: Json;
           p_source_kind: string;
+        };
+        Returns: string;
+      };
+      submit_measurement_event_definition: {
+        Args: {
+          p_business_id: string;
+          p_canonical_event_name: string;
+          p_effective_from?: string;
+          p_effective_until?: string;
+          p_mapping_rule?: Json;
+          p_required_fields?: Json;
+          p_source_constraints?: Json;
+          p_supersedes_definition_id?: string;
+          p_version: number;
+        };
+        Returns: string;
+      };
+      submit_measurement_identity_definition: {
+        Args: {
+          p_business_id: string;
+          p_effective_from?: string;
+          p_effective_until?: string;
+          p_identity_key: string;
+          p_identity_kinds: Json;
+          p_resolution_rules?: Json;
+          p_supersedes_definition_id?: string;
+          p_version: number;
+        };
+        Returns: string;
+      };
+      submit_measurement_metric_definition: {
+        Args: {
+          p_business_id: string;
+          p_cohort_window?: Json;
+          p_definition_payload?: Json;
+          p_effective_from?: string;
+          p_effective_until?: string;
+          p_event_names?: Json;
+          p_financial_entry_kinds?: Json;
+          p_included_cost_categories?: Json;
+          p_kind: string;
+          p_metric_key: string;
+          p_reporting_currency?: string;
+          p_supersedes_definition_id?: string;
+          p_version: number;
         };
         Returns: string;
       };
@@ -2583,6 +3924,10 @@ export type Database = {
         };
         Returns: string;
       };
+      validate_measurement_import: {
+        Args: { p_import_run_id: string };
+        Returns: Json;
+      };
     };
     Enums: {
       business_entity_type:
@@ -2613,6 +3958,81 @@ export type Database = {
       extraction_candidate_status:
         "PENDING" | "CONFIRMED" | "CORRECTED" | "REJECTED" | "DEFERRED" | "ARCHIVED";
       knowledge_scope: "GLOBAL" | "TENANT" | "BUSINESS";
+      measurement_affected_use:
+        | "FUNNEL_ANALYSIS"
+        | "RETENTION_ANALYSIS"
+        | "REVENUE_ANALYSIS"
+        | "CONTRIBUTION_MARGIN_ANALYSIS"
+        | "ATTRIBUTION_REPORTING"
+        | "EXPERIMENT_ANALYSIS"
+        | "GROWTH_DIAGNOSIS"
+        | "ACTIVATION_ANALYSIS"
+        | "UNIT_ECONOMICS"
+        | "PERIOD_COMPARISON";
+      measurement_attribution_status: "ACTIVE" | "SUPERSEDED" | "REJECTED";
+      measurement_comparability: "COMPARABLE" | "PARTIAL" | "NOT_COMPARABLE";
+      measurement_coverage_status:
+        "COMPLETE" | "PARTIAL" | "UNAVAILABLE" | "UNKNOWN" | "CONFLICTED";
+      measurement_definition_status: "DRAFT" | "APPROVED" | "REJECTED" | "SUPERSEDED" | "ARCHIVED";
+      measurement_duplicate_status:
+        | "UNASSESSED"
+        | "UNIQUE"
+        | "DUPLICATE"
+        | "CONFLICT"
+        | "EXACT_DUPLICATE"
+        | "POTENTIAL_DUPLICATE"
+        | "CANONICAL"
+        | "SUPERSEDED";
+      measurement_financial_entry_kind:
+        | "REVENUE"
+        | "REFUND"
+        | "COST"
+        | "FEE"
+        | "TAX"
+        | "CREDIT"
+        | "CHARGEBACK"
+        | "AD_SPEND"
+        | "PROCESSING_FEE"
+        | "VARIABLE_COST"
+        | "FULFILMENT_COST"
+        | "DISCOUNT"
+        | "OTHER_COST";
+      measurement_identity_kind:
+        "ANONYMOUS" | "DEVICE" | "SESSION" | "USER" | "CUSTOMER" | "ACCOUNT";
+      measurement_identity_status: "UNRESOLVED" | "RESOLVED" | "CONFLICT" | "REJECTED";
+      measurement_import_status:
+        "OPEN" | "VALIDATING" | "READY" | "COMMITTED" | "FAILED" | "CANCELLED";
+      measurement_lineage_kind: "ORIGINAL" | "CORRECTION" | "REVERSAL" | "REFUND" | "SUPERSESSION";
+      measurement_metric_kind:
+        | "ACTIVATION"
+        | "RETENTION"
+        | "QUALIFIED_LEAD"
+        | "PURCHASE"
+        | "REVENUE"
+        | "COST"
+        | "CAC"
+        | "CPA"
+        | "LTV"
+        | "REFUND_RATE"
+        | "CONTRIBUTION_MARGIN"
+        | "PAYBACK_PERIOD"
+        | "OTHER";
+      measurement_outcome_type: "BEHAVIORAL_EVENT" | "FINANCIAL_ENTRY";
+      measurement_quality_status: "PASS" | "PARTIAL" | "FAIL";
+      measurement_record_type: "BEHAVIORAL_EVENT" | "FINANCIAL_ENTRY";
+      measurement_snapshot_record_kind:
+        | "BEHAVIORAL_EVENT"
+        | "FINANCIAL_ENTRY"
+        | "EVENT_DEFINITION"
+        | "METRIC_DEFINITION"
+        | "IDENTITY_DEFINITION"
+        | "IDENTITY_LINK"
+        | "ATTRIBUTION_CLAIM"
+        | "SOURCE_WATERMARK"
+        | "FINANCIAL_COVERAGE"
+        | "QUALITY_ASSESSMENT";
+      measurement_staging_status: "PENDING" | "ACCEPTED" | "REJECTED" | "COMMITTED";
+      measurement_watermark_status: "COMPLETE" | "PARTIAL" | "STALE";
       memory_state:
         | "FACT"
         | "HYPOTHESIS"
@@ -2823,6 +4243,90 @@ export const Constants = {
         "ARCHIVED",
       ],
       knowledge_scope: ["GLOBAL", "TENANT", "BUSINESS"],
+      measurement_affected_use: [
+        "FUNNEL_ANALYSIS",
+        "RETENTION_ANALYSIS",
+        "REVENUE_ANALYSIS",
+        "CONTRIBUTION_MARGIN_ANALYSIS",
+        "ATTRIBUTION_REPORTING",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS",
+        "ACTIVATION_ANALYSIS",
+        "UNIT_ECONOMICS",
+        "PERIOD_COMPARISON",
+      ],
+      measurement_attribution_status: ["ACTIVE", "SUPERSEDED", "REJECTED"],
+      measurement_comparability: ["COMPARABLE", "PARTIAL", "NOT_COMPARABLE"],
+      measurement_coverage_status: ["COMPLETE", "PARTIAL", "UNAVAILABLE", "UNKNOWN", "CONFLICTED"],
+      measurement_definition_status: ["DRAFT", "APPROVED", "REJECTED", "SUPERSEDED", "ARCHIVED"],
+      measurement_duplicate_status: [
+        "UNASSESSED",
+        "UNIQUE",
+        "DUPLICATE",
+        "CONFLICT",
+        "EXACT_DUPLICATE",
+        "POTENTIAL_DUPLICATE",
+        "CANONICAL",
+        "SUPERSEDED",
+      ],
+      measurement_financial_entry_kind: [
+        "REVENUE",
+        "REFUND",
+        "COST",
+        "FEE",
+        "TAX",
+        "CREDIT",
+        "CHARGEBACK",
+        "AD_SPEND",
+        "PROCESSING_FEE",
+        "VARIABLE_COST",
+        "FULFILMENT_COST",
+        "DISCOUNT",
+        "OTHER_COST",
+      ],
+      measurement_identity_kind: ["ANONYMOUS", "DEVICE", "SESSION", "USER", "CUSTOMER", "ACCOUNT"],
+      measurement_identity_status: ["UNRESOLVED", "RESOLVED", "CONFLICT", "REJECTED"],
+      measurement_import_status: [
+        "OPEN",
+        "VALIDATING",
+        "READY",
+        "COMMITTED",
+        "FAILED",
+        "CANCELLED",
+      ],
+      measurement_lineage_kind: ["ORIGINAL", "CORRECTION", "REVERSAL", "REFUND", "SUPERSESSION"],
+      measurement_metric_kind: [
+        "ACTIVATION",
+        "RETENTION",
+        "QUALIFIED_LEAD",
+        "PURCHASE",
+        "REVENUE",
+        "COST",
+        "CAC",
+        "CPA",
+        "LTV",
+        "REFUND_RATE",
+        "CONTRIBUTION_MARGIN",
+        "PAYBACK_PERIOD",
+        "OTHER",
+      ],
+      measurement_outcome_type: ["BEHAVIORAL_EVENT", "FINANCIAL_ENTRY"],
+      measurement_quality_status: ["PASS", "PARTIAL", "FAIL"],
+      measurement_record_type: ["BEHAVIORAL_EVENT", "FINANCIAL_ENTRY"],
+      measurement_snapshot_record_kind: [
+        "BEHAVIORAL_EVENT",
+        "FINANCIAL_ENTRY",
+        "EVENT_DEFINITION",
+        "METRIC_DEFINITION",
+        "IDENTITY_DEFINITION",
+        "IDENTITY_LINK",
+        "ATTRIBUTION_CLAIM",
+        "SOURCE_WATERMARK",
+        "FINANCIAL_COVERAGE",
+        "QUALITY_ASSESSMENT",
+      ],
+      measurement_staging_status: ["PENDING", "ACCEPTED", "REJECTED", "COMMITTED"],
+      measurement_watermark_status: ["COMPLETE", "PARTIAL", "STALE"],
       memory_state: [
         "FACT",
         "HYPOTHESIS",

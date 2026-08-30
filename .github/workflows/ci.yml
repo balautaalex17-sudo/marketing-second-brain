@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
-          node-version: 20.19
+          node-version: 22
           cache: npm
           package-manager-cache: false
       - run: npm ci
@@ -34,11 +34,15 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
-          node-version: 20.19
+          node-version: 22
           cache: npm
           package-manager-cache: false
       - run: npm ci
       - run: npm run db:start
+      - name: Test Product Brain Candidate 4 at its migration boundary
+        run: |
+          npx supabase db reset --version 20260825181500
+          npx supabase test db supabase/tests/004_product_brain_persistence_rls.test.sql
       - name: Test Candidate 5 at its migration boundary
         run: |
           npx supabase db reset --version 20260828211632
@@ -50,8 +54,9 @@ jobs:
             supabase/tests/001_tenancy_rls.test.sql \
             supabase/tests/002_memory_foundation_rls.test.sql \
             supabase/tests/003_marketing_core_phase3.test.sql \
-            supabase/tests/004_product_brain_persistence_rls.test.sql \
             supabase/tests/006_product_brain_candidate_6_hardening.test.sql \
-            supabase/tests/007_product_brain_export_and_erasure.test.sql
+            supabase/tests/007_product_brain_export_and_erasure.test.sql \
+            supabase/tests/006_measurement_m1_persistence.test.sql \
+            supabase/tests/007_measurement_m2_manual_import_ui.test.sql
       - if: always()
         run: npm run db:stop

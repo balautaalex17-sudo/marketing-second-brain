@@ -9,8 +9,8 @@ Every tenant receives an isolated, structured world model of its business. The P
 ## Current implementation status
 
 `v0.1.1-candidate.6` is the current hardened internal-beta source candidate.
-Candidate.5 remains frozen as its predecessor. Candidate.6 is not deployed or
-production-approved.
+Candidate.5 remains frozen as its predecessor. Candidate.6 is verified in an authorized
+nonproduction staging project but is not production-deployed or production-approved.
 
 Implemented controls include active tenant-bound business membership,
 business-role-driven UI and RPC authority, asynchronous 1-25 page website
@@ -31,12 +31,12 @@ canonical relationship representation.
 Candidate.6 and the export/erasure lifecycle migration have been applied to the
 authorized nonproduction staging project. The staged enum/migration
 commit-and-rollback cycle passed, Candidate.6 pgTAP passed 66/66, lifecycle
-pgTAP passed 22/22, and database types were regenerated. Authenticated login
-and tenant creation passed browser smoke. Signup confirmation hit the staging
-email rate limit; the remaining journey stopped after two incorrect harness
-redirect assumptions, and local worker execution lacked Inngest dev-mode
-configuration. Repository checks pass; branch-protection inspection, human and
-legal gates, release approval, and live measurement integration remain open.
+pgTAP passed 22/22, Measurement M1 passed 123/123, and database types were regenerated. The
+authenticated production-build browser journey passed tenant and business creation, authorized
+one-page website ingestion through Inngest, three review-gated candidates, export with no raw HTML,
+governed owner erasure, and complete fixture cleanup with zero browser errors. Repository checks
+pass. The first corrected GitHub database job, branch protection, Supabase-advisor disposition,
+human and legal gates, release approval, and live model/provider/customer evaluation remain open.
 Consequential actions are disabled.
 
 ## Universal onboarding inputs
