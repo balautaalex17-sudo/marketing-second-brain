@@ -1,0 +1,658 @@
+{
+  "schemaRef": "schemas/measurement/launch-pack/measurement-launch-pack.schema.json",
+  "packId": "first-launch-measurement-pack",
+  "schemaVersion": "1.0.0",
+  "definitionSetVersion": "1.0.0-draft.1",
+  "status": "DRAFT_OPEN_DECISIONS",
+  "verifiedAt": "2026-08-30",
+  "provenance": [
+    {
+      "path": "STATE.md",
+      "locator": "Immediate next actions, item 3",
+      "repositoryState": "base eb834346d176525f21293aa03ca83c2e24ac0fef",
+      "conclusion": "The first launch category, data owner, and business-specific definitions still require selection and approval."
+    },
+    {
+      "path": "docs/16_RISKS_OPEN_QUESTIONS_AND_ASSUMPTIONS.md",
+      "locator": "Main open questions, item 1",
+      "repositoryState": "base eb834346d176525f21293aa03ca83c2e24ac0fef",
+      "conclusion": "The first launch category is explicitly an open question."
+    },
+    {
+      "path": "OBJECTIVES.md",
+      "locator": "Initial launch categories",
+      "repositoryState": "base eb834346d176525f21293aa03ca83c2e24ac0fef",
+      "conclusion": "Four category families are prioritized, but none is selected."
+    },
+    {
+      "path": "docs/00_PRODUCT_VISION.md",
+      "locator": "Initial focus and eventual scope",
+      "repositoryState": "base eb834346d176525f21293aa03ca83c2e24ac0fef",
+      "conclusion": "Nexas Work is only a possible laboratory, not an approved test business."
+    },
+    {
+      "path": "experience/DECISIONS.md",
+      "locator": "Decision dated 2026-08-29",
+      "repositoryState": "base eb834346d176525f21293aa03ca83c2e24ac0fef",
+      "conclusion": "Measurement M0 awaits data-owner approval of the first business definitions."
+    }
+  ],
+  "launchSelection": {
+    "status": "OPEN",
+    "category": null,
+    "businessName": null,
+    "tenantId": null,
+    "businessId": null,
+    "primaryJob": null,
+    "businessModel": null,
+    "dataOwner": null,
+    "reportingTimezone": null,
+    "reportingCurrency": null,
+    "candidateCategories": [
+      "SaaS and web applications",
+      "Educational products",
+      "Mobile applications",
+      "Subscriptions and digital products"
+    ],
+    "candidateListStatus": "PRIORITY_LIST_NOT_SELECTION",
+    "nexasWorkStatus": "HYPOTHESIS_NOT_SELECTION"
+  },
+  "humanApprovals": [
+    {
+      "role": "DATA_OWNER",
+      "status": "UNSIGNED",
+      "name": null,
+      "approvalReference": null,
+      "approvedAt": null
+    },
+    {
+      "role": "BUSINESS_OWNER_OR_ADMIN",
+      "status": "UNSIGNED",
+      "name": null,
+      "approvalReference": null,
+      "approvedAt": null
+    },
+    {
+      "role": "MEASUREMENT_REVIEWER",
+      "status": "UNSIGNED",
+      "name": null,
+      "approvalReference": null,
+      "approvedAt": null
+    }
+  ],
+  "metricDefinitions": [
+    {
+      "metricKey": "qualified_customer",
+      "definitionVersion": "1.0.0-draft.1",
+      "approvalStatus": "DRAFT",
+      "approvedBy": null,
+      "effectiveAt": null,
+      "supersedes": null,
+      "m0Kind": "QUALIFIED_LEAD",
+      "mappingStatus": "PROVISIONAL_QUALIFIED_LEAD_MAPPING",
+      "semanticDefinition": "One deduplicated approved entity satisfying the business-specific qualification rule during the reporting window.",
+      "formula": "count_distinct(resolved_entity where approved_qualification_rule is true)",
+      "unit": "resolved person, customer, or account chosen by the business",
+      "requiredParameters": [
+        "unit_of_analysis",
+        "eligibility_rule",
+        "qualification_event_or_state",
+        "exclusion_rule",
+        "identity_definition_version",
+        "qualification_window"
+      ],
+      "openParameters": [
+        "unit_of_analysis",
+        "eligibility_rule",
+        "qualification_event_or_state",
+        "exclusion_rule",
+        "identity_definition_version",
+        "qualification_window"
+      ],
+      "affectedUses": [
+        "QUALIFIED_CUSTOMER_COUNT",
+        "ACTIVATION_RATE",
+        "PURCHASE_CONVERSION",
+        "IDENTITY_DEPENDENT_FUNNEL",
+        "GROWTH_DIAGNOSIS"
+      ],
+      "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+    },
+    {
+      "metricKey": "activation_rate",
+      "definitionVersion": "1.0.0-draft.1",
+      "approvalStatus": "DRAFT",
+      "approvedBy": null,
+      "effectiveAt": null,
+      "supersedes": null,
+      "m0Kind": "ACTIVATION",
+      "mappingStatus": "DIRECT_M0_KIND",
+      "semanticDefinition": "Share of eligible qualified customers completing at least one unique accepted meaningful first-value event within the approved activation window.",
+      "formula": "distinct_activated_qualified_customers / qualified_customers_with_complete_activation_window",
+      "unit": "rate",
+      "requiredParameters": [
+        "cohort_entry_event",
+        "activation_event_names",
+        "activation_window",
+        "eligible_segments",
+        "identity_definition_version",
+        "event_owner"
+      ],
+      "openParameters": [
+        "cohort_entry_event",
+        "activation_event_names",
+        "activation_window",
+        "eligible_segments",
+        "identity_definition_version",
+        "event_owner"
+      ],
+      "affectedUses": [
+        "ACTIVATION_RATE",
+        "IDENTITY_DEPENDENT_FUNNEL",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS"
+      ],
+      "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+    },
+    {
+      "metricKey": "purchase_conversion",
+      "definitionVersion": "1.0.0-draft.1",
+      "approvalStatus": "DRAFT",
+      "approvedBy": null,
+      "effectiveAt": null,
+      "supersedes": null,
+      "m0Kind": "PURCHASE",
+      "mappingStatus": "DIRECT_M0_KIND",
+      "semanticDefinition": "Share of eligible qualified customers with at least one unique accepted purchase-state observation in the approved purchase window; purchase does not prove revenue.",
+      "formula": "distinct_qualified_customers_with_purchase / qualified_customers_with_complete_purchase_window",
+      "unit": "rate",
+      "requiredParameters": [
+        "accepted_purchase_event_names",
+        "purchase_state_rule",
+        "cancellation_and_test_exclusions",
+        "eligible_denominator",
+        "purchase_window",
+        "duplicate_resolution_rule"
+      ],
+      "openParameters": [
+        "accepted_purchase_event_names",
+        "purchase_state_rule",
+        "cancellation_and_test_exclusions",
+        "eligible_denominator",
+        "purchase_window",
+        "duplicate_resolution_rule"
+      ],
+      "affectedUses": [
+        "PURCHASE_CONVERSION",
+        "IDENTITY_DEPENDENT_FUNNEL",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS"
+      ],
+      "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+    },
+    {
+      "metricKey": "retention_rate",
+      "definitionVersion": "1.0.0-draft.1",
+      "approvalStatus": "DRAFT",
+      "approvedBy": null,
+      "effectiveAt": null,
+      "supersedes": null,
+      "m0Kind": "RETENTION",
+      "mappingStatus": "DIRECT_M0_KIND",
+      "semanticDefinition": "Share of an eligible activated cohort with at least one unique accepted retained-value event in the declared interval after the full horizon and late-arrival grace have elapsed.",
+      "formula": "distinct_retained_cohort_entities / mature_eligible_cohort_entities",
+      "unit": "rate",
+      "requiredParameters": [
+        "cohort_entry_event",
+        "retained_value_event_names",
+        "retention_horizon_and_interval",
+        "eligible_segment",
+        "identity_definition_version",
+        "late_arrival_grace"
+      ],
+      "openParameters": [
+        "cohort_entry_event",
+        "retained_value_event_names",
+        "retention_horizon_and_interval",
+        "eligible_segment",
+        "identity_definition_version",
+        "late_arrival_grace"
+      ],
+      "affectedUses": [
+        "RETENTION_RATE",
+        "CUSTOMER_LTV",
+        "COHORT_COMPARISON",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS"
+      ],
+      "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+    },
+    {
+      "metricKey": "revenue",
+      "definitionVersion": "1.0.0-draft.1",
+      "approvalStatus": "DRAFT",
+      "approvedBy": null,
+      "effectiveAt": null,
+      "supersedes": null,
+      "m0Kind": "REVENUE",
+      "mappingStatus": "DIRECT_M0_KIND",
+      "semanticDefinition": "Sum in reporting currency of unique accepted canonical REVENUE financial entries included by the approved recognition rule.",
+      "formula": "sum(unique_accepted_revenue_entries_in_reporting_currency)",
+      "unit": "minor currency units",
+      "requiredParameters": [
+        "recognition_basis",
+        "included_revenue_entry_mappings",
+        "reporting_currency",
+        "tax_treatment",
+        "exchange_rate_policy",
+        "finance_reconciliation_source"
+      ],
+      "openParameters": [
+        "recognition_basis",
+        "included_revenue_entry_mappings",
+        "reporting_currency",
+        "tax_treatment",
+        "exchange_rate_policy",
+        "finance_reconciliation_source"
+      ],
+      "affectedUses": [
+        "REVENUE_ANALYSIS",
+        "NET_REVENUE_ANALYSIS",
+        "CONTRIBUTION_MARGIN_ANALYSIS",
+        "UNIT_ECONOMICS",
+        "CUSTOMER_LTV",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS"
+      ],
+      "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+    },
+    {
+      "metricKey": "refund",
+      "definitionVersion": "1.0.0-draft.1",
+      "approvalStatus": "DRAFT",
+      "approvedBy": null,
+      "effectiveAt": null,
+      "supersedes": null,
+      "m0Kind": null,
+      "mappingStatus": "DERIVED_FROM_REFUND_FINANCIAL_ENTRIES",
+      "semanticDefinition": "Sum in reporting currency of unique accepted canonical REFUND entries linked to an earlier revenue or payment record under the approved lineage rule.",
+      "formula": "sum(unique_linked_refund_entries_in_reporting_currency)",
+      "unit": "minor currency units",
+      "requiredParameters": [
+        "included_refund_entry_mappings",
+        "refund_observation_horizon",
+        "credit_chargeback_and_partial_refund_treatment",
+        "recognition_clock",
+        "lineage_rule",
+        "reporting_currency"
+      ],
+      "openParameters": [
+        "included_refund_entry_mappings",
+        "refund_observation_horizon",
+        "credit_chargeback_and_partial_refund_treatment",
+        "recognition_clock",
+        "lineage_rule",
+        "reporting_currency"
+      ],
+      "affectedUses": [
+        "REFUND_ANALYSIS",
+        "NET_REVENUE_ANALYSIS",
+        "CONTRIBUTION_MARGIN_ANALYSIS",
+        "UNIT_ECONOMICS",
+        "CUSTOMER_LTV",
+        "GROWTH_DIAGNOSIS"
+      ],
+      "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+    },
+    {
+      "metricKey": "included_costs",
+      "definitionVersion": "1.0.0-draft.1",
+      "approvalStatus": "DRAFT",
+      "approvedBy": null,
+      "effectiveAt": null,
+      "supersedes": null,
+      "m0Kind": "COST",
+      "mappingStatus": "DIRECT_M0_KIND",
+      "semanticDefinition": "Sum in reporting currency of all unique accepted cost, fee, tax, or other approved financial entries in the business-approved contribution-margin category set.",
+      "formula": "sum(unique_accepted_entries_in_approved_included_cost_categories)",
+      "unit": "minor currency units",
+      "requiredParameters": [
+        "included_cost_categories",
+        "excluded_cost_categories",
+        "direct_and_allocation_rules",
+        "tax_and_fee_treatment",
+        "reporting_currency",
+        "coverage_owner"
+      ],
+      "openParameters": [
+        "included_cost_categories",
+        "excluded_cost_categories",
+        "direct_and_allocation_rules",
+        "tax_and_fee_treatment",
+        "reporting_currency",
+        "coverage_owner"
+      ],
+      "affectedUses": [
+        "CONTRIBUTION_MARGIN_ANALYSIS",
+        "UNIT_ECONOMICS",
+        "CUSTOMER_LTV",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS"
+      ],
+      "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+    },
+    {
+      "metricKey": "contribution_margin",
+      "definitionVersion": "1.0.0-draft.1",
+      "approvalStatus": "DRAFT",
+      "approvedBy": null,
+      "effectiveAt": null,
+      "supersedes": null,
+      "m0Kind": "CONTRIBUTION_MARGIN",
+      "mappingStatus": "DIRECT_M0_KIND",
+      "semanticDefinition": "Derived amount for one exact reporting window equal to approved revenue less approved refunds, credits, chargebacks, reversals, and every approved included cost.",
+      "formula": "approved_revenue - approved_refunds_credits_chargebacks_and_reversals - approved_included_costs",
+      "unit": "minor currency units",
+      "requiredParameters": [
+        "revenue_definition_version",
+        "refund_definition_version",
+        "included_cost_definition_version",
+        "reporting_currency",
+        "allocation_grain",
+        "rate_denominator_policy"
+      ],
+      "openParameters": [
+        "revenue_definition_version",
+        "refund_definition_version",
+        "included_cost_definition_version",
+        "reporting_currency",
+        "allocation_grain",
+        "rate_denominator_policy"
+      ],
+      "affectedUses": [
+        "CONTRIBUTION_MARGIN_ANALYSIS",
+        "UNIT_ECONOMICS",
+        "CUSTOMER_LTV",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS",
+        "SCALE_OR_STOP_ACTION"
+      ],
+      "changePolicy": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+    }
+  ],
+  "reportingWindow": {
+    "definitionVersion": "1.0.0-draft.1",
+    "approvalStatus": "DRAFT",
+    "timezone": null,
+    "windowStartInclusive": null,
+    "windowEndExclusive": null,
+    "sourceCutoff": null,
+    "lateArrivalGrace": null,
+    "maturityRule": "A metric is complete only after every authoritative source watermark covers the entire window through its cutoff; a cohort denominator also requires its full outcome horizon and late-arrival grace to elapse.",
+    "partialWindowPolicy": "BLOCK_AFFECTED_COHORTS_AND_COMPARISONS",
+    "openParameters": [
+      "timezone",
+      "window_start_inclusive",
+      "window_end_exclusive",
+      "source_cutoff",
+      "late_arrival_grace"
+    ]
+  },
+  "minimumSample": {
+    "definitionVersion": "1.0.0-draft.1",
+    "approvalStatus": "DRAFT",
+    "method": "PRE_REGISTER_PER_DECISION_USE",
+    "policy": "Until a numeric threshold is approved and met for the exact decision use, expose only scoped descriptive counts and block comparisons, experiment conclusions, and scale-or-stop actions.",
+    "thresholds": [
+      {
+        "decisionUse": "DESCRIPTIVE_REPORT",
+        "value": null,
+        "unit": "eligible observations",
+        "status": "OPEN",
+        "methodEvidence": null
+      },
+      {
+        "decisionUse": "FUNNEL_COMPARISON",
+        "value": null,
+        "unit": "eligible resolved entities per comparison cell",
+        "status": "OPEN",
+        "methodEvidence": null
+      },
+      {
+        "decisionUse": "MATURE_RETENTION_COHORT",
+        "value": null,
+        "unit": "mature eligible resolved entities per cohort",
+        "status": "OPEN",
+        "methodEvidence": null
+      },
+      {
+        "decisionUse": "ECONOMICS_COMPARISON",
+        "value": null,
+        "unit": "complete reconciled economic records per comparison cell",
+        "status": "OPEN",
+        "methodEvidence": null
+      },
+      {
+        "decisionUse": "EXPERIMENT_CONCLUSION",
+        "value": null,
+        "unit": "eligible exposure units per preregistered design",
+        "status": "OPEN",
+        "methodEvidence": null
+      }
+    ]
+  },
+  "qualityPolicy": {
+    "policyVersion": "1.0.0-draft.1",
+    "approvalStatus": "DRAFT",
+    "scope": "AFFECTED_USE_FAIL_CLOSED",
+    "rules": [
+      {
+        "ruleId": "HUMAN_APPROVAL_MISSING",
+        "trigger": "The exact definition set or quality policy lacks every required human signature.",
+        "severity": "BLOCK",
+        "blockedUses": [
+          "QUALIFIED_CUSTOMER_COUNT",
+          "ACTIVATION_RATE",
+          "PURCHASE_CONVERSION",
+          "RETENTION_RATE",
+          "REVENUE_ANALYSIS",
+          "NET_REVENUE_ANALYSIS",
+          "REFUND_ANALYSIS",
+          "CONTRIBUTION_MARGIN_ANALYSIS",
+          "UNIT_ECONOMICS",
+          "CUSTOMER_LTV",
+          "IDENTITY_DEPENDENT_FUNNEL",
+          "ATTRIBUTION_REPORTING",
+          "COHORT_COMPARISON",
+          "PERIOD_COMPARISON",
+          "EXPERIMENT_ANALYSIS",
+          "GROWTH_DIAGNOSIS",
+          "DECISION_COMPARISON",
+          "SCALE_OR_STOP_ACTION"
+        ],
+        "preservedUses": ["STAGING_DIAGNOSTICS"],
+        "recordHandling": "Keep records in reviewable staging; do not label the definition approved.",
+        "resolution": "Named humans sign the exact definition-set and quality-policy versions.",
+        "m0IssueCodes": ["METRIC_DEFINITION_NOT_APPROVED", "METRIC_DEFINITION_MISSING"]
+      },
+      {
+        "ruleId": "MISSING_INCLUDED_COSTS",
+        "trigger": "Any required included-cost category is missing, partial, unavailable, unmapped, or lacks complete window coverage.",
+        "severity": "BLOCK",
+        "blockedUses": [
+          "CONTRIBUTION_MARGIN_ANALYSIS",
+          "UNIT_ECONOMICS",
+          "CUSTOMER_LTV",
+          "EXPERIMENT_ANALYSIS",
+          "GROWTH_DIAGNOSIS",
+          "DECISION_COMPARISON",
+          "SCALE_OR_STOP_ACTION"
+        ],
+        "preservedUses": ["REVENUE_ANALYSIS", "REFUND_ANALYSIS"],
+        "recordHandling": "Preserve financial records; never replace a missing cost with zero.",
+        "resolution": "Approve the category set and obtain COMPLETE coverage for every category in the exact window/version.",
+        "m0IssueCodes": ["FINANCIAL_COVERAGE_INCOMPLETE"]
+      },
+      {
+        "ruleId": "IDENTITY_UNAVAILABLE",
+        "trigger": "Required identities are absent, unresolved, rejected, conflicting, or evaluated under mixed identity-definition versions.",
+        "severity": "BLOCK",
+        "blockedUses": [
+          "RETENTION_RATE",
+          "CUSTOMER_LTV",
+          "IDENTITY_DEPENDENT_FUNNEL",
+          "ATTRIBUTION_REPORTING",
+          "COHORT_COMPARISON",
+          "EXPERIMENT_ANALYSIS",
+          "GROWTH_DIAGNOSIS",
+          "DECISION_COMPARISON",
+          "SCALE_OR_STOP_ACTION"
+        ],
+        "preservedUses": ["REVENUE_ANALYSIS", "REFUND_ANALYSIS", "CONTRIBUTION_MARGIN_ANALYSIS"],
+        "recordHandling": "Keep unresolved entities anonymous; never guess or silently merge an identity.",
+        "resolution": "Resolve identities under one approved version and issue a new quality assessment/snapshot.",
+        "m0IssueCodes": ["IDENTITY_UNRESOLVED", "IDENTITY_RESOLUTION_CONFLICT"]
+      },
+      {
+        "ruleId": "INCOMPLETE_OBSERVATION_WINDOW",
+        "trigger": "The reporting/cohort horizon, source cutoff, late-arrival grace, or required source watermark is incomplete.",
+        "severity": "BLOCK",
+        "blockedUses": [
+          "RETENTION_RATE",
+          "COHORT_COMPARISON",
+          "PERIOD_COMPARISON",
+          "EXPERIMENT_ANALYSIS",
+          "GROWTH_DIAGNOSIS",
+          "DECISION_COMPARISON",
+          "SCALE_OR_STOP_ACTION"
+        ],
+        "preservedUses": ["REVENUE_ANALYSIS"],
+        "recordHandling": "Label the cohort/window incomplete; do not count immature members as failures or zero outcomes.",
+        "resolution": "Wait for the full horizon/grace and complete watermarks, then create a new snapshot revision.",
+        "m0IssueCodes": ["SOURCE_WATERMARK_INCOMPLETE", "LATE_RECORD_INCLUDED"]
+      },
+      {
+        "ruleId": "DEFINITION_DRIFT",
+        "trigger": "Compared records, periods, cohorts, or cells use different semantic definition versions without an approved bridge.",
+        "severity": "BLOCK",
+        "blockedUses": [
+          "COHORT_COMPARISON",
+          "PERIOD_COMPARISON",
+          "EXPERIMENT_ANALYSIS",
+          "GROWTH_DIAGNOSIS",
+          "DECISION_COMPARISON",
+          "SCALE_OR_STOP_ACTION"
+        ],
+        "preservedUses": ["STAGING_DIAGNOSTICS"],
+        "recordHandling": "Retain each historical version; never relabel old records to hide drift.",
+        "resolution": "Recompute both sides under one approved definition or approve a versioned bridge.",
+        "m0IssueCodes": ["METRIC_DEFINITION_VERSION_CONFLICT"]
+      },
+      {
+        "ruleId": "DUPLICATE_RISK",
+        "trigger": "A canonical key is duplicated or duplicate status is unassessed/conflicting for purchase or financial records.",
+        "severity": "BLOCK",
+        "blockedUses": [
+          "PURCHASE_CONVERSION",
+          "REVENUE_ANALYSIS",
+          "NET_REVENUE_ANALYSIS",
+          "REFUND_ANALYSIS",
+          "CONTRIBUTION_MARGIN_ANALYSIS",
+          "UNIT_ECONOMICS",
+          "CUSTOMER_LTV",
+          "EXPERIMENT_ANALYSIS",
+          "GROWTH_DIAGNOSIS",
+          "DECISION_COMPARISON",
+          "SCALE_OR_STOP_ACTION"
+        ],
+        "preservedUses": ["STAGING_DIAGNOSTICS"],
+        "recordHandling": "Quarantine conflicting rows; keep raw evidence and append reconciliation lineage.",
+        "resolution": "Reconcile source IDs/idempotency keys and retain one canonical observation plus linked corrections.",
+        "m0IssueCodes": [
+          "DUPLICATE_STATUS_UNRELIABLE",
+          "DUPLICATE_CANONICAL_ID",
+          "UNRESOLVED_DUPLICATE"
+        ]
+      },
+      {
+        "ruleId": "BROKEN_TRACKING",
+        "trigger": "An event source is missing, stale, structurally shifted, unreconciled, or known to undercount/overcount an affected business event.",
+        "severity": "BLOCK",
+        "blockedUses": [
+          "ACTIVATION_RATE",
+          "PURCHASE_CONVERSION",
+          "RETENTION_RATE",
+          "IDENTITY_DEPENDENT_FUNNEL",
+          "ATTRIBUTION_REPORTING",
+          "COHORT_COMPARISON",
+          "EXPERIMENT_ANALYSIS",
+          "GROWTH_DIAGNOSIS",
+          "DECISION_COMPARISON",
+          "SCALE_OR_STOP_ACTION"
+        ],
+        "preservedUses": ["REVENUE_ANALYSIS", "REFUND_ANALYSIS", "CONTRIBUTION_MARGIN_ANALYSIS"],
+        "recordHandling": "Block only metrics and diagnoses dependent on the broken source; preserve independent verified finance.",
+        "resolution": "Repair and reconcile tracking, prove a complete watermark, reassess quality, and create a new snapshot.",
+        "m0IssueCodes": ["SOURCE_WATERMARK_INCOMPLETE", "RECEIVED_BEFORE_OCCURRED"]
+      },
+      {
+        "ruleId": "REFUND_INCOMPLETE",
+        "trigger": "A refund is unlinked to prior revenue/payment lineage or the approved refund observation horizon is incomplete.",
+        "severity": "BLOCK",
+        "blockedUses": [
+          "NET_REVENUE_ANALYSIS",
+          "REFUND_ANALYSIS",
+          "CONTRIBUTION_MARGIN_ANALYSIS",
+          "UNIT_ECONOMICS",
+          "CUSTOMER_LTV",
+          "EXPERIMENT_ANALYSIS",
+          "GROWTH_DIAGNOSIS",
+          "DECISION_COMPARISON",
+          "SCALE_OR_STOP_ACTION"
+        ],
+        "preservedUses": ["REVENUE_ANALYSIS"],
+        "recordHandling": "Keep gross revenue labeled before refunds and preserve the unlinked entry for reconciliation.",
+        "resolution": "Link append-only refund lineage and wait for the approved refund horizon before net economics.",
+        "m0IssueCodes": ["INVALID_CORRECTION_LINEAGE"]
+      },
+      {
+        "ruleId": "CURRENCY_PROVENANCE_MISSING",
+        "trigger": "A non-reporting-currency financial entry lacks a versioned positive exchange rate, source, or observation time.",
+        "severity": "BLOCK",
+        "blockedUses": [
+          "REVENUE_ANALYSIS",
+          "NET_REVENUE_ANALYSIS",
+          "REFUND_ANALYSIS",
+          "CONTRIBUTION_MARGIN_ANALYSIS",
+          "UNIT_ECONOMICS",
+          "CUSTOMER_LTV",
+          "EXPERIMENT_ANALYSIS",
+          "GROWTH_DIAGNOSIS",
+          "DECISION_COMPARISON",
+          "SCALE_OR_STOP_ACTION"
+        ],
+        "preservedUses": ["STAGING_DIAGNOSTICS"],
+        "recordHandling": "Preserve the original currency amount; do not assume parity or a current spot rate.",
+        "resolution": "Supply the approved reporting currency and versioned exchange-rate provenance.",
+        "m0IssueCodes": ["EXCHANGE_RATE_MISSING"]
+      },
+      {
+        "ruleId": "MINIMUM_SAMPLE_NOT_READY",
+        "trigger": "The minimum sample for the exact decision use is unsigned, unspecified, or not met by mature eligible observations.",
+        "severity": "BLOCK",
+        "blockedUses": [
+          "COHORT_COMPARISON",
+          "PERIOD_COMPARISON",
+          "EXPERIMENT_ANALYSIS",
+          "DECISION_COMPARISON",
+          "SCALE_OR_STOP_ACTION"
+        ],
+        "preservedUses": ["STAGING_DIAGNOSTICS"],
+        "recordHandling": "Report observed counts and maturity labels only; do not convert low power into proof of no effect.",
+        "resolution": "Pre-register and meet a threshold based on the intended decision, baseline, variance, effect size, unit, horizon, and error tolerance.",
+        "m0IssueCodes": []
+      }
+    ]
+  },
+  "releaseGate": "BLOCKED_PENDING_SELECTION"
+}

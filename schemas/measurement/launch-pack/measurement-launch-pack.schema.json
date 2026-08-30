@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://marketing-second-brain.invalid/schemas/measurement/launch-pack/measurement-launch-pack.schema.json",
+  "title": "First-launch Measurement definition and quality pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaRef",
+    "packId",
+    "schemaVersion",
+    "definitionSetVersion",
+    "status",
+    "verifiedAt",
+    "provenance",
+    "launchSelection",
+    "humanApprovals",
+    "metricDefinitions",
+    "reportingWindow",
+    "minimumSample",
+    "qualityPolicy",
+    "releaseGate"
+  ],
+  "properties": {
+    "schemaRef": {
+      "const": "schemas/measurement/launch-pack/measurement-launch-pack.schema.json"
+    },
+    "packId": { "const": "first-launch-measurement-pack" },
+    "schemaVersion": { "const": "1.0.0" },
+    "definitionSetVersion": { "$ref": "#/$defs/version" },
+    "status": {
+      "enum": ["DRAFT_OPEN_DECISIONS", "READY_FOR_SIGNATURE", "APPROVED"]
+    },
+    "verifiedAt": { "$ref": "#/$defs/date" },
+    "provenance": {
+      "type": "array",
+      "minItems": 4,
+      "items": { "$ref": "#/$defs/provenance" }
+    },
+    "launchSelection": { "$ref": "#/$defs/launchSelection" },
+    "humanApprovals": {
+      "type": "array",
+      "minItems": 3,
+      "items": { "$ref": "#/$defs/humanApproval" }
+    },
+    "metricDefinitions": {
+      "type": "array",
+      "minItems": 8,
+      "items": { "$ref": "#/$defs/metricDefinition" }
+    },
+    "reportingWindow": { "$ref": "#/$defs/reportingWindow" },
+    "minimumSample": { "$ref": "#/$defs/minimumSample" },
+    "qualityPolicy": { "$ref": "#/$defs/qualityPolicy" },
+    "releaseGate": {
+      "enum": [
+        "BLOCKED_PENDING_SELECTION",
+        "BLOCKED_PENDING_HUMAN_APPROVAL",
+        "APPROVED_FOR_EXACT_VERSION"
+      ]
+    }
+  },
+  "$defs": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-draft\\.[0-9]+)?$"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "nullableString": {
+      "type": ["string", "null"]
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "use": {
+      "enum": [
+        "QUALIFIED_CUSTOMER_COUNT",
+        "ACTIVATION_RATE",
+        "PURCHASE_CONVERSION",
+        "RETENTION_RATE",
+        "REVENUE_ANALYSIS",
+        "NET_REVENUE_ANALYSIS",
+        "REFUND_ANALYSIS",
+        "CONTRIBUTION_MARGIN_ANALYSIS",
+        "UNIT_ECONOMICS",
+        "CUSTOMER_LTV",
+        "IDENTITY_DEPENDENT_FUNNEL",
+        "ATTRIBUTION_REPORTING",
+        "COHORT_COMPARISON",
+        "PERIOD_COMPARISON",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS",
+        "DECISION_COMPARISON",
+        "SCALE_OR_STOP_ACTION",
+        "STAGING_DIAGNOSTICS"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "locator", "repositoryState", "conclusion"],
+      "properties": {
+        "path": { "$ref": "#/$defs/nonEmptyString" },
+        "locator": { "$ref": "#/$defs/nonEmptyString" },
+        "repositoryState": { "$ref": "#/$defs/nonEmptyString" },
+        "conclusion": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "launchSelection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "category",
+        "businessName",
+        "tenantId",
+        "businessId",
+        "primaryJob",
+        "businessModel",
+        "dataOwner",
+        "reportingTimezone",
+        "reportingCurrency",
+        "candidateCategories",
+        "candidateListStatus",
+        "nexasWorkStatus"
+      ],
+      "properties": {
+        "status": { "enum": ["OPEN", "SELECTED"] },
+        "category": { "$ref": "#/$defs/nullableString" },
+        "businessName": { "$ref": "#/$defs/nullableString" },
+        "tenantId": { "$ref": "#/$defs/nullableString" },
+        "businessId": { "$ref": "#/$defs/nullableString" },
+        "primaryJob": { "$ref": "#/$defs/nullableString" },
+        "businessModel": { "$ref": "#/$defs/nullableString" },
+        "dataOwner": { "$ref": "#/$defs/nullableString" },
+        "reportingTimezone": { "$ref": "#/$defs/nullableString" },
+        "reportingCurrency": { "$ref": "#/$defs/nullableString" },
+        "candidateCategories": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "candidateListStatus": {
+          "const": "PRIORITY_LIST_NOT_SELECTION"
+        },
+        "nexasWorkStatus": {
+          "const": "HYPOTHESIS_NOT_SELECTION"
+        }
+      }
+    },
+    "humanApproval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "status", "name", "approvalReference", "approvedAt"],
+      "properties": {
+        "role": {
+          "enum": ["DATA_OWNER", "BUSINESS_OWNER_OR_ADMIN", "MEASUREMENT_REVIEWER"]
+        },
+        "status": { "enum": ["UNSIGNED", "SIGNED"] },
+        "name": { "$ref": "#/$defs/nullableString" },
+        "approvalReference": { "$ref": "#/$defs/nullableString" },
+        "approvedAt": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "metricDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metricKey",
+        "definitionVersion",
+        "approvalStatus",
+        "approvedBy",
+        "effectiveAt",
+        "supersedes",
+        "m0Kind",
+        "mappingStatus",
+        "semanticDefinition",
+        "formula",
+        "unit",
+        "requiredParameters",
+        "openParameters",
+        "affectedUses",
+        "changePolicy"
+      ],
+      "properties": {
+        "metricKey": {
+          "enum": [
+            "qualified_customer",
+            "activation_rate",
+            "purchase_conversion",
+            "retention_rate",
+            "revenue",
+            "refund",
+            "included_costs",
+            "contribution_margin"
+          ]
+        },
+        "definitionVersion": { "$ref": "#/$defs/version" },
+        "approvalStatus": { "enum": ["DRAFT", "APPROVED", "REJECTED"] },
+        "approvedBy": { "$ref": "#/$defs/nullableString" },
+        "effectiveAt": { "$ref": "#/$defs/nullableString" },
+        "supersedes": { "$ref": "#/$defs/nullableString" },
+        "m0Kind": {
+          "enum": [
+            "QUALIFIED_LEAD",
+            "ACTIVATION",
+            "PURCHASE",
+            "RETENTION",
+            "REVENUE",
+            "COST",
+            "CONTRIBUTION_MARGIN",
+            null
+          ]
+        },
+        "mappingStatus": {
+          "enum": [
+            "DIRECT_M0_KIND",
+            "PROVISIONAL_QUALIFIED_LEAD_MAPPING",
+            "DERIVED_FROM_REFUND_FINANCIAL_ENTRIES"
+          ]
+        },
+        "semanticDefinition": { "$ref": "#/$defs/nonEmptyString" },
+        "formula": { "$ref": "#/$defs/nonEmptyString" },
+        "unit": { "$ref": "#/$defs/nonEmptyString" },
+        "requiredParameters": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "openParameters": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "affectedUses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/use" }
+        },
+        "changePolicy": {
+          "const": "SEMANTIC_CHANGE_REQUIRES_NEW_VERSION"
+        }
+      }
+    },
+    "reportingWindow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "definitionVersion",
+        "approvalStatus",
+        "timezone",
+        "windowStartInclusive",
+        "windowEndExclusive",
+        "sourceCutoff",
+        "lateArrivalGrace",
+        "maturityRule",
+        "partialWindowPolicy",
+        "openParameters"
+      ],
+      "properties": {
+        "definitionVersion": { "$ref": "#/$defs/version" },
+        "approvalStatus": { "enum": ["DRAFT", "APPROVED"] },
+        "timezone": { "$ref": "#/$defs/nullableString" },
+        "windowStartInclusive": { "$ref": "#/$defs/nullableString" },
+        "windowEndExclusive": { "$ref": "#/$defs/nullableString" },
+        "sourceCutoff": { "$ref": "#/$defs/nullableString" },
+        "lateArrivalGrace": { "$ref": "#/$defs/nullableString" },
+        "maturityRule": { "$ref": "#/$defs/nonEmptyString" },
+        "partialWindowPolicy": {
+          "const": "BLOCK_AFFECTED_COHORTS_AND_COMPARISONS"
+        },
+        "openParameters": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        }
+      }
+    },
+    "minimumSample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["definitionVersion", "approvalStatus", "method", "policy", "thresholds"],
+      "properties": {
+        "definitionVersion": { "$ref": "#/$defs/version" },
+        "approvalStatus": { "enum": ["DRAFT", "APPROVED"] },
+        "method": {
+          "const": "PRE_REGISTER_PER_DECISION_USE"
+        },
+        "policy": { "$ref": "#/$defs/nonEmptyString" },
+        "thresholds": {
+          "type": "array",
+          "minItems": 5,
+          "items": { "$ref": "#/$defs/sampleThreshold" }
+        }
+      }
+    },
+    "sampleThreshold": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decisionUse", "value", "unit", "status", "methodEvidence"],
+      "properties": {
+        "decisionUse": {
+          "enum": [
+            "DESCRIPTIVE_REPORT",
+            "FUNNEL_COMPARISON",
+            "MATURE_RETENTION_COHORT",
+            "ECONOMICS_COMPARISON",
+            "EXPERIMENT_CONCLUSION"
+          ]
+        },
+        "value": { "type": ["number", "null"], "minimum": 0 },
+        "unit": { "$ref": "#/$defs/nonEmptyString" },
+        "status": { "enum": ["OPEN", "APPROVED"] },
+        "methodEvidence": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "qualityPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policyVersion", "approvalStatus", "scope", "rules"],
+      "properties": {
+        "policyVersion": { "$ref": "#/$defs/version" },
+        "approvalStatus": { "enum": ["DRAFT", "APPROVED"] },
+        "scope": { "const": "AFFECTED_USE_FAIL_CLOSED" },
+        "rules": {
+          "type": "array",
+          "minItems": 10,
+          "items": { "$ref": "#/$defs/qualityRule" }
+        }
+      }
+    },
+    "qualityRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ruleId",
+        "trigger",
+        "severity",
+        "blockedUses",
+        "preservedUses",
+        "recordHandling",
+        "resolution",
+        "m0IssueCodes"
+      ],
+      "properties": {
+        "ruleId": { "$ref": "#/$defs/nonEmptyString" },
+        "trigger": { "$ref": "#/$defs/nonEmptyString" },
+        "severity": { "const": "BLOCK" },
+        "blockedUses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/use" }
+        },
+        "preservedUses": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/use" }
+        },
+        "recordHandling": { "$ref": "#/$defs/nonEmptyString" },
+        "resolution": { "$ref": "#/$defs/nonEmptyString" },
+        "m0IssueCodes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://marketing-second-brain.invalid/schemas/measurement/launch-pack/quality-policy-cases.schema.json",
+  "title": "First-launch Measurement quality-policy cases",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaRef", "schemaVersion", "policyVersion", "cases"],
+  "properties": {
+    "schemaRef": {
+      "const": "schemas/measurement/launch-pack/quality-policy-cases.schema.json"
+    },
+    "schemaVersion": { "const": "1.0.0" },
+    "policyVersion": { "const": "1.0.0-draft.1" },
+    "cases": {
+      "type": "array",
+      "minItems": 10,
+      "items": { "$ref": "#/$defs/case" }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "use": {
+      "enum": [
+        "QUALIFIED_CUSTOMER_COUNT",
+        "ACTIVATION_RATE",
+        "PURCHASE_CONVERSION",
+        "RETENTION_RATE",
+        "REVENUE_ANALYSIS",
+        "NET_REVENUE_ANALYSIS",
+        "REFUND_ANALYSIS",
+        "CONTRIBUTION_MARGIN_ANALYSIS",
+        "UNIT_ECONOMICS",
+        "CUSTOMER_LTV",
+        "IDENTITY_DEPENDENT_FUNNEL",
+        "ATTRIBUTION_REPORTING",
+        "COHORT_COMPARISON",
+        "PERIOD_COMPARISON",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS",
+        "DECISION_COMPARISON",
+        "SCALE_OR_STOP_ACTION",
+        "STAGING_DIAGNOSTICS"
+      ]
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "caseId",
+        "ruleId",
+        "condition",
+        "expectedStatus",
+        "expectedBlockedUses",
+        "expectedPreservedUses",
+        "forbiddenFallback",
+        "requiredResolution"
+      ],
+      "properties": {
+        "caseId": { "$ref": "#/$defs/nonEmptyString" },
+        "ruleId": { "$ref": "#/$defs/nonEmptyString" },
+        "condition": { "$ref": "#/$defs/nonEmptyString" },
+        "expectedStatus": { "const": "BLOCKED" },
+        "expectedBlockedUses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/use" }
+        },
+        "expectedPreservedUses": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/use" }
+        },
+        "forbiddenFallback": { "$ref": "#/$defs/nonEmptyString" },
+        "requiredResolution": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    }
+  }
+}
