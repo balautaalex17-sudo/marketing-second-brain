@@ -1681,10 +1681,10 @@ begin
   if tg_op = 'DELETE'
      and exists (
        select 1
-       from product_brain_private.business_erasure_authorizations authorization
-       where authorization.transaction_id = txid_current()
-         and authorization.business_id = old.business_id
-         and authorization.actor_user_id = auth.uid()
+       from product_brain_private.business_erasure_authorizations erasure_auth
+       where erasure_auth.transaction_id = txid_current()
+         and erasure_auth.business_id = old.business_id
+         and erasure_auth.actor_user_id = auth.uid()
      ) then
     return old;
   end if;
@@ -1717,10 +1717,10 @@ begin
   if tg_op = 'DELETE'
      and exists (
        select 1
-       from product_brain_private.business_erasure_authorizations authorization
-       where authorization.transaction_id = txid_current()
-         and authorization.business_id = old.business_id
-         and authorization.actor_user_id = auth.uid()
+       from product_brain_private.business_erasure_authorizations erasure_auth
+       where erasure_auth.transaction_id = txid_current()
+         and erasure_auth.business_id = old.business_id
+         and erasure_auth.actor_user_id = auth.uid()
      ) then
     return old;
   end if;
@@ -1728,11 +1728,11 @@ begin
   if tg_op <> 'UPDATE'
      or not exists (
        select 1
-       from experiment_ledger_private.mutation_authorizations authorization
-       where authorization.transaction_id = txid_current()
-         and authorization.experiment_id = old.id
-         and authorization.actor_user_id = auth.uid()
-         and authorization.operation = v_operation
+       from experiment_ledger_private.mutation_authorizations mutation_auth
+       where mutation_auth.transaction_id = txid_current()
+         and mutation_auth.experiment_id = old.id
+         and mutation_auth.actor_user_id = auth.uid()
+         and mutation_auth.operation = v_operation
      ) then
     raise exception using
       errcode = '42501',
@@ -2690,7 +2690,9 @@ begin
      or p_analysis #>> '{next_decision,advisory_only}' is distinct from 'true'
      or p_analysis #> '{next_decision,action_authorized}' is distinct from 'false'::jsonb
      or p_analysis ->> 'analysis_validity'
-        is distinct from case when v_expected_causal = 'INVALID_MEASUREMENT' then 'INVALID' else 'VALID' end then
+        is distinct from (
+          case when v_expected_causal = 'INVALID_MEASUREMENT' then 'INVALID' else 'VALID' end
+        ) then
     raise exception using errcode = '22023', message = 'Analysis overclaims evidence strength, validity, causality, or action authority.';
   end if;
 

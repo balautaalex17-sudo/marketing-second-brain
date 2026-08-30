@@ -123,12 +123,16 @@ describe("decision evidence database boundary", () => {
     );
     expect(databaseTest).toContain("same-tenant wrong-business access is denied");
     expect(databaseTest).toContain("cross-tenant access is denied");
-    expect(databaseTest).toContain("business membership without tenant membership is denied");
+    expect(databaseTest).toContain(
+      "tenant-membership foreign key rejects an orphan business membership",
+    );
     expect(databaseTest).toContain("caller-supplied hash fields are rejected");
     expect(databaseTest).toContain("9007199254740993");
     expect(databaseTypes).toContain("load_measurement_snapshot_record_hashes:");
-    expect(databaseTypes).toContain("amount_minor: string | null");
+    expect(databaseTypes).toContain("amount_minor: string");
     expect(hashReader).toContain('Database["public"]["Functions"]');
+    expect(hashReader).toContain("{ amount_minor: string | null }");
+    expect(hashReader).toContain("generator marks RETURNS TABLE output columns as non-null");
   });
 
   it("adds no diagnosis, connector, or action path", async () => {

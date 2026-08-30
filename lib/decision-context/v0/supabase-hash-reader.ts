@@ -17,7 +17,13 @@ const exactHashRpcName =
   "load_measurement_snapshot_record_hashes" satisfies keyof Database["public"]["Functions"];
 
 type ExactHashRpcDefinition = Database["public"]["Functions"][typeof exactHashRpcName];
-export type DecisionContextHashRpcRows = ExactHashRpcDefinition["Returns"];
+type GeneratedDecisionContextHashRpcRow = ExactHashRpcDefinition["Returns"][number];
+
+// Supabase's generator marks RETURNS TABLE output columns as non-null, while
+// this RPC intentionally returns NULL amount_minor for every non-financial row.
+export type DecisionContextHashRpcRows = Array<
+  Omit<GeneratedDecisionContextHashRpcRow, "amount_minor"> & { amount_minor: string | null }
+>;
 type ExactHashRpcRecordKind = DecisionContextHashRpcRows[number]["record_kind"];
 export type DecisionContextHashRpcArgs = Omit<ExactHashRpcDefinition["Args"], "p_records"> & {
   p_records: Array<{ record_kind: ExactHashRpcRecordKind; record_id: string }>;
