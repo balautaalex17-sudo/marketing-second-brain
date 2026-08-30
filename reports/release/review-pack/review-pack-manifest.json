@@ -1,0 +1,94 @@
+{
+  "pack_id": "HUMAN_LEGAL_RELEASE_REVIEW_PACK_2026_08_30",
+  "pack_state": "PREPARED_UNSIGNED",
+  "prepared_on": "2026-08-30",
+  "repository_base_commit": "eb834346d176525f21293aa03ca83c2e24ac0fef",
+  "human_approval_count": 0,
+  "production_import_authorized": false,
+  "production_release_authorized": false,
+  "consequential_actions_authorized": false,
+  "candidate_labels_are_production_ready": false,
+  "evidence_pins": [
+    {
+      "path": "data/marketing-core-v0.3-candidate/manifest.json",
+      "file_sha256": "c6acd033fa5babe6f36ae9dfaacd71ebb26632d211527947aca49b670944d4e7",
+      "declared_content_hash": "42c8c47de6f9e1c140d3a9706b14dfffba74615381e4030120e1e58a142addd8",
+      "state": "CANDIDATE"
+    },
+    {
+      "path": "data/marketing-core-v0.3.1-candidate/manifest.json",
+      "file_sha256": "7f3443f60952b5685328364881e0655c368631eb6c25108e6f5b3260dfcaa62c",
+      "declared_content_hash": "049a86be4ce4bac9f27eab5fc9a1cbabf4479fc56de0c219502b5bd9b2716d8f",
+      "state": "CANDIDATE"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-a/a13/subpack_manifest.json",
+      "file_sha256": "1e8595d5ee87cc539c82eebb86367e23e975a5d38157c31f6edb5a92c866bd83",
+      "declared_content_hash": "c288d48cdf34b12d3b1fa4f2ddd7538530cab5cc6be460c7b6d82aa154924c59",
+      "state": "CANDIDATE"
+    },
+    {
+      "path": "data/marketing-core-v0.2-candidate/lane-b/manifest.json",
+      "file_sha256": "4e22572a6d71a3525eac5c64cb58ab3806f4441cbc4605e3ad2df5b8c860d51b",
+      "declared_content_hash": "bc1df40863ca1a980dcdbae20fa2d449bb98d2a020b84c34028474712b574227",
+      "state": "LANE_B_CANDIDATE"
+    },
+    {
+      "path": "active/product-brain/candidate-6/product_brain_v0.1.1_candidate_6_manifest.json",
+      "file_sha256": "c843029e217338c1878795f68a038266c3710b1bd809efdba9bf4092aeede99d",
+      "declared_content_hash": "8779133a175a41d28c2c8a5edae2d5409efb6435eae663d09227946c29f72f5e",
+      "contract_hash": "71071bc960663b025e64f4bd66c96d05a203fbafd0521388f69d1190600d582b",
+      "state": "NONPRODUCTION_STAGING_VERIFIED_NOT_PRODUCTION_APPROVED"
+    },
+    {
+      "path": "supabase/migrations/20260829200000_measurement_m1_persistence.sql",
+      "file_sha256": "f5566ee5621de77da73cb29f3e53bd0531607bc198ee84adb0ed7f23c79412a3",
+      "candidate_label": "MEASUREMENT_M1_PERSISTENCE_CANDIDATE_1",
+      "state": "NONPRODUCTION_STAGING_VERIFIED_NOT_PRODUCTION_DEPLOYED"
+    }
+  ],
+  "reviewers": [
+    {
+      "role": "PAID_MEDIA_PLATFORM_EXPERT",
+      "source_gate_id": "MC03-HR-002",
+      "packet": "docs/reviews/platform-mechanics.md",
+      "state": "OPEN_UNSIGNED"
+    },
+    {
+      "role": "MARKETING_SCIENCE_EXPERT",
+      "source_gate_id": "MC03-HR-001",
+      "packet": "docs/reviews/marketing-science.md",
+      "state": "OPEN_UNSIGNED"
+    },
+    {
+      "role": "RIGHTS_LEGAL_REVIEW",
+      "source_gate_id": "MC03-HR-006",
+      "packet": "docs/reviews/rights-legal.md",
+      "state": "OPEN_UNSIGNED"
+    },
+    {
+      "role": "PRODUCT_BRAIN_PRIVACY_REVIEWER",
+      "source_gate_id": null,
+      "packet": "docs/reviews/product-brain-privacy.md",
+      "state": "OPEN_UNSIGNED"
+    },
+    {
+      "role": "MEASUREMENT_DATA_OWNER",
+      "source_gate_id": null,
+      "packet": "docs/reviews/measurement-data-owner.md",
+      "state": "OPEN_UNSIGNED"
+    },
+    {
+      "role": "RELEASE_OWNER",
+      "source_gate_id": "MC03-HR-007",
+      "packet": "docs/reviews/release-owner.md",
+      "state": "OPEN_UNSIGNED"
+    }
+  ],
+  "other_open_human_gates": ["MC03-HR-003", "MC03-HR-004", "MC03-HR-005"],
+  "integrity_notes": [
+    "Product Brain summary files name d841686a... as manifest_hash, while the current tracked manifest byte SHA-256 is c843029e...; release identity naming requires human disposition.",
+    "Measurement M1 has no standalone frozen release manifest; this pack pins its migration bytes and later staging state.",
+    "No source permission, claim approval, privacy approval, data-owner decision, import authorization, or release approval is inferred from a hash or passing validator."
+  ]
+}
