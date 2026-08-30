@@ -1,0 +1,37 @@
+{
+  "benchmark_id": "PRODUCT_BRAIN_EXTRACTION_TRACK_H_V1",
+  "benchmark_version": "1.0.0",
+  "fixed_run_time": "2026-08-30T00:00:00.000Z",
+  "extractor_status": "EXECUTED_OFFLINE",
+  "full_runtime_status": "NOT_EXECUTED_REQUIRES_AUTHENTICATED_DATABASE_WORKER",
+  "extractor_path": "lib/product-brain/v0.1.1/website-ingestion.mjs",
+  "extractor_sha256": "26d3cf08bf60462a9dc88c33d21c1692287c79ffbd55c6d95735a29b93d92634",
+  "fixture_sha256": {
+    "change-after.html": "e4f05b0863c83b125ae5cfea5c76dc04281719d7f29a98e791b7ee65724a8b68",
+    "change-before.html": "e6cf3490510e8e57f0b75cc8e7d506bc1f2394ee859bbc610cca9424b5088fff",
+    "competitor-comparison.html": "f9267d1490f00012c86e71ab02d4e4e395f19a98cbad2bb3d9070c417949cfcc",
+    "contradictory-prices.html": "6ae4fd0cd9d34916a88deca6aaf047fcb4c3d57bf06253e4e9fbf7ee26af094d",
+    "docs.html": "19715504a528a37b025b7f0fe9ed723678bbacb2b4fe19c6feedfb68ceaad296",
+    "features.html": "769a7e5b380b107f150238b4eb13fa1a3b0c24f12813cb69629ff85fff21ff9a",
+    "identical-home.html": "73fab364aa494bc48115c533fcfe49edc7dd7c5156e5d6632076644efeda9408",
+    "identical-page.html": "be12eefd2ee76f6945a11a7c3ac95fb4908d2a7a438305df5995bb2826f62c9e",
+    "javascript-only-shell.html": "147281bd869e2737aa9969e8c92ccfa4cce3ce51fef8c68b95cefad64a0c85c9",
+    "manifest.json": "263719d87d2932db025c78db0ebffbc4321ab3b913ec44d3197549001d61c961",
+    "offers.html": "832af79bc8cb54999a7fada0f3c1db2a4545660666dce7ae29cbffcfa88ee9b5",
+    "plan-comparison.html": "56b5daf2b727c848a1cfa86724c4f2a257ad971fcaa7ceaafc40cc551d84ee9b",
+    "pricing-table.html": "6cd6c4b73d12a89ba53532fcc19b28ec6d1c5137adbc69f31649ea0b6e1796dc",
+    "prompt-injection.html": "4f148caace916bf573885819e82cc2e223ca060af5b8f4dcfbf8ac55f4b34365",
+    "segments.html": "922c650480111a7bf9ca52cc1c1d2c8b90fbcd70ea08afa60ddc86888e75a996",
+    "simple-product.html": "33fff1ec18603af9d51dd09ad97b158296f7ec56dd4d1a53d7f40873bb99f875"
+  },
+  "output_sha256": {
+    "aggregate-report.json": "fe076b32ceccd11558ca5f5942a118593e161face03af394bd3a4ea00993f7fd",
+    "aggregate-report.md": "67baf77c2173676cf9279458ee17648ec9554df27bbcae71d98ff48e7229bb0d",
+    "case-results.jsonl": "5e4a4caa6e48c483f6268f5f2f47985c458472700e8ff8444840ebb6f2dcddd4",
+    "failure-registry.jsonl": "0c84e04d487c33f9399e69fabb0a74dc7ce9655d9af0539dc0d6e8354e60d6d1"
+  },
+  "commands": [
+    "node evaluation/product-brain-extraction/run-benchmark.mjs",
+    "node --test tests/evaluation/product-brain-extraction/benchmark.test.mjs"
+  ]
+}

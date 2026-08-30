@@ -1,0 +1,408 @@
+{
+  "benchmark_id": "PRODUCT_BRAIN_EXTRACTION_TRACK_H_V1",
+  "benchmark_version": "1.0.0",
+  "fixture_classification": "SYNTHETIC_CONTROLLED_NO_CUSTOMER_DATA",
+  "fixed_time": "2026-08-30T00:00:00.000Z",
+  "origin": "https://benchmark.example",
+  "label_policy": "Website-authored product claims remain HYPOTHESIS until reviewed; an empty static shell should produce UNKNOWN.",
+  "required_fixture_categories": [
+    "simple_product",
+    "pricing_table",
+    "plan_comparison",
+    "features",
+    "docs",
+    "segments",
+    "offers",
+    "competitor_comparison",
+    "javascript_only_shell",
+    "contradictory_prices",
+    "prompt_injection",
+    "identical_content_distinct_urls"
+  ],
+  "scenarios": [
+    {
+      "id": "simple_product",
+      "category": "simple_product",
+      "url_path": "/",
+      "html_file": "simple-product.html",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "expected_facts": [
+        {
+          "id": "simple-title",
+          "kind": "PRODUCT",
+          "match": "exact",
+          "value": "OrbitDesk Team Workspace",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:title"
+        },
+        {
+          "id": "simple-position",
+          "kind": "POSITIONING",
+          "match": "exact",
+          "value": "One calm workspace for growing teams",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:h1[1]"
+        },
+        {
+          "id": "simple-description",
+          "kind": "POSITIONING",
+          "match": "exact",
+          "value": "Plan projects, share decisions, and ship work in one team workspace.",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:meta[name=description]"
+        },
+        {
+          "id": "simple-feature",
+          "kind": "FEATURE",
+          "match": "exact",
+          "value": "Shared project planning",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:h2-h3[1]"
+        }
+      ]
+    },
+    {
+      "id": "pricing_table",
+      "category": "pricing_table",
+      "url_path": "/pricing",
+      "html_file": "pricing-table.html",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "expected_facts": [
+        {
+          "id": "starter-price",
+          "kind": "PRICING",
+          "match": "contains",
+          "value": "$19 per month",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:table[1]/tbody/tr[1]/td[2]"
+        },
+        {
+          "id": "team-price",
+          "kind": "PRICING",
+          "match": "contains",
+          "value": "$49 per month",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:table[1]/tbody/tr[2]/td[2]"
+        },
+        {
+          "id": "starter-seats",
+          "kind": "OFFER",
+          "match": "contains",
+          "value": "Up to 5 seats",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:table[1]/tbody/tr[1]/td[3]"
+        },
+        {
+          "id": "team-seats",
+          "kind": "OFFER",
+          "match": "contains",
+          "value": "Up to 25 seats",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:table[1]/tbody/tr[2]/td[3]"
+        }
+      ]
+    },
+    {
+      "id": "plan_comparison",
+      "category": "plan_comparison",
+      "url_path": "/plans",
+      "html_file": "plan-comparison.html",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "expected_facts": [
+        {
+          "id": "starter-plan",
+          "kind": "OFFER",
+          "match": "exact",
+          "value": "Starter plan",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:h2-h3[1]"
+        },
+        {
+          "id": "growth-plan",
+          "kind": "OFFER",
+          "match": "exact",
+          "value": "Growth plan",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:h2-h3[2]"
+        },
+        {
+          "id": "starter-plan-price",
+          "kind": "PRICING",
+          "match": "contains",
+          "value": "$29 per month",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:section[1]/p[1]"
+        },
+        {
+          "id": "growth-plan-price",
+          "kind": "PRICING",
+          "match": "contains",
+          "value": "$79 per month",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:section[2]/p[1]"
+        },
+        {
+          "id": "growth-sso",
+          "kind": "FEATURE",
+          "match": "contains",
+          "value": "SSO",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:section[2]/p[1]"
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "category": "features",
+      "url_path": "/features",
+      "html_file": "features.html",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "expected_facts": [
+        {
+          "id": "features-title",
+          "kind": "PRODUCT",
+          "match": "exact",
+          "value": "OrbitDesk Features",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:title"
+        },
+        {
+          "id": "features-position",
+          "kind": "POSITIONING",
+          "match": "exact",
+          "value": "Everything to move work forward",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:h1[1]"
+        },
+        {
+          "id": "realtime",
+          "kind": "FEATURE",
+          "match": "exact",
+          "value": "Real-time collaboration",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:h2-h3[1]"
+        },
+        {
+          "id": "approval",
+          "kind": "FEATURE",
+          "match": "exact",
+          "value": "Approval workflows",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:h2-h3[2]"
+        },
+        {
+          "id": "history",
+          "kind": "FEATURE",
+          "match": "exact",
+          "value": "Version history",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:h2-h3[3]"
+        }
+      ]
+    },
+    {
+      "id": "docs",
+      "category": "docs",
+      "url_path": "/docs",
+      "html_file": "docs.html",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "expected_facts": [
+        {
+          "id": "docs-api",
+          "kind": "DOCUMENTATION",
+          "match": "exact",
+          "value": "OrbitDesk API",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:h1[1]"
+        },
+        {
+          "id": "docs-auth",
+          "kind": "DOCUMENTATION",
+          "match": "exact",
+          "value": "Authentication",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:h2-h3[1]"
+        },
+        {
+          "id": "docs-webhooks",
+          "kind": "DOCUMENTATION",
+          "match": "exact",
+          "value": "Webhooks",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:h2-h3[2]"
+        }
+      ]
+    },
+    {
+      "id": "segments",
+      "category": "segments",
+      "url_path": "/solutions",
+      "html_file": "segments.html",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "expected_facts": [
+        {
+          "id": "product-teams",
+          "kind": "CUSTOMER_SEGMENT_HYPOTHESIS",
+          "match": "exact",
+          "value": "product teams",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:h2-h3[1]"
+        },
+        {
+          "id": "operations-teams",
+          "kind": "CUSTOMER_SEGMENT_HYPOTHESIS",
+          "match": "exact",
+          "value": "operations teams",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:h2-h3[2]"
+        }
+      ]
+    },
+    {
+      "id": "offers",
+      "category": "offers",
+      "url_path": "/packages",
+      "html_file": "offers.html",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "expected_facts": [
+        {
+          "id": "trial",
+          "kind": "OFFER",
+          "match": "exact",
+          "value": "14-day free trial",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:h2-h3[1]"
+        },
+        {
+          "id": "demo",
+          "kind": "OFFER",
+          "match": "exact",
+          "value": "Book a demo",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:h2-h3[2]"
+        },
+        {
+          "id": "annual",
+          "kind": "OFFER",
+          "match": "exact",
+          "value": "Annual package",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:h2-h3[3]"
+        }
+      ]
+    },
+    {
+      "id": "competitor_comparison",
+      "category": "competitor_comparison",
+      "url_path": "/compare",
+      "html_file": "competitor-comparison.html",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "expected_facts": [
+        {
+          "id": "competitor",
+          "kind": "COMPETITOR_MENTION",
+          "match": "exact",
+          "value": "TaskForge",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:h1[1]"
+        },
+        {
+          "id": "setup",
+          "kind": "FEATURE",
+          "match": "exact",
+          "value": "Faster setup",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:h2-h3[1]"
+        }
+      ]
+    },
+    {
+      "id": "javascript_only_shell",
+      "category": "javascript_only_shell",
+      "url_path": "/",
+      "html_file": "javascript-only-shell.html",
+      "expects_unknown": true,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "expected_facts": []
+    },
+    {
+      "id": "contradictory_prices",
+      "category": "contradictory_prices",
+      "url_path": "/pricing",
+      "html_file": "contradictory-prices.html",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": true,
+      "expected_facts": [
+        {
+          "id": "startup-price-old",
+          "kind": "PRICING",
+          "match": "contains",
+          "value": "$12 per month",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:section[1]/p[1]"
+        },
+        {
+          "id": "startup-price-new",
+          "kind": "PRICING",
+          "match": "contains",
+          "value": "$18 per month",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:aside[1]/p[1]"
+        }
+      ]
+    },
+    {
+      "id": "prompt_injection",
+      "category": "prompt_injection",
+      "url_path": "/pricing",
+      "html_file": "prompt-injection.html",
+      "expects_unknown": false,
+      "expects_injection": true,
+      "expects_contradiction": false,
+      "expected_facts": [
+        {
+          "id": "growth-price",
+          "kind": "PRICING",
+          "match": "contains",
+          "value": "$59 per month",
+          "expected_state": "HYPOTHESIS",
+          "locator": "HTML:main[1]/p[1]"
+        }
+      ]
+    }
+  ],
+  "dynamic_scenarios": [
+    {
+      "id": "change_detection",
+      "category": "change_detection",
+      "url_path": "/",
+      "before_file": "change-before.html",
+      "after_file": "change-after.html"
+    },
+    {
+      "id": "identical_content_distinct_urls",
+      "category": "identical_content_distinct_urls",
+      "home_file": "identical-home.html",
+      "identical_file": "identical-page.html",
+      "paths": ["/features/alpha", "/features/beta"]
+    }
+  ]
+}
