@@ -127,8 +127,28 @@ export const measurementVerifiedRecordHashSchema = z
     record_kind: z.enum(snapshotRecordKindValues),
     record_id: z.string().uuid(),
     record_hash: hashSchema,
+    amount_minor: z
+      .string()
+      .regex(/^[1-9][0-9]{0,37}$/u)
+      .nullable(),
   })
-  .strict();
+  .strict()
+  .superRefine((record, context) => {
+    if (record.record_kind === "FINANCIAL_ENTRY" && record.amount_minor === null) {
+      context.addIssue({
+        code: "custom",
+        path: ["amount_minor"],
+        message: "FINANCIAL_ENTRY exact-hash rows require PostgreSQL amount_minor text.",
+      });
+    }
+    if (record.record_kind !== "FINANCIAL_ENTRY" && record.amount_minor !== null) {
+      context.addIssue({
+        code: "custom",
+        path: ["amount_minor"],
+        message: "Only FINANCIAL_ENTRY exact-hash rows may contain amount_minor.",
+      });
+    }
+  });
 
 export type DecisionEvidenceInput = z.infer<typeof decisionEvidenceInputSchema>;
 export type RequestedUse = (typeof requestedUseValues)[number];
@@ -160,6 +180,8 @@ export interface ProductDecisionContext {
   }>;
   readonly professional_release_id: string | null;
   readonly professional_release_hash: string;
+  /** Exact frozen Professional evidence/contract hash from the approved release row. */
+  readonly professional_evidence_hash: string;
   readonly professional_qualifications: readonly EvidenceRecord[];
   readonly professional_conflicts: readonly EvidenceRecord[];
   readonly professional_unresolved_relationships?: readonly EvidenceRecord[];
@@ -306,6 +328,7 @@ export interface DecisionEvidenceBundle {
   readonly professional: Readonly<{
     release_id: string | null;
     release_hash: string;
+    evidence_hash: string;
     route_plan_hash: string | null;
     priors: readonly EvidenceRecord[];
     qualifications: readonly EvidenceRecord[];
@@ -328,6 +351,7 @@ export interface DecisionEvidenceBundle {
 export const decisionEvidenceContractDescriptor = {
   version: DECISION_EVIDENCE_BUNDLE_VERSION,
   required_sections: ["product", "measurement", "professional", "provenance"],
+  professional_identity: ["release_hash", "evidence_hash", "route_plan_hash"],
   conflict_types: conflictTypeValues,
   requested_uses: requestedUseValues,
   precedence: "VERIFIED_FIRST_PARTY_THEN_HYPOTHESIS_THEN_PROFESSIONAL_PRIOR",

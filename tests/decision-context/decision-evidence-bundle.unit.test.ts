@@ -260,6 +260,33 @@ describe("decision evidence bundle quality and precedence", () => {
     });
   });
 
+  it("surfaces tracking failure, incomplete economics, and definition incompatibility variants", async () => {
+    const measurement = makeMeasurement({
+      issues: [
+        { code: "TRACKING_FAILURE", severity: "ERROR" },
+        { code: "FINANCIAL_COVERAGE_INCOMPLETE", severity: "ERROR" },
+        { code: "DEFINITION_INCOMPATIBLE", severity: "ERROR" },
+      ],
+    });
+    const bundle = await createDecisionEvidenceBuilder(makePorts({ measurement })).build({
+      ...baseInput,
+      requestedUses: ["FUNNEL_ANALYSIS", "PERIOD_COMPARISON", "REVENUE_ANALYSIS", "UNIT_ECONOMICS"],
+    });
+
+    expect(bundle.measurement.blocked_uses).toEqual([
+      "FUNNEL_ANALYSIS",
+      "PERIOD_COMPARISON",
+      "REVENUE_ANALYSIS",
+      "UNIT_ECONOMICS",
+    ]);
+    expect(bundle.measurement.blocking_reasons).toContainEqual({
+      use: "UNIT_ECONOMICS",
+      code: "FINANCIAL_COVERAGE_INCOMPLETE",
+      source: "BRIDGE_POLICY",
+    });
+    expect(bundle.product.conflicts.map((entry) => entry.type)).toContain("DEFINITION_CONFLICT");
+  });
+
   it("blocks an unscoped error instead of guessing which use is safe", async () => {
     const measurement = makeMeasurement({
       issues: [{ code: "FUTURE_M1_ERROR", severity: "ERROR" }],
@@ -327,6 +354,17 @@ describe("decision evidence bundle quality and precedence", () => {
     expect(second.provenance.bundle_hash).not.toBe(first.provenance.bundle_hash);
   });
 
+  it("preserves the frozen Professional evidence hash in bundle identity", async () => {
+    const first = await createDecisionEvidenceBuilder(makePorts()).build(baseInput);
+    const evidenceHash = "c".repeat(64);
+    const second = await createDecisionEvidenceBuilder(
+      makePorts({ product: makeProductContext({ professional_evidence_hash: evidenceHash }) }),
+    ).build(baseInput);
+
+    expect(second.professional.evidence_hash).toBe(evidenceHash);
+    expect(second.provenance.bundle_hash).not.toBe(first.provenance.bundle_hash);
+  });
+
   it("changes the bundle hash when the exact Measurement snapshot changes", async () => {
     const first = await createDecisionEvidenceBuilder(makePorts()).build(baseInput);
     const changedMeasurement = makeMeasurement({ eventHash: "d".repeat(64) });
@@ -349,6 +387,59 @@ describe("decision evidence bundle quality and precedence", () => {
       "OPTIONAL-1",
       "OPTIONAL-2",
     ]);
+  });
+
+  it("omits a one-sided business conflict instead of treating its envelope as evidence", async () => {
+    const envelopeId = "BUSINESS-CONFLICT-ENVELOPE-ONE-SIDED";
+    const bundle = await createDecisionEvidenceBuilder(
+      makePorts({
+        product: makeProductContext({
+          productConflicts: [
+            {
+              record_id: envelopeId,
+              conflict_id: "BUSINESS-CONFLICT-ALIAS-ONE-SIDED",
+              kind: "BUSINESS_EVIDENCE_CONFLICT",
+              record_ids: ["BUSINESS-SIDE-A", envelopeId],
+              summary: "Only one underlying side is identified.",
+            },
+          ],
+        }),
+      }),
+    ).build(baseInput);
+
+    expect(bundle.product.conflicts).toEqual([]);
+  });
+
+  it("normalizes a valid business conflict to two distinct underlying side IDs", async () => {
+    const envelopeId = "BUSINESS-CONFLICT-ENVELOPE-TWO-SIDED";
+    const envelopeAlias = "BUSINESS-CONFLICT-ALIAS-TWO-SIDED";
+    const bundle = await createDecisionEvidenceBuilder(
+      makePorts({
+        product: makeProductContext({
+          productConflicts: [
+            {
+              record_id: envelopeId,
+              conflict_id: envelopeAlias,
+              kind: "BUSINESS_EVIDENCE_CONFLICT",
+              record_ids: [
+                "BUSINESS-SIDE-B",
+                envelopeId,
+                "BUSINESS-SIDE-A",
+                "BUSINESS-SIDE-A",
+                envelopeAlias,
+              ],
+              summary: "Two authoritative business evidence sides disagree.",
+            },
+          ],
+        }),
+      }),
+    ).build(baseInput);
+
+    expect(bundle.product.conflicts).toHaveLength(1);
+    expect(bundle.product.conflicts[0]).toMatchObject({
+      type: "BUSINESS_EVIDENCE_CONFLICT",
+      record_ids: ["BUSINESS-SIDE-A", "BUSINESS-SIDE-B"],
+    });
   });
 
   it("retains mandatory evidence and exposes no diagnosis, writes, or actions", async () => {

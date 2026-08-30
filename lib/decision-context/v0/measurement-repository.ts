@@ -31,7 +31,6 @@ interface ReadResult {
 }
 
 interface MeasurementReadQuery extends PromiseLike<ReadResult> {
-  select(columns: string): MeasurementReadQuery;
   eq(column: string, value: unknown): MeasurementReadQuery;
   in(column: string, values: readonly unknown[]): MeasurementReadQuery;
   order(column: string, options?: Readonly<{ ascending?: boolean }>): MeasurementReadQuery;
@@ -39,8 +38,26 @@ interface MeasurementReadQuery extends PromiseLike<ReadResult> {
   maybeSingle(): PromiseLike<ReadResult>;
 }
 
+interface MeasurementReadBuilder {
+  select(columns: string): MeasurementReadQuery;
+}
+
+type MeasurementReadTable =
+  | "measurement_snapshots"
+  | "measurement_quality_assessments"
+  | "measurement_snapshot_records"
+  | "measurement_events"
+  | "measurement_financial_entries"
+  | "measurement_event_definitions"
+  | "measurement_metric_definitions"
+  | "measurement_identity_definitions"
+  | "measurement_identity_links"
+  | "measurement_attribution_claims"
+  | "measurement_source_watermarks"
+  | "measurement_financial_coverage";
+
 export interface MeasurementReadClient {
-  from(table: string): MeasurementReadQuery;
+  from(table: MeasurementReadTable): MeasurementReadBuilder;
 }
 
 /**
@@ -59,7 +76,7 @@ export interface MeasurementExactRecordHashReader {
 }
 
 const sourceTableByKind: Readonly<
-  Record<Exclude<SnapshotRecordKind, "QUALITY_ASSESSMENT">, string>
+  Record<Exclude<SnapshotRecordKind, "QUALITY_ASSESSMENT">, MeasurementReadTable>
 > = {
   BEHAVIORAL_EVENT: "measurement_events",
   FINANCIAL_ENTRY: "measurement_financial_entries",
@@ -240,7 +257,7 @@ async function loadSourceRows(
   const rowsByKind = new Map<SnapshotRecordKind, readonly Readonly<Record<string, unknown>>[]>();
   for (const [kind, table] of Object.entries(sourceTableByKind) as readonly [
     Exclude<SnapshotRecordKind, "QUALITY_ASSESSMENT">,
-    string,
+    MeasurementReadTable,
   ][]) {
     const ids = snapshotRecords
       .filter((record) => record.record_kind === kind)
@@ -400,6 +417,7 @@ function financialCoverage(
 
 function observations(
   rowsByKind: ReadonlyMap<SnapshotRecordKind, readonly Readonly<Record<string, unknown>>[]>,
+  databaseRecordHashes: readonly MeasurementVerifiedRecordHash[],
 ): readonly MeasurementObservation[] {
   const events: MeasurementObservation[] = (rowsByKind.get("BEHAVIORAL_EVENT") ?? []).map(
     (row) => ({
@@ -411,18 +429,33 @@ function observations(
       source_identity: String(row.source_identity),
     }),
   );
+  const exactAmountById = new Map(
+    databaseRecordHashes
+      .filter((record) => record.record_kind === "FINANCIAL_ENTRY")
+      .map((record) => [record.record_id, record.amount_minor]),
+  );
   const financial: MeasurementObservation[] = (rowsByKind.get("FINANCIAL_ENTRY") ?? []).map(
-    (row) => ({
-      record_id: String(row.id),
-      record_type: "FINANCIAL_ENTRY",
-      occurred_at: String(row.occurred_at),
-      entry_kind: String(row.entry_kind),
-      amount_minor: String(row.amount_minor),
-      currency: String(row.currency),
-      cost_category: nullableString(row.cost_category),
-      source_provider: String(row.source_provider),
-      source_identity: String(row.source_identity),
-    }),
+    (row) => {
+      const recordId = String(row.id);
+      const exactAmount = exactAmountById.get(recordId);
+      if (exactAmount === undefined || exactAmount === null) {
+        throw new DecisionEvidenceAuthorityError(
+          "PINNED_FINANCIAL_AMOUNT_MISSING",
+          "PostgreSQL did not return exact amount_minor text for a pinned financial row.",
+        );
+      }
+      return {
+        record_id: recordId,
+        record_type: "FINANCIAL_ENTRY",
+        occurred_at: String(row.occurred_at),
+        entry_kind: String(row.entry_kind),
+        amount_minor: exactAmount,
+        currency: String(row.currency),
+        cost_category: nullableString(row.cost_category),
+        source_provider: String(row.source_provider),
+        source_identity: String(row.source_identity),
+      };
+    },
   );
   return [...events, ...financial].sort((left, right) => {
     const timeDifference = left.occurred_at.localeCompare(right.occurred_at);
@@ -580,7 +613,7 @@ export function createMeasurementSnapshotRepository(
         snapshot.business_id,
       );
       const definitions = definitionVersions(current.snapshot_records, rowsByKind);
-      const allObservations = observations(rowsByKind);
+      const allObservations = observations(rowsByKind, current.database_record_hashes);
       const observedOutcomeIds = new Set(
         allObservations.map((observation) => observation.record_id),
       );

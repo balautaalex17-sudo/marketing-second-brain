@@ -3,5 +3,8 @@ export * from "./canonical";
 export * from "./conflicts";
 export * from "./contract";
 export * from "./integrity";
+export * from "./measurement-repository";
+export * from "./product-professional-repository";
 export * from "./quality";
 export * from "./server";
+export * from "./supabase-hash-reader";
