@@ -5,6 +5,7 @@
   "execution_status": "NOT_EXECUTED",
   "provider_adapter": "openai-compatible-chat",
   "endpoint_configured": false,
+  "endpoint_identity": null,
   "credential_configured": false,
   "answer_model": null,
   "grader_model": null,

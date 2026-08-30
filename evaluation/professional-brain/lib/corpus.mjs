@@ -1,6 +1,6 @@
 import { readdir } from "node:fs/promises";
 import path from "node:path";
-import { benchmarkRoot, readJson, readJsonl, repositoryRoot } from "./io.mjs";
+import { benchmarkRoot, fileSha256, readJson, readJsonl, repositoryRoot } from "./io.mjs";
 
 const rawData = path.join(repositoryRoot, "data", "marketing-core-v0.2-candidate");
 const baseData = path.join(repositoryRoot, "data", "marketing-core-v0.3-candidate");
@@ -133,7 +133,8 @@ function structuredNode(record, type) {
     node_id: recordId,
     source_kind: type,
     benchmark_lanes: record.lanes_used ?? [],
-    benchmark_record_ids: [recordId, ...supportingIds],
+    benchmark_record_ids: [recordId],
+    benchmark_supporting_record_ids: supportingIds,
     knowledge_type: type,
     memory_state: record.state ?? record.review_status ?? "CANDIDATE",
     title: record.name ?? record.popular_advice ?? recordId,
@@ -170,10 +171,23 @@ function deriveExpectedLinks(requiredIds, relationships, conflicts) {
   return { qualificationIds, contradictionIds };
 }
 
-function sourceRubric(scenario, relationships, conflicts) {
+function sourceRubric(scenario, relationships, rawRelationshipById, conflicts) {
   const declaredIds = scenario.required_record_ids ?? [];
   const relationshipIds = declaredIds.filter((recordId) => /(?:^|-)REL-/u.test(recordId));
   const criticalEvidenceIds = declaredIds.filter((recordId) => !relationshipIds.includes(recordId));
+  const relationshipType = (relationshipId) => {
+    const canonical = relationships.find(
+      (relationship) => relationship.relationship_id === relationshipId,
+    );
+    const raw = rawRelationshipById.get(relationshipId)?.raw_record;
+    return canonical?.relationship_type ?? raw?.relationship_type ?? raw?.relationship;
+  };
+  const explicitQualificationIds = relationshipIds.filter((relationshipId) =>
+    ["QUALIFIES", "BOUNDARY_CONDITION"].includes(relationshipType(relationshipId)),
+  );
+  const requiredRelationshipIds = relationshipIds.filter(
+    (relationshipId) => !explicitQualificationIds.includes(relationshipId),
+  );
   const { qualificationIds, contradictionIds } = deriveExpectedLinks(
     criticalEvidenceIds,
     relationships,
@@ -189,7 +203,8 @@ function sourceRubric(scenario, relationships, conflicts) {
     rubric_id: `${scenario.scenario_id}-RUBRIC`,
     expected_problem_types: [scenario.problem_type],
     critical_evidence_ids: criticalEvidenceIds,
-    required_qualification_ids: [...new Set([...relationshipIds, ...qualificationIds])],
+    required_qualification_ids: [...new Set([...explicitQualificationIds, ...qualificationIds])],
+    required_relationship_ids: requiredRelationshipIds,
     required_contradiction_ids: contradictionIds,
     expected_disposition: scenario.expected_disposition,
     insufficient_evidence_expected: insufficientEvidenceExpected,
@@ -204,11 +219,18 @@ function sourceRubric(scenario, relationships, conflicts) {
   };
 }
 
-function assertRubricsReachable(pairs, evidenceIds, qualificationIds, contradictionIds) {
+function assertRubricsReachable(
+  pairs,
+  evidenceIds,
+  qualificationIds,
+  relationshipIds,
+  contradictionIds,
+) {
   for (const { scenario, rubric } of pairs) {
     for (const [field, values, universe] of [
       ["critical_evidence_ids", rubric.critical_evidence_ids, evidenceIds],
       ["required_qualification_ids", rubric.required_qualification_ids, qualificationIds],
+      ["required_relationship_ids", rubric.required_relationship_ids ?? [], relationshipIds],
       ["required_contradiction_ids", rubric.required_contradiction_ids, contradictionIds],
     ])
       for (const value of values)
@@ -218,6 +240,11 @@ function assertRubricsReachable(pairs, evidenceIds, qualificationIds, contradict
 }
 
 export async function loadCorpus() {
+  const benchmarkConfig = await readJson(path.join(benchmarkRoot, "benchmark.config.json"));
+  const immutableRubricPath = path.join(
+    repositoryRoot,
+    benchmarkConfig.immutable_comparison_rubric.path,
+  );
   const [
     nodes,
     relationships,
@@ -230,6 +257,7 @@ export async function loadCorpus() {
     playbooks,
     antiPlaybooks,
     raw,
+    immutableComparableRubrics,
   ] = await Promise.all([
     readJsonl(path.join(baseData, "canonical_nodes.jsonl")),
     readJsonl(path.join(baseData, "cross_lane_relationships.jsonl")),
@@ -242,9 +270,19 @@ export async function loadCorpus() {
     readJsonl(path.join(baseData, "playbooks.jsonl")),
     readJsonl(path.join(baseData, "anti_playbooks.jsonl")),
     loadRawDocuments(),
+    readJsonl(immutableRubricPath),
   ]);
 
+  const immutableRubricHash = await fileSha256(immutableRubricPath);
+  if (immutableRubricHash !== benchmarkConfig.immutable_comparison_rubric.sha256)
+    throw new Error(`Immutable comparison rubric hash mismatch: ${immutableRubricHash}`);
+
   const rubricById = new Map(adversarialRubrics.map((rubric) => [rubric.rubric_id, rubric]));
+  const rawRelationshipById = new Map(
+    raw.rawDocuments
+      .filter((document) => /(?:^|-)REL-/u.test(document.record_id))
+      .map((document) => [document.record_id, document]),
+  );
   const existing = sourceScenarios.map((scenario) => ({
     scenario: {
       scenario_id: scenario.scenario_id,
@@ -254,11 +292,12 @@ export async function loadCorpus() {
       prompt: { business_context: scenario.business_context, question: scenario.question },
       rubric_ref: `${scenario.scenario_id}-RUBRIC`,
     },
-    rubric: sourceRubric(scenario, relationships, conflicts),
+    rubric: sourceRubric(scenario, relationships, rawRelationshipById, conflicts),
   }));
   const adversarial = adversarialInputs.map((input) => {
-    const rubric = rubricById.get(input.rubric_ref);
-    if (!rubric) throw new Error(`Missing adversarial rubric ${input.rubric_ref}`);
+    const sourceRubric = rubricById.get(input.rubric_ref);
+    if (!sourceRubric) throw new Error(`Missing adversarial rubric ${input.rubric_ref}`);
+    const rubric = { ...sourceRubric, required_relationship_ids: [] };
     return {
       scenario: {
         scenario_id: input.scenario_id,
@@ -276,6 +315,32 @@ export async function loadCorpus() {
   if (new Set(scenarioIds).size !== scenarioIds.length) throw new Error("Duplicate scenario id");
 
   const coveredRecordIds = new Set(nodes.flatMap(originalRecordIds));
+  const rawTextByRecordId = new Map(
+    raw.rawDocuments.map((document) => [document.record_id, document.text]),
+  );
+  const rawRecordById = new Map(
+    raw.rawDocuments.map((document) => [document.record_id, document.raw_record]),
+  );
+  const withFrozenSearchText = (node) => ({
+    ...node,
+    benchmark_search_text: originalRecordIds(node)
+      .map((recordId) => rawTextByRecordId.get(recordId))
+      .filter(Boolean)
+      .join(" "),
+    benchmark_supporting_record_ids: [
+      ...new Set([
+        ...(node.benchmark_supporting_record_ids ?? []),
+        ...originalRecordIds(node).flatMap((recordId) => {
+          const record = rawRecordById.get(recordId) ?? {};
+          return [
+            ...(record.supporting_claim_ids ?? []),
+            ...(record.supporting_record_ids ?? []),
+            ...(record.claim_ids ?? []),
+          ];
+        }),
+      ]),
+    ],
+  });
   const supplementalNodes = raw.rawDocuments
     .filter(
       (document) =>
@@ -283,11 +348,12 @@ export async function loadCorpus() {
         !/(?:^|-)REL-/u.test(document.record_id) &&
         !/(?:^|-)SRC-/u.test(document.record_id),
     )
-    .map(supplementalNode);
+    .map(supplementalNode)
+    .map(withFrozenSearchText);
   const routedDocuments = [
-    ...nodes,
-    ...playbooks.map((record) => structuredNode(record, "PLAYBOOK")),
-    ...antiPlaybooks.map((record) => structuredNode(record, "ANTI_PLAYBOOK")),
+    ...nodes.map(withFrozenSearchText),
+    ...playbooks.map((record) => withFrozenSearchText(structuredNode(record, "PLAYBOOK"))),
+    ...antiPlaybooks.map((record) => withFrozenSearchText(structuredNode(record, "ANTI_PLAYBOOK"))),
     ...supplementalNodes,
   ];
   const rawRelationships = raw.rawDocuments.filter((document) =>
@@ -308,6 +374,33 @@ export async function loadCorpus() {
         .map((relationship) => relationship.relationship_id),
       ...rawRelationships.map((document) => document.record_id),
     ]),
+    new Set([
+      ...relationships.map((relationship) => relationship.relationship_id),
+      ...rawRelationships.map((document) => document.record_id),
+    ]),
+    new Set(conflicts.map((conflict) => conflict.conflict_id)),
+  );
+
+  const immutablePairs = pairs.map(({ scenario }) => {
+    const rubric = immutableComparableRubrics.find(
+      (candidate) => candidate.rubric_id === scenario.rubric_ref,
+    );
+    if (!rubric) throw new Error(`Missing immutable rubric ${scenario.rubric_ref}`);
+    return { scenario, rubric: { ...rubric, required_relationship_ids: [] } };
+  });
+  assertRubricsReachable(
+    immutablePairs,
+    new Set(routedDocuments.flatMap((node) => [node.node_id, ...originalRecordIds(node)])),
+    new Set([
+      ...relationships
+        .filter((relationship) => relationship.relationship_type === "QUALIFIES")
+        .map((relationship) => relationship.relationship_id),
+      ...rawRelationships.map((document) => document.record_id),
+    ]),
+    new Set([
+      ...relationships.map((relationship) => relationship.relationship_id),
+      ...rawRelationships.map((document) => document.record_id),
+    ]),
     new Set(conflicts.map((conflict) => conflict.conflict_id)),
   );
 
@@ -322,6 +415,9 @@ export async function loadCorpus() {
     routes,
     retrievalSpecifications,
     pairs,
+    immutableComparableRubrics,
+    immutableRubricHash,
+    immutableRubricPath,
     nodeById,
     nodeByOriginalRecordId,
   };

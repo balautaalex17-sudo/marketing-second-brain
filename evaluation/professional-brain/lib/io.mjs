@@ -45,6 +45,20 @@ export function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
 }
 
+export function stableJson(value) {
+  if (Array.isArray(value)) return `[${value.map(stableJson).join(",")}]`;
+  if (value && typeof value === "object")
+    return `{${Object.keys(value)
+      .sort()
+      .map((key) => `${JSON.stringify(key)}:${stableJson(value[key])}`)
+      .join(",")}}`;
+  return JSON.stringify(value);
+}
+
+export function computeBenchmarkRunId(runIdentity) {
+  return sha256(stableJson(runIdentity)).slice(0, 16);
+}
+
 export async function fileSha256(filePath) {
   return sha256(await readFile(filePath));
 }

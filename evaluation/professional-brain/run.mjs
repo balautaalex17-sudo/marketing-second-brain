@@ -1,9 +1,11 @@
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { mkdir, rm, writeFile } from "node:fs/promises";
+import { format } from "prettier";
 import { loadBenchmarkConfig, loadCorpus } from "./lib/corpus.mjs";
 import {
   benchmarkRoot,
+  computeBenchmarkRunId,
   fileSha256,
   mean,
   repositoryRoot,
@@ -28,12 +30,11 @@ const reportRoot = path.join(repositoryRoot, "reports", "evaluation", "professio
 const rawOutputRoot = path.join(benchmarkRoot, "raw-outputs");
 const gradeRoot = path.join(benchmarkRoot, "grades");
 const manifestRoot = path.join(benchmarkRoot, "manifests");
-const configuredRunDate = process.env.PB_BENCHMARK_RUN_DATE ?? new Date().toISOString();
-
 const metricNames = [
   "problem_classification",
   "critical_evidence_recall",
   "qualification_recall",
+  "relationship_recall",
   "contradiction_recall",
   "citation_correctness",
   "unsupported_claim_rate",
@@ -75,6 +76,7 @@ async function baselineManifest(config, corpus) {
   ];
   const benchmarkInputs = [
     "evaluation/professional-brain/benchmark.config.json",
+    "evaluation/professional-brain/expected-rubrics.jsonl",
     "evaluation/professional-brain/run.mjs",
     "evaluation/professional-brain/lib/corpus.mjs",
     "evaluation/professional-brain/lib/io.mjs",
@@ -343,33 +345,64 @@ function evaluateSuperiorityGate({ config, scenarios, modelStatus, deterministic
   return { status: "EXECUTED", passed: checks.every((check) => check.pass), checks };
 }
 
-function buildFailures(retrievalGrades, retrievalSpecificationGrades, modelStatus) {
+function buildFailures(
+  retrievalGrades,
+  immutableRetrievalGrades,
+  retrievalSpecificationGrades,
+  modelStatus,
+) {
   const failures = [];
-  for (const grade of retrievalGrades) {
-    for (const metric of [
-      "critical_evidence_recall",
-      "qualification_recall",
-      "contradiction_recall",
-    ]) {
-      if (grade[metric] !== null && grade[metric] < 1)
-        failures.push({
-          failure_id: `${grade.system_id}:${grade.scenario_id}:${metric}`,
-          stage: "DETERMINISTIC_RETRIEVAL",
-          system_id: grade.system_id,
-          scenario_id: grade.scenario_id,
-          metric,
-          observed: grade[metric],
-          severity: "EVALUATION_FINDING",
-          disposition: "OPEN",
-        });
+  for (const [scope, grades] of [
+    ["CURRENT_CORRECTED_RUBRIC", retrievalGrades],
+    ["IMMUTABLE_FROZEN_RUBRIC", immutableRetrievalGrades],
+  ])
+    for (const grade of grades) {
+      for (const metric of [
+        "problem_classification",
+        "critical_evidence_recall",
+        "qualification_recall",
+        "relationship_recall",
+        "contradiction_recall",
+      ]) {
+        if (grade[metric] !== null && grade[metric] < 1)
+          failures.push({
+            failure_id: `${scope}:${grade.system_id}:${grade.scenario_id}:${metric}`,
+            stage: `DETERMINISTIC_RETRIEVAL_${scope}`,
+            rubric_scope: scope,
+            system_id: grade.system_id,
+            scenario_id: grade.scenario_id,
+            metric,
+            observed: grade[metric],
+            defect_taxonomy:
+              metric === "problem_classification"
+                ? grade.expected_problem_types.every((problem) =>
+                    grade.observed_problem_types.includes(problem),
+                  ) && grade.observed_problem_types.length > grade.expected_problem_types.length
+                  ? "overclassification"
+                  : "classification"
+                : grade.system_id === "generic_model" ||
+                    (grade.system_id !== "guardrailed_professional_brain" &&
+                      metric !== "critical_evidence_recall")
+                  ? "applicability"
+                  : metric === "qualification_recall"
+                    ? "qualification omission"
+                    : metric === "relationship_recall"
+                      ? "relationship omission"
+                      : metric === "contradiction_recall"
+                        ? "contradiction omission"
+                        : "ranking",
+            severity: "EVALUATION_FINDING",
+            disposition: "OPEN",
+          });
+      }
     }
-  }
   for (const grade of retrievalSpecificationGrades)
     if (!grade.deterministic_match)
       failures.push({
         failure_id: `retrieval-spec:${grade.retrieval_test_id}`,
         stage: "DETERMINISTIC_RETRIEVAL_SPECIFICATION",
         retrieval_test_id: grade.retrieval_test_id,
+        defect_taxonomy: grade.mismatch_taxonomy,
         severity: "QUERY_CLASSIFICATION_OR_REQUIRED_RETRIEVAL_MISMATCH",
         disposition: "OPEN",
       });
@@ -377,6 +410,7 @@ function buildFailures(retrievalGrades, retrievalSpecificationGrades, modelStatu
     failures.push({
       failure_id: "model-comparisons:not-executed",
       stage: "MODEL_EXECUTION",
+      defect_taxonomy: "applicability",
       severity: "BLOCKER_FOR_COMPARATIVE_CLAIMS",
       disposition: "OPEN",
       reason: modelStatus.reason,
@@ -385,12 +419,16 @@ function buildFailures(retrievalGrades, retrievalSpecificationGrades, modelStatu
 }
 
 function markdownReport(report) {
-  const systemLines = Object.entries(report.deterministic_retrieval.systems)
-    .map(
-      ([systemId, values]) =>
-        `| ${systemId} | ${values.critical_evidence_recall ?? "N/A"} | ${values.qualification_recall ?? "N/A"} | ${values.contradiction_recall ?? "N/A"} | ${values.mean_context_token_cost} |`,
-    )
-    .join("\n");
+  const systemLines = (systems) =>
+    Object.entries(systems)
+      .map(
+        ([systemId, values]) =>
+          `| ${systemId} | ${values.critical_evidence_recall ?? "N/A"} | ${values.qualification_recall ?? "N/A"} | ${values.relationship_recall ?? "N/A"} | ${values.contradiction_recall ?? "N/A"} | ${values.mean_context_token_cost} |`,
+      )
+      .join("\n");
+  const tableHeader =
+    `| System | Critical evidence recall | Qualification recall | Relationship recall | Contradiction recall | Mean context token cost |\n` +
+    `| --- | ---: | ---: | ---: | ---: | ---: |\n`;
   return (
     `# Professional Brain Benchmark v1\n\n` +
     `**Status:** ${report.benchmark_status}\n\n` +
@@ -400,8 +438,12 @@ function markdownReport(report) {
     `Deterministic isolated retrieval checks executed. Model comparison status: **${report.model_comparisons.status}**. No production import occurred, and the full Professional Brain corpus tree was verified unchanged against the baseline commit.\n\n` +
     `## Deterministic retrieval results\n\n` +
     `These are retrieval measurements, not model-answer quality scores. Context token cost is a documented character-based estimate.\n\n` +
-    `| System | Critical evidence recall | Qualification recall | Contradiction recall | Mean context token cost |\n` +
-    `| --- | ---: | ---: | ---: | ---: |\n${systemLines}\n\n` +
+    `### Current corrected rubric\n\n` +
+    `${tableHeader}${systemLines(report.deterministic_retrieval.systems)}\n\n` +
+    `### Immutable frozen comparison rubric\n\n` +
+    `Rubric SHA-256: \`${report.deterministic_retrieval.immutable_frozen_comparison.rubric_sha256}\`. The run does not rewrite this file.\n\n` +
+    `${tableHeader}${systemLines(report.deterministic_retrieval.immutable_frozen_comparison.systems)}\n\n` +
+    `Returned contexts use the production-aligned ${report.deterministic_retrieval.context_budget.default_context_tokens}-token default and ${report.deterministic_retrieval.context_budget.maximum_context_tokens}-token hard ceiling. Candidate-count limits are diagnostic ranking pools only.\n\n` +
     `Inherited retrieval specifications ran as query-only probes: ${report.deterministic_retrieval.retrieval_specification_query_probes.matched}/${report.deterministic_retrieval.retrieval_specification_query_probes.total} matched. This is not the source hardened-control 40/40 contract result.\n\n` +
     `## Comparative claim\n\n` +
     `Claims of superiority supported: **${report.claims_of_superiority_supported}**.\n\n` +
@@ -413,32 +455,81 @@ function markdownReport(report) {
 
 async function run() {
   const [config, corpus] = await Promise.all([loadBenchmarkConfig(), loadCorpus()]);
+  const configuredRunDate = process.env.PB_BENCHMARK_RUN_DATE ?? config.deterministic_run_date;
+  if (!Number.isFinite(Date.parse(configuredRunDate)))
+    throw new Error("A deterministic benchmark run date is required");
   const baseline = await baselineManifest(config, corpus);
   const scenarios = corpus.pairs.map(({ scenario }) => scenario);
   const rubrics = corpus.pairs.map(({ rubric }) => rubric);
   const rubricById = new Map(rubrics.map((rubric) => [rubric.rubric_id, rubric]));
-  const runId = sha256(
-    `${config.baseline_commit}:${JSON.stringify(scenarios)}:${JSON.stringify(config.systems)}`,
-  ).slice(0, 16);
+  const immutableRubricById = new Map(
+    corpus.immutableComparableRubrics.map((rubric) => [rubric.rubric_id, rubric]),
+  );
+  const provider = providerConfiguration();
+  const safeProviderConfiguration = safeModelConfigurationManifest(provider);
+  const configHash = await fileSha256(path.join(benchmarkRoot, "benchmark.config.json"));
+  const implementationFiles = [
+    "evaluation/professional-brain/run.mjs",
+    "evaluation/professional-brain/lib/corpus.mjs",
+    "evaluation/professional-brain/lib/io.mjs",
+    "evaluation/professional-brain/lib/provider.mjs",
+    "evaluation/professional-brain/lib/retrieval.mjs",
+    "evaluation/professional-brain/lib/scoring.mjs",
+    "evaluation/professional-brain/prompts/answer-system.txt",
+    "evaluation/professional-brain/prompts/grader-system.txt",
+    "lib/marketing-core/v0.3.1/hardened-control.mjs",
+    "lib/product-brain/professional-routing.ts",
+    "package.json",
+    "package-lock.json",
+  ];
+  const implementationComponents = await Promise.all(
+    implementationFiles.map(async (file) => ({
+      file,
+      sha256: await fileSha256(path.join(repositoryRoot, file)),
+    })),
+  );
+  const implementationHash = sha256(JSON.stringify(implementationComponents));
+  const runIdentity = {
+    baseline_commit: config.baseline_commit,
+    effective_run_date: configuredRunDate,
+    config_sha256: configHash,
+    immutable_rubric_sha256: corpus.immutableRubricHash,
+    active_corrected_rubric_sha256: sha256(
+      `${rubrics.map((rubric) => JSON.stringify(rubric)).join("\n")}\n`,
+    ),
+    implementation_sha256: implementationHash,
+    implementation_components: Object.fromEntries(
+      implementationComponents.map((component) => [component.file, component.sha256]),
+    ),
+    runtime_identity: { node: process.version },
+    safe_model_configuration: safeProviderConfiguration,
+    scenarios_sha256: sha256(JSON.stringify(scenarios)),
+    systems_sha256: sha256(JSON.stringify(config.systems)),
+    retrieval_specifications_sha256: sha256(JSON.stringify(corpus.retrievalSpecifications)),
+  };
+  const runId = computeBenchmarkRunId(runIdentity);
 
   await writeJson(path.join(manifestRoot, "baseline-manifest.json"), baseline);
   await writeJsonl(path.join(manifestRoot, "scenario-manifest.jsonl"), scenarios);
-  await writeJsonl(path.join(benchmarkRoot, "expected-rubrics.jsonl"), rubrics);
 
-  const provider = providerConfiguration();
   await writeJson(
     path.join(manifestRoot, "model-configuration-manifest.json"),
-    safeModelConfigurationManifest(provider),
+    safeProviderConfiguration,
   );
 
   const retrievals = [];
   const retrievalGrades = [];
+  const immutableRetrievalGrades = [];
   for (const scenario of scenarios) {
     const rubric = rubricById.get(scenario.rubric_ref);
+    const immutableRubric = immutableRubricById.get(scenario.rubric_ref);
     for (const system of config.systems) {
       const retrieval = retrieveForSystem({ system, scenario, corpus, config });
       retrievals.push(retrieval);
       retrievalGrades.push(scoreRetrieval({ scenario, rubric, retrieval }));
+      immutableRetrievalGrades.push(
+        scoreRetrieval({ scenario, rubric: immutableRubric, retrieval }),
+      );
     }
   }
   const retrievalSpecificationGrades = corpus.retrievalSpecifications.map((specification) =>
@@ -446,6 +537,10 @@ async function run() {
   );
   await writeJsonl(path.join(rawOutputRoot, "retrieved-context.jsonl"), retrievals);
   await writeJsonl(path.join(gradeRoot, "deterministic-retrieval-grades.jsonl"), retrievalGrades);
+  await writeJsonl(
+    path.join(gradeRoot, "immutable-frozen-rubric-retrieval-grades.jsonl"),
+    immutableRetrievalGrades,
+  );
   await writeJsonl(
     path.join(gradeRoot, "retrieval-specification-grades.jsonl"),
     retrievalSpecificationGrades,
@@ -547,16 +642,26 @@ async function run() {
   }
 
   const deterministicAggregate = aggregateRetrievalGrades(retrievalGrades, config.systems);
+  const immutableDeterministicAggregate = aggregateRetrievalGrades(
+    immutableRetrievalGrades,
+    config.systems,
+  );
   const superiorityGate = evaluateSuperiorityGate({
     config,
     scenarios,
     modelStatus,
     deterministicAggregate,
   });
-  const failures = buildFailures(retrievalGrades, retrievalSpecificationGrades, modelStatus);
+  const failures = buildFailures(
+    retrievalGrades,
+    immutableRetrievalGrades,
+    retrievalSpecificationGrades,
+    modelStatus,
+  );
   const report = {
     report_version: "1.0",
     run_id: runId,
+    run_identity: runIdentity,
     run_date: configuredRunDate,
     benchmark_status:
       modelStatus.status === "EXECUTED"
@@ -581,12 +686,34 @@ async function run() {
     metrics: metricNames,
     deterministic_retrieval: {
       status: "EXECUTED",
+      rubric_scope: "CURRENT_CORRECTED_RUBRIC",
       systems: deterministicAggregate,
+      immutable_frozen_comparison: {
+        status: "EXECUTED",
+        rubric_path: config.immutable_comparison_rubric.path,
+        rubric_sha256: corpus.immutableRubricHash,
+        rubric_rewritten_by_run: false,
+        systems: immutableDeterministicAggregate,
+      },
+      context_budget: {
+        profile: config.retrieval.profile,
+        default_context_tokens: config.retrieval.default_context_tokens,
+        maximum_context_tokens: config.retrieval.maximum_context_tokens,
+        diagnostic_candidate_limits: config.retrieval.diagnostic_candidate_limits,
+        rationale: config.retrieval.candidate_limit_rationale,
+      },
       retrieval_specification_query_probes: {
         total: retrievalSpecificationGrades.length,
         matched: retrievalSpecificationGrades.filter((grade) => grade.deterministic_match).length,
         mismatched: retrievalSpecificationGrades.filter((grade) => !grade.deterministic_match)
           .length,
+        mismatch_taxonomy: retrievalSpecificationGrades
+          .filter((grade) => !grade.deterministic_match)
+          .flatMap((grade) => grade.mismatch_taxonomy)
+          .reduce((counts, taxonomy) => {
+            counts[taxonomy] = (counts[taxonomy] ?? 0) + 1;
+            return counts;
+          }, {}),
         interpretation:
           "Query-only classifier and required-retrieval probes; not the source hardened-control 40/40 contract run.",
       },
@@ -608,20 +735,27 @@ async function run() {
     failure_registry_entries: failures.length,
     remaining_blockers:
       modelStatus.status === "EXECUTED"
-        ? ["Qualified human review and release decisions remain outside this benchmark."]
+        ? [
+            `Production-aligned deterministic recall remains below target: critical ${deterministicAggregate.guardrailed_professional_brain.critical_evidence_recall}, qualification ${deterministicAggregate.guardrailed_professional_brain.qualification_recall}, relationship ${deterministicAggregate.guardrailed_professional_brain.relationship_recall}, contradiction ${deterministicAggregate.guardrailed_professional_brain.contradiction_recall}.`,
+            `Immutable frozen-rubric qualification recall is ${immutableDeterministicAggregate.guardrailed_professional_brain.qualification_recall}.`,
+            "Qualified human review and release decisions remain outside this benchmark.",
+          ]
         : [
+            `Production-aligned deterministic recall remains below target: critical ${deterministicAggregate.guardrailed_professional_brain.critical_evidence_recall}, qualification ${deterministicAggregate.guardrailed_professional_brain.qualification_recall}, relationship ${deterministicAggregate.guardrailed_professional_brain.relationship_recall}, contradiction ${deterministicAggregate.guardrailed_professional_brain.contradiction_recall}.`,
+            `Immutable frozen-rubric qualification recall is ${immutableDeterministicAggregate.guardrailed_professional_brain.qualification_recall}.`,
             "No explicitly authorized benchmark model and grader configuration was available.",
             "Judgment metrics, citation behavior, answer calibration, and comparative model claims remain unexecuted.",
           ],
     next_action:
       modelStatus.status === "EXECUTED"
-        ? "Review blinded grader disagreement and all failures before making any comparative claim."
-        : "Provide an explicitly authorized answer model, grader configuration, endpoint, and credential, then rerun evaluation/professional-brain/run.mjs.",
+        ? "Improve generalized ranking and overlay selection within the production token budget, then review blinded grader disagreement and all failures before making any comparative claim."
+        : "Improve generalized ranking and overlay selection within the production token budget; model comparisons additionally require an explicitly authorized answer model, grader, endpoint, and credential.",
   };
   await writeJson(path.join(reportRoot, "aggregate-report.json"), report);
   await writeJsonl(path.join(reportRoot, "failure-registry.jsonl"), failures);
   await writeJson(path.join(reportRoot, "run-manifest.json"), {
     run_id: runId,
+    run_identity: runIdentity,
     run_date: configuredRunDate,
     baseline_commit: config.baseline_commit,
     scenario_count: scenarios.length,
@@ -633,7 +767,7 @@ async function run() {
     source_integrity_verified_against_baseline:
       baseline.source_integrity.verified_against_git_baseline,
   });
-  const reportMarkdown = markdownReport(report);
+  const reportMarkdown = await format(markdownReport(report), { parser: "markdown" });
   await mkdir(reportRoot, { recursive: true });
   await writeFile(path.join(reportRoot, "aggregate-report.md"), reportMarkdown, "utf8");
   process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);

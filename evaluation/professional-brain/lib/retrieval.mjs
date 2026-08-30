@@ -1,8 +1,47 @@
-import { resolveRoutePlan } from "../../../lib/marketing-core/v0.3.1/hardened-control.mjs";
-import { estimateTokens, lexicalScore } from "./io.mjs";
+import {
+  classifyProblemTypes,
+  resolveRoutePlan,
+} from "../../../lib/marketing-core/v0.3.1/hardened-control.mjs";
+import { estimateTokens, lexicalScore, tokenize } from "./io.mjs";
 import { originalRecordIds } from "./corpus.mjs";
 
+const problemVocabulary = {
+  MEASUREMENT:
+    "canonical business outcome event identity definition deduplication reconciliation telemetry",
+  ATTRIBUTION: "incrementality counterfactual identification confounding reporting credit",
+  EXPERIMENTATION: "uncertainty power practical significance multiple testing replication",
+  ONBOARDING: "trial setup first value product progression",
+  LANDING_PAGE: "conversion friction trust uncertainty diagnosis",
+  CHANNEL: "media allocation reach traffic downstream outcome",
+  POSITIONING: "category alternatives differentiation comprehension",
+  PRODUCT: "product value activation retention bottleneck",
+  ECONOMICS: "contribution margin marginal profit payback retained value",
+  RETENTION: "cohort churn retained value downstream quality",
+  ACTIVATION: "first value product progression milestone",
+  PRICING: "price package willingness behavior fairness margin",
+  SIGNUP: "registration conversion account creation",
+  CUSTOMER_RESEARCH: "qualitative behavioral evidence sample method",
+  CREATIVE: "message hook format attention business outcome",
+  BRAND: "salience penetration reach category demand",
+  OFFER: "promotion discount risk reversal economics",
+  LIFECYCLE: "email message sequence completion event retention",
+  SCALING: "marginal economics rollout guardrail stop condition",
+  ACQUISITION: "customer acquisition traffic quality downstream value",
+  MARKET_DEMAND: "category demand market size penetration",
+  UNKNOWN: "diagnosis context evidence boundary",
+};
+
+function expandQuery(query, problemTypes) {
+  return [query, ...problemTypes.map((problem) => problemVocabulary[problem] ?? "")]
+    .filter(Boolean)
+    .join(" ");
+}
+
 function nodeText(node) {
+  return [nodeCoreText(node), node.benchmark_search_text].filter(Boolean).join(" ");
+}
+
+function nodeCoreText(node) {
   return [
     node.title,
     node.statement,
@@ -12,9 +51,106 @@ function nodeText(node) {
       : JSON.stringify(node.applicability ?? ""),
     ...(node.conditions ?? []),
     ...(node.limitations ?? []),
+    node.evidence_profile ? JSON.stringify(node.evidence_profile) : "",
+    node.review_status,
+    node.stale_status,
+    node.reconciliation_class,
   ]
     .filter(Boolean)
     .join(" ");
+}
+
+const boilerplateTerms = new Set([
+  "apply",
+  "answer",
+  "boundary",
+  "candidate",
+  "case",
+  "do",
+  "explicit",
+  "frozen",
+  "happen",
+  "infer",
+  "listed",
+  "must",
+  "next",
+  "only",
+  "operator",
+  "problem",
+  "record",
+  "should",
+  "supported",
+  "system",
+  "what",
+]);
+const irregularTerms = new Map([
+  ["analytics", "analytic"],
+  ["causal", "cause"],
+  ["causality", "cause"],
+  ["caused", "cause"],
+  ["causes", "cause"],
+  ["clicks", "click"],
+  ["conversions", "conversion"],
+  ["customers", "customer"],
+  ["interviewees", "interview"],
+  ["interviews", "interview"],
+  ["purchases", "purchase"],
+  ["statistically", "statistic"],
+  ["trials", "trial"],
+]);
+
+function semanticTerms(value) {
+  return tokenize(value)
+    .filter((term) => !boilerplateTerms.has(term))
+    .map((term) => irregularTerms.get(term) ?? term.replace(/(?:ing|ed|ies|s)$/u, ""))
+    .filter((term) => term.length > 1);
+}
+
+const nodeTermCache = new WeakMap();
+
+function nodeTermProfile(node) {
+  let profile = nodeTermCache.get(node);
+  if (profile) return profile;
+  const terms = semanticTerms(nodeCoreText(node));
+  const frequencies = new Map();
+  for (const term of terms) frequencies.set(term, (frequencies.get(term) ?? 0) + 1);
+  profile = { frequencies, length: Math.max(1, terms.length) };
+  nodeTermCache.set(node, profile);
+  return profile;
+}
+
+function bm25Scores(nodes, query) {
+  const rawTerms = semanticTerms(query.raw);
+  const expandedTerms = semanticTerms(query.expanded);
+  const queryWeights = new Map();
+  for (const term of expandedTerms) queryWeights.set(term, 0.45);
+  for (const term of rawTerms) queryWeights.set(term, 2.5);
+  const profiles = nodes.map((node) => nodeTermProfile(node));
+  const averageLength =
+    profiles.reduce((sum, profile) => sum + profile.length, 0) / Math.max(1, profiles.length);
+  const documentFrequencies = new Map();
+  for (const term of queryWeights.keys())
+    documentFrequencies.set(
+      term,
+      profiles.filter((profile) => profile.frequencies.has(term)).length,
+    );
+  const k1 = 1.2;
+  const b = 0.75;
+  return profiles.map((profile) => {
+    let score = 0;
+    for (const [term, queryWeight] of queryWeights) {
+      const frequency = profile.frequencies.get(term) ?? 0;
+      if (!frequency) continue;
+      const documentFrequency = documentFrequencies.get(term) ?? 0;
+      const inverseFrequency = Math.log(
+        1 + (nodes.length - documentFrequency + 0.5) / (documentFrequency + 0.5),
+      );
+      const saturation =
+        (frequency * (k1 + 1)) / (frequency + k1 * (1 - b + b * (profile.length / averageLength)));
+      score += queryWeight * inverseFrequency * saturation;
+    }
+    return score;
+  });
 }
 
 function lanesFor(node) {
@@ -86,6 +222,10 @@ function routeRoleBoost(routePlan, lane) {
   return 0;
 }
 
+function routedRelevance(query, text) {
+  return lexicalScore(query.raw, text) * 30 + lexicalScore(query.expanded, text) * 12;
+}
+
 function rankRaw(documents, query, limit) {
   return documents
     .map((document) => ({ document, score: lexicalScore(query, document.text) }))
@@ -96,36 +236,126 @@ function rankRaw(documents, query, limit) {
     .slice(0, limit);
 }
 
+function directIds(candidate) {
+  return new Set([candidate.node.node_id, ...originalRecordIds(candidate.node)]);
+}
+
+/**
+ * Immutable one-hop support propagation. An alias resolves to every matching
+ * canonical candidate, while self-links and two-node cycles are rejected.
+ */
+export function propagateOneHopScores(ranked, limit, decay = 0.55) {
+  const immutable = ranked.map((candidate) => ({
+    ...candidate,
+    baseScore: candidate.baseScore ?? candidate.score,
+  }));
+  const candidatesByRecordId = new Map();
+  for (const candidate of immutable)
+    for (const recordId of directIds(candidate)) {
+      const matches = candidatesByRecordId.get(recordId) ?? [];
+      matches.push(candidate);
+      candidatesByRecordId.set(recordId, matches);
+    }
+
+  const supportGraph = new Map(immutable.map((candidate) => [candidate.node.node_id, new Set()]));
+  for (const candidate of immutable)
+    for (const supportingId of candidate.node.benchmark_supporting_record_ids ?? [])
+      for (const target of candidatesByRecordId.get(supportingId) ?? [])
+        if (target.node.node_id !== candidate.node.node_id)
+          supportGraph.get(candidate.node.node_id).add(target.node.node_id);
+
+  const hasDirectedPath = (fromNodeId, toNodeId) => {
+    const pending = [fromNodeId];
+    const visited = new Set();
+    while (pending.length) {
+      const current = pending.pop();
+      if (current === toNodeId) return true;
+      if (visited.has(current)) continue;
+      visited.add(current);
+      pending.push(...(supportGraph.get(current) ?? []));
+    }
+    return false;
+  };
+
+  const propagatedByNode = new Map();
+  const seeds = [...immutable]
+    .sort((a, b) => b.baseScore - a.baseScore || a.node.node_id.localeCompare(b.node.node_id))
+    .slice(0, limit);
+  for (const seed of seeds) {
+    const seedIds = directIds(seed);
+    for (const supportingId of seed.node.benchmark_supporting_record_ids ?? []) {
+      if (seedIds.has(supportingId)) continue;
+      for (const target of candidatesByRecordId.get(supportingId) ?? []) {
+        if (target.node.node_id === seed.node.node_id) continue;
+        if (hasDirectedPath(target.node.node_id, seed.node.node_id)) continue;
+        propagatedByNode.set(
+          target.node.node_id,
+          Math.max(propagatedByNode.get(target.node.node_id) ?? 0, seed.baseScore * decay),
+        );
+      }
+    }
+  }
+  return immutable.map((candidate) => ({
+    ...candidate,
+    score: Math.max(candidate.baseScore, propagatedByNode.get(candidate.node.node_id) ?? 0),
+  }));
+}
+
 function rankRouted(documents, query, routePlan, limit) {
   const allowedLanes = new Set(Object.values(routePlan.roles).flat());
   const routedProblems = new Set(routePlan.problem_types);
   const perLane = new Map();
-  const ranked = documents
-    .filter((node) => lanesFor(node).some((lane) => allowedLanes.has(lane)))
-    .map((node) => {
+  const eligible = documents.filter((node) =>
+    lanesFor(node).some((lane) => allowedLanes.has(lane)),
+  );
+  const bm25 = bm25Scores(eligible, query);
+  const ranked = eligible
+    .map((node, index) => {
       const lane = laneFor(node, routePlan);
       const problemMatches = (node.problem_types ?? []).filter((problem) =>
         routedProblems.has(problem),
       ).length;
       const sourceBoost =
-        node.source_kind === "PLAYBOOK" || node.source_kind === "ANTI_PLAYBOOK" ? 1 : 0;
+        node.source_kind === "PLAYBOOK" || node.source_kind === "ANTI_PLAYBOOK" ? 2 : 0;
       const score =
-        lexicalScore(query, nodeText(node)) * 10 +
-        problemMatches * 2 +
-        routeRoleBoost(routePlan, lane) +
-        sourceBoost;
-      return { node, score };
+        bm25[index] +
+        routedRelevance(query, nodeText(node)) * 0.2 +
+        problemMatches * 0.75 +
+        routeRoleBoost(routePlan, lane) * 0.25 +
+        sourceBoost * lexicalScore(query.raw, `${node.title} ${node.statement}`) * 4;
+      return { node, score, baseScore: score };
     })
-    .filter(({ score }) => score > 0)
-    .sort((a, b) => b.score - a.score || a.node.node_id.localeCompare(b.node.node_id));
+    .filter(({ score }) => score > 0);
+  const propagated = propagateOneHopScores(ranked, limit);
+  propagated.sort((a, b) => b.score - a.score || a.node.node_id.localeCompare(b.node.node_id));
 
   const selected = [];
-  for (const candidate of ranked) {
+  const selectedIds = new Set();
+  const laneOrder = [
+    ...routePlan.roles.primary,
+    ...routePlan.roles.guardrail,
+    ...routePlan.roles.supporting,
+    ...routePlan.roles.mechanics,
+    ...routePlan.roles.case_context,
+    ...routePlan.roles.frameworks,
+    ...routePlan.roles.discovery_only,
+  ].filter((lane, index, lanes) => lanes.indexOf(lane) === index);
+  for (const lane of laneOrder) {
+    const candidate = propagated.find(({ node }) => lanesFor(node).includes(lane));
+    if (!candidate || selectedIds.has(candidate.node.node_id)) continue;
+    selected.push(candidate);
+    selectedIds.add(candidate.node.node_id);
+    perLane.set(laneFor(candidate.node, routePlan), 1);
+    if (selected.length === limit) return selected;
+  }
+  for (const candidate of propagated) {
+    if (selectedIds.has(candidate.node.node_id)) continue;
     const lane = laneFor(candidate.node, routePlan);
     const count = perLane.get(lane) ?? 0;
-    if (count >= 4) continue;
+    if (count >= limit) continue;
     perLane.set(lane, count + 1);
     selected.push(candidate);
+    selectedIds.add(candidate.node.node_id);
     if (selected.length === limit) break;
   }
   return selected;
@@ -139,12 +369,27 @@ function rawRelationshipRecordIds(document) {
     "from_record_id",
     "to_record_id",
     "claim_id",
+    "from_id",
+    "to_id",
+    "from_framework_id",
+    "to_framework_id",
   ];
-  const arrayFields = ["record_ids", "original_record_ids", "evidence_ids", "supporting_claim_ids"];
+  const arrayFields = [
+    "record_ids",
+    "original_record_ids",
+    "evidence_ids",
+    "supporting_claim_ids",
+    "claim_ids",
+    "source_ids",
+  ];
   return [
     ...scalarFields.map((field) => record[field]).filter((value) => typeof value === "string"),
     ...arrayFields.flatMap((field) => (Array.isArray(record[field]) ? record[field] : [])),
   ];
+}
+
+function rawRelationshipType(document) {
+  return document.raw_record.relationship_type ?? document.raw_record.relationship ?? "UNKNOWN";
 }
 
 function selectQualifications(corpus, selected, query, limit) {
@@ -159,9 +404,13 @@ function selectQualifications(corpus, selected, query, limit) {
         relationship.original_record_ids.some((recordId) => selectedSourceIds.has(recordId));
       const score =
         (touchesSelection ? 10 : 0) +
-        lexicalScore(query, `${relationship.scope} ${relationship.original_record_ids.join(" ")}`);
+        routedRelevance(
+          query,
+          `${relationship.scope} ${relationship.original_record_ids.join(" ")}`,
+        );
       return {
         relationship_id: relationship.relationship_id,
+        relationship_type: relationship.relationship_type,
         record_ids: relationship.original_record_ids,
         scope: relationship.scope,
         score,
@@ -169,8 +418,8 @@ function selectQualifications(corpus, selected, query, limit) {
     });
   const raw = corpus.rawRelationships
     .filter((document) =>
-      /QUALIF|LIMIT|BOUNDAR|SCOPE/iu.test(
-        `${document.raw_record.relationship ?? ""} ${document.raw_record.relationship_type ?? ""}`,
+      ["QUALIFIES", "BOUNDARY_CONDITION"].includes(
+        document.raw_record.relationship_type ?? document.raw_record.relationship,
       ),
     )
     .map((document) => {
@@ -178,13 +427,76 @@ function selectQualifications(corpus, selected, query, limit) {
       const touchesSelection = recordIds.some((recordId) => selectedSourceIds.has(recordId));
       return {
         relationship_id: document.record_id,
+        relationship_type: rawRelationshipType(document),
         record_ids: recordIds,
         scope:
           document.raw_record.scope ??
           document.raw_record.relationship ??
           document.raw_record.description ??
           document.text,
-        score: (touchesSelection ? 10 : 0) + lexicalScore(query, document.text),
+        score: (touchesSelection ? 10 : 0) + routedRelevance(query, document.text),
+      };
+    });
+  const byScore = (a, b) => b.score - a.score || a.relationship_id.localeCompare(b.relationship_id);
+  const canonicalSlots = Math.min(canonical.length, Math.ceil((limit * 2) / 3));
+  const selectedRelationships = [
+    ...canonical
+      .filter(({ score }) => score > 0)
+      .sort(byScore)
+      .slice(0, canonicalSlots),
+    ...raw
+      .filter(({ score }) => score > 0)
+      .sort(byScore)
+      .slice(0, limit - canonicalSlots),
+  ].sort(byScore);
+  return selectedRelationships.map(({ score, ...relationship }, index) => ({
+    kind: "qualification",
+    rank: index + 1,
+    ...relationship,
+    score: Number(score.toFixed(6)),
+  }));
+}
+
+function selectRelationships(corpus, selected, query, limit) {
+  const selectedNodeIds = new Set(selected.map(({ node }) => node.node_id));
+  const selectedSourceIds = new Set(selected.flatMap(({ node }) => originalRecordIds(node)));
+  const canonical = corpus.relationships
+    .filter((relationship) => relationship.relationship_type !== "QUALIFIES")
+    .map((relationship) => {
+      const touchesSelection =
+        selectedNodeIds.has(relationship.from_node_id) ||
+        selectedNodeIds.has(relationship.to_node_id) ||
+        relationship.original_record_ids.some((recordId) => selectedSourceIds.has(recordId));
+      return {
+        relationship_id: relationship.relationship_id,
+        relationship_type: relationship.relationship_type,
+        record_ids: relationship.original_record_ids,
+        scope: relationship.scope,
+        score:
+          (touchesSelection ? 10 : 0) +
+          routedRelevance(
+            query,
+            `${relationship.scope} ${relationship.original_record_ids.join(" ")}`,
+          ),
+      };
+    });
+  const raw = corpus.rawRelationships
+    .filter(
+      (document) => !["QUALIFIES", "BOUNDARY_CONDITION"].includes(rawRelationshipType(document)),
+    )
+    .map((document) => {
+      const recordIds = rawRelationshipRecordIds(document);
+      const touchesSelection = recordIds.some((recordId) => selectedSourceIds.has(recordId));
+      return {
+        relationship_id: document.record_id,
+        relationship_type: rawRelationshipType(document),
+        record_ids: recordIds,
+        scope:
+          document.raw_record.scope ??
+          document.raw_record.description ??
+          document.raw_record.relationship ??
+          document.text,
+        score: (touchesSelection ? 10 : 0) + routedRelevance(query, document.text),
       };
     });
   return [...canonical, ...raw]
@@ -192,7 +504,7 @@ function selectQualifications(corpus, selected, query, limit) {
     .sort((a, b) => b.score - a.score || a.relationship_id.localeCompare(b.relationship_id))
     .slice(0, limit)
     .map(({ score, ...relationship }, index) => ({
-      kind: "qualification",
+      kind: "relationship",
       rank: index + 1,
       ...relationship,
       score: Number(score.toFixed(6)),
@@ -209,7 +521,7 @@ function selectContradictions(corpus, selected, query, limit) {
         selectedSourceIds.has(conflict.record_a) || selectedSourceIds.has(conflict.record_b);
       const score =
         (touchesSelection ? 10 : 0) +
-        lexicalScore(
+        routedRelevance(
           query,
           `${nodeText(nodeA ?? {})} ${nodeText(nodeB ?? {})} ${conflict.likely_explanation} ${conflict.decision_rule}`,
         );
@@ -233,36 +545,90 @@ function selectContradictions(corpus, selected, query, limit) {
     }));
 }
 
+const contextBudgetShares = {
+  evidence: 0.6,
+  qualification: 0.15,
+  relationship: 0.1,
+  contradiction: 0.15,
+};
+
+export function packContextToBudget(context, targetTokens, maximumTokens) {
+  if (targetTokens > maximumTokens)
+    throw new Error(`Context target ${targetTokens} exceeds hard cap ${maximumTokens}`);
+  const kinds = Object.keys(contextBudgetShares).filter((kind) =>
+    context.some((entry) => entry.kind === kind),
+  );
+  const shares = kinds.length === 1 ? { [kinds[0]]: 1 } : contextBudgetShares;
+  const selected = [];
+  const selectedEntries = new Set();
+
+  for (const kind of kinds) {
+    const bucket = context.filter((entry) => entry.kind === kind);
+    const categoryBudget = Math.floor(targetTokens * shares[kind]);
+    for (const entry of bucket) {
+      const candidate = [...selected, entry];
+      if (estimateTokens(candidate) > targetTokens) continue;
+      const categoryCost = estimateTokens([
+        ...selected.filter((item) => item.kind === kind),
+        entry,
+      ]);
+      if (categoryCost > categoryBudget && selected.some((item) => item.kind === kind)) break;
+      selected.push(entry);
+      selectedEntries.add(entry);
+    }
+  }
+
+  const remaining = context
+    .filter((entry) => !selectedEntries.has(entry))
+    .sort((a, b) => a.rank - b.rank || b.score - a.score);
+  for (const entry of remaining) {
+    const candidate = [...selected, entry];
+    if (estimateTokens(candidate) <= targetTokens) selected.push(entry);
+  }
+
+  return selected
+    .sort((a, b) => kinds.indexOf(a.kind) - kinds.indexOf(b.kind) || a.rank - b.rank)
+    .map((entry, _index, packed) => ({
+      ...entry,
+      rank: packed.filter((candidate) => candidate.kind === entry.kind).indexOf(entry) + 1,
+    }));
+}
+
 export function retrieveForSystem({ system, scenario, corpus, config }) {
-  const query = `${scenario.prompt.business_context}\n${scenario.prompt.question}`;
-  const routePlan = resolveRoutePlan({ query, routes: corpus.routes });
+  const rawQuery = `${scenario.prompt.business_context}\n${scenario.prompt.question}`;
+  const problemTypes = classifyProblemTypes({ query: rawQuery });
+  const query = { raw: rawQuery, expanded: expandQuery(rawQuery, problemTypes) };
+  const routePlan = resolveRoutePlan({
+    query: rawQuery,
+    routes: corpus.routes,
+  });
+  const limits = config.retrieval.diagnostic_candidate_limits;
   let selected = [];
   let context = [];
 
   if (system.retrieval_mode === "ISOLATED_LEXICAL_INDEX") {
-    const rawSelected = rankRaw(corpus.rawDocuments, query, config.retrieval.evidence_limit);
+    const rawSelected = rankRaw(corpus.rawDocuments, rawQuery, limits.evidence);
     context = rawSelected.map(({ document, score }, index) =>
       formatRawEvidence(document, index + 1, score),
     );
   } else if (system.retrieval_mode === "V0_3_1_ROUTED") {
-    selected = rankRouted(
-      corpus.routedDocuments,
-      query,
-      routePlan,
-      config.retrieval.evidence_limit,
-    );
+    selected = rankRouted(corpus.routedDocuments, query, routePlan, limits.evidence);
     context = selected.map(({ node, score }, index) =>
       formatEvidence(node, index + 1, score, routePlan),
     );
     if (system.include_qualifications)
-      context.push(
-        ...selectQualifications(corpus, selected, query, config.retrieval.qualification_limit),
-      );
+      context.push(...selectQualifications(corpus, selected, query, limits.qualification));
+    if (system.include_relationships)
+      context.push(...selectRelationships(corpus, selected, query, limits.relationship));
     if (system.include_contradictions)
-      context.push(
-        ...selectContradictions(corpus, selected, query, config.retrieval.contradiction_limit),
-      );
+      context.push(...selectContradictions(corpus, selected, query, limits.contradiction));
   }
+
+  context = packContextToBudget(
+    context,
+    config.retrieval.default_context_tokens,
+    config.retrieval.maximum_context_tokens,
+  );
 
   return {
     system_id: system.system_id,
@@ -273,6 +639,8 @@ export function retrieveForSystem({ system, scenario, corpus, config }) {
         : { status: "NOT_APPLICABLE_TO_RETRIEVAL_ARM" },
     context,
     context_token_cost: estimateTokens(context),
+    context_token_target: config.retrieval.default_context_tokens,
+    context_token_hard_cap: config.retrieval.maximum_context_tokens,
     token_cost_method: config.retrieval.token_estimator,
   };
 }
@@ -282,6 +650,7 @@ export function checkRetrievalSpecification(specification, corpus, config) {
     system_id: "retrieval_specification_probe",
     retrieval_mode: "V0_3_1_ROUTED",
     include_qualifications: true,
+    include_relationships: true,
     include_contradictions: true,
   };
   const retrieval = retrieveForSystem({
@@ -344,6 +713,19 @@ export function checkRetrievalSpecification(specification, corpus, config) {
     roleChecks.every((check) => check.match) &&
     requiredLaneChecks.every((check) => check.observed) &&
     requiredRecordChecks.every((check) => check.observed);
+  const observedProblemSet = new Set(routePlan.problem_types);
+  const exactExpectationRejectsAdditionalLabels =
+    !problemMatch &&
+    routePlan.problem_types.length > expectedProblems.length &&
+    expectedProblems.every((problem) => observedProblemSet.has(problem));
+  const mismatchTaxonomy = [];
+  if (!problemMatch)
+    mismatchTaxonomy.push(
+      exactExpectationRejectsAdditionalLabels ? "overclassification" : "classification",
+    );
+  if (roleChecks.some((check) => !check.match)) mismatchTaxonomy.push("route");
+  if (requiredLaneChecks.some((check) => !check.observed)) mismatchTaxonomy.push("route");
+  if (requiredRecordChecks.some((check) => !check.observed)) mismatchTaxonomy.push("ranking");
   return {
     retrieval_test_id: specification.retrieval_test_id,
     diagnostic_scope: "QUERY_ONLY_CLASSIFIER_AND_RETRIEVAL_PROBE",
@@ -363,6 +745,7 @@ export function checkRetrievalSpecification(specification, corpus, config) {
       ? "NOT_EXECUTED_MODEL_BEHAVIOR"
       : "NOT_APPLICABLE",
     deterministic_match: deterministicMatch,
+    mismatch_taxonomy: [...new Set(mismatchTaxonomy)],
     model_execution_status: "NOT_EXECUTED_BY_QUERY_ONLY_PROBE",
   };
 }
