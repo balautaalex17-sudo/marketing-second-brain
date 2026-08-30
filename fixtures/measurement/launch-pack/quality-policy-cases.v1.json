@@ -1,0 +1,217 @@
+{
+  "schemaRef": "schemas/measurement/launch-pack/quality-policy-cases.schema.json",
+  "schemaVersion": "1.0.0",
+  "policyVersion": "1.0.0-draft.1",
+  "cases": [
+    {
+      "caseId": "unsigned-definition-set",
+      "ruleId": "HUMAN_APPROVAL_MISSING",
+      "condition": "Every definition exists but one or more required human approvals are unsigned.",
+      "expectedStatus": "BLOCKED",
+      "expectedBlockedUses": [
+        "QUALIFIED_CUSTOMER_COUNT",
+        "ACTIVATION_RATE",
+        "PURCHASE_CONVERSION",
+        "RETENTION_RATE",
+        "REVENUE_ANALYSIS",
+        "NET_REVENUE_ANALYSIS",
+        "REFUND_ANALYSIS",
+        "CONTRIBUTION_MARGIN_ANALYSIS",
+        "UNIT_ECONOMICS",
+        "CUSTOMER_LTV",
+        "IDENTITY_DEPENDENT_FUNNEL",
+        "ATTRIBUTION_REPORTING",
+        "COHORT_COMPARISON",
+        "PERIOD_COMPARISON",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS",
+        "DECISION_COMPARISON",
+        "SCALE_OR_STOP_ACTION"
+      ],
+      "expectedPreservedUses": ["STAGING_DIAGNOSTICS"],
+      "forbiddenFallback": "Do not infer approval from a complete form, repository merge, or automated test.",
+      "requiredResolution": "Collect all required human signatures for the exact versions."
+    },
+    {
+      "caseId": "missing-included-cost-category",
+      "ruleId": "MISSING_INCLUDED_COSTS",
+      "condition": "At least one cost category required by the margin definition lacks complete coverage.",
+      "expectedStatus": "BLOCKED",
+      "expectedBlockedUses": [
+        "CONTRIBUTION_MARGIN_ANALYSIS",
+        "UNIT_ECONOMICS",
+        "CUSTOMER_LTV",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS",
+        "DECISION_COMPARISON",
+        "SCALE_OR_STOP_ACTION"
+      ],
+      "expectedPreservedUses": ["REVENUE_ANALYSIS", "REFUND_ANALYSIS"],
+      "forbiddenFallback": "Do not replace missing cost with zero.",
+      "requiredResolution": "Obtain COMPLETE category coverage for the exact definition and window."
+    },
+    {
+      "caseId": "missing-or-conflicting-identity",
+      "ruleId": "IDENTITY_UNAVAILABLE",
+      "condition": "A cohort entity cannot be resolved under one approved identity definition.",
+      "expectedStatus": "BLOCKED",
+      "expectedBlockedUses": [
+        "RETENTION_RATE",
+        "CUSTOMER_LTV",
+        "IDENTITY_DEPENDENT_FUNNEL",
+        "ATTRIBUTION_REPORTING",
+        "COHORT_COMPARISON",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS",
+        "DECISION_COMPARISON",
+        "SCALE_OR_STOP_ACTION"
+      ],
+      "expectedPreservedUses": [
+        "REVENUE_ANALYSIS",
+        "REFUND_ANALYSIS",
+        "CONTRIBUTION_MARGIN_ANALYSIS"
+      ],
+      "forbiddenFallback": "Do not guess, merge, or count an unresolved identity as retained or churned.",
+      "requiredResolution": "Resolve identities under one approved version and snapshot again."
+    },
+    {
+      "caseId": "immature-cohort-window",
+      "ruleId": "INCOMPLETE_OBSERVATION_WINDOW",
+      "condition": "The cohort horizon or late-arrival grace has not elapsed for denominator members.",
+      "expectedStatus": "BLOCKED",
+      "expectedBlockedUses": [
+        "RETENTION_RATE",
+        "COHORT_COMPARISON",
+        "PERIOD_COMPARISON",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS",
+        "DECISION_COMPARISON",
+        "SCALE_OR_STOP_ACTION"
+      ],
+      "expectedPreservedUses": ["REVENUE_ANALYSIS"],
+      "forbiddenFallback": "Do not treat an immature cohort as zero retained.",
+      "requiredResolution": "Wait for maturity and complete source watermarks, then issue a new snapshot revision."
+    },
+    {
+      "caseId": "mixed-definition-comparison",
+      "ruleId": "DEFINITION_DRIFT",
+      "condition": "Two compared periods use different semantic metric versions without an approved bridge.",
+      "expectedStatus": "BLOCKED",
+      "expectedBlockedUses": [
+        "COHORT_COMPARISON",
+        "PERIOD_COMPARISON",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS",
+        "DECISION_COMPARISON",
+        "SCALE_OR_STOP_ACTION"
+      ],
+      "expectedPreservedUses": ["STAGING_DIAGNOSTICS"],
+      "forbiddenFallback": "Do not relabel historical records to the newer definition.",
+      "requiredResolution": "Recompute both periods under one approved version or approve a bridge."
+    },
+    {
+      "caseId": "unresolved-purchase-or-finance-duplicate",
+      "ruleId": "DUPLICATE_RISK",
+      "condition": "More than one accepted record claims the same canonical source/idempotency identity.",
+      "expectedStatus": "BLOCKED",
+      "expectedBlockedUses": [
+        "PURCHASE_CONVERSION",
+        "REVENUE_ANALYSIS",
+        "NET_REVENUE_ANALYSIS",
+        "REFUND_ANALYSIS",
+        "CONTRIBUTION_MARGIN_ANALYSIS",
+        "UNIT_ECONOMICS",
+        "CUSTOMER_LTV",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS",
+        "DECISION_COMPARISON",
+        "SCALE_OR_STOP_ACTION"
+      ],
+      "expectedPreservedUses": ["STAGING_DIAGNOSTICS"],
+      "forbiddenFallback": "Do not choose an arbitrary row or sum both records.",
+      "requiredResolution": "Reconcile to one canonical record with append-only lineage."
+    },
+    {
+      "caseId": "activation-tracking-outage",
+      "ruleId": "BROKEN_TRACKING",
+      "condition": "Activation and retention event tracking is stale or known to undercount while finance remains reconciled.",
+      "expectedStatus": "BLOCKED",
+      "expectedBlockedUses": [
+        "ACTIVATION_RATE",
+        "PURCHASE_CONVERSION",
+        "RETENTION_RATE",
+        "IDENTITY_DEPENDENT_FUNNEL",
+        "ATTRIBUTION_REPORTING",
+        "COHORT_COMPARISON",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS",
+        "DECISION_COMPARISON",
+        "SCALE_OR_STOP_ACTION"
+      ],
+      "expectedPreservedUses": [
+        "REVENUE_ANALYSIS",
+        "REFUND_ANALYSIS",
+        "CONTRIBUTION_MARGIN_ANALYSIS"
+      ],
+      "forbiddenFallback": "Do not diagnose onboarding or retention from damaged events.",
+      "requiredResolution": "Repair, reconcile, watermark, reassess, and create a new snapshot."
+    },
+    {
+      "caseId": "unlinked-or-immature-refund",
+      "ruleId": "REFUND_INCOMPLETE",
+      "condition": "A refund lacks valid lineage or the approved refund horizon remains open.",
+      "expectedStatus": "BLOCKED",
+      "expectedBlockedUses": [
+        "NET_REVENUE_ANALYSIS",
+        "REFUND_ANALYSIS",
+        "CONTRIBUTION_MARGIN_ANALYSIS",
+        "UNIT_ECONOMICS",
+        "CUSTOMER_LTV",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS",
+        "DECISION_COMPARISON",
+        "SCALE_OR_STOP_ACTION"
+      ],
+      "expectedPreservedUses": ["REVENUE_ANALYSIS"],
+      "forbiddenFallback": "Do not delete original revenue or call gross revenue net revenue.",
+      "requiredResolution": "Link refund lineage and wait for the approved refund horizon."
+    },
+    {
+      "caseId": "missing-exchange-rate-provenance",
+      "ruleId": "CURRENCY_PROVENANCE_MISSING",
+      "condition": "A financial record is not in reporting currency and lacks versioned exchange-rate provenance.",
+      "expectedStatus": "BLOCKED",
+      "expectedBlockedUses": [
+        "REVENUE_ANALYSIS",
+        "NET_REVENUE_ANALYSIS",
+        "REFUND_ANALYSIS",
+        "CONTRIBUTION_MARGIN_ANALYSIS",
+        "UNIT_ECONOMICS",
+        "CUSTOMER_LTV",
+        "EXPERIMENT_ANALYSIS",
+        "GROWTH_DIAGNOSIS",
+        "DECISION_COMPARISON",
+        "SCALE_OR_STOP_ACTION"
+      ],
+      "expectedPreservedUses": ["STAGING_DIAGNOSTICS"],
+      "forbiddenFallback": "Do not assume currency parity or use an unversioned current rate.",
+      "requiredResolution": "Attach the approved rate, source, reporting currency, and observation time."
+    },
+    {
+      "caseId": "minimum-sample-open-or-unmet",
+      "ruleId": "MINIMUM_SAMPLE_NOT_READY",
+      "condition": "The decision-specific minimum sample is unsigned, unspecified, or not met by mature eligible evidence.",
+      "expectedStatus": "BLOCKED",
+      "expectedBlockedUses": [
+        "COHORT_COMPARISON",
+        "PERIOD_COMPARISON",
+        "EXPERIMENT_ANALYSIS",
+        "DECISION_COMPARISON",
+        "SCALE_OR_STOP_ACTION"
+      ],
+      "expectedPreservedUses": ["STAGING_DIAGNOSTICS"],
+      "forbiddenFallback": "Do not interpret low power or a small sample as proof of no effect.",
+      "requiredResolution": "Pre-register and meet the minimum for the exact decision use."
+    }
+  ]
+}
