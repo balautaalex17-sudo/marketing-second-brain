@@ -1,0 +1,61 @@
+{
+  "schema_version": "experiment-ledger-evaluation.v0.1",
+  "fixture_type": "SYNTHETIC_ONLY",
+  "database_used": false,
+  "execution_used": false,
+  "actions_enabled": false,
+  "scenarios": [
+    {
+      "id": "randomized-test",
+      "expected": "RANDOMIZED_EXPERIMENT"
+    },
+    {
+      "id": "observational-campaign",
+      "expected": "DESCRIPTIVE_ONLY"
+    },
+    {
+      "id": "tracking-failure",
+      "expected": "INVALID_MEASUREMENT"
+    },
+    {
+      "id": "metric-drift",
+      "expected": "INVALID_MEASUREMENT"
+    },
+    {
+      "id": "insufficient-sample",
+      "expected": "INSUFFICIENT_SAMPLE"
+    },
+    {
+      "id": "guardrail-failure",
+      "expected": "DO_NOT_SCALE"
+    },
+    {
+      "id": "retention-collapse",
+      "expected": "DO_NOT_SCALE"
+    },
+    {
+      "id": "negative-contribution-margin",
+      "expected": "DO_NOT_SCALE"
+    },
+    {
+      "id": "invalid-early-stop",
+      "expected": "REJECT_RESULT"
+    },
+    {
+      "id": "duplicate-result-submission",
+      "expected": "REJECT_RESULT"
+    },
+    {
+      "id": "context-hash-mismatch",
+      "expected": "REJECT_RESULT"
+    },
+    {
+      "id": "wrong-experiment-result",
+      "expected": "REJECT_RESULT"
+    },
+    {
+      "id": "lesson-overpromotion",
+      "expected": "REJECT_PROMOTION"
+    }
+  ]
+}
