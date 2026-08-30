@@ -27,6 +27,8 @@ Private Product Brain Candidate.4 remains immutable historical state. Candidate.
 
 Candidate.6 is a forward-only hardening layer. It moves legacy retrieval into a non-exposed schema, minimizes route tickets to hashes, requires current successful page/source lineage for facts, serializes fact replays and final-owner changes, and retires changed canonical pages only after their replacement is saved. Website work uses expiring database leases and persisted page plans; related-only Professional claims carry independently gated evidence/rights without reversing stored edges or duplicating full relationship payloads. Candidate.6 and lifecycle are committed to authorized nonproduction staging. Hosted pgTAP passes 66/66 and 22/22; regenerated types, authenticated onboarding/business creation, Inngest ingestion, three staged candidates, raw-HTML-free export, governed erasure, and complete cleanup pass. The smoke fixed one `RETURNING`/RLS membership-order bug and one PostgreSQL timezone-offset parser bug.
 
+No local or remote Git tag exists as of 2026-08-30. Candidate identifiers such as `v0.1.1-candidate.6`, `v0.3.0-candidate.1`, `v0.3.1-candidate.1`, and `MEASUREMENT_M1_PERSISTENCE_CANDIDATE_1` are source-candidate names, not Git releases or production approvals.
+
 The Step 1 adversarial audit froze `Marketing Core v0.3.1-candidate.1` as a control overlay rather than rewriting any lane or v0.3 evidence. It pins frozen v0.3 hash `42c8c47d…8a142addd8` and its own executable control hash; adds authoritative multi-problem route plans, canonical evidence eligibility, typed measurement/economic gates, fail-closed action authority, and an untrusted-content boundary; and passes 103/103 hardened tests, including 89/89 existing scenario lane-reachability checks and a 12/12 hidden deterministic benchmark. Six HIGH and one MEDIUM architecture flaws were accepted and fixed. Generic-model, raw-RAG, live Context Builder, tenant/RLS, human, rights/legal, import, and release evaluations remain open.
 
 Measurement M0 adds an isolated TypeScript contract foundation under `lib/measurement`. It keeps behavioral observations and financial entries separate; preserves append-only corrections, refunds, and supersessions; uses business-specific versioned definitions and identity resolution; represents attribution as separate non-causal claims; applies deterministic affected-use quality gates; and creates SHA-256-pinned immutable snapshots. It includes only manual offline adapters, synthetic fixtures, pure validators, and unit evaluation tests. It does not add persistence, RLS changes, live connectors, production ingestion, diagnosis, Experiment Ledger integration, or action authority.
@@ -74,7 +76,7 @@ No external marketing source ingestion belongs in this milestone.
 ## Current major risks
 
 - Local Supabase parity has not yet run because Docker/Podman is unavailable, although the hosted database suites passed.
-- GitHub `main` does not yet have the required offline and database checks enforced through branch protection.
+- GitHub `main` does not yet have the required offline and database checks enforced through branch protection. This environment has no `gh` executable and no `GH_TOKEN` or `GITHUB_TOKEN`, so current protection could not be re-inspected or strengthened here.
 - The corrected historical-boundary database CI sequence has not yet completed its first real GitHub run.
 - Supabase reports 51 generic authenticated security-definer warnings and 53 informational unindexed foreign keys; these require explicit production disposition even though live denial suites pass.
 - Bridge, Diagnostician, Ledger, and connector work is not operationally integrated or empirically validated; Product extraction benchmark Track H is missing.
@@ -90,8 +92,8 @@ No external marketing source ingestion belongs in this milestone.
 
 ## Immediate next actions
 
-1. Integrate the Track A verification commit, then run the corrected GitHub `offline` and `database` jobs without bypassing their historical migration boundaries.
-2. Configure `main` branch protection to require pull requests, current branches, and both GitHub checks; block force pushes and deletion.
+1. Run the corrected GitHub `offline` and `database` jobs on the next pull request without bypassing Candidate.4, Candidate.5/enum, M1, or final-source migration boundaries.
+2. Have a repository administrator follow `reports/repository/CI_GOVERNANCE_2026-08-30.md` to preserve any stronger existing settings while requiring pull requests, current branches, and both GitHub checks and blocking force pushes and deletion.
 3. Select the first launch category, name its data owner, and approve business-specific activation, retention, revenue, included-cost, and contribution-margin definitions against Measurement M0.
 4. Review the Measurement M0 quality policy and decide which incompleteness or conflict conditions block each downstream use.
 5. Run and record local Docker parity for the applied Phase 3 rights migrations before any authorized import.
