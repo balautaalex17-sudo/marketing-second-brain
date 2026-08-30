@@ -344,17 +344,24 @@ describe("Measurement M2 server workflow", () => {
 
   it("denies viewer upload before creating a staging import", async () => {
     client.role = "viewer";
-    const workflow = createMeasurementWorkflow(client);
+    const report = vi.fn().mockResolvedValue(null);
+    const workflow = createMeasurementWorkflow(client, { operationalReporter: { report } });
 
     await expect(workflow.createAndValidateImport(financialInput())).rejects.toMatchObject({
       code: "ACCESS_DENIED",
     });
     expect(client.rpc).not.toHaveBeenCalledWith("create_measurement_import", expect.anything());
+    expect(report.mock.calls.map(([event]) => event.signal.event_kind)).toEqual([
+      "MEASUREMENT_IMPORT",
+      "TENANT_ACCESS_DENIAL",
+      "MEASUREMENT_IMPORT",
+    ]);
   });
 
   it("lets an editor create, stage, and validate an import without committing", async () => {
     client.role = "editor";
-    const workflow = createMeasurementWorkflow(client);
+    const report = vi.fn().mockResolvedValue(null);
+    const workflow = createMeasurementWorkflow(client, { operationalReporter: { report } });
 
     const result = await workflow.createAndValidateImport(financialInput());
 
@@ -366,6 +373,11 @@ describe("Measurement M2 server workflow", () => {
       expect.objectContaining({ p_import_run_id: importId }),
     );
     expect(client.rpc).not.toHaveBeenCalledWith("commit_measurement_import", expect.anything());
+    expect(report.mock.calls.map(([event]) => event.signal.status)).toEqual([
+      "VALIDATING",
+      "READY",
+    ]);
+    expect(report.mock.calls[1]?.[0].artifactHashes[0]).toMatch(/^[a-f0-9]{64}$/u);
   });
 
   it.each(["owner", "admin"] as const)(

@@ -707,9 +707,12 @@ describe("concrete Decision Context adapters", () => {
       },
     };
 
+    const report = vi.fn().mockResolvedValue(null);
     const bundle = await createDecisionEvidenceServer({
       readClientFactory: async () => client,
       clock: () => "2026-08-30T12:00:00.000Z",
+      clockMs: () => 100,
+      operationalReporter: { report },
     }).buildDecisionEvidenceBundle({
       businessId,
       task: "Inspect revenue evidence",
@@ -733,5 +736,15 @@ describe("concrete Decision Context adapters", () => {
     expect(operations.every((operation) => /^(?:select|order|range|rpc):/u.test(operation))).toBe(
       true,
     );
+    expect(report.mock.calls.map(([event]) => event.signal.event_kind)).toEqual([
+      "CONTEXT_BUILD",
+      "QUALITY_BLOCKER",
+      "CONTEXT_BUILD",
+    ]);
+    expect(report.mock.calls.map(([event]) => event.signal.status)).toEqual([
+      "STARTED",
+      "ELIGIBLE",
+      "SUCCEEDED",
+    ]);
   });
 });

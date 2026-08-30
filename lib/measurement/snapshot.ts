@@ -2,6 +2,15 @@ import { createHash } from "node:crypto";
 
 import { z } from "zod";
 
+import {
+  boundedOperationalDuration,
+  asBestEffortOperationalReporter,
+  operationalErrorCode,
+  projectSnapshotStatus,
+  reportOperationally,
+  type OperationalReporter,
+} from "@/lib/observability";
+
 import type { MeasurementBundle } from "./contracts";
 import type { QualityAssessment } from "./quality";
 
@@ -41,6 +50,11 @@ export interface CreateMeasurementSnapshotInput {
   readonly replacesSnapshotId?: string;
   readonly bundle: MeasurementBundle;
   readonly qualityAssessment: QualityAssessment;
+}
+
+export interface MeasurementSnapshotObservabilityDependencies {
+  readonly operationalReporter?: OperationalReporter;
+  readonly clockMs?: () => number;
 }
 
 function normalizeCanonicalValue(value: unknown, seen: WeakSet<object>): unknown {
@@ -159,4 +173,125 @@ export function createMeasurementSnapshot(
 export function verifyMeasurementSnapshot(snapshot: MeasurementSnapshot): boolean {
   const { contentHash, ...snapshotWithoutHash } = snapshot;
   return contentHash === sha256Canonical(snapshotWithoutHash);
+}
+
+function snapshotRecordCount(
+  snapshot: Pick<
+    MeasurementSnapshot,
+    | "behavioralEvents"
+    | "financialEntries"
+    | "metricDefinitions"
+    | "identityResolutions"
+    | "attributionClaims"
+  >,
+): number {
+  return (
+    snapshot.behavioralEvents.length +
+    snapshot.financialEntries.length +
+    snapshot.metricDefinitions.length +
+    snapshot.identityResolutions.length +
+    snapshot.attributionClaims.length
+  );
+}
+
+/** Async integration adapter; the pure snapshot constructor remains deterministic and reusable. */
+export async function createObservedMeasurementSnapshot(
+  input: CreateMeasurementSnapshotInput,
+  dependencies: MeasurementSnapshotObservabilityDependencies = {},
+): Promise<MeasurementSnapshot> {
+  const reporter = asBestEffortOperationalReporter(dependencies.operationalReporter);
+  const clockMs = dependencies.clockMs ?? Date.now;
+  const startedAtMs = clockMs();
+  const correlationReference = `measurement-snapshot:${input.bundle.businessId}:${input.snapshotId}`;
+  const scope = { tenantId: input.bundle.tenantId, businessId: input.bundle.businessId };
+  const qualityHash = sha256Canonical(input.qualityAssessment);
+  const plannedRecordCount =
+    input.bundle.events.length +
+    input.bundle.financialEntries.length +
+    input.bundle.metricDefinitions.length +
+    input.bundle.identityResolutions.length +
+    input.bundle.attributionClaims.length;
+  await reportOperationally(reporter, () => ({
+    correlationReference,
+    stage: "CREATE_SNAPSHOT",
+    scope,
+    versionRefs: ["measurement.snapshot.m0.1", input.qualityAssessment.policyVersion],
+    artifactHashes: [qualityHash],
+    signal: projectSnapshotStatus({
+      status: "CREATING",
+      revision: input.revision,
+      recordCount: plannedRecordCount,
+    }),
+  }));
+  try {
+    const snapshot = createMeasurementSnapshot(input);
+    await reportOperationally(reporter, () => ({
+      correlationReference,
+      stage: "TERMINAL",
+      scope,
+      versionRefs: [snapshot.schemaVersion, input.qualityAssessment.policyVersion],
+      artifactHashes: [qualityHash, snapshot.contentHash],
+      signal: projectSnapshotStatus({
+        status: "CREATED",
+        revision: snapshot.revision,
+        recordCount: snapshotRecordCount(snapshot),
+        durationMs: boundedOperationalDuration(startedAtMs, clockMs()),
+      }),
+    }));
+    return snapshot;
+  } catch (error) {
+    await reportOperationally(reporter, () => ({
+      correlationReference,
+      stage: "TERMINAL",
+      scope,
+      versionRefs: ["measurement.snapshot.m0.1", input.qualityAssessment.policyVersion],
+      artifactHashes: [qualityHash],
+      signal: projectSnapshotStatus({
+        status: "BLOCKED",
+        revision: input.revision,
+        recordCount: plannedRecordCount,
+        reasonCode: operationalErrorCode(error, "SNAPSHOT_CREATION_BLOCKED"),
+      }),
+    }));
+    throw error;
+  }
+}
+
+export async function verifyObservedMeasurementSnapshot(
+  snapshot: MeasurementSnapshot,
+  dependencies: MeasurementSnapshotObservabilityDependencies = {},
+): Promise<boolean> {
+  const reporter = asBestEffortOperationalReporter(dependencies.operationalReporter);
+  const clockMs = dependencies.clockMs ?? Date.now;
+  const startedAtMs = clockMs();
+  const correlationReference = `measurement-snapshot:${snapshot.businessId}:${snapshot.snapshotId}`;
+  const scope = { tenantId: snapshot.tenantId, businessId: snapshot.businessId };
+  await reportOperationally(reporter, () => ({
+    correlationReference,
+    stage: "VERIFY_SNAPSHOT",
+    scope,
+    versionRefs: [snapshot.schemaVersion],
+    artifactHashes: [snapshot.contentHash],
+    signal: projectSnapshotStatus({
+      status: "VERIFYING",
+      revision: snapshot.revision,
+      recordCount: snapshotRecordCount(snapshot),
+    }),
+  }));
+  const valid = verifyMeasurementSnapshot(snapshot);
+  await reportOperationally(reporter, () => ({
+    correlationReference,
+    stage: "TERMINAL",
+    scope,
+    versionRefs: [snapshot.schemaVersion],
+    artifactHashes: [snapshot.contentHash],
+    signal: projectSnapshotStatus({
+      status: valid ? "VERIFIED" : "REPRODUCIBILITY_FAILED",
+      revision: snapshot.revision,
+      recordCount: snapshotRecordCount(snapshot),
+      durationMs: boundedOperationalDuration(startedAtMs, clockMs()),
+      ...(valid ? {} : { reasonCode: "SNAPSHOT_HASH_MISMATCH" }),
+    }),
+  }));
+  return valid;
 }

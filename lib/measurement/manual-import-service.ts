@@ -5,6 +5,17 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 
 import { requireUser } from "@/lib/auth/require-user";
+import {
+  boundedOperationalDuration,
+  isOperationalAccessDenied,
+  asBestEffortOperationalReporter,
+  operationalErrorCode,
+  projectMeasurementImportStatus,
+  projectTenantAccessDenialStatus,
+  reportOperationally,
+  type MeasurementImportStatus,
+  type OperationalReporter,
+} from "@/lib/observability";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { TenantRole } from "@/lib/tenancy/roles";
 
@@ -158,6 +169,26 @@ export class MeasurementWorkflowError extends Error {
     this.name = "MeasurementWorkflowError";
     this.code = code;
   }
+}
+
+export interface MeasurementWorkflowDependencies {
+  readonly operationalReporter?: OperationalReporter;
+  readonly clockMs?: () => number;
+}
+
+const observableImportStatuses = new Set<MeasurementImportStatus>([
+  "OPEN",
+  "VALIDATING",
+  "READY",
+  "COMMITTED",
+  "FAILED",
+  "CANCELLED",
+]);
+
+function observableImportStatus(status: string): MeasurementImportStatus {
+  return observableImportStatuses.has(status as MeasurementImportStatus)
+    ? (status as MeasurementImportStatus)
+    : "FAILED";
 }
 
 const businessSchema = z.object({
@@ -338,13 +369,73 @@ function mapImportRows(rows: readonly z.infer<typeof stagingRowSchema>[]) {
   };
 }
 
-export function createMeasurementWorkflow(client: MeasurementDatabaseClient) {
+export function createMeasurementWorkflow(
+  client: MeasurementDatabaseClient,
+  dependencies: MeasurementWorkflowDependencies = {},
+) {
+  const reporter = asBestEffortOperationalReporter(dependencies.operationalReporter);
+  const clockMs = dependencies.clockMs ?? Date.now;
+
+  async function reportAccessDenial(businessId: string): Promise<void> {
+    await reportOperationally(reporter, () => ({
+      correlationReference: `measurement-access:${businessId}`,
+      stage: "AUTHORIZE",
+      versionRefs: ["measurement.m2.manual-import.v1"],
+      signal: projectTenantAccessDenialStatus({
+        boundary: "SERVER_AUTHORIZATION",
+        attemptedOperation: "WRITE",
+        reasonCode: "MEASUREMENT_ACCESS_DENIED",
+      }),
+    }));
+  }
+
+  async function reportImport(
+    scope: { readonly business: { readonly id: string; readonly tenant_id: string } },
+    correlationReference: string,
+    stage: "VALIDATE" | "COMMIT" | "TERMINAL",
+    view: Pick<
+      MeasurementImportView,
+      | "status"
+      | "rowCount"
+      | "acceptedCount"
+      | "rejectedCount"
+      | "committedCount"
+      | "duplicateCount"
+    >,
+    startedAtMs: number,
+    errorCode?: string,
+    artifactHashes: readonly string[] = [],
+  ): Promise<void> {
+    await reportOperationally(reporter, () => ({
+      correlationReference,
+      stage,
+      scope: { tenantId: scope.business.tenant_id, businessId: scope.business.id },
+      versionRefs: ["measurement.m2.manual-import.v1", "measurement.m1.persistence.v1"],
+      artifactHashes,
+      signal: projectMeasurementImportStatus({
+        status: errorCode ? "FAILED" : observableImportStatus(view.status),
+        rowCount: view.rowCount,
+        acceptedCount: view.acceptedCount,
+        rejectedCount: view.rejectedCount,
+        committedCount: view.committedCount,
+        duplicateCount: view.duplicateCount,
+        durationMs: boundedOperationalDuration(startedAtMs, clockMs()),
+        ...(errorCode ? { errorCode } : {}),
+      }),
+    }));
+  }
+
   async function businessScope(businessId: string) {
     const parsedBusinessId = businessIdSchema.parse(businessId);
     const roleResult = await client.rpc("get_business_role", { p_business_id: parsedBusinessId });
-    if (roleResult.error) throw safeDatabaseError(roleResult.error);
+    if (roleResult.error) {
+      const error = safeDatabaseError(roleResult.error);
+      if (isOperationalAccessDenied(error)) await reportAccessDenial(parsedBusinessId);
+      throw error;
+    }
     const parsedRole = roleSchema.safeParse(roleResult.data);
     if (!parsedRole.success) {
+      await reportAccessDenial(parsedBusinessId);
       throw new MeasurementWorkflowError(
         "ACCESS_DENIED",
         "You are not an active member of this business.",
@@ -355,9 +446,14 @@ export function createMeasurementWorkflow(client: MeasurementDatabaseClient) {
       .select("id, tenant_id, name")
       .eq("id", parsedBusinessId)
       .maybeSingle();
-    if (businessResult.error) throw safeDatabaseError(businessResult.error);
+    if (businessResult.error) {
+      const error = safeDatabaseError(businessResult.error);
+      if (isOperationalAccessDenied(error)) await reportAccessDenial(parsedBusinessId);
+      throw error;
+    }
     const business = businessSchema.safeParse(businessResult.data);
     if (!business.success) {
+      await reportAccessDenial(parsedBusinessId);
       throw new MeasurementWorkflowError(
         "ACCESS_DENIED",
         "You are not an active member of this business.",
@@ -563,6 +659,7 @@ export function createMeasurementWorkflow(client: MeasurementDatabaseClient) {
   async function createAndValidateImport(
     input: CreateMeasurementImportInput,
   ): Promise<MeasurementImportView> {
+    const startedAtMs = clockMs();
     const values = z
       .object({
         businessId: businessIdSchema,
@@ -577,227 +674,305 @@ export function createMeasurementWorkflow(client: MeasurementDatabaseClient) {
       })
       .parse(input);
     const scope = await businessScope(values.businessId);
-    if (scope.role === "viewer") {
-      throw new MeasurementWorkflowError(
-        "ACCESS_DENIED",
-        "Viewers can read completed Measurement imports but cannot upload files.",
-      );
-    }
-    if (new TextEncoder().encode(values.source).byteLength > MEASUREMENT_M2_MAX_FILE_BYTES) {
-      throw new MeasurementWorkflowError(
-        "INPUT_INVALID",
-        `The file exceeds the ${MEASUREMENT_M2_MAX_FILE_BYTES}-byte limit.`,
-      );
-    }
+    const correlationReference = `measurement-import:${scope.business.id}:${
+      values.importIdempotencyKey ?? createHash("sha256").update(values.source).digest("hex")
+    }`;
+    let workflowInputHash: string | undefined;
+    await reportImport(
+      scope,
+      correlationReference,
+      "VALIDATE",
+      {
+        status: "VALIDATING",
+        rowCount: 0,
+        acceptedCount: 0,
+        rejectedCount: 0,
+        committedCount: 0,
+        duplicateCount: 0,
+      },
+      startedAtMs,
+    );
 
-    let eventDefinition: z.infer<typeof eventDefinitionSchema> | undefined;
-    if (values.mappingKind === "BEHAVIORAL_EVENT") {
-      if (!values.eventDefinitionId) {
-        throw new MeasurementWorkflowError(
-          "DEFINITION_MISSING",
-          "Choose an approved event definition before validating behavioral rows.",
-        );
-      }
-      const definitionResult = await client
-        .from("measurement_event_definitions")
-        .select("id, canonical_event_name, version, status, effective_from")
-        .eq("business_id", scope.business.id)
-        .eq("id", values.eventDefinitionId)
-        .eq("status", "APPROVED")
-        .maybeSingle();
-      if (definitionResult.error) throw safeDatabaseError(definitionResult.error);
-      const parsedDefinition = eventDefinitionSchema.safeParse(definitionResult.data);
-      if (!parsedDefinition.success || parsedDefinition.data.status !== "APPROVED") {
-        throw new MeasurementWorkflowError(
-          "DEFINITION_MISSING",
-          "The selected event definition is not approved for this business.",
-        );
-      }
-      eventDefinition = parsedDefinition.data;
-    }
-
-    let mappedRows: ReturnType<typeof mapMeasurementSourceRows>;
     try {
-      mappedRows = mapMeasurementSourceRows({
-        format: values.format,
-        source: values.source,
-        kind: values.mappingKind,
-        mapping: values.mapping,
-        sourceProvider: values.sourceProvider,
-        sourceIdentity: values.sourceIdentity,
-      });
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "The file or mapping is invalid.";
-      throw new MeasurementWorkflowError("INPUT_INVALID", message);
-    }
-
-    const enrichedRows = mappedRows.map((row) => {
-      const sourceRecordId = String(row.record.source_record_id ?? "").trim();
-      const mappedRecordId = String(row.record.record_id ?? "").trim();
-      return {
-        ...row.record,
-        record_id:
-          mappedRecordId ||
-          deterministicUuid(
-            `${scope.business.id}|${values.mappingKind}|${values.sourceProvider}|${values.sourceIdentity}|${sourceRecordId}|${row.rowNumber}`,
-          ),
-        idempotency_key: String(row.record.idempotency_key ?? "").trim() || sourceRecordId,
-      };
-    });
-    let preparation;
-    try {
-      preparation = prepareMeasurementManualImport({
-        tenantId: scope.business.tenant_id,
-        businessId: scope.business.id,
-        format: "JSON",
-        input: enrichedRows,
-        maxInputBytes: MEASUREMENT_M2_MAX_MAPPED_BYTES,
-        maxRows: MEASUREMENT_M2_MAX_ROWS,
-        ...(eventDefinition
-          ? {
-              eventDefinitionResolver: () => ({
-                definitionId: eventDefinition.id,
-                version: eventDefinition.version,
-                canonicalEventName: eventDefinition.canonical_event_name,
-                status: "APPROVED" as const,
-              }),
-            }
-          : {}),
-      });
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "The mapped rows are invalid.";
-      throw new MeasurementWorkflowError("INPUT_INVALID", message);
-    }
-    const workflowInputHash = measurementWorkflowInputHash({
-      format: values.format,
-      mappingKind: values.mappingKind,
-      preparedInputHash: preparation.inputHash,
-      ...(eventDefinition ? { eventDefinition } : {}),
-    });
-    const stagingRecords = preparation.stagingRecords.map((record, index) => ({
-      ...record,
-      inputHash: workflowInputHash,
-      rowNumber: mappedRows[index]?.rowNumber ?? record.rowNumber,
-    }));
-    const importIdempotencyKey = values.importIdempotencyKey || `manual-${workflowInputHash}`;
-
-    const importId = z
-      .string()
-      .uuid()
-      .parse(
-        await resultData(
-          client.rpc("create_measurement_import", {
-            p_business_id: scope.business.id,
-            p_input_hash: workflowInputHash,
-            p_input_format: values.format,
-            p_idempotency_key: importIdempotencyKey,
-            p_atomicity_policy: "ROW_ISOLATED",
-          }),
-        ),
-      );
-    const existingResult = await client
-      .from("measurement_import_runs")
-      .select(
-        "id, input_format, status, row_count, accepted_count, rejected_count, committed_count, duplicate_count, created_at, committed_at",
-      )
-      .eq("business_id", scope.business.id)
-      .eq("id", importId)
-      .maybeSingle();
-    if (existingResult.error) throw safeDatabaseError(existingResult.error);
-    const existing = importRunSchema.parse(existingResult.data);
-    if (existing.status === "OPEN") {
-      if (existing.row_count > stagingRecords.length) {
+      if (scope.role === "viewer") {
         throw new MeasurementWorkflowError(
-          "IDEMPOTENCY_CONFLICT",
-          "The existing import contains more staged rows than this mapped input.",
+          "ACCESS_DENIED",
+          "Viewers can read completed Measurement imports but cannot upload files.",
         );
       }
-      let stagedRowCount = existing.row_count;
-      for (let index = 0; index < stagingRecords.length; index += 1000) {
-        const batch: readonly MeasurementStagingRecord[] = stagingRecords.slice(
-          index,
-          index + 1000,
+      if (new TextEncoder().encode(values.source).byteLength > MEASUREMENT_M2_MAX_FILE_BYTES) {
+        throw new MeasurementWorkflowError(
+          "INPUT_INVALID",
+          `The file exceeds the ${MEASUREMENT_M2_MAX_FILE_BYTES}-byte limit.`,
         );
-        const rowNumbers = batch.map((record) => record.rowNumber);
-        const firstRowNumber = rowNumbers[0];
-        const lastRowNumber = rowNumbers.at(-1);
-        if (firstRowNumber === undefined || lastRowNumber === undefined) continue;
-        const stagedResult = await client
-          .from("measurement_staging_records")
-          .select("row_number")
-          .eq("business_id", scope.business.id)
-          .eq("import_run_id", importId)
-          .gte("row_number", firstRowNumber)
-          .lte("row_number", lastRowNumber);
-        if (stagedResult.error) throw safeDatabaseError(stagedResult.error);
-        const stagedPositions = z.array(stagingPositionSchema).parse(stagedResult.data ?? []);
-        const stagedNumbers = new Set(stagedPositions.map((row) => row.row_number));
-        const missing = batch.filter((record) => !stagedNumbers.has(record.rowNumber));
-        if (missing.length > 0) {
-          const inserted = z
-            .number()
-            .int()
-            .nonnegative()
-            .parse(
-              await resultData(
-                client.rpc("stage_measurement_records", {
-                  p_import_run_id: importId,
-                  p_records: missing,
-                }),
-              ),
-            );
-          if (inserted !== missing.length) {
-            throw new MeasurementWorkflowError(
-              "DATABASE_UNAVAILABLE",
-              "Measurement did not confirm every staged row.",
-            );
-          }
-          stagedRowCount += inserted;
-        }
-        const completedBatchResult = await client
-          .from("measurement_staging_records")
-          .select("row_number")
-          .eq("business_id", scope.business.id)
-          .eq("import_run_id", importId)
-          .gte("row_number", firstRowNumber)
-          .lte("row_number", lastRowNumber);
-        if (completedBatchResult.error) throw safeDatabaseError(completedBatchResult.error);
-        const completedBatch = z
-          .array(stagingPositionSchema)
-          .parse(completedBatchResult.data ?? []);
-        if (completedBatch.length !== batch.length) {
+      }
+
+      let eventDefinition: z.infer<typeof eventDefinitionSchema> | undefined;
+      if (values.mappingKind === "BEHAVIORAL_EVENT") {
+        if (!values.eventDefinitionId) {
           throw new MeasurementWorkflowError(
-            "DATABASE_UNAVAILABLE",
-            "Measurement did not retain every staged row in this batch.",
+            "DEFINITION_MISSING",
+            "Choose an approved event definition before validating behavioral rows.",
           );
         }
+        const definitionResult = await client
+          .from("measurement_event_definitions")
+          .select("id, canonical_event_name, version, status, effective_from")
+          .eq("business_id", scope.business.id)
+          .eq("id", values.eventDefinitionId)
+          .eq("status", "APPROVED")
+          .maybeSingle();
+        if (definitionResult.error) throw safeDatabaseError(definitionResult.error);
+        const parsedDefinition = eventDefinitionSchema.safeParse(definitionResult.data);
+        if (!parsedDefinition.success || parsedDefinition.data.status !== "APPROVED") {
+          throw new MeasurementWorkflowError(
+            "DEFINITION_MISSING",
+            "The selected event definition is not approved for this business.",
+          );
+        }
+        eventDefinition = parsedDefinition.data;
       }
-      if (stagedRowCount !== stagingRecords.length) {
-        throw new MeasurementWorkflowError(
-          "IDEMPOTENCY_CONFLICT",
-          "The existing import row count does not match this mapped input.",
+
+      let mappedRows: ReturnType<typeof mapMeasurementSourceRows>;
+      try {
+        mappedRows = mapMeasurementSourceRows({
+          format: values.format,
+          source: values.source,
+          kind: values.mappingKind,
+          mapping: values.mapping,
+          sourceProvider: values.sourceProvider,
+          sourceIdentity: values.sourceIdentity,
+        });
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "The file or mapping is invalid.";
+        throw new MeasurementWorkflowError("INPUT_INVALID", message);
+      }
+
+      const enrichedRows = mappedRows.map((row) => {
+        const sourceRecordId = String(row.record.source_record_id ?? "").trim();
+        const mappedRecordId = String(row.record.record_id ?? "").trim();
+        return {
+          ...row.record,
+          record_id:
+            mappedRecordId ||
+            deterministicUuid(
+              `${scope.business.id}|${values.mappingKind}|${values.sourceProvider}|${values.sourceIdentity}|${sourceRecordId}|${row.rowNumber}`,
+            ),
+          idempotency_key: String(row.record.idempotency_key ?? "").trim() || sourceRecordId,
+        };
+      });
+      let preparation;
+      try {
+        preparation = prepareMeasurementManualImport({
+          tenantId: scope.business.tenant_id,
+          businessId: scope.business.id,
+          format: "JSON",
+          input: enrichedRows,
+          maxInputBytes: MEASUREMENT_M2_MAX_MAPPED_BYTES,
+          maxRows: MEASUREMENT_M2_MAX_ROWS,
+          ...(eventDefinition
+            ? {
+                eventDefinitionResolver: () => ({
+                  definitionId: eventDefinition.id,
+                  version: eventDefinition.version,
+                  canonicalEventName: eventDefinition.canonical_event_name,
+                  status: "APPROVED" as const,
+                }),
+              }
+            : {}),
+        });
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "The mapped rows are invalid.";
+        throw new MeasurementWorkflowError("INPUT_INVALID", message);
+      }
+      const computedWorkflowInputHash = measurementWorkflowInputHash({
+        format: values.format,
+        mappingKind: values.mappingKind,
+        preparedInputHash: preparation.inputHash,
+        ...(eventDefinition ? { eventDefinition } : {}),
+      });
+      workflowInputHash = computedWorkflowInputHash;
+      const stagingRecords = preparation.stagingRecords.map((record, index) => ({
+        ...record,
+        inputHash: computedWorkflowInputHash,
+        rowNumber: mappedRows[index]?.rowNumber ?? record.rowNumber,
+      }));
+      const importIdempotencyKey =
+        values.importIdempotencyKey || `manual-${computedWorkflowInputHash}`;
+
+      const importId = z
+        .string()
+        .uuid()
+        .parse(
+          await resultData(
+            client.rpc("create_measurement_import", {
+              p_business_id: scope.business.id,
+              p_input_hash: computedWorkflowInputHash,
+              p_input_format: values.format,
+              p_idempotency_key: importIdempotencyKey,
+              p_atomicity_policy: "ROW_ISOLATED",
+            }),
+          ),
         );
+      const existingResult = await client
+        .from("measurement_import_runs")
+        .select(
+          "id, input_format, status, row_count, accepted_count, rejected_count, committed_count, duplicate_count, created_at, committed_at",
+        )
+        .eq("business_id", scope.business.id)
+        .eq("id", importId)
+        .maybeSingle();
+      if (existingResult.error) throw safeDatabaseError(existingResult.error);
+      const existing = importRunSchema.parse(existingResult.data);
+      if (existing.status === "OPEN") {
+        if (existing.row_count > stagingRecords.length) {
+          throw new MeasurementWorkflowError(
+            "IDEMPOTENCY_CONFLICT",
+            "The existing import contains more staged rows than this mapped input.",
+          );
+        }
+        let stagedRowCount = existing.row_count;
+        for (let index = 0; index < stagingRecords.length; index += 1000) {
+          const batch: readonly MeasurementStagingRecord[] = stagingRecords.slice(
+            index,
+            index + 1000,
+          );
+          const rowNumbers = batch.map((record) => record.rowNumber);
+          const firstRowNumber = rowNumbers[0];
+          const lastRowNumber = rowNumbers.at(-1);
+          if (firstRowNumber === undefined || lastRowNumber === undefined) continue;
+          const stagedResult = await client
+            .from("measurement_staging_records")
+            .select("row_number")
+            .eq("business_id", scope.business.id)
+            .eq("import_run_id", importId)
+            .gte("row_number", firstRowNumber)
+            .lte("row_number", lastRowNumber);
+          if (stagedResult.error) throw safeDatabaseError(stagedResult.error);
+          const stagedPositions = z.array(stagingPositionSchema).parse(stagedResult.data ?? []);
+          const stagedNumbers = new Set(stagedPositions.map((row) => row.row_number));
+          const missing = batch.filter((record) => !stagedNumbers.has(record.rowNumber));
+          if (missing.length > 0) {
+            const inserted = z
+              .number()
+              .int()
+              .nonnegative()
+              .parse(
+                await resultData(
+                  client.rpc("stage_measurement_records", {
+                    p_import_run_id: importId,
+                    p_records: missing,
+                  }),
+                ),
+              );
+            if (inserted !== missing.length) {
+              throw new MeasurementWorkflowError(
+                "DATABASE_UNAVAILABLE",
+                "Measurement did not confirm every staged row.",
+              );
+            }
+            stagedRowCount += inserted;
+          }
+          const completedBatchResult = await client
+            .from("measurement_staging_records")
+            .select("row_number")
+            .eq("business_id", scope.business.id)
+            .eq("import_run_id", importId)
+            .gte("row_number", firstRowNumber)
+            .lte("row_number", lastRowNumber);
+          if (completedBatchResult.error) throw safeDatabaseError(completedBatchResult.error);
+          const completedBatch = z
+            .array(stagingPositionSchema)
+            .parse(completedBatchResult.data ?? []);
+          if (completedBatch.length !== batch.length) {
+            throw new MeasurementWorkflowError(
+              "DATABASE_UNAVAILABLE",
+              "Measurement did not retain every staged row in this batch.",
+            );
+          }
+        }
+        if (stagedRowCount !== stagingRecords.length) {
+          throw new MeasurementWorkflowError(
+            "IDEMPOTENCY_CONFLICT",
+            "The existing import row count does not match this mapped input.",
+          );
+        }
+        await resultData(client.rpc("validate_measurement_import", { p_import_run_id: importId }));
       }
-      await resultData(client.rpc("validate_measurement_import", { p_import_run_id: importId }));
+      const view = await loadImport(scope.business.id, importId);
+      await reportImport(
+        scope,
+        correlationReference,
+        "TERMINAL",
+        view,
+        startedAtMs,
+        undefined,
+        workflowInputHash ? [workflowInputHash] : [],
+      );
+      return view;
+    } catch (error) {
+      if (isOperationalAccessDenied(error)) await reportAccessDenial(scope.business.id);
+      await reportImport(
+        scope,
+        correlationReference,
+        "TERMINAL",
+        {
+          status: "FAILED",
+          rowCount: 0,
+          acceptedCount: 0,
+          rejectedCount: 0,
+          committedCount: 0,
+          duplicateCount: 0,
+        },
+        startedAtMs,
+        operationalErrorCode(error, "MEASUREMENT_IMPORT_FAILED"),
+        workflowInputHash ? [workflowInputHash] : [],
+      );
+      throw error;
     }
-    return loadImport(scope.business.id, importId);
   }
 
   async function commitImport(businessId: string, importId: string) {
+    const startedAtMs = clockMs();
     const scope = await businessScope(businessId);
-    if (scope.role !== "owner" && scope.role !== "admin") {
-      throw new MeasurementWorkflowError(
-        "ACCESS_DENIED",
-        "A business owner or admin must explicitly commit canonical records.",
+    const correlationReference = `measurement-import:${scope.business.id}:${importId}`;
+    let current: MeasurementImportView | undefined;
+    try {
+      if (scope.role !== "owner" && scope.role !== "admin") {
+        throw new MeasurementWorkflowError(
+          "ACCESS_DENIED",
+          "A business owner or admin must explicitly commit canonical records.",
+        );
+      }
+      current = await loadImport(scope.business.id, importId);
+      await reportImport(scope, correlationReference, "COMMIT", current, startedAtMs);
+      await resultData(
+        client.rpc("commit_measurement_import", {
+          p_import_run_id: z.string().uuid().parse(importId),
+        }),
       );
+      const committed = await loadImport(scope.business.id, importId);
+      await reportImport(scope, correlationReference, "TERMINAL", committed, startedAtMs);
+      return committed;
+    } catch (error) {
+      if (isOperationalAccessDenied(error)) await reportAccessDenial(scope.business.id);
+      await reportImport(
+        scope,
+        correlationReference,
+        "TERMINAL",
+        current ?? {
+          status: "FAILED",
+          rowCount: 0,
+          acceptedCount: 0,
+          rejectedCount: 0,
+          committedCount: 0,
+          duplicateCount: 0,
+        },
+        startedAtMs,
+        operationalErrorCode(error, "MEASUREMENT_COMMIT_FAILED"),
+      );
+      throw error;
     }
-    await loadImport(scope.business.id, importId);
-    await resultData(
-      client.rpc("commit_measurement_import", {
-        p_import_run_id: z.string().uuid().parse(importId),
-      }),
-    );
-    return loadImport(scope.business.id, importId);
   }
 
   async function createQualityAssessment(input: {
