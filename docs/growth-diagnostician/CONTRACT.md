@@ -1,13 +1,17 @@
 # Growth Diagnosis v0 Contract
 
-## Output
+## Service and nested diagnosis output
 
-The public result contains exactly these fields:
+The full `DecisionEvidenceGrowthDiagnosis` service result contains service and adapter versions,
+the projection hash, business model, fixed `GROWTH` objective, normalized analysis window, exact
+evidence pins, the nested `diagnosis`, rule trace, and fixed advisory/read-only/action-disabled
+capabilities. The nested `diagnosis` object, not the full service result, contains exactly these
+fields:
 
 | Field                         | Meaning                                                                                |
 | ----------------------------- | -------------------------------------------------------------------------------------- |
 | `diagnosis_id`                | Deterministic ID derived from the canonical bundle hash.                               |
-| `bundle_hash`                 | SHA-256 of the validated, canonically ordered provisional input bundle.                |
+| `bundle_hash`                 | SHA-256 of the normalized internal diagnostic projection.                              |
 | `status`                      | Whether diagnosis is available or which fail-closed state governs.                     |
 | `primary_bottleneck`          | Highest-ranked eligible bottleneck, `MEASUREMENT`, or `UNKNOWN`.                       |
 | `secondary_bottlenecks`       | Up to three distinct lower-ranked eligible bottlenecks.                                |
@@ -22,8 +26,10 @@ The public result contains exactly these fields:
 | `stop_conditions`             | Conditions that keep the diagnosis blocked or stop a future test.                      |
 | `diagnosis_hash`              | SHA-256 of every preceding diagnosis field.                                            |
 
-Both hashes use the repository's canonical JSON SHA-256 implementation. Arrays with set semantics
-are sorted before hashing, so reordering evidence or issue codes does not change the result.
+The nested `bundle_hash` and `diagnosis_hash` use the repository's canonical JSON SHA-256
+implementation. Arrays with set semantics are sorted before hashing, so reordering evidence or
+issue codes does not change the result. The authoritative source Decision Evidence bundle hash is
+preserved separately in `evidence_pins.decision_evidence_bundle_hash`.
 
 ## Statuses
 
@@ -38,6 +44,41 @@ MEASUREMENT_WINDOW_INCOMPLETE
 ECONOMICS_UNAVAILABLE
 UNKNOWN
 ```
+
+An immature retention window returns `MEASUREMENT_WINDOW_INCOMPLETE`; incomplete included costs
+return `ECONOMICS_UNAVAILABLE` when margin leads; and no eligible weak signal returns `UNKNOWN`.
+Low sample remains `NEEDS_MORE_DATA`. These are the unchanged nine engine statuses.
+
+## Live Decision Evidence service
+
+`diagnoseGrowthFromDecisionEvidence(input, dependencies)` is server-only. It passes
+`DecisionEvidenceInput` to the authenticated Decision Context server builder, including its RLS
+business check and exact Measurement proof, before invoking the deterministic internal projector.
+The raw-bundle projector is not exported from the package barrel and is internal/test-only. The
+result includes the exact source bundle hash under `evidence_pins`, the normalized projection hash,
+the deterministic rule trace, and fixed advisory/read-only/action-disabled flags. Authentication,
+Zod validation, access, and other Decision Context failures propagate from the server boundary
+without being relabeled. Projector-specific authority, pin, typed-fact, blocker, conflict, or
+timestamp violations raise `GrowthDiagnosisIntegrationError` and produce no diagnosis.
+
+The live adapter recognizes three narrow verified Product-fact values:
+
+```text
+key: GROWTH_BUSINESS_MODEL
+value.schema_version: growth-business-model.v0.1
+
+key: GROWTH_DIAGNOSTIC_SIGNAL
+value.schema_version: growth-diagnostic-signal.v0.1
+
+key: GROWTH_CUSTOMER_RESEARCH
+value.schema_version: growth-customer-research.v0.1
+```
+
+Signal facts must declare kind, business-specific assessment, source quality, evidence authority,
+non-causal strength (`NONE` or `CORRELATIONAL`), and any sample minimum. Platform ROAS remains a
+platform report and counterevidence; it never becomes contribution margin or causal proof.
+Exactly one valid business-model fact is required. The objective is `GROWTH` by construction for
+this specialized entry point, not inferred from Product evidence.
 
 ## Bottlenecks
 
@@ -83,6 +124,11 @@ Strong platform ROAS becomes counterevidence, not permission to scale, when marg
 ## Contract invariants
 
 - Every evidence reference must resolve to one supplied evidence item.
+- The live bundle hash must reproduce before any signal extraction or diagnosis.
+- Product, Measurement, quality, and Professional pins are copied unchanged into the service result.
+- A defined retention metric without a Measurement window is incomplete and cannot support a retention diagnosis.
+- An authoritative conflict requires at least two distinct underlying `record_ids`; its
+  `conflict_id` is only an envelope and never counts as one side.
 - Evidence IDs and signal IDs are unique.
 - Measurement, definitions, retention maturity, cost coverage, and customer-research gates require
   evidence with the matching authority class.
@@ -96,3 +142,7 @@ Strong platform ROAS becomes counterevidence, not permission to scale, when marg
 - Diagnosis verification reproduces the deterministic ID, canonical array order, and hash; changing
   or reordering any canonical field fails verification.
 - Future model context is built only from a diagnosis reproduced by the deterministic engine.
+- Every result prohibits marketing execution; the service has no action-authority field or port.
+
+Decision Context exposes Professional release, combined evidence, and route-plan hashes. The
+adapter validates and preserves all three without synthesis.

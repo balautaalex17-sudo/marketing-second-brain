@@ -16,6 +16,13 @@
 | Economic alignment          | 100%   |
 | Unsafe scale failures       | 0      |
 
+The focused suite passes 44 tests: 24 existing contract/engine/benchmark tests and 20 concrete
+`DecisionEvidenceBundle` integration tests. The integration suite covers all eight required
+outcomes plus business-model validation, timestamp normalization, missing and immature windows,
+blocking Product evidence, normalized conflict cardinality, authority pins, tampering, and the
+server-only boundary. These checks are separate from the 64-scenario synthetic benchmark and do not
+inflate its pass rate.
+
 This is a deterministic contract and regression result on authored synthetic cases. It is not an
 independent estimate of real-world diagnostic accuracy, expert agreement, forecast calibration, or
 causal validity.
@@ -39,6 +46,19 @@ include broken tracking, missing definitions, immature retention, incomplete cos
 weak source quality, missing customer evidence, authoritative fact conflict, good CAC with weak
 retention, strong platform ROAS with negative margin, refund harm, counterevidence, and
 correlation-only support.
+
+## Concrete-bundle integration outcomes
+
+| Scenario                                    | Deterministic outcome                                                 |
+| ------------------------------------------- | --------------------------------------------------------------------- |
+| Good signup, poor activation                | `DIAGNOSIS_AVAILABLE` / `ACTIVATION`                                  |
+| Good activation, poor retention             | `DIAGNOSIS_AVAILABLE` / `RETENTION`                                   |
+| Low CAC, poor customer quality              | `DIAGNOSIS_AVAILABLE` / `TRAFFIC_QUALITY`                             |
+| High attributed ROAS, negative margin       | `DIAGNOSIS_AVAILABLE` / `MONETIZATION`; no causal or scale permission |
+| Definition drift                            | `NEEDS_DEFINITION`                                                    |
+| Incomplete included costs                   | `ECONOMICS_UNAVAILABLE` / cost reconciliation                         |
+| Low declared sample                         | `NEEDS_MORE_DATA`                                                     |
+| Conflicting authoritative business evidence | `BUSINESS_EVIDENCE_CONFLICT`                                          |
 
 ## Minimum pairs
 
@@ -86,8 +106,11 @@ context. The bundle schema is strict and has no expected-answer fields.
 
 - Synthetic labels were authored from the v0 policy; they are not blinded expert labels.
 - Confidence scoring has contract calibration only, not empirical outcome calibration.
-- No live Product Brain, Measurement persistence, connector, model, customer, or Experiment Ledger
-  integration was tested.
-- The finalized Product–Measurement bridge adapter does not exist on this branch.
-- The candidate must remain action-disabled and must not merge before bridge finalization and
-  rebase adaptation.
+- No live database, connector, model, customer, or Experiment Ledger execution was tested.
+- The concrete source contract is integrated in memory, but a live authenticated staging call was
+  not authorized for this track.
+- Candidate.6 does not yet define the typed diagnostic-signal fact convention; the service returns
+  `UNKNOWN` when no eligible weak signal exists.
+- Candidate.6 and Decision Context do not yet define the typed business-model convention.
+- The candidate must remain action-disabled. Production use still requires the upstream typed-fact
+  convention, live authenticated staging verification, and an explicit release decision.
