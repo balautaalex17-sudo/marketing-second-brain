@@ -4,7 +4,7 @@ Items are ordered within each section. Moving an item requires updating `STATE.m
 
 ## VERIFIED PHASE STATUS
 
-Repository state verified on `marketing-core-v0.3-synthesis` on 2026-08-23.
+Repository state verified on `main` at `eb834346d176525f21293aa03ca83c2e24ac0fef` on 2026-08-30.
 
 - [x] **Phase 0 — Documentation workspace:** required project documentation, documentation checker, Git initialization, and baseline commit are present.
 - [x] **Phase 1 — Secure application foundation implementation:** Next.js modular monolith, strict TypeScript, Supabase auth foundation, tenancy/roles, RLS policy source, audit/logging infrastructure, Inngest wiring, tests, and runbooks are present.
@@ -88,16 +88,17 @@ Begin only after Phase 2 passes its security, state-transition, retrieval, and e
 
 ### Private Product Brain after the knowledge foundation
 
-- [x] Add Candidate.5 authorized website ingestion with asynchronous 1-25 page runs, one-page transport scope, unverified ownership, reference-only rights, retry/idempotency, and cancellation. Staged deployment remains open.
+- [x] Add Candidate.5 authorized website ingestion with asynchronous 1-25 page runs, one-page transport scope, unverified ownership, reference-only rights, retry/idempotency, and cancellation. Candidate.5 is preserved as historical state inside the verified Candidate.6 nonproduction staging chain.
 - [x] Build fact, user-confirmed fact, hypothesis, unknown, preference, candidate-review, and separate fact-promotion flows.
 - [x] Create persistent private business memory with tenant-bound business membership and canonical business roles.
 - [x] Require user review and owner/admin authority before website evidence can become a fact; consequential action authority remains disabled.
 - [x] Test cross-tenant, wrong-business, tenant-revocation, and business-member-revocation boundaries in rollback-only Candidate.5 pgTAP.
 - [x] Add Candidate.6 private legacy retrieval, hash-only route tickets, current-lineage fact promotion, idempotent fact confirmation, changed-page supersession, and last-owner serialization.
 - [x] Add Candidate.6 expiring worker leases, persisted bounded page plans, per-page resume, stable form request UUIDs, source-version provenance, related-only evidence/rights, direction preservation, and relationship budget deduplication.
-- [ ] Implement and verify Product Brain export and deletion/erasure behavior end to end.
-- [ ] Run Candidate.6 database reset, pgTAP, and staged commit/rollback; regenerate types and complete authenticated browser smoke. Local execution is blocked until Docker is available.
-- [ ] Configure `main` branch protection to require `Integration checks / offline` and `Integration checks / database`.
+- [x] Implement and verify Product Brain export and deletion/erasure behavior end to end in authorized nonproduction staging.
+- [x] Apply Candidate.6, export/erasure, and Measurement M1 to authorized nonproduction staging; pass hosted pgTAP, regenerate types, and complete authenticated browser/Inngest/export/erasure smoke.
+- [ ] Run the same migration-boundary database sequence locally after Docker or Podman becomes available; hosted staging evidence does not replace local parity.
+- [ ] Configure `main` branch protection to require `Integration checks / offline` and `Integration checks / database`. This environment has no GitHub CLI or authenticated GitHub token, so a repository administrator must follow the recorded governance procedure.
 
 ### Experiment and learning loop
 

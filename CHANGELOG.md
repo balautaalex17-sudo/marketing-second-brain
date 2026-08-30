@@ -4,6 +4,19 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 
 ## 2026-08-30
 
+### CI governance and release-state reconciliation
+
+- Made the required check identities explicit as `Integration checks / offline` and
+  `Integration checks / database`.
+- Kept Candidate.4 and Candidate.5 at their committed migration boundaries, including the separate
+  Candidate.5 enum commit, and added a distinct M1 staging boundary before the final M2 source check.
+- Reconciled the backlog with completed Candidate.6 staging, export/erasure, hosted pgTAP, generated
+  types, and authenticated browser evidence while keeping local Docker parity open.
+- Verified that neither the local repository nor the configured GitHub remote has Git tags. Source
+  candidate identifiers are not release tags, production deployments, or approvals.
+- Recorded the missing GitHub CLI/authentication blocker and a non-weakening administrator procedure.
+  No branch-protection setting, remote branch, tag, deployment, or production state was changed.
+
 ### Track A staging and integrated-candidate review
 
 - Applied Product Brain Candidate.6, lifecycle, and Measurement M1 to authorized nonproduction
