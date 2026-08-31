@@ -2,6 +2,50 @@
 
 All meaningful changes to the permanent project workspace are recorded here. Dates use ISO 8601.
 
+## 2026-08-31
+
+### Closed-loop next-phase integration candidate
+
+- Integrated the eight reviewed tracks in release, database, Product extraction, Professional
+  retrieval, launch Measurement, Experiment Planner, read-only provider, and operational
+  observability order on `integrate/closed-loop-next-phase-20260831`. Production deployment,
+  spend, publishing, campaign mutation, autonomous execution, and global lesson promotion remain
+  disabled.
+- Fixed the GitHub Linux-only Lane A uppercase/lowercase filesystem lookup and both PostgreSQL 17
+  Experiment Ledger parser defects exposed by the first corrected CI run and staging execution.
+- Applied Measurement M2, advisor remediation, Decision Context 009, and Experiment Ledger to the
+  authorized nonproduction Supabase project. Their final-boundary rollback suites pass 179/179,
+  generated types exactly match the live schema, Ledger RLS/erasure denials pass, and its six public
+  tables remain empty after verification.
+- Recorded the remaining database limits: the two-session Ledger concurrency harness is unexecuted;
+  56 authenticated-definer warnings, one no-policy information finding, 41 unindexed foreign keys,
+  and 80 unused indexes remain; the privilege-contained private Ledger authorization table still
+  needs a defense-in-depth RLS decision.
+- Added bounded Product parser `PB11_BOUNDED_WEBSITE_V2`. The unchanged frozen Track H fixture now
+  reports 1.0 fact precision/recall, label accuracy, locator correctness/recall, injection recall,
+  and contradiction recall with zero authority leakage. Six unseen perturbation groups pass; live,
+  browser-rendered, customer-page, and open-web generalization remain unproved.
+- Integrated the corrected Professional retrieval v2 without the rejected prompt-shaped heuristics.
+  Raw-query route equality is 40/40, query probes improve from 23/40 to 24/40, and critical recall
+  improves, but qualification recall regresses, the 90% targets are unmet, and model comparison
+  remains `NOT_EXECUTED`.
+- Added the unsigned first-launch definition/quality pack and advisory-only Experiment Planner v0.
+  Business values remain `OPEN`; the planner can only emit `DRAFT_READY_FOR_REVIEW` or `BLOCKED`
+  and has no action, spend, publishing, campaign, or lesson-promotion port.
+- Added transport-injected read-only GA4, Stripe, and Meta adapters using opaque credential
+  references. The focused command passes 4 files and 64 tests with no live network calls, secrets,
+  canonical writes, or mutations; all provider evidence remains synthetic.
+- Added privacy-safe observability lifecycle hooks across Product, Measurement, Decision, Diagnosis,
+  Ledger, connectors, access denial, retry, and erasure. Production composition remains no-op with
+  no approved transport, alias key, persistence, dashboard, alerting, or SLO approval.
+- Passed the final combined local gate: 68 Vitest files, 759 tests, all explicit Node suites,
+  candidate validators, formatting, lint, strict TypeScript, documentation validation, and the
+  production build. A fresh pull-request CI run and enforced branch protection remain open.
+- Added the comprehensive
+  [next-phase evidence report](reports/release/CLOSED_LOOP_NEXT_PHASE_2026-08-31.md), which records a
+  72% whole-project roadmap estimate, `NO` for a real-business read-only pilot, and `NO` for
+  autonomous execution.
+
 ## 2026-08-30
 
 ### Closed-loop source-candidate integration

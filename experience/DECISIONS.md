@@ -133,6 +133,20 @@ Accepted project decisions are append-only. If a decision changes, add a new ent
 
 **Revisit when:** An authorized staging run exposes a boundary gap or a later trusted action system requires a separately reviewed capability contract.
 
+## Decision — 2026-08-31
+
+**Context:** Eight parallel tracks now provide stronger nonproduction database, extraction, retrieval, planning, connector, launch-definition, and observability evidence, but live business and release gates remain incomplete.
+
+**Decision:** Integrate the tracks as one reviewable source candidate while keeping real-business pilot status `NO` and every action, spend, publishing, campaign-mutation, production-deployment, and global lesson-promotion capability disabled.
+
+**Alternatives considered:** Treat 179 passing staging assertions as pilot approval; enable read-only provider accounts before launch definitions and ownership are signed; promote the perfect frozen extraction score as open-web proof; enable planner output as executable work.
+
+**Rationale:** Database correctness, fixture performance, synthetic provider conformance, and a Ledger-compatible draft prove different bounded properties. None supplies business consent, live provider behavior, Professional quality, operational readiness, human approval, or consequential authority.
+
+**Consequences:** The integration can proceed through pull-request CI and governance review, while live provider, customer, launch, concurrency, observability, model, human, and legal gates remain explicit blockers. The roadmap estimate is 72%, not a release-readiness percentage.
+
+**Revisit when:** Both required GitHub checks and branch protection pass, Ledger concurrency is verified, launch definitions and owners are signed, live read-only provider evidence exists, observability is approved, and the remaining human/release gates close.
+
 ## Decision — YYYY-MM-DD
 
 **Context:**  

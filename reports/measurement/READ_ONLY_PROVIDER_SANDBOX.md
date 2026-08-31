@@ -6,11 +6,11 @@
 
 ## Delivered adapters
 
-| Measurement family | Provider adapter | Read boundary | Canonical authority |
-| --- | --- | --- | --- |
-| Product analytics | GA4 Data API | one bounded, property-scoped `runReport` query | none |
-| Billing | Stripe | bounded GET lists for charges, intents, invoices, refunds, disputes, and subscriptions | none |
-| Paid-media cost | Meta Marketing API | bounded GET reads for account, campaign hierarchy, and daily ad-level spend | none |
+| Measurement family | Provider adapter   | Read boundary                                                                          | Canonical authority |
+| ------------------ | ------------------ | -------------------------------------------------------------------------------------- | ------------------- |
+| Product analytics  | GA4 Data API       | one bounded, property-scoped `runReport` query                                         | none                |
+| Billing            | Stripe             | bounded GET lists for charges, intents, invoices, refunds, disputes, and subscriptions | none                |
+| Paid-media cost    | Meta Marketing API | bounded GET reads for account, campaign hierarchy, and daily ad-level spend            | none                |
 
 Every adapter implements `measurement.connector.v1`, accepts an opaque credential reference, and
 receives its provider transport as an injected dependency. The repository contains no access token,
@@ -19,7 +19,7 @@ loop, campaign mutation, spend authority, or publishing authority.
 
 ## Synthetic verification
 
-`npm run measurement:connectors:conformance` passed 4 files and 63 tests on 2026-08-31.
+`npm run measurement:connectors:conformance` passed 4 files and 64 tests on 2026-08-31.
 
 - The stable provider-neutral harness passed all 72 product-analytics, billing, and ad-cost case
   executions with zero failures or provider blocks.
@@ -28,20 +28,20 @@ loop, campaign mutation, spend authority, or publishing authority.
 - Stripe and Meta focused suites verified their production-shaped parsers and injected transports.
 - The command's network guard reported no network calls. All evidence is deterministic and local.
 
-| Boundary | Candidate evidence | Honest limitation |
-| --- | --- | --- |
-| pagination and cursor persistence | all three adapters bind bounded cursors and checkpoints to connector and source identity | no provider cursor was observed live |
-| exact replay and deduplication | deterministic IDs and hashes; changed payloads become conflicts instead of overwrites | provider replay behavior is simulated |
-| time and timezone | GA4 preserves property timezone on date buckets; Stripe uses provider UTC epochs; Meta preserves account timezone and a reviewed offset | DST and late-data behavior need real sandbox windows |
-| currency and refunds | Stripe preserves source currency and append-only refund/dispute lineage; Meta converts decimal spend to exact minor units | FX, fees, tax, and complete cost coverage remain unavailable |
-| tombstones and corrections | provider-neutral harness proves the append-only boundary; unsupported provider surfaces do not declare these capabilities | the selected polling APIs do not provide a complete deletion stream |
-| rate limits and `Retry-After` | typed, externally visible failures; checkpoints do not advance and adapters never retry internally | provider headers and quota behavior are not live-verified |
-| auth expiry and permission loss | opaque-reference auth inspection blocks fetch before transport | OAuth rotation, revocation, and re-consent are untested |
-| schema drift and unknown enums | pinned schemas fail closed; unknown values are isolated or rejected | current provider schemas still require sandbox review |
-| provider ID collisions | connector and source identities participate in staging and dedupe keys; the neutral collision case passes | real multi-account collision evidence is absent |
-| watermarks and reconciliation | occurrence/receipt horizons remain distinct; disagreements stay unresolved and block governed use | provider completeness totals need live validation |
-| tenant and business scope | trusted connector context replaces provider-supplied scope | database RLS and connection ownership are outside this source-only track |
-| secret redaction | unsafe fields, raw errors, credential-shaped values, and secret sentinels are rejected or discarded | a real vault integration and incident drill are pending |
+| Boundary                          | Candidate evidence                                                                                                                      | Honest limitation                                                        |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| pagination and cursor persistence | all three adapters bind bounded cursors and checkpoints to connector and source identity                                                | no provider cursor was observed live                                     |
+| exact replay and deduplication    | deterministic IDs and hashes; changed payloads become conflicts instead of overwrites                                                   | provider replay behavior is simulated                                    |
+| time and timezone                 | GA4 preserves property timezone on date buckets; Stripe uses provider UTC epochs; Meta preserves account timezone and a reviewed offset | DST and late-data behavior need real sandbox windows                     |
+| currency and refunds              | Stripe preserves source currency and append-only refund/dispute lineage; Meta converts decimal spend to exact minor units               | FX, fees, tax, and complete cost coverage remain unavailable             |
+| tombstones and corrections        | provider-neutral harness proves the append-only boundary; unsupported provider surfaces do not declare these capabilities               | the selected polling APIs do not provide a complete deletion stream      |
+| rate limits and `Retry-After`     | typed, externally visible failures; checkpoints do not advance and adapters never retry internally                                      | provider headers and quota behavior are not live-verified                |
+| auth expiry and permission loss   | opaque-reference auth inspection blocks fetch before transport                                                                          | OAuth rotation, revocation, and re-consent are untested                  |
+| schema drift and unknown enums    | pinned schemas fail closed; unknown values are isolated or rejected                                                                     | current provider schemas still require sandbox review                    |
+| provider ID collisions            | connector and source identities participate in staging and dedupe keys; the neutral collision case passes                               | real multi-account collision evidence is absent                          |
+| watermarks and reconciliation     | occurrence/receipt horizons remain distinct; disagreements stay unresolved and block governed use                                       | provider completeness totals need live validation                        |
+| tenant and business scope         | trusted connector context replaces provider-supplied scope                                                                              | database RLS and connection ownership are outside this source-only track |
+| secret redaction                  | unsafe fields, raw errors, credential-shaped values, and secret sentinels are rejected or discarded                                     | a real vault integration and incident drill are pending                  |
 
 ## Live blockers
 

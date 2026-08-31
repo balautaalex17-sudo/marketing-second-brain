@@ -117,6 +117,24 @@
 **Prevention:** Insert a client-generated business UUID without `RETURNING`, read it after the trigger commits, accept ISO timezone offsets, and model automatic trigger side effects in fixtures.
 **Reusable lesson:** End-to-end staging tests reveal transaction-order and wire-format assumptions that unit contracts and service-role pgTAP fixtures can miss.
 
+## Failure — 2026-08-31
+
+**What was attempted:** Run the corrected offline integration workflow on GitHub's Linux runner.
+**What failed:** Twelve tests were skipped after the A8 builder could not find uppercase `A1` and `A5` directories.
+**Root cause:** Semantic identifiers were reused as filesystem segments; Windows accepted the case mismatch while Git tracked lowercase directories and Linux did not.
+**Detection:** GitHub run `33334499302` stopped at the exact missing manifest lookup while the same source passed locally on Windows.
+**Prevention:** Normalize only the filesystem segment to the canonical tracked case and keep a source regression that checks the lookup independently from the semantic identifier.
+**Reusable lesson:** Cross-platform CI is executable evidence about path identity; a Windows pass cannot prove case-correct Git paths.
+
+## Failure — 2026-08-31
+
+**What was attempted:** Apply the Experiment Ledger migration in GitHub database CI and then on PostgreSQL 17 nonproduction staging.
+**What failed:** CI first rejected reserved alias `authorization`; the first staging retry then rejected an unparenthesized searched `CASE` used after `IS DISTINCT FROM`.
+**Root cause:** Static source tests did not fully parse the 3,200-line PL/pgSQL migration under the target PostgreSQL grammar.
+**Detection:** The remote parser reported both exact function locations; the failed staging migration was atomic and left no Ledger schema or history row.
+**Prevention:** Avoid reserved aliases, parenthesize compound expressions in ambiguous grammar positions, parse the full migration in a rollback transaction, and retain focused source regressions before applying it.
+**Reusable lesson:** SQL text validation cannot replace parsing the complete migration on the target PostgreSQL version.
+
 ## Failure — YYYY-MM-DD
 
 **What was attempted:**  

@@ -6,7 +6,7 @@
 
 ## Status
 
-`CI_EXECUTED_FAILED_GOVERNANCE_BLOCKED`
+`CI_SOURCE_REPAIRED_RERUN_PENDING_GOVERNANCE_OPEN`
 
 The workflow defines stable `Integration checks / offline` and `Integration checks / database`
 contexts. Database CI rebuilds the committed migrations at the Candidate.4, Candidate.5/enum, M1
@@ -15,8 +15,10 @@ on the latest schema. The corrected source is now committed on remote `main`.
 
 Corrected workflow run
 [`33334499302`](https://github.com/balautaalex17-sudo/marketing-second-brain/actions/runs/33334499302)
-executed on `main`; both required jobs failed. The branch-protection state remains `UNVERIFIED`. No
-approval or protection state is fabricated in this report.
+executed on `main`; both required jobs failed. The two source defects are fixed on
+`integrate/closed-loop-next-phase-20260831`, whose combined local gate passes 68 files and 759
+tests. A fresh pull-request run is pending. Read-only Settings inspection found no configured
+classic `main` branch protection; no protection mutation or approval is fabricated here.
 
 ## Boundary matrix
 
@@ -47,19 +49,17 @@ Run `33334499302` provides the first remote evidence for the corrected four-boun
 | `offline`  | Failed | 693 of 705 tests passed and 12 were skipped; A8 setup stopped at `Cannot pin A1 manifest hash for MC-A1-SRC-020`.                                        |
 | `database` | Failed | Historical boundary work reached the final source reset; Ledger migration `20260830230000` then failed at SQL alias `authorization`, before final pgTAP. |
 
-The offline failure is a cross-platform source-generation defect, not a workflow-order defect.
-`build-a8-seo-geo.mjs` preserves semantic subpack identifiers as uppercase `A1` and `A5`, then uses
-that value directly as a directory name. Git tracks
-`data/marketing-core-v0.2-candidate/lane-a/a1/subpack_manifest.json` and the corresponding lowercase
-`a5` path. Windows' case-insensitive filesystem hid the mismatch; GitHub's Linux runner rejected it.
-The smallest fix is to lowercase only the filesystem segment, for example
-`reference.referenced_subpack.toLowerCase()`, while retaining uppercase identifiers in generated
-records. Add a regression assertion that the manifest lookup uses the canonical lowercase directory.
+The offline failure was a cross-platform source-generation defect, not a workflow-order defect.
+`build-a8-seo-geo.mjs` preserved semantic subpack identifiers as uppercase `A1` and `A5`, then used
+that value directly as a directory name even though Git tracks lowercase `a1` and `a5` paths.
+Windows' case-insensitive filesystem hid the mismatch. The integration candidate lowercases only the
+filesystem segment and adds regression coverage while retaining uppercase semantic identifiers.
 
-The database failure belongs to the Experiment Ledger migration rather than CI orchestration. Repair
-the reserved/ambiguous `authorization` alias in Track B, rerun the focused database checks, then rerun
-both required GitHub jobs. The workflow reached the intended source boundaries, so this evidence does
-not justify a `.github/workflows/ci.yml` edit.
+The database failure belonged to the Experiment Ledger migration rather than CI orchestration. The
+integration candidate replaces the reserved `authorization` aliases and parenthesizes a second
+ambiguous `IS DISTINCT FROM CASE` expression found by PostgreSQL 17 staging execution. The corrected
+migration applied on nonproduction staging and its final suite passes 136/136. The workflow reached
+the intended source boundaries, so no `.github/workflows/ci.yml` edit was made.
 
 ## GitHub governance blocker
 
@@ -70,9 +70,9 @@ No external mutation was made.
 - Neither `GH_TOKEN` nor `GITHUB_TOKEN` is present in the environment.
 - The private repository's unauthenticated Actions and branch-metadata endpoints returned `404`, the
   branch-protection endpoint returned `401`, and the rulesets endpoint returned `404`.
-- Live job evidence was supplied separately for run `33334499302`; without authenticated
-  repository-administration access, current protection cannot be safely read, compared, or
-  strengthened.
+- Live job evidence was supplied separately for run `33334499302`. Later read-only Settings
+  inspection found no configured classic branch-protection rule for `main`; protection still must
+  not be changed until both contexts pass and explicit mutation approval is present.
 - A read-only remote query confirmed `origin/main` at
   `6c3717480b5af3c137e296cc70d9da3197839838` and returned no remote tag refs.
 
@@ -132,24 +132,23 @@ completed successfully at least once.
 - `npm run docs:check`: passed for all 40 required files and local links.
 - Focused CI-boundary assertions: passed for the stable job names, all four migration/test
   boundaries, the enum-before-Candidate.5 ordering, and Candidate.5 frozen-blob identity.
-- The recorded complete local `npm run check` gate at direct parent `520480b` passed 63 Vitest files
-  and 705 tests, every explicit Node suite, candidate validator, type check, lint check,
-  documentation check, and production build. Commit `6c371748` changed only release-document
-  whitespace; this 2026-08-31 pass is scoped to CI source and documentation checks.
+- The eight-track integration's complete local `npm run check` gate passes 68 Vitest files and 759
+  tests, every explicit Node suite, candidate validator, type check, lint check, documentation
+  check, and production build.
 - Candidate.5 remained byte-for-byte unchanged; the Product Brain runtime suites passed 13/13 files
   and 65/65 tests on both invocations reached by the gate.
 - Remote run `33334499302` failed both required jobs. The database job reached but did not complete
   the final migration/pgTAP boundary.
-- `docker --version` and `podman --version`: both commands are unavailable, so database resets and pgTAP could not execute locally.
+- Local Docker engine access and `psql` remain unavailable, so the Ledger two-session concurrency
+  harness did not execute. Equivalent final-boundary nonproduction rollback pgTAP passes 179/179.
 - `git diff --check`: passed.
 
 ## Remaining release blockers
 
-- fix the A8 lowercase filesystem lookup and the Experiment Ledger `authorization` SQL alias;
 - successful GitHub `offline` and `database` rerun;
 - administrator-enforced non-weakening branch protection;
-- local Docker/Podman database parity;
-- Supabase advisor disposition;
+- local database parity and Ledger two-session concurrency;
+- Supabase advisor and private Ledger-table RLS disposition;
 - required human, rights/legal, and release-owner decisions;
 - authorized live model, provider, and customer evidence.
 
