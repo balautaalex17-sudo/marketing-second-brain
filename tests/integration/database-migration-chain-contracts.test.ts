@@ -34,7 +34,12 @@ describe("database migration-chain contracts", () => {
   it("tests each historical Product boundary before the final source schema suites", async () => {
     const workflow = await source(".github/workflows/ci.yml");
     const candidate5Reset = workflow.indexOf("db reset --version 20260828211632");
-    const candidate5Test = workflow.indexOf("005_product_brain_candidate_5_hardening.test.sql");
+    const candidate5Materializer = workflow.indexOf(
+      "materialize-product-brain-candidate-5-pgtap.mjs",
+    );
+    const candidate5Test = workflow.indexOf(
+      "generated/005_product_brain_candidate_5_hardening.test.sql",
+    );
     const measurementM1Reset = workflow.indexOf("db reset --version 20260829200000");
     const candidate6Test = workflow.indexOf("006_product_brain_candidate_6_hardening.test.sql");
     const finalReset = workflow.indexOf("npm run db:reset", candidate6Test);
@@ -46,7 +51,8 @@ describe("database migration-chain contracts", () => {
     const experimentLedgerTest = workflow.indexOf("010_experiment_ledger_persistence.test.sql");
 
     expect(candidate5Reset).toBeGreaterThan(-1);
-    expect(candidate5Test).toBeGreaterThan(candidate5Reset);
+    expect(candidate5Materializer).toBeGreaterThan(candidate5Reset);
+    expect(candidate5Test).toBeGreaterThan(candidate5Materializer);
     expect(measurementM1Reset).toBeGreaterThan(candidate5Test);
     expect(candidate6Test).toBeGreaterThan(measurementM1Reset);
     expect(finalReset).toBeGreaterThan(candidate6Test);

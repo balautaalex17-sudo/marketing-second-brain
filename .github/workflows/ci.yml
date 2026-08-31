@@ -48,7 +48,8 @@ jobs:
       - name: Test Candidate 5 after the committed enum boundary
         run: |
           npx supabase db reset --version 20260828211632
-          npx supabase test db supabase/tests/005_product_brain_candidate_5_hardening.test.sql
+          node scripts/materialize-product-brain-candidate-5-pgtap.mjs
+          npx supabase test db supabase/tests/generated/005_product_brain_candidate_5_hardening.test.sql
       - name: Test the verified staging boundary through Measurement M1
         run: |
           npx supabase db reset --version 20260829200000
