@@ -1,7 +1,4 @@
-import {
-  classifyProblemTypes,
-  resolveRoutePlan,
-} from "../../../lib/marketing-core/v0.3.1/hardened-control.mjs";
+import { resolveRoutePlan } from "../../../lib/marketing-core/v0.3.1/hardened-control.mjs";
 import { estimateTokens, lexicalScore, tokenize } from "./io.mjs";
 import { originalRecordIds } from "./corpus.mjs";
 
@@ -85,17 +82,34 @@ const boilerplateTerms = new Set([
 ]);
 const irregularTerms = new Map([
   ["analytics", "analytic"],
+  ["attributed", "attribution"],
+  ["attributing", "attribution"],
+  ["bestselling", "bestseller"],
   ["causal", "cause"],
   ["causality", "cause"],
   ["caused", "cause"],
   ["causes", "cause"],
+  ["changed", "change"],
   ["clicks", "click"],
   ["conversions", "conversion"],
   ["customers", "customer"],
+  ["declined", "decline"],
+  ["declining", "decline"],
+  ["improved", "improve"],
+  ["improving", "improve"],
+  ["increased", "increase"],
+  ["increasing", "increase"],
   ["interviewees", "interview"],
   ["interviews", "interview"],
   ["purchases", "purchase"],
+  ["randomised", "random"],
+  ["randomized", "random"],
+  ["randomization", "random"],
+  ["reporting", "report"],
+  ["scaling", "scale"],
   ["statistically", "statistic"],
+  ["targeted", "target"],
+  ["targeting", "target"],
   ["trials", "trial"],
 ]);
 
@@ -177,22 +191,29 @@ function laneFor(node, routePlan = null) {
   return lanes[0] ?? "UNKNOWN";
 }
 
+function compactEvidenceProfile(profile) {
+  if (!profile) return null;
+  return Object.fromEntries(
+    ["evidence_strength", "causal_strength", "transferability", "rights_status"]
+      .filter((field) => profile[field] != null)
+      .map((field) => [field, profile[field]]),
+  );
+}
+
 function formatEvidence(node, rank, score, routePlan) {
+  const lanes = lanesFor(node);
   return {
     kind: "evidence",
     rank,
     record_id: node.node_id,
     source_record_ids: originalRecordIds(node),
     lane: laneFor(node, routePlan),
-    lanes: lanesFor(node),
-    source_kind: node.source_kind ?? "CANONICAL_NODE",
+    ...(lanes.length > 1 ? { lanes } : {}),
     knowledge_type: node.knowledge_type,
     memory_state: node.memory_state,
-    title: node.title,
-    statement: node.statement,
-    applicability: node.applicability,
+    statement: node.statement || node.title,
     limitations: node.limitations ?? [],
-    evidence_profile: node.evidence_profile,
+    evidence_profile: compactEvidenceProfile(node.evidence_profile),
     score: Number(score.toFixed(6)),
   };
 }
@@ -301,34 +322,38 @@ export function propagateOneHopScores(ranked, limit, decay = 0.55) {
   }));
 }
 
-function rankRouted(documents, query, routePlan, limit) {
-  const allowedLanes = new Set(Object.values(routePlan.roles).flat());
-  const routedProblems = new Set(routePlan.problem_types);
-  const perLane = new Map();
-  const eligible = documents.filter((node) =>
-    lanesFor(node).some((lane) => allowedLanes.has(lane)),
-  );
-  const bm25 = bm25Scores(eligible, query);
-  const ranked = eligible
-    .map((node, index) => {
-      const lane = laneFor(node, routePlan);
-      const problemMatches = (node.problem_types ?? []).filter((problem) =>
-        routedProblems.has(problem),
-      ).length;
-      const sourceBoost =
-        node.source_kind === "PLAYBOOK" || node.source_kind === "ANTI_PLAYBOOK" ? 2 : 0;
-      const score =
-        bm25[index] +
-        routedRelevance(query, nodeText(node)) * 0.2 +
-        problemMatches * 0.75 +
-        routeRoleBoost(routePlan, lane) * 0.25 +
-        sourceBoost * lexicalScore(query.raw, `${node.title} ${node.statement}`) * 4;
-      return { node, score, baseScore: score };
-    })
-    .filter(({ score }) => score > 0);
-  const propagated = propagateOneHopScores(ranked, limit);
-  propagated.sort((a, b) => b.score - a.score || a.node.node_id.localeCompare(b.node.node_id));
+function propagateRelatedScores(ranked, limit, decay = 0.4) {
+  const immutable = ranked.map((candidate) => ({
+    ...candidate,
+    baseScore: candidate.baseScore ?? candidate.score,
+  }));
+  const candidatesByRecordId = new Map();
+  for (const candidate of immutable)
+    for (const recordId of directIds(candidate)) {
+      const matches = candidatesByRecordId.get(recordId) ?? [];
+      matches.push(candidate);
+      candidatesByRecordId.set(recordId, matches);
+    }
+  const propagatedByNode = new Map();
+  const seeds = [...immutable]
+    .sort((a, b) => b.score - a.score || a.node.node_id.localeCompare(b.node.node_id))
+    .slice(0, limit);
+  for (const seed of seeds)
+    for (const relatedId of seed.node.benchmark_related_record_ids ?? [])
+      for (const target of candidatesByRecordId.get(relatedId) ?? [])
+        if (target.node.node_id !== seed.node.node_id)
+          propagatedByNode.set(
+            target.node.node_id,
+            Math.max(propagatedByNode.get(target.node.node_id) ?? 0, seed.score * decay),
+          );
+  return immutable.map((candidate) => ({
+    ...candidate,
+    score: Math.max(candidate.score, propagatedByNode.get(candidate.node.node_id) ?? 0),
+  }));
+}
 
+function selectDiversified(ranked, routePlan, limit) {
+  const perLane = new Map();
   const selected = [];
   const selectedIds = new Set();
   const laneOrder = [
@@ -341,14 +366,14 @@ function rankRouted(documents, query, routePlan, limit) {
     ...routePlan.roles.discovery_only,
   ].filter((lane, index, lanes) => lanes.indexOf(lane) === index);
   for (const lane of laneOrder) {
-    const candidate = propagated.find(({ node }) => lanesFor(node).includes(lane));
+    const candidate = ranked.find(({ node }) => lanesFor(node).includes(lane));
     if (!candidate || selectedIds.has(candidate.node.node_id)) continue;
     selected.push(candidate);
     selectedIds.add(candidate.node.node_id);
     perLane.set(laneFor(candidate.node, routePlan), 1);
     if (selected.length === limit) return selected;
   }
-  for (const candidate of propagated) {
+  for (const candidate of ranked) {
     if (selectedIds.has(candidate.node.node_id)) continue;
     const lane = laneFor(candidate.node, routePlan);
     const count = perLane.get(lane) ?? 0;
@@ -359,6 +384,49 @@ function rankRouted(documents, query, routePlan, limit) {
     if (selected.length === limit) break;
   }
   return selected;
+}
+
+function isRoutingTemplate(node) {
+  return node.source_kind === "PLAYBOOK" || node.source_kind === "ANTI_PLAYBOOK";
+}
+
+function rankRouted(documents, query, routePlan, limit) {
+  const allowedLanes = new Set(Object.values(routePlan.roles).flat());
+  const routedProblems = new Set(routePlan.problem_types);
+  const eligible = documents.filter((node) =>
+    lanesFor(node).some((lane) => allowedLanes.has(lane)),
+  );
+  const bm25 = bm25Scores(eligible, query);
+  const ranked = eligible
+    .map((node, index) => {
+      const lane = laneFor(node, routePlan);
+      const problemMatches = (node.problem_types ?? []).filter((problem) =>
+        routedProblems.has(problem),
+      ).length;
+      const sourceBoost = isRoutingTemplate(node) ? 2 : 0;
+      const score =
+        bm25[index] +
+        routedRelevance(query, nodeText(node)) * 0.2 +
+        problemMatches * 0.75 +
+        routeRoleBoost(routePlan, lane) * 0.25 +
+        sourceBoost * lexicalScore(query.raw, `${node.title} ${node.statement}`) * 4;
+      return { node, score, baseScore: score };
+    })
+    .filter(({ score }) => score > 0);
+  const supported = propagateOneHopScores(ranked, limit).sort(
+    (a, b) => b.score - a.score || a.node.node_id.localeCompare(b.node.node_id),
+  );
+  const propagated = propagateRelatedScores(supported, limit).sort(
+    (a, b) => b.score - a.score || a.node.node_id.localeCompare(b.node.node_id),
+  );
+  return {
+    evidence: selectDiversified(
+      propagated.filter(({ node }) => !isRoutingTemplate(node)),
+      routePlan,
+      limit,
+    ),
+    linkSeeds: selectDiversified(supported, routePlan, limit),
+  };
 }
 
 function rawRelationshipRecordIds(document) {
@@ -552,6 +620,16 @@ const contextBudgetShares = {
   contradiction: 0.15,
 };
 
+function inferenceContextEntry(entry) {
+  return Object.fromEntries(
+    Object.entries(entry).filter(([field]) => !["rank", "score"].includes(field)),
+  );
+}
+
+function inferenceContextCost(entries) {
+  return estimateTokens(entries.map(inferenceContextEntry));
+}
+
 export function packContextToBudget(context, targetTokens, maximumTokens) {
   if (targetTokens > maximumTokens)
     throw new Error(`Context target ${targetTokens} exceeds hard cap ${maximumTokens}`);
@@ -567,8 +645,8 @@ export function packContextToBudget(context, targetTokens, maximumTokens) {
     const categoryBudget = Math.floor(targetTokens * shares[kind]);
     for (const entry of bucket) {
       const candidate = [...selected, entry];
-      if (estimateTokens(candidate) > targetTokens) continue;
-      const categoryCost = estimateTokens([
+      if (inferenceContextCost(candidate) > targetTokens) continue;
+      const categoryCost = inferenceContextCost([
         ...selected.filter((item) => item.kind === kind),
         entry,
       ]);
@@ -583,25 +661,24 @@ export function packContextToBudget(context, targetTokens, maximumTokens) {
     .sort((a, b) => a.rank - b.rank || b.score - a.score);
   for (const entry of remaining) {
     const candidate = [...selected, entry];
-    if (estimateTokens(candidate) <= targetTokens) selected.push(entry);
+    if (inferenceContextCost(candidate) <= targetTokens) selected.push(entry);
   }
 
   return selected
     .sort((a, b) => kinds.indexOf(a.kind) - kinds.indexOf(b.kind) || a.rank - b.rank)
-    .map((entry, _index, packed) => ({
-      ...entry,
-      rank: packed.filter((candidate) => candidate.kind === entry.kind).indexOf(entry) + 1,
-    }));
+    .map(inferenceContextEntry);
 }
 
 export function retrieveForSystem({ system, scenario, corpus, config }) {
   const rawQuery = `${scenario.prompt.business_context}\n${scenario.prompt.question}`;
-  const problemTypes = classifyProblemTypes({ query: rawQuery });
-  const query = { raw: rawQuery, expanded: expandQuery(rawQuery, problemTypes) };
   const routePlan = resolveRoutePlan({
     query: rawQuery,
     routes: corpus.routes,
   });
+  const query = {
+    raw: rawQuery,
+    expanded: expandQuery(rawQuery, routePlan.problem_types),
+  };
   const limits = config.retrieval.diagnostic_candidate_limits;
   let selected = [];
   let context = [];
@@ -612,16 +689,18 @@ export function retrieveForSystem({ system, scenario, corpus, config }) {
       formatRawEvidence(document, index + 1, score),
     );
   } else if (system.retrieval_mode === "V0_3_1_ROUTED") {
-    selected = rankRouted(corpus.routedDocuments, query, routePlan, limits.evidence);
+    const routed = rankRouted(corpus.routedDocuments, query, routePlan, limits.evidence);
+    selected = routed.evidence;
     context = selected.map(({ node, score }, index) =>
       formatEvidence(node, index + 1, score, routePlan),
     );
+    const linkSeeds = [...routed.linkSeeds, ...selected];
     if (system.include_qualifications)
-      context.push(...selectQualifications(corpus, selected, query, limits.qualification));
+      context.push(...selectQualifications(corpus, routed.linkSeeds, query, limits.qualification));
     if (system.include_relationships)
-      context.push(...selectRelationships(corpus, selected, query, limits.relationship));
+      context.push(...selectRelationships(corpus, linkSeeds, query, limits.relationship));
     if (system.include_contradictions)
-      context.push(...selectContradictions(corpus, selected, query, limits.contradiction));
+      context.push(...selectContradictions(corpus, linkSeeds, query, limits.contradiction));
   }
 
   context = packContextToBudget(
@@ -638,7 +717,7 @@ export function retrieveForSystem({ system, scenario, corpus, config }) {
         ? routePlan
         : { status: "NOT_APPLICABLE_TO_RETRIEVAL_ARM" },
     context,
-    context_token_cost: estimateTokens(context),
+    context_token_cost: inferenceContextCost(context),
     context_token_target: config.retrieval.default_context_tokens,
     context_token_hard_cap: config.retrieval.maximum_context_tokens,
     token_cost_method: config.retrieval.token_estimator,

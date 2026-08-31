@@ -1,24 +1,24 @@
 {
-  "run_id": "a5e4294bec43d4d7",
+  "run_id": "e882d3a1b92ec24d",
   "run_identity": {
     "baseline_commit": "162ea858d16092f8fc520e064d001f6ca5130774",
     "effective_run_date": "2026-08-30T00:00:00.000Z",
     "config_sha256": "29e9cf40f530ee897d667b0de17086826cf13fca0e0beddc7ae24d21b2ffb943",
     "immutable_rubric_sha256": "d3ffa2f1f696eb466ba435d61b0294102dcda7fc2e295761a578ed9c44c99514",
     "active_corrected_rubric_sha256": "a7ae8881cb5a0b37faae50d298eb7a0a98634b7585fd709df21e7697d3a6e7ee",
-    "implementation_sha256": "8934d44f4d673c3e1545600c7ba48b779a80db6f6543c37f73a225edce57bbd5",
+    "implementation_sha256": "4d2ec52257b2d3626e55861530b546ca560da15b1a57a8f075900ea25475bd5c",
     "implementation_components": {
       "evaluation/professional-brain/run.mjs": "554aa660e8ffcf0ba7d5450d2a8437e0e4e25ed9b278223d7f4cd0c69b37a14a",
-      "evaluation/professional-brain/lib/corpus.mjs": "6c37f7981c8136aefa3ea1422cf49a59326c4452dc58b9f106e0e7976d304152",
+      "evaluation/professional-brain/lib/corpus.mjs": "3ad3ec495942446bb19a61948eb5bf8f32b8d118908acd7691f829c6cf7c035c",
       "evaluation/professional-brain/lib/io.mjs": "cb55eee2ae860887186fcaba9ca5e0c02a5a66d953efc75f6889b46be5436229",
       "evaluation/professional-brain/lib/provider.mjs": "1fd9a81ceeb9decd013b5ccd277037260e16f0397a010778d122d93512dacab6",
-      "evaluation/professional-brain/lib/retrieval.mjs": "bfd4ec66a354e60b652b7d3c55e78b7ae3d2df430fbdb6555683a4f350cb0d74",
+      "evaluation/professional-brain/lib/retrieval.mjs": "807301d8d618ea2ed68dac203d9596a39a1c87547bb9677bb005638c92a442b2",
       "evaluation/professional-brain/lib/scoring.mjs": "5ff312ac1190dce2215e800bd54cdcfa8118e21ec8956f6d13857667697e2d50",
       "evaluation/professional-brain/prompts/answer-system.txt": "14b44e4c683d6991bacaf9d3573dc53f33fac3e4e63eca57cdca8d2cce0ca0d9",
       "evaluation/professional-brain/prompts/grader-system.txt": "30cc7f3cf831dcb29b25f7bdc8edb5b4eb14d186e155da4f0ed406132e419908",
       "lib/marketing-core/v0.3.1/hardened-control.mjs": "cd4556a70123ef7f359d27a5a558ea5cf4995a390ca379066c7f33d6965d3ecf",
       "lib/product-brain/professional-routing.ts": "8fad9a1bf3010e3e22c9c7b369d92633da81c8bab8d636bfd4bc8a476ee7cc9b",
-      "package.json": "0cc63d9e9500ef30cb6532512519470383ebb5b904fcef3633b5f6c1485f6957",
+      "package.json": "7090c127a862657a224f0608a72a86522c90996d6caa57b3ca93798e447f1131",
       "package-lock.json": "82133e60d1b14cff1a1ba5ce9373aa625a0b844ff7a4c80961dd3b51b9455ec5"
     },
     "runtime_identity": {
