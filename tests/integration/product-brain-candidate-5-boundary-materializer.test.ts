@@ -28,9 +28,19 @@ describe("Candidate.5 historical pgTAP materializer", () => {
     ].join("\n");
     const fixtureStart = "insert into public.sources (";
     const originalBoundary = `reset role;\n\n${roleBlock}\n\n${fixtureStart}`;
+    const rollbackOnlyReadGrant = [
+      "-- Test-only inspection access. The surrounding transaction rolls this grant back.",
+      "grant select on table public.sources, public.source_versions, public.ingestion_runs,",
+      "  public.ingestion_items, public.extraction_candidates, public.ingestion_run_pages",
+      "  to service_role;",
+    ].join("\n");
     const fixtureEnd = ["  '51000000-0000-0000-0000-000000000001'", ");", ""].join("\n");
 
-    const withoutEarlyRole = source.replace(originalBoundary, `reset role;\n\n${fixtureStart}`);
+    const withReadGrant = source.replace("begin;\n", `begin;\n\n${rollbackOnlyReadGrant}\n`);
+    const withoutEarlyRole = withReadGrant.replace(
+      originalBoundary,
+      `reset role;\n\n${fixtureStart}`,
+    );
     const insertionIndex =
       withoutEarlyRole.indexOf(fixtureEnd, withoutEarlyRole.indexOf(fixtureStart)) +
       fixtureEnd.length;
@@ -41,6 +51,8 @@ describe("Candidate.5 historical pgTAP materializer", () => {
     expect(generated).toBe(expected);
     expect(generated).toContain(`reset role;\n\n${fixtureStart}`);
     expect(generated).not.toContain(originalBoundary);
+    expect(generated).toContain(rollbackOnlyReadGrant);
+    expect(generated.indexOf(rollbackOnlyReadGrant)).toBeLessThan(generated.indexOf("select plan"));
     expect(generated.indexOf(fixtureStart)).toBeLessThan(generated.indexOf(roleBlock));
     const roleIndex = generated.indexOf(roleBlock);
     const workerClaimIndex = generated.indexOf(

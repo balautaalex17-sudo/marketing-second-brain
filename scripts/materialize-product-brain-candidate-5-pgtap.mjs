@@ -25,6 +25,12 @@ const roleBlock = [
   "set local role service_role;",
   "select set_config('request.jwt.claim.role', 'service_role', true);",
 ].join("\n");
+const rollbackOnlyReadGrant = [
+  "-- Test-only inspection access. The surrounding transaction rolls this grant back.",
+  "grant select on table public.sources, public.source_versions, public.ingestion_runs,",
+  "  public.ingestion_items, public.extraction_candidates, public.ingestion_run_pages",
+  "  to service_role;",
+].join("\n");
 const fixtureStart = "insert into public.sources (";
 const fixtureEnd = ["  '51000000-0000-0000-0000-000000000001'", ");", ""].join("\n");
 
@@ -41,8 +47,12 @@ export function materializeCandidate5HistoricalBoundaryTest(source) {
   if (occurrences(normalized, originalBoundary) !== 1) {
     throw new Error("Candidate.5 fixture role boundary is missing or ambiguous.");
   }
+  if (occurrences(normalized, "begin;\n") !== 1) {
+    throw new Error("Candidate.5 pgTAP transaction boundary is missing or ambiguous.");
+  }
 
-  let generated = normalized.replace(originalBoundary, `reset role;\n\n${fixtureStart}`);
+  let generated = normalized.replace("begin;\n", `begin;\n\n${rollbackOnlyReadGrant}\n`);
+  generated = generated.replace(originalBoundary, `reset role;\n\n${fixtureStart}`);
   const fixtureStartIndex = generated.indexOf(fixtureStart);
   const fixtureEndIndex = generated.indexOf(fixtureEnd, fixtureStartIndex);
   if (fixtureStartIndex === -1 || fixtureEndIndex === -1) {
@@ -54,6 +64,7 @@ export function materializeCandidate5HistoricalBoundaryTest(source) {
 
   if (
     occurrences(generated, roleBlock) !== occurrences(normalized, roleBlock) ||
+    occurrences(generated, rollbackOnlyReadGrant) !== 1 ||
     !generated.includes("select plan(74);") ||
     !generated.includes("rollback;")
   ) {
