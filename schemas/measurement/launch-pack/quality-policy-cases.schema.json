@@ -4,16 +4,25 @@
   "title": "First-launch Measurement quality-policy cases",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaRef", "schemaVersion", "policyVersion", "cases"],
+  "required": [
+    "schemaRef",
+    "fixtureClassification",
+    "approvalGate",
+    "schemaVersion",
+    "policyVersion",
+    "cases"
+  ],
   "properties": {
     "schemaRef": {
       "const": "schemas/measurement/launch-pack/quality-policy-cases.schema.json"
     },
-    "schemaVersion": { "const": "1.0.0" },
-    "policyVersion": { "const": "1.0.0-draft.1" },
+    "fixtureClassification": { "const": "SYNTHETIC_POLICY_TESTS_NOT_BUSINESS_EVIDENCE" },
+    "approvalGate": { "const": "BLOCKED_TEST_FIXTURE_ONLY" },
+    "schemaVersion": { "const": "1.2.0" },
+    "policyVersion": { "const": "1.2.0-draft.1" },
     "cases": {
       "type": "array",
-      "minItems": 10,
+      "minItems": 12,
       "items": { "$ref": "#/$defs/case" }
     }
   },
