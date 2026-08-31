@@ -677,7 +677,7 @@ export function createMeasurementWorkflow(
     const correlationReference = `measurement-import:${scope.business.id}:${
       values.importIdempotencyKey ?? createHash("sha256").update(values.source).digest("hex")
     }`;
-    let workflowInputHash: string | undefined;
+    let reportedWorkflowInputHash: string | undefined;
     await reportImport(
       scope,
       correlationReference,
@@ -785,20 +785,19 @@ export function createMeasurementWorkflow(
         const message = error instanceof Error ? error.message : "The mapped rows are invalid.";
         throw new MeasurementWorkflowError("INPUT_INVALID", message);
       }
-      const computedWorkflowInputHash = measurementWorkflowInputHash({
+      const workflowInputHash = measurementWorkflowInputHash({
         format: values.format,
         mappingKind: values.mappingKind,
         preparedInputHash: preparation.inputHash,
         ...(eventDefinition ? { eventDefinition } : {}),
       });
-      workflowInputHash = computedWorkflowInputHash;
+      reportedWorkflowInputHash = workflowInputHash;
       const stagingRecords = preparation.stagingRecords.map((record, index) => ({
         ...record,
-        inputHash: computedWorkflowInputHash,
+        inputHash: workflowInputHash,
         rowNumber: mappedRows[index]?.rowNumber ?? record.rowNumber,
       }));
-      const importIdempotencyKey =
-        values.importIdempotencyKey || `manual-${computedWorkflowInputHash}`;
+      const importIdempotencyKey = values.importIdempotencyKey || `manual-${workflowInputHash}`;
 
       const importId = z
         .string()
@@ -807,7 +806,7 @@ export function createMeasurementWorkflow(
           await resultData(
             client.rpc("create_measurement_import", {
               p_business_id: scope.business.id,
-              p_input_hash: computedWorkflowInputHash,
+              p_input_hash: workflowInputHash,
               p_input_format: values.format,
               p_idempotency_key: importIdempotencyKey,
               p_atomicity_policy: "ROW_ISOLATED",
@@ -907,7 +906,7 @@ export function createMeasurementWorkflow(
         view,
         startedAtMs,
         undefined,
-        workflowInputHash ? [workflowInputHash] : [],
+        reportedWorkflowInputHash ? [reportedWorkflowInputHash] : [],
       );
       return view;
     } catch (error) {
@@ -926,7 +925,7 @@ export function createMeasurementWorkflow(
         },
         startedAtMs,
         operationalErrorCode(error, "MEASUREMENT_IMPORT_FAILED"),
-        workflowInputHash ? [workflowInputHash] : [],
+        reportedWorkflowInputHash ? [reportedWorkflowInputHash] : [],
       );
       throw error;
     }
