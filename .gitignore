@@ -16,6 +16,7 @@ test-results/
 .env.local
 .env.*.local
 supabase/.temp/
+supabase/tests/generated/
 
 # Operating-system files
 .DS_Store

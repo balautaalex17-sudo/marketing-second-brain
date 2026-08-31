@@ -61,6 +61,82 @@ function relativeArtifact(filePath) {
   return path.relative(repositoryRoot, filePath).split(path.sep).join("/");
 }
 
+function rawRecordSummary(record) {
+  const fields = [
+    "statement",
+    "claim_statement",
+    "description",
+    "procedure",
+    "question",
+    "current_answer",
+    "decision_relevance",
+    "signal",
+    "bad_inference",
+    "bad_assumption",
+    "bad_behavior",
+    "belief",
+    "popular_advice",
+    "common_misuse",
+    "safer_alternative",
+    "safe_handling",
+    "safe_response",
+    "better_behavior",
+    "better_operator_behavior",
+    "why_it_fails",
+    "why_invalid",
+    "boundary_condition",
+    "prohibited_inference",
+    "do_not_assume",
+    "recommended_next_step",
+    "principle",
+    "decision_rule",
+    "likely_explanation",
+  ];
+  const arrayFields = [
+    "likely_transferable_to",
+    "not_transferable_to",
+    "depends_on",
+    "warnings",
+    "warning_signals",
+    "limitations",
+    "exceptions",
+    "fails_when",
+    "dangerous_interpretations",
+    "evidence_needed",
+    "boundary_conditions",
+  ];
+  const fragments = [
+    ...fields.map((field) => record[field]).filter((value) => typeof value === "string"),
+    ...arrayFields.flatMap((field) =>
+      Array.isArray(record[field])
+        ? record[field].filter((value) => typeof value === "string")
+        : [],
+    ),
+  ];
+  return [...new Set(fragments)].join(" ");
+}
+
+function declaredSupportingRecordIds(record) {
+  const scalarFields = ["case_id"];
+  const arrayFields = [
+    "supporting_claim_ids",
+    "supporting_record_ids",
+    "supporting_normalization_ids",
+    "claim_ids",
+    "source_claim_ids",
+    "possible_lane_b_support",
+    "possible_lane_b_conflict",
+  ];
+  return [
+    ...scalarFields.map((field) => record[field]).filter((value) => typeof value === "string"),
+    ...arrayFields.flatMap((field) =>
+      Array.isArray(record[field])
+        ? record[field].filter((value) => typeof value === "string")
+        : [],
+    ),
+  ];
+}
+
 async function loadRawDocuments() {
   const rawArtifactPaths = (await listJsonlFiles(rawData))
     .map(relativeArtifact)
@@ -100,7 +176,7 @@ function supplementalNode(document) {
     record.why_it_fails ??
     record.procedure ??
     record.description ??
-    document.text;
+    (rawRecordSummary(record) || title);
   return {
     node_id: `PBRAW:${document.record_id}`,
     source_kind: "RAW_ROUTED_SUPPLEMENT",
@@ -321,6 +397,22 @@ export async function loadCorpus() {
   const rawRecordById = new Map(
     raw.rawDocuments.map((document) => [document.record_id, document.raw_record]),
   );
+  const relatedRecordIdsByNodeId = new Map();
+  for (const relationship of relationships) {
+    const addRelated = (nodeId, recordIds) => {
+      const related = relatedRecordIdsByNodeId.get(nodeId) ?? new Set();
+      for (const recordId of recordIds) related.add(recordId);
+      relatedRecordIdsByNodeId.set(nodeId, related);
+    };
+    addRelated(relationship.from_node_id, [
+      relationship.to_node_id,
+      ...relationship.original_record_ids,
+    ]);
+    addRelated(relationship.to_node_id, [
+      relationship.from_node_id,
+      ...relationship.original_record_ids,
+    ]);
+  }
   const withFrozenSearchText = (node) => ({
     ...node,
     benchmark_search_text: originalRecordIds(node)
@@ -332,14 +424,13 @@ export async function loadCorpus() {
         ...(node.benchmark_supporting_record_ids ?? []),
         ...originalRecordIds(node).flatMap((recordId) => {
           const record = rawRecordById.get(recordId) ?? {};
-          return [
-            ...(record.supporting_claim_ids ?? []),
-            ...(record.supporting_record_ids ?? []),
-            ...(record.claim_ids ?? []),
-          ];
+          return declaredSupportingRecordIds(record);
         }),
       ]),
     ],
+    benchmark_related_record_ids: [...(relatedRecordIdsByNodeId.get(node.node_id) ?? [])].filter(
+      (recordId) => recordId !== node.node_id && !originalRecordIds(node).includes(recordId),
+    ),
   });
   const supplementalNodes = raw.rawDocuments
     .filter(

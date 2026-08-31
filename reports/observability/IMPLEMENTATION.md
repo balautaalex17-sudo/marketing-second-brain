@@ -2,11 +2,12 @@
 
 ## Status
 
-`SOURCE_CANDIDATE_COMPLETE_NOT_WIRED`
+`SOURCE_INTEGRATION_COMPLETE_NO_PRODUCTION_TRANSPORT`
 
-The owned observability contract, privacy validation, status projections, no-op transport, SLO
-evaluation, compatibility logger hardening, focused tests, and documentation are implemented. No
-external telemetry service, feature-module wiring, persistence, dashboard, or alerting was added.
+The observability contract, privacy validation, status projections, no-op transport, SLO evaluation,
+compatibility logger hardening, feature integration hooks, focused tests, and documentation are
+implemented. No external telemetry service, runtime transport activation, persistence, dashboard, or
+alerting was added.
 
 ## Delivered
 
@@ -15,20 +16,28 @@ external telemetry service, feature-module wiring, persistence, dashboard, or al
   cross-tenant denials.
 - Recursive forbidden-field detection before transport plus safe rejected-input summaries.
 - Keyed pseudonymous scope aliases and scope-free cross-tenant denial events.
+- HMAC-derived correlation and quality-reference aliases, strict lifecycle stages/attempts, controlled
+  version references, and SHA-256 artifact pins.
 - Injectable provider-neutral transport with a no-op default.
 - Deterministic integer SLO evaluation and event-to-counter aggregation for all required signals.
 - Compatibility logger redaction of raw request/tenant/user IDs and raw exception text.
+- Source hooks for website queue/worker/retry, Measurement import/snapshot, Decision Context quality,
+  Diagnostician, Ledger transitions, connector conformance, server access denial, and governed
+  erasure.
 
 ## Verification
 
-- `npx vitest run tests/unit/logger.test.ts tests/observability --configLoader runner` -> 4 files,
-  26 tests passed.
-- `npx tsc --noEmit --pretty false` -> passed with no diagnostics.
-- `npx eslint lib/observability tests/observability --max-warnings=0` -> passed with no warnings.
-- `npx prettier --check "lib/observability/**/*.ts" "tests/observability/**/*.ts"
-"docs/observability/**/*.md" "reports/observability/**/*.md"` -> all matched files use Prettier
-  style.
-- `npm run docs:check` -> documentation validation passed for 40 required files.
+- `npx vitest run tests/observability tests/unit/measurement-m0.test.ts
+tests/unit/measurement-m2-service.test.ts
+tests/experiment-ledger/experiment-ledger-persistence-service.test.ts
+tests/unit/product-brain-website-service.test.ts tests/unit/product-brain-website-worker.test.ts
+tests/unit/product-brain-lifecycle-service.test.ts
+tests/decision-context tests/growth-diagnostician tests/measurement-connectors/conformance.test.ts
+--configLoader runner` -> 18 files, 217 tests passed after rebasing onto the shared integration branch.
+- `npm run typecheck` -> passed with no diagnostics.
+- ESLint over the changed source and test integration points -> passed with no warnings.
+- Prettier over the changed source, tests, and report -> passed.
+- `npm run docs:check` -> passed for all required documentation.
 
 The first focused Vitest command without `--configLoader runner` did not reach tests because the
 Windows worktree dependency junction denied a temporary config write. The in-process config loader
@@ -38,7 +47,10 @@ database suites were intentionally not run.
 ## Release limits
 
 - Candidate SLO targets require data-owner and release-owner approval.
-- Event producers are not wired.
+- Production composition still uses the no-op reporter; no approved alias key or transport is
+  configured.
 - No real provider, customer, or production evidence exists.
 - Connector evidence remains synthetic.
 - Transport retention, access, deletion, and incident controls are not selected.
+- Database-native RLS denials, cache/export denial coverage, and authorization-decision denominators
+  remain unwired.

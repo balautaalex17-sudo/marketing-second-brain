@@ -25,7 +25,7 @@ PB_BENCHMARK_AUTHORIZED
 
 The endpoint must expose an OpenAI-compatible `chat/completions` JSON interface. The answer and grader models are separate configuration fields, and the manifest records whether they resolve to different models. Each answer receives at least two label-blind grading calls against a separately stored rubric; context shape may still reveal the treatment arm.
 
-The tracked deterministic v2 replay uses the fixed run date in `benchmark.config.json`, the frozen production router, and the production-aligned 1,800-token default context budget with a 2,500-token hard ceiling. It matches 23/40 query-only probes. These are retrieval diagnostics only. Model answers, blinded grades, and any claim of superior decision quality remain `NOT_EXECUTED`.
+The tracked deterministic v2 replay uses the fixed run date in `benchmark.config.json`, passes the raw query unchanged to the frozen production router, and keeps the production-aligned 1,800-token default context budget with a 2,500-token hard ceiling. Generalized lexical ranking and linked-evidence expansion match 24/40 query-only probes. These are retrieval diagnostics only. Model answers, blinded grades, and any claim of superior decision quality remain `NOT_EXECUTED`.
 
 The immutable comparison rubric is hash-pinned and is never rewritten by the run. Reports separately show the original frozen-rubric metrics and a corrected rubric that restores derived `QUALIFIES` expectations while scoring 19 genuinely non-qualification declarations through the relationship channel.
 

@@ -166,6 +166,22 @@
 
 **Next action:** Reject any benchmark release whose tested code can rewrite the labels used to support its comparison claim.
 
+## Lesson — 2026-08-31
+
+**Context:** The bounded Product extractor improved every frozen Track H metric to 1.0.
+
+**Observation:** The injection and contradiction metrics each contain one positive frozen document, while JavaScript rendering, customer pages, authenticated persistence, and open-web false positives remain untested.
+
+**Lesson:** A perfect benchmark score means complete coverage of that labeled slice, not general product quality; always report denominators, unchanged fixtures, perturbation coverage, and missing live surfaces beside the score.
+
+**Evidence:** Thirty-one fixed facts match 31 candidates, six unseen perturbation groups pass, authority leakage remains zero, and the Track C report retains the live/browser/customer limitations.
+
+**Confidence:** LOCAL_LESSON.
+
+**Applicability:** Extraction, retrieval, safety, model, connector, and diagnosis evaluations with small or synthetic test sets.
+
+**Next action:** Add approved browser-rendered customer pages and human-reviewed open-web labels before using Track H to support pilot readiness.
+
 ## Lesson — YYYY-MM-DD
 
 **Context:**  

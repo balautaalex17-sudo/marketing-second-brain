@@ -4,6 +4,15 @@ import { z } from "zod";
 
 import { requireUser } from "@/lib/auth/require-user";
 import { sha256Canonical } from "@/lib/measurement/snapshot";
+import {
+  boundedOperationalDuration,
+  asBestEffortOperationalReporter,
+  operationalErrorCode,
+  projectLedgerTransitionStarted,
+  projectLedgerTransitionStatus,
+  reportOperationally,
+  type OperationalReporter,
+} from "@/lib/observability";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 import {
@@ -11,12 +20,13 @@ import {
   type AnalyzeExperimentInput,
   verifyExperimentAnalysisFor,
 } from "./analysis";
-import type {
-  ExperimentAnalysis,
-  ExperimentRecord,
-  ExperimentResult,
-  ExperimentResultInput,
-  LessonCandidate,
+import {
+  experimentLedgerSchemaVersion,
+  type ExperimentAnalysis,
+  type ExperimentRecord,
+  type ExperimentResult,
+  type ExperimentResultInput,
+  type LessonCandidate,
 } from "./contracts";
 import {
   submitExperimentResult,
@@ -58,6 +68,11 @@ export interface PersistedExperimentEvidence {
   readonly receipt: ExperimentLedgerResultReceipt;
 }
 
+export interface ExperimentLedgerServiceDependencies {
+  readonly operationalReporter?: OperationalReporter;
+  readonly clockMs?: () => number;
+}
+
 function persistenceMismatch(message: string): never {
   throw new ExperimentLedgerPersistenceError("DATABASE_UNAVAILABLE", message);
 }
@@ -65,8 +80,29 @@ function persistenceMismatch(message: string): never {
 export function createExperimentLedgerService(
   repository: ExperimentLedgerRepository,
   authenticatedActorId: string,
+  dependencies: ExperimentLedgerServiceDependencies = {},
 ) {
   const actorId = actorIdSchema.parse(authenticatedActorId);
+  const reporter = asBestEffortOperationalReporter(dependencies.operationalReporter);
+  const clockMs = dependencies.clockMs ?? Date.now;
+
+  function reportContext(experiment: DeepReadonly<ExperimentRecord>) {
+    return {
+      correlationReference: `experiment-ledger:${experiment.experiment_id}`,
+      scope: { tenantId: experiment.tenant_id, businessId: experiment.business_id },
+      versionRefs: [experimentLedgerSchemaVersion],
+      artifactHashes: [
+        experiment.definition_hash,
+        experiment.context_pins.product_context_hash,
+        experiment.context_pins.product_memory_snapshot_hash,
+        experiment.context_pins.professional_release_hash,
+        experiment.context_pins.route_plan_hash,
+        experiment.context_pins.measurement_snapshot_hash,
+        experiment.context_pins.diagnosis_hash,
+      ],
+      qualityReferenceIds: experiment.context_pins.quality_assessment_ids,
+    } as const;
+  }
 
   return {
     async persistExperiment(experiment: DeepReadonly<ExperimentRecord>) {
@@ -88,20 +124,55 @@ export function createExperimentLedgerService(
       experiment: DeepReadonly<ExperimentRecord>,
       input: PersistExperimentTransitionInput,
     ) {
-      const nextExperiment = transitionExperiment(experiment, {
-        ...input,
-        actor_id: actorId,
-      });
-      const transition = nextExperiment.state_history.at(-1);
-      if (!transition) throw new Error("The transition did not produce immutable history.");
-      const persistedId = await repository.transitionExperiment({
-        expectedFromState: experiment.state,
-        transition,
-      });
-      if (persistedId !== transition.transition_id) {
-        persistenceMismatch("The database returned a different transition identifier.");
+      const startedAtMs = clockMs();
+      const context = reportContext(experiment);
+      await reportOperationally(reporter, () => ({
+        ...context,
+        stage: "TRANSITION",
+        signal: projectLedgerTransitionStarted({
+          fromState: experiment.state,
+          toState: input.to_state,
+        }),
+      }));
+      try {
+        const nextExperiment = transitionExperiment(experiment, {
+          ...input,
+          actor_id: actorId,
+        });
+        const transition = nextExperiment.state_history.at(-1);
+        if (!transition) throw new Error("The transition did not produce immutable history.");
+        const persistedId = await repository.transitionExperiment({
+          expectedFromState: experiment.state,
+          transition,
+        });
+        if (persistedId !== transition.transition_id) {
+          persistenceMismatch("The database returned a different transition identifier.");
+        }
+        await reportOperationally(reporter, () => ({
+          ...context,
+          stage: "TERMINAL",
+          signal: projectLedgerTransitionStatus({
+            fromState: experiment.state,
+            toState: input.to_state,
+            applied: true,
+            durationMs: boundedOperationalDuration(startedAtMs, clockMs()),
+          }),
+        }));
+        return nextExperiment;
+      } catch (error) {
+        await reportOperationally(reporter, () => ({
+          ...context,
+          stage: "TERMINAL",
+          signal: projectLedgerTransitionStatus({
+            fromState: experiment.state,
+            toState: input.to_state,
+            applied: false,
+            durationMs: boundedOperationalDuration(startedAtMs, clockMs()),
+            rejectionCode: operationalErrorCode(error, "LEDGER_TRANSITION_REJECTED"),
+          }),
+        }));
+        throw error;
       }
-      return nextExperiment;
     },
 
     async recordResultAndAnalysis(

@@ -52,7 +52,9 @@ This index is the navigation map for the permanent project workspace. Read `AGEN
 | [growth-diagnostician/BENCHMARK.md](growth-diagnostician/BENCHMARK.md)                                   | Synthetic benchmark results and explicit live-evidence limitations.                                                       |
 | [experiment-ledger/README.md](experiment-ledger/README.md)                                               | Offline immutable Experiment Ledger contract and integration boundary.                                                    |
 | [experiment-ledger/persistence-candidate.md](experiment-ledger/persistence-candidate.md)                 | Accepted PostgreSQL/RLS persistence source candidate and unexecuted database gates.                                       |
-| [evaluation/product-brain-extraction/README.md](evaluation/product-brain-extraction/README.md)           | Track H status, weak extraction results, and offline limits.                                                              |
+| [experiment-planner/README.md](experiment-planner/README.md)                                             | Advisory-only evidence-bound planner that can create review drafts or block.                                              |
+| [experiment-planner/CONTRACT.md](experiment-planner/CONTRACT.md)                                         | Strict planner inputs, deterministic ranking, Ledger draft, and fixed no-authority boundary.                              |
+| [evaluation/product-brain-extraction/README.md](evaluation/product-brain-extraction/README.md)           | Track H frozen v2 metrics, perturbation coverage, and offline/generalization limits.                                      |
 | [evaluation/product-brain-extraction/methodology.md](evaluation/product-brain-extraction/methodology.md) | Product extraction benchmark metrics, fixtures, scoring, and interpretation.                                              |
 | [evaluation/professional-brain/README.md](evaluation/professional-brain/README.md)                       | Deterministic Professional retrieval and unexecuted model-comparison status.                                              |
 | [evaluation/professional-brain/methodology.md](evaluation/professional-brain/methodology.md)             | Immutable-rubric Professional benchmark methodology and limits.                                                           |
@@ -72,17 +74,22 @@ This index is the navigation map for the permanent project workspace. Read `AGEN
 
 ## Reports and release evidence
 
-| Report                                                                                             | Purpose                                                                                  |
-| -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [Product extraction aggregate](../reports/evaluation/product-brain-extraction/aggregate-report.md) | Reproducible Track H scores, reproduced weaknesses, and execution limits.                |
-| [Professional benchmark aggregate](../reports/evaluation/professional-brain/aggregate-report.md)   | Deterministic retrieval metrics, immutable-rubric comparison, and unexecuted model gate. |
-| [Supabase advisor remediation](../reports/security/SUPABASE_ADVISOR_REMEDIATION.md)                | Static function/index changes, deferred findings, and unexecuted live checks.            |
-| [Connector conformance cases](measurement/connectors/CONFORMANCE_CASES.md)                         | Synthetic provider/case and adversarial connector evidence catalog.                      |
-| [First-launch decision form](measurement/launch-pack/FIRST_LAUNCH_DECISION_FORM.md)                | Open business, owner, mapping, threshold, and signature decisions.                       |
-| [Human/release gate roll-up](../reports/release/review-pack/GATE_ROLLUP.md)                        | `OPEN_UNSIGNED` human gates and `HOLD_NO_PRODUCTION_RELEASE` disposition.                |
-| [Observability implementation](../reports/observability/IMPLEMENTATION.md)                         | Delivered source, focused verification, and unwired operational limits.                  |
-| [Experiment Ledger persistence](../reports/experiment-ledger/persistence-candidate-2026-08-30.md)  | Source implementation, focused evidence, review fixes, and unexecuted database gates.    |
-| [CI governance](../reports/repository/CI_GOVERNANCE_2026-08-30.md)                                 | Required GitHub checks and non-weakening administrator procedure.                        |
+| Report                                                                                                   | Purpose                                                                                                        |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| [Product extraction aggregate](../reports/evaluation/product-brain-extraction/aggregate-report.md)       | Reproducible Track H scores, reproduced weaknesses, and execution limits.                                      |
+| [Professional benchmark aggregate](../reports/evaluation/professional-brain/aggregate-report.md)         | Deterministic retrieval metrics, immutable-rubric comparison, and unexecuted model gate.                       |
+| [Supabase advisor remediation](../reports/security/SUPABASE_ADVISOR_REMEDIATION.md)                      | Static function/index changes, deferred findings, and unexecuted live checks.                                  |
+| [Connector conformance cases](measurement/connectors/CONFORMANCE_CASES.md)                               | Synthetic provider/case and adversarial connector evidence catalog.                                            |
+| [First-launch decision form](measurement/launch-pack/FIRST_LAUNCH_DECISION_FORM.md)                      | Open business, owner, mapping, threshold, and signature decisions.                                             |
+| [Human/release gate roll-up](../reports/release/review-pack/GATE_ROLLUP.md)                              | `OPEN_UNSIGNED` human gates and `HOLD_NO_PRODUCTION_RELEASE` disposition.                                      |
+| [Observability implementation](../reports/observability/IMPLEMENTATION.md)                               | Delivered source, focused verification, and unwired operational limits.                                        |
+| [Experiment Ledger persistence](../reports/experiment-ledger/persistence-candidate-2026-08-30.md)        | Source implementation, focused evidence, review fixes, and unexecuted database gates.                          |
+| [CI governance](../reports/repository/CI_GOVERNANCE_2026-08-30.md)                                       | Required GitHub checks and non-weakening administrator procedure.                                              |
+| [Closed-loop next-phase integration](../reports/release/CLOSED_LOOP_NEXT_PHASE_2026-08-31.md)            | Eight-track evidence, combined verification, blockers, completion estimate, and readiness decision.            |
+| [Staging closed-loop foundation](../reports/release/STAGING_CLOSED_LOOP_FOUNDATION_2026-08-31.md)        | Four applied nonproduction migrations, 179 pgTAP assertions, generated types, advisors, and concurrency limit. |
+| [Product extraction v2](../reports/evaluation/product-brain-extraction/TRACK_C_EXTRACTION_V2.md)         | Bounded parser changes, frozen before/after metrics, perturbation tests, and limits.                           |
+| [Professional retrieval v2](../reports/evaluation/professional-brain/track-d-retrieval-v2-2026-08-31.md) | Corrected non-overfit retrieval metrics, miss analysis, immutable inputs, and blockers.                        |
+| [Read-only provider sandbox](../reports/measurement/READ_ONLY_PROVIDER_SANDBOX.md)                       | GA4, Stripe, and Meta source adapters, synthetic conformance, and live blockers.                               |
 
 ## Schemas
 

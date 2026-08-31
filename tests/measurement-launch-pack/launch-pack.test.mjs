@@ -137,6 +137,16 @@ function sorted(values) {
   return [...values].sort((left, right) => left.localeCompare(right));
 }
 
+function hasEffectiveStart(record) {
+  return record.effectiveWindow?.validFromInclusive !== null;
+}
+
+function missingRequiredOpenParameters(record) {
+  return record.requiredParameters.filter(
+    (parameter) => !record.openParameters.includes(parameter),
+  );
+}
+
 function validatePackInvariants(pack) {
   const errors = [];
   const selectionFields = [
@@ -159,17 +169,96 @@ function validatePackInvariants(pack) {
     }
   }
 
+  const authorityRoles = pack.authorityAssignments.map((assignment) => assignment.role);
+  if (new Set(authorityRoles).size !== authorityRoles.length) {
+    errors.push("Authority roles must be unique");
+  }
+  for (const assignment of pack.authorityAssignments) {
+    if (assignment.status === "OPEN" && assignment.assignee !== null) {
+      errors.push(`${assignment.role} is OPEN but asserts an assignee`);
+    }
+    if (assignment.status === "ASSIGNED" && assignment.assignee === null) {
+      errors.push(`${assignment.role} is assigned without an assignee`);
+    }
+  }
+
+  const sourceClasses = pack.sourceAuthorities.map((source) => source.sourceClass);
+  if (new Set(sourceClasses).size !== sourceClasses.length) {
+    errors.push("Source authority classes must be unique");
+  }
+  const sourceDecisionFields = [
+    "provider",
+    "sourceIdentity",
+    "authorityGrain",
+    "canonicalKeyRule",
+    "sourceClock",
+    "expectedLatency",
+    "duplicateRule",
+    "reconciliationTarget",
+  ];
+  for (const source of pack.sourceAuthorities) {
+    if (
+      source.status === "OPEN" &&
+      (sourceDecisionFields.some((field) => source[field] !== null) ||
+        source.effectiveWindow.validFromInclusive !== null ||
+        source.effectiveWindow.validToExclusive !== null)
+    ) {
+      errors.push(`${source.sourceClass} source is OPEN but asserts authority values`);
+    }
+  }
+
+  const eventKeys = pack.eventDefinitions.map((definition) => definition.canonicalEventKey);
+  if (new Set(eventKeys).size !== eventKeys.length) {
+    errors.push("Canonical event keys must be unique");
+  }
+  for (const definition of pack.eventDefinitions) {
+    if (
+      definition.approvalStatus === "DRAFT" &&
+      missingRequiredOpenParameters(definition).length > 0
+    ) {
+      errors.push(`${definition.canonicalEventKey} hides unresolved event parameters`);
+    }
+    if (
+      definition.approvalStatus === "DRAFT" &&
+      (definition.providerEventNames.length > 0 ||
+        definition.mappingRule !== null ||
+        definition.eventClock !== null ||
+        definition.idempotencyKeyRule !== null ||
+        definition.exclusionRule !== null ||
+        definition.effectiveWindow.validFromInclusive !== null ||
+        definition.effectiveWindow.validToExclusive !== null)
+    ) {
+      errors.push(`${definition.canonicalEventKey} is DRAFT but asserts an event mapping`);
+    }
+    if (
+      definition.approvalStatus === "APPROVED" &&
+      (definition.openParameters.length > 0 ||
+        definition.providerEventNames.length === 0 ||
+        !hasEffectiveStart(definition))
+    ) {
+      errors.push(`${definition.canonicalEventKey} cannot be approved while incomplete`);
+    }
+  }
+
   const approvalRoles = pack.humanApprovals.map((approval) => approval.role);
   if (new Set(approvalRoles).size !== approvalRoles.length) {
     errors.push("Human approval roles must be unique");
   }
   for (const approval of pack.humanApprovals) {
-    const signatureFields = [approval.name, approval.approvalReference, approval.approvedAt];
+    const signatureFields = [
+      approval.name,
+      approval.approvalReference,
+      approval.approvedAt,
+      approval.approvalSubjectHash,
+    ];
     if (approval.status === "UNSIGNED" && signatureFields.some((value) => value !== null)) {
       errors.push(`${approval.role} is unsigned but contains signature data`);
     }
     if (approval.status === "SIGNED" && signatureFields.some((value) => value === null)) {
       errors.push(`${approval.role} is signed without complete signature data`);
+    }
+    if (approval.status === "SIGNED" && approval.approvalSubjectHash !== pack.approvalSubjectHash) {
+      errors.push(`${approval.role} signed a different approval subject`);
     }
   }
 
@@ -178,22 +267,46 @@ function validatePackInvariants(pack) {
     errors.push("Metric keys must be unique within a definition set");
   }
   for (const definition of pack.metricDefinitions) {
-    const missingOpenParameters = definition.requiredParameters.filter(
-      (parameter) => !definition.openParameters.includes(parameter),
-    );
-    if (definition.approvalStatus === "DRAFT" && missingOpenParameters.length > 0) {
+    if (
+      definition.approvalStatus === "DRAFT" &&
+      missingRequiredOpenParameters(definition).length > 0
+    ) {
       errors.push(`${definition.metricKey} hides unresolved required parameters`);
     }
     if (
       definition.approvalStatus === "APPROVED" &&
       (definition.openParameters.length > 0 ||
         definition.approvedBy === null ||
-        definition.effectiveAt === null)
+        !hasEffectiveStart(definition))
     ) {
       errors.push(
         `${definition.metricKey} cannot be approved with open parameters or missing authority`,
       );
     }
+  }
+
+  for (const record of [pack.reportingWindow, pack.minimumSample]) {
+    if (record.approvalStatus === "DRAFT" && missingRequiredOpenParameters(record).length > 0) {
+      errors.push(`${record.definitionVersion} hides unresolved window/sample parameters`);
+    }
+    if (record.approvalStatus === "APPROVED" && record.openParameters.length > 0) {
+      errors.push(`${record.definitionVersion} cannot be approved with open parameters`);
+    }
+  }
+
+  if (
+    pack.attributionPolicy.approvalStatus === "DRAFT" &&
+    missingRequiredOpenParameters(pack.attributionPolicy).length > 0
+  ) {
+    errors.push("Attribution policy hides unresolved parameters");
+  }
+  if (
+    pack.attributionPolicy.approvalStatus === "APPROVED" &&
+    (pack.attributionPolicy.openParameters.length > 0 ||
+      pack.attributionPolicy.attributionWindowDefinitionVersion === null ||
+      !hasEffectiveStart(pack.attributionPolicy))
+  ) {
+    errors.push("Attribution policy cannot be approved without an exact window version");
   }
 
   for (const threshold of pack.minimumSample.thresholds) {
@@ -211,20 +324,40 @@ function validatePackInvariants(pack) {
   const ruleIds = pack.qualityPolicy.rules.map((rule) => rule.ruleId);
   if (new Set(ruleIds).size !== ruleIds.length) errors.push("Quality rule IDs must be unique");
 
+  if (pack.status === "READY_FOR_SIGNATURE" || pack.status === "APPROVED") {
+    if (pack.launchSelection.status !== "SELECTED") errors.push("Ready pack needs a selection");
+    if (pack.authorityAssignments.some((assignment) => assignment.status !== "ASSIGNED")) {
+      errors.push("Ready pack needs every required authority assignment");
+    }
+    if (pack.sourceAuthorities.some((source) => source.status !== "APPROVED")) {
+      errors.push("Ready pack needs approved source authority");
+    }
+    if (pack.eventDefinitions.some((definition) => definition.approvalStatus !== "APPROVED")) {
+      errors.push("Ready pack needs approved event mappings");
+    }
+    if (pack.metricDefinitions.some((definition) => definition.approvalStatus !== "APPROVED")) {
+      errors.push("Ready pack needs approved definition records");
+    }
+    if (pack.approvalSubjectHash === null) errors.push("Ready pack needs an approval-subject hash");
+    const policyStates = [
+      pack.attributionPolicy.approvalStatus,
+      pack.useEligibilityPolicy.approvalStatus,
+      pack.reportingWindow.approvalStatus,
+      pack.minimumSample.approvalStatus,
+      pack.qualityPolicy.approvalStatus,
+      pack.changeControl.approvalStatus,
+    ];
+    if (policyStates.some((state) => state !== "APPROVED")) {
+      errors.push("Ready pack needs all policies approved");
+    }
+  }
+
   if (pack.status === "APPROVED") {
-    if (pack.launchSelection.status !== "SELECTED") errors.push("Approved pack needs a selection");
     if (pack.humanApprovals.some((approval) => approval.status !== "SIGNED")) {
       errors.push("Approved pack needs all human signatures");
     }
-    if (pack.metricDefinitions.some((definition) => definition.approvalStatus !== "APPROVED")) {
-      errors.push("Approved pack needs approved metric definitions");
-    }
-    if (
-      pack.reportingWindow.approvalStatus !== "APPROVED" ||
-      pack.minimumSample.approvalStatus !== "APPROVED" ||
-      pack.qualityPolicy.approvalStatus !== "APPROVED"
-    ) {
-      errors.push("Approved pack needs approved window, sample, and quality policy");
+    if (pack.releaseGate !== "APPROVED_FOR_EXACT_VERSION") {
+      errors.push("Approved pack needs exact-version release gate");
     }
   }
 
@@ -232,17 +365,49 @@ function validatePackInvariants(pack) {
 }
 
 const requiredMetricKeys = [
+  "customer",
   "qualified_customer",
+  "activation",
+  "qualified_activation",
   "activation_rate",
+  "purchase",
   "purchase_conversion",
+  "retention",
   "retention_rate",
   "revenue",
   "refund",
   "included_costs",
   "contribution_margin",
+  "attribution_window",
+];
+
+const requiredEventKeys = [
+  "CUSTOMER_ESTABLISHED",
+  "QUALIFIED_CUSTOMER",
+  "ACTIVATION",
+  "PURCHASE",
+  "RETENTION",
+];
+
+const requiredAuthorityRoles = [
+  "BUSINESS_DECISION_OWNER",
+  "DATA_OWNER",
+  "MEASUREMENT_REVIEWER",
+  "IDENTITY_RESOLUTION_OWNER",
+  "FINANCIAL_COVERAGE_OWNER",
+  "SOURCE_RECONCILIATION_OWNER",
+  "ATTRIBUTION_REVIEWER",
+  "CHANGE_CONTROL_OWNER",
+  "RELEASE_OWNER",
 ];
 
 const requiredPolicyBlocks = {
+  EVENT_MAPPING_OPEN: [
+    "QUALIFIED_CUSTOMER_COUNT",
+    "ACTIVATION_RATE",
+    "PURCHASE_CONVERSION",
+    "RETENTION_RATE",
+  ],
   MISSING_INCLUDED_COSTS: ["CONTRIBUTION_MARGIN_ANALYSIS", "UNIT_ECONOMICS", "CUSTOMER_LTV"],
   IDENTITY_UNAVAILABLE: ["RETENTION_RATE", "CUSTOMER_LTV", "COHORT_COMPARISON"],
   INCOMPLETE_OBSERVATION_WINDOW: ["RETENTION_RATE", "COHORT_COMPARISON"],
@@ -268,11 +433,38 @@ test("machine-readable fixtures validate against their JSON Schemas", async () =
 test("the fixture truthfully leaves the launch choice and human approval open", async () => {
   const pack = await readJson(packFixturePath);
 
+  assert.equal(pack.artifactKind, "UNSIGNED_OPEN_TEMPLATE_NOT_BUSINESS_EVIDENCE");
   assert.equal(pack.status, "DRAFT_OPEN_DECISIONS");
   assert.equal(pack.launchSelection.status, "OPEN");
   assert.equal(pack.launchSelection.candidateListStatus, "PRIORITY_LIST_NOT_SELECTION");
   assert.equal(pack.launchSelection.nexasWorkStatus, "HYPOTHESIS_NOT_SELECTION");
   assert.equal(pack.releaseGate, "BLOCKED_PENDING_SELECTION");
+  assert.equal(pack.approvalSubjectHash, null);
+  assert.deepEqual(
+    sorted(pack.authorityAssignments.map((assignment) => assignment.role)),
+    sorted(requiredAuthorityRoles),
+  );
+  assert.ok(
+    pack.authorityAssignments.every(
+      (assignment) => assignment.status === "OPEN" && assignment.assignee === null,
+    ),
+  );
+  assert.ok(pack.sourceAuthorities.every((source) => source.status === "OPEN"));
+  assert.deepEqual(
+    sorted(pack.eventDefinitions.map((definition) => definition.canonicalEventKey)),
+    sorted(requiredEventKeys),
+  );
+  assert.ok(
+    pack.eventDefinitions.every(
+      (definition) =>
+        definition.approvalStatus === "DRAFT" &&
+        definition.providerEventNames.length === 0 &&
+        definition.mappingRule === null &&
+        definition.eventClock === null &&
+        definition.idempotencyKeyRule === null &&
+        definition.exclusionRule === null,
+    ),
+  );
   assert.ok(pack.humanApprovals.every((approval) => approval.status === "UNSIGNED"));
   assert.deepEqual(validatePackInvariants(pack), []);
 });
@@ -290,7 +482,8 @@ test("all required definitions are versioned without fabricated parameters or sa
         definition.definitionVersion === pack.definitionSetVersion &&
         definition.approvalStatus === "DRAFT" &&
         definition.approvedBy === null &&
-        definition.effectiveAt === null &&
+        definition.effectiveWindow.validFromInclusive === null &&
+        definition.effectiveWindow.validToExclusive === null &&
         definition.openParameters.length === definition.requiredParameters.length,
     ),
   );
@@ -298,14 +491,29 @@ test("all required definitions are versioned without fabricated parameters or sa
   const definitions = Object.fromEntries(
     pack.metricDefinitions.map((definition) => [definition.metricKey, definition]),
   );
-  assert.match(definitions.purchase_conversion.semanticDefinition, /does not prove revenue/i);
+  assert.match(definitions.customer.semanticDefinition, /not automatically a customer/i);
+  assert.match(definitions.qualified_customer.semanticDefinition, /qualification rule/i);
+  assert.match(definitions.activation.semanticDefinition, /meaningful value state/i);
+  assert.match(definitions.qualified_activation.semanticDefinition, /derived qualification state/i);
+  assert.match(definitions.purchase.semanticDefinition, /does not prove revenue/i);
   assert.match(definitions.retention_rate.formula, /mature_eligible_cohort_entities/);
+  assert.match(definitions.retention.semanticDefinition, /incomplete, not non-retention/i);
   assert.match(definitions.refund.semanticDefinition, /linked to an earlier revenue or payment/i);
   assert.match(definitions.contribution_margin.formula, /revenue.*refunds.*included_costs/i);
+  assert.match(definitions.attribution_window.semanticDefinition, /never proves causality/i);
   assert.equal(definitions.refund.m0Kind, null);
   assert.equal(definitions.refund.mappingStatus, "DERIVED_FROM_REFUND_FINANCIAL_ENTRIES");
+  assert.equal(
+    definitions.qualified_activation.mappingStatus,
+    "DERIVED_FROM_QUALIFIED_CUSTOMER_AND_ACTIVATION",
+  );
+  assert.equal(definitions.attribution_window.mappingStatus, "NON_CAUSAL_ATTRIBUTION_POLICY");
 
   assert.equal(pack.reportingWindow.approvalStatus, "DRAFT");
+  assert.deepEqual(
+    sorted(pack.reportingWindow.openParameters),
+    sorted(pack.reportingWindow.requiredParameters),
+  );
   assert.ok(
     [
       pack.reportingWindow.timezone,
@@ -323,6 +531,17 @@ test("all required definitions are versioned without fabricated parameters or sa
         threshold.methodEvidence === null,
     ),
   );
+  assert.deepEqual(
+    sorted(pack.minimumSample.openParameters),
+    sorted(pack.minimumSample.requiredParameters),
+  );
+  assert.equal(pack.attributionPolicy.approvalStatus, "DRAFT");
+  assert.equal(pack.attributionPolicy.attributionWindowDefinitionVersion, null);
+  assert.equal(pack.attributionPolicy.allowedWindows.length, 0);
+  assert.deepEqual(
+    sorted(pack.attributionPolicy.openParameters),
+    sorted(pack.attributionPolicy.requiredParameters),
+  );
 });
 
 test("quality cases match the policy and enforce every required affected-use block", async () => {
@@ -331,6 +550,14 @@ test("quality cases match the policy and enforce every required affected-use blo
     readJson(casesFixturePath),
   ]);
   const rules = new Map(pack.qualityPolicy.rules.map((rule) => [rule.ruleId, rule]));
+
+  assert.equal(casesFixture.fixtureClassification, "SYNTHETIC_POLICY_TESTS_NOT_BUSINESS_EVIDENCE");
+  assert.equal(casesFixture.approvalGate, "BLOCKED_TEST_FIXTURE_ONLY");
+  assert.equal(casesFixture.cases.length, rules.size);
+  assert.deepEqual(
+    sorted(casesFixture.cases.map((qualityCase) => qualityCase.ruleId)),
+    sorted([...rules.keys()]),
+  );
 
   for (const qualityCase of casesFixture.cases) {
     const rule = rules.get(qualityCase.ruleId);
@@ -350,7 +577,38 @@ test("quality cases match the policy and enforce every required affected-use blo
   assert.ok(rules.get("MISSING_INCLUDED_COSTS").preservedUses.includes("REVENUE_ANALYSIS"));
   assert.ok(rules.get("IDENTITY_UNAVAILABLE").preservedUses.includes("REVENUE_ANALYSIS"));
   assert.ok(rules.get("BROKEN_TRACKING").preservedUses.includes("REVENUE_ANALYSIS"));
+  assert.ok(rules.get("EVENT_MAPPING_OPEN").preservedUses.includes("REVENUE_ANALYSIS"));
+  assert.ok(rules.get("ATTRIBUTION_INELIGIBLE").preservedUses.includes("REVENUE_ANALYSIS"));
   assert.ok(rules.get("HUMAN_APPROVAL_MISSING").blockedUses.includes("SCALE_OR_STOP_ACTION"));
+});
+
+test("behavioral, financial, and derived truth remain separate and versioned", async () => {
+  const pack = await readJson(packFixturePath);
+  const definitions = Object.fromEntries(
+    pack.metricDefinitions.map((definition) => [definition.metricKey, definition]),
+  );
+  const sources = new Map(pack.sourceAuthorities.map((source) => [source.sourceClass, source]));
+
+  assert.ok(sources.has("BEHAVIORAL"));
+  assert.ok(sources.has("FINANCIAL"));
+  assert.match(definitions.purchase.semanticDefinition, /behavioral observation/i);
+  assert.match(definitions.revenue.semanticDefinition, /financial entries/i);
+  assert.match(definitions.contribution_margin.semanticDefinition, /derived amount/i);
+  assert.match(pack.attributionPolicy.claimBoundary, /NON_CAUSAL_CLAIM_SEPARATE_FROM_OUTCOME/);
+  assert.equal(pack.attributionPolicy.incrementalityAuthority, "NONE");
+  assert.equal(pack.attributionPolicy.outcomeLinkRequired, true);
+
+  assert.equal(pack.changeControl.immutableHistory, true);
+  assert.equal(pack.changeControl.semanticChangePolicy, "NEW_VERSION_WITH_SUPERSEDES_LINK");
+  assert.equal(
+    pack.changeControl.effectiveWindowPolicy,
+    "NON_OVERLAPPING_APPROVED_WINDOWS_PER_BUSINESS_KEY",
+  );
+  assert.equal(pack.changeControl.rollback.mode, "NEW_VERSION_RESTORING_PRIOR_APPROVED_SEMANTICS");
+  assert.equal(
+    pack.changeControl.rollback.historyPolicy,
+    "NEVER_REWRITE_OR_DELETE_PRIOR_DEFINITIONS_AS_ROLLBACK",
+  );
 });
 
 test("invariants reject guessed selections, invented thresholds, and unsigned approvals", async () => {
@@ -379,6 +637,35 @@ test("invariants reject guessed selections, invented thresholds, and unsigned ap
       error.includes("cannot be approved"),
     ),
   );
+
+  const inventedOwner = structuredClone(pack);
+  inventedOwner.authorityAssignments[0].assignee = "Unapproved Person";
+  assert.ok(
+    validatePackInvariants(inventedOwner).some((error) => error.includes("asserts an assignee")),
+  );
+
+  const inventedEventMapping = structuredClone(pack);
+  inventedEventMapping.eventDefinitions[0].providerEventNames = ["provider_customer_created"];
+  assert.ok(
+    validatePackInvariants(inventedEventMapping).some((error) =>
+      error.includes("asserts an event mapping"),
+    ),
+  );
+
+  const inventedAttributionApproval = structuredClone(pack);
+  inventedAttributionApproval.attributionPolicy.approvalStatus = "APPROVED";
+  assert.ok(
+    validatePackInvariants(inventedAttributionApproval).some((error) =>
+      error.includes("exact window version"),
+    ),
+  );
+
+  const falseReady = structuredClone(pack);
+  falseReady.status = "READY_FOR_SIGNATURE";
+  falseReady.releaseGate = "BLOCKED_PENDING_HUMAN_APPROVAL";
+  assert.ok(
+    validatePackInvariants(falseReady).some((error) => error.includes("needs a selection")),
+  );
 });
 
 test("launch-pack Markdown links resolve locally", async () => {
@@ -388,6 +675,7 @@ test("launch-pack Markdown links resolve locally", async () => {
     "FIRST_LAUNCH_DECISION_FORM.md",
     "METRIC_DEFINITIONS.md",
     "QUALITY_POLICY.md",
+    "APPROVAL_AND_CHANGE_CONTROL.md",
   ];
   const markdownLink = /!?(?:\[[^\]]*\])\(([^\s)]+)(?:\s+[^)]*)?\)/g;
 

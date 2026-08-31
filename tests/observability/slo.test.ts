@@ -224,6 +224,17 @@ describe("deterministic operational SLOs", () => {
         }),
         13,
       ),
+      event(
+        projectContextBuildStatus({
+          status: "STARTED",
+          durationMs: 0,
+          includedRecordCount: 0,
+          omittedRecordCount: 0,
+          routePlanState: "NOT_APPLICABLE",
+        }),
+        14,
+      ),
+      event(projectDiagnosticianStatus({ status: "STARTED" }), 15),
     ];
 
     expect(deriveOperationalSloCounters(events, { authorizationDecisionsObserved: 100 })).toEqual({

@@ -4,6 +4,12 @@ import { z } from "zod";
 
 import { requireTenantContext } from "@/lib/auth/require-user";
 import { inngest, productBrainWebsiteIngestionEvent } from "@/lib/inngest/client";
+import {
+  asBestEffortOperationalReporter,
+  projectWebsiteIngestionStatus,
+  reportOperationally,
+  type OperationalReporter,
+} from "@/lib/observability";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 interface ProductBrainRpcError {
@@ -32,6 +38,10 @@ const inputSchema = z
   })
   .strict();
 
+export interface ProductBrainWebsiteServiceDependencies {
+  readonly operationalReporter?: OperationalReporter;
+}
+
 async function callRpc(
   client: ProductBrainWebsiteRpcClient,
   functionName: Parameters<ProductBrainWebsiteRpcClient["rpc"]>[0],
@@ -48,14 +58,17 @@ async function callRpc(
  * This request path deliberately does not fetch the website. The worker owns
  * all network access and must derive its page authorization from this run.
  */
-export async function ingestBusinessWebsite(rawInput: {
-  readonly businessId: string;
-  readonly canonicalUrl: string;
-  readonly maxPages?: number;
-  readonly idempotencyKey: string;
-  readonly termsAcknowledged: true;
-  readonly robotsAllowed: true;
-}) {
+export async function ingestBusinessWebsite(
+  rawInput: {
+    readonly businessId: string;
+    readonly canonicalUrl: string;
+    readonly maxPages?: number;
+    readonly idempotencyKey: string;
+    readonly termsAcknowledged: true;
+    readonly robotsAllowed: true;
+  },
+  dependencies: ProductBrainWebsiteServiceDependencies = {},
+) {
   const input = inputSchema.parse(rawInput);
   const tenant = await requireTenantContext();
   const baseClient = await createSupabaseServerClient();
@@ -71,6 +84,7 @@ export async function ingestBusinessWebsite(rawInput: {
   canonicalUrl.hash = "";
   const requestedAt = new Date().toISOString();
   const rpc = baseClient as unknown as ProductBrainWebsiteRpcClient;
+  const reporter = asBestEffortOperationalReporter(dependencies.operationalReporter);
   const runId = await callRpc(rpc, "create_product_brain_website_ingestion_run", {
     p_business_id: input.businessId,
     p_canonical_url: canonicalUrl.href,
@@ -101,10 +115,37 @@ export async function ingestBusinessWebsite(rawInput: {
   // Every extracted row also remains `promotion_blocked: true`.
   try {
     await inngest.send(productBrainWebsiteIngestionEvent.create({ runId }, { id: runId }));
+    await reportOperationally(reporter, () => ({
+      correlationReference: `website-ingestion:${runId}`,
+      stage: "QUEUE",
+      scope: { tenantId: tenant.tenantId, businessId: input.businessId },
+      versionRefs: ["product-brain.website-ingestion.candidate.6"],
+      signal: projectWebsiteIngestionStatus({
+        status: "QUEUED",
+        pagesPlanned: input.maxPages,
+        pagesProcessed: 0,
+        candidatesStaged: 0,
+        retryCount: 0,
+      }),
+    }));
   } catch (error) {
     await callRpc(rpc, "cancel_product_brain_website_ingestion", {
       p_ingestion_run_id: runId,
     }).catch(() => undefined);
+    await reportOperationally(reporter, () => ({
+      correlationReference: `website-ingestion:${runId}`,
+      stage: "TERMINAL",
+      scope: { tenantId: tenant.tenantId, businessId: input.businessId },
+      versionRefs: ["product-brain.website-ingestion.candidate.6"],
+      signal: projectWebsiteIngestionStatus({
+        status: "FAILED",
+        pagesPlanned: input.maxPages,
+        pagesProcessed: 0,
+        candidatesStaged: 0,
+        retryCount: 0,
+        errorCode: "WORKER_EVENT_SEND_FAILED",
+      }),
+    }));
     throw new Error("Website ingestion was queued but its worker event could not be sent.", {
       cause: error,
     });

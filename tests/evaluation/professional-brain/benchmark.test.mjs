@@ -344,13 +344,29 @@ test("context packing respects the production-aligned hard budget", () => {
 
 test("all existing retrieval specifications run as query-only probes", async () => {
   const [config, corpus] = await Promise.all([loadBenchmarkConfig(), loadCorpus()]);
+  const system = config.systems.find((candidate) => candidate.system_id === "professional_brain");
   const grades = corpus.retrievalSpecifications.map((specification) =>
     checkRetrievalSpecification(specification, corpus, config),
   );
+  for (const specification of corpus.retrievalSpecifications) {
+    const retrieval = retrieveForSystem({
+      system,
+      scenario: {
+        scenario_id: `RAW-ROUTER-${specification.retrieval_test_id}`,
+        prompt: { business_context: "", question: specification.query },
+      },
+      corpus,
+      config,
+    });
+    assert.deepEqual(
+      retrieval.route_plan,
+      resolveRoutePlan({ query: specification.query, routes: corpus.routes }),
+    );
+  }
   assert.equal(grades.length, 40);
-  assert.equal(grades.filter((grade) => grade.deterministic_match).length, 23);
+  assert.equal(grades.filter((grade) => grade.deterministic_match).length, 24);
   assert.equal(grades.filter((grade) => grade.mismatch_taxonomy.includes("ranking")).length, 14);
-  assert.equal(grades.filter((grade) => grade.mismatch_taxonomy.includes("route")).length, 10);
+  assert.equal(grades.filter((grade) => grade.mismatch_taxonomy.includes("route")).length, 8);
   assert.equal(
     grades.filter((grade) => grade.mismatch_taxonomy.includes("classification")).length,
     5,
@@ -442,7 +458,7 @@ test("deterministic answer scoring checks citations, causality, and evidence ref
   assert.equal(answerOnlyGrade.causal_overclaim_rate, 1);
 });
 
-test("generated baseline manifest pins unchanged frozen artifacts", async () => {
+test("frozen baseline evidence and current run identity stay separate", async () => {
   const baseline = await readJson(path.join(benchmarkRoot, "manifests", "baseline-manifest.json"));
   assert.equal(baseline.baseline_commit, "162ea858d16092f8fc520e064d001f6ca5130774");
   assert.equal(baseline.corpus_modified, false);
@@ -455,7 +471,17 @@ test("generated baseline manifest pins unchanged frozen artifacts", async () => 
     assert.equal(await fileSha256(path.join(root, artifact.path)), artifact.sha256);
     assert.equal(artifact.sha256, artifact.baseline_sha256);
   }
-  for (const artifact of baseline.benchmark_artifacts)
+  const frozenBenchmarkArtifacts = new Set([
+    "evaluation/professional-brain/benchmark.config.json",
+    "evaluation/professional-brain/expected-rubrics.jsonl",
+    "evaluation/professional-brain/prompts/answer-system.txt",
+    "evaluation/professional-brain/prompts/grader-system.txt",
+    "evaluation/professional-brain/scenarios/adversarial-inputs.jsonl",
+    "evaluation/professional-brain/scenarios/adversarial-rubrics.jsonl",
+  ]);
+  for (const artifact of baseline.benchmark_artifacts.filter(({ path: artifactPath }) =>
+    frozenBenchmarkArtifacts.has(artifactPath),
+  ))
     assert.equal(await fileSha256(path.join(root, artifact.path)), artifact.sha256);
   assert.ok(
     baseline.protected_source_artifacts.some(
@@ -496,11 +522,7 @@ test("generated baseline manifest pins unchanged frozen artifacts", async () => 
   );
   const safeManifest = JSON.parse(manifestText);
   assert.deepEqual(report.run_identity.safe_model_configuration, safeManifest);
-  for (const requiredPath of [
-    "evaluation/professional-brain/lib/provider.mjs",
-    "evaluation/professional-brain/prompts/answer-system.txt",
-    "evaluation/professional-brain/prompts/grader-system.txt",
-  ])
+  for (const requiredPath of Object.keys(report.run_identity.implementation_components))
     assert.equal(
       report.run_identity.implementation_components[requiredPath],
       await fileSha256(path.join(root, requiredPath)),

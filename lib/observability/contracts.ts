@@ -15,6 +15,28 @@ export const operationalEventKindValues = [
   "CONNECTOR_HEALTH",
   "QUEUE_WORKER",
   "TENANT_ACCESS_DENIAL",
+  "DATA_ERASURE",
+] as const;
+
+export const operationalStageValues = [
+  "QUEUE",
+  "CLAIM",
+  "PROCESS",
+  "VALIDATE",
+  "COMMIT",
+  "ASSESS_QUALITY",
+  "CREATE_SNAPSHOT",
+  "VERIFY_SNAPSHOT",
+  "BUILD_CONTEXT",
+  "DIAGNOSE",
+  "TRANSITION",
+  "FETCH",
+  "STAGE",
+  "RECONCILE",
+  "AUTHORIZE",
+  "ERASE",
+  "RETRY",
+  "TERMINAL",
 ] as const;
 
 export const websiteIngestionStatusValues = [
@@ -37,6 +59,7 @@ export const measurementImportStatusValues = [
 ] as const;
 
 export const diagnosisStatusValues = [
+  "STARTED",
   "DIAGNOSIS_AVAILABLE",
   "NEEDS_TRACKING_FIX",
   "NEEDS_DEFINITION",
@@ -46,6 +69,7 @@ export const diagnosisStatusValues = [
   "MEASUREMENT_WINDOW_INCOMPLETE",
   "ECONOMICS_UNAVAILABLE",
   "UNKNOWN",
+  "FAILED",
 ] as const;
 
 export const experimentStateValues = [
@@ -64,6 +88,7 @@ export const experimentStateValues = [
 ] as const;
 
 export const affectedUseValues = [
+  "ACTIVATION_ANALYSIS",
   "FUNNEL_ANALYSIS",
   "RETENTION_ANALYSIS",
   "REVENUE_ANALYSIS",
@@ -71,6 +96,9 @@ export const affectedUseValues = [
   "ATTRIBUTION_REPORTING",
   "EXPERIMENT_ANALYSIS",
   "GROWTH_DIAGNOSIS",
+  "LTV_ANALYSIS",
+  "PERIOD_COMPARISON",
+  "UNIT_ECONOMICS",
 ] as const;
 
 const boundedCountSchema = z.number().int().min(0).max(1_000_000_000);
@@ -80,9 +108,24 @@ const safeCodeSchema = z
   .trim()
   .regex(/^[A-Z][A-Z0-9_]{0,79}$/, "Use a stable uppercase operational code.");
 const sha256Schema = z.string().regex(/^[a-f0-9]{64}$/, "Expected a lowercase SHA-256 hash.");
+const safeVersionRefSchema = z
+  .string()
+  .trim()
+  .regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/, "Expected a controlled version reference.");
 const eventIdSchema = z.string().regex(/^obs_evt_[A-Za-z0-9_-]{16,80}$/);
 const correlationAliasSchema = z.string().regex(/^obs_corr_[A-Za-z0-9_-]{16,80}$/);
 const scopeAliasSchema = z.string().regex(/^obs_scope_[a-f0-9]{32}$/);
+
+export const operationalLifecycleSchema = z.strictObject({
+  stage: z.enum(operationalStageValues),
+  attempt: z.number().int().positive().max(1_000_000),
+});
+
+export const operationalReferencesSchema = z.strictObject({
+  version_refs: z.array(safeVersionRefSchema).max(20),
+  artifact_hashes: z.array(sha256Schema).max(20),
+  quality_ref_hashes: z.array(sha256Schema).max(20),
+});
 
 const signalBaseShape = {
   event_kind: z.enum(operationalEventKindValues),
@@ -173,7 +216,7 @@ export const contextBuildSignalSchema = z
   .strictObject({
     ...signalBaseShape,
     event_kind: z.literal("CONTEXT_BUILD"),
-    status: z.enum(["SUCCEEDED", "BLOCKED", "FAILED"]),
+    status: z.enum(["STARTED", "SUCCEEDED", "BLOCKED", "FAILED"]),
     duration_ms: durationMsSchema,
     included_record_count: boundedCountSchema,
     omitted_record_count: boundedCountSchema,
@@ -181,14 +224,28 @@ export const contextBuildSignalSchema = z
     reason_code: safeCodeSchema.optional(),
   })
   .superRefine((value, context) => {
+    if (
+      value.status === "STARTED" &&
+      (value.duration_ms !== 0 ||
+        value.included_record_count !== 0 ||
+        value.omitted_record_count !== 0 ||
+        value.route_plan_state !== "NOT_APPLICABLE")
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["status"],
+        message: "A started context build cannot claim output evidence.",
+      });
+    }
     if (value.status !== "SUCCEEDED" && !value.reason_code) {
+      if (value.status === "STARTED") return;
       context.addIssue({
         code: "custom",
         path: ["reason_code"],
         message: "A blocked or failed context build requires a stable reason code.",
       });
     }
-    if (value.status === "SUCCEEDED" && value.reason_code) {
+    if ((value.status === "SUCCEEDED" || value.status === "STARTED") && value.reason_code) {
       context.addIssue({
         code: "custom",
         path: ["reason_code"],
@@ -262,10 +319,18 @@ export const snapshotSignalSchema = z
   .strictObject({
     ...signalBaseShape,
     event_kind: z.literal("SNAPSHOT"),
-    status: z.enum(["CREATED", "VERIFIED", "REPRODUCIBILITY_FAILED", "BLOCKED"]),
+    status: z.enum([
+      "CREATING",
+      "CREATED",
+      "VERIFYING",
+      "VERIFIED",
+      "REPRODUCIBILITY_FAILED",
+      "BLOCKED",
+    ]),
     revision: z.number().int().positive().max(1_000_000),
     record_count: boundedCountSchema,
     hash_algorithm: z.literal("SHA-256"),
+    duration_ms: durationMsSchema.optional(),
     reason_code: safeCodeSchema.optional(),
   })
   .superRefine((value, context) => {
@@ -297,6 +362,20 @@ export const diagnosticianSignalSchema = z
     duration_ms: durationMsSchema.optional(),
   })
   .superRefine((value, context) => {
+    if (value.status === "STARTED" && (value.bad_data_blocked || value.reason_codes.length > 0)) {
+      context.addIssue({
+        code: "custom",
+        path: ["status"],
+        message: "A started diagnosis cannot claim a result or blocker.",
+      });
+    }
+    if (value.status === "FAILED" && value.reason_codes.length === 0) {
+      context.addIssue({
+        code: "custom",
+        path: ["reason_codes"],
+        message: "A failed diagnosis requires a stable reason code.",
+      });
+    }
     const expectedBlocked = (badDataDiagnosisStatusValues as readonly string[]).includes(
       value.status,
     );
@@ -320,7 +399,7 @@ export const ledgerTransitionSignalSchema = z
   .strictObject({
     ...signalBaseShape,
     event_kind: z.literal("LEDGER_TRANSITION"),
-    status: z.enum(["APPLIED", "REJECTED"]),
+    status: z.enum(["STARTED", "APPLIED", "REJECTED"]),
     from_state: z.enum(experimentStateValues),
     to_state: z.enum(experimentStateValues),
     duration_ms: durationMsSchema.optional(),
@@ -341,11 +420,12 @@ export const connectorHealthSignalSchema = z
   .strictObject({
     ...signalBaseShape,
     event_kind: z.literal("CONNECTOR_HEALTH"),
-    status: z.enum(["HEALTHY", "DEGRADED", "BLOCKED"]),
+    status: z.enum(["STARTED", "HEALTHY", "DEGRADED", "BLOCKED"]),
     authentication_state: z.enum([
       "AUTHENTICATED",
       "NOT_CONFIGURED",
       "EXPIRED",
+      "REVOKED",
       "PERMISSION_LOST",
       "UNKNOWN",
     ]),
@@ -357,6 +437,21 @@ export const connectorHealthSignalSchema = z
     duration_ms: durationMsSchema.optional(),
   })
   .superRefine((value, context) => {
+    if (
+      value.status === "STARTED" &&
+      (value.authentication_state !== "UNKNOWN" ||
+        value.rate_limit_state !== "UNKNOWN" ||
+        value.schema_drift_state !== "UNKNOWN" ||
+        value.watermark_status !== "UNAVAILABLE" ||
+        value.reconciliation_status !== "UNAVAILABLE" ||
+        value.issue_codes.length > 0)
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["status"],
+        message: "A started connector observation cannot claim provider health.",
+      });
+    }
     if (value.status === "HEALTHY" && value.issue_codes.length > 0) {
       context.addIssue({
         code: "custom",
@@ -364,7 +459,11 @@ export const connectorHealthSignalSchema = z
         message: "A healthy connector cannot carry issue codes.",
       });
     }
-    if (value.status !== "HEALTHY" && value.issue_codes.length === 0) {
+    if (
+      value.status !== "HEALTHY" &&
+      value.status !== "STARTED" &&
+      value.issue_codes.length === 0
+    ) {
       context.addIssue({
         code: "custom",
         path: ["issue_codes"],
@@ -461,6 +560,44 @@ export const tenantAccessDenialSignalSchema = z.strictObject({
   reason_code: safeCodeSchema,
 });
 
+export const dataErasureSignalSchema = z
+  .strictObject({
+    ...signalBaseShape,
+    event_kind: z.literal("DATA_ERASURE"),
+    status: z.enum(["STARTED", "SUCCEEDED", "DENIED", "FAILED"]),
+    deleted_record_count: boundedCountSchema,
+    audit_receipt_retained: z.boolean(),
+    duration_ms: durationMsSchema.optional(),
+    reason_code: safeCodeSchema.optional(),
+  })
+  .superRefine((value, context) => {
+    const requiresReason = value.status === "DENIED" || value.status === "FAILED";
+    if (requiresReason !== Boolean(value.reason_code)) {
+      context.addIssue({
+        code: "custom",
+        path: ["reason_code"],
+        message: "Only denied or failed erasure requires a stable reason code.",
+      });
+    }
+    if (
+      value.status === "STARTED" &&
+      (value.deleted_record_count !== 0 || value.audit_receipt_retained)
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["status"],
+        message: "A started erasure cannot claim deletion or receipt evidence.",
+      });
+    }
+    if (value.status === "SUCCEEDED" && !value.audit_receipt_retained) {
+      context.addIssue({
+        code: "custom",
+        path: ["audit_receipt_retained"],
+        message: "A successful governed erasure must retain its minimized audit receipt.",
+      });
+    }
+  });
+
 export const operationalSignalSchema = z.discriminatedUnion("event_kind", [
   websiteIngestionSignalSchema,
   measurementImportSignalSchema,
@@ -473,6 +610,7 @@ export const operationalSignalSchema = z.discriminatedUnion("event_kind", [
   connectorHealthSignalSchema,
   queueWorkerSignalSchema,
   tenantAccessDenialSignalSchema,
+  dataErasureSignalSchema,
 ]);
 
 export const operationalEventSchema = z
@@ -483,6 +621,8 @@ export const operationalEventSchema = z
     data_classification: z.literal(operationalDataClassification),
     correlation_alias: correlationAliasSchema.optional(),
     scope_alias: scopeAliasSchema.optional(),
+    lifecycle: operationalLifecycleSchema.optional(),
+    references: operationalReferencesSchema.optional(),
     signal: operationalSignalSchema,
   })
   .superRefine((value, context) => {
@@ -496,6 +636,7 @@ export const operationalEventSchema = z
   });
 
 export type OperationalEventKind = (typeof operationalEventKindValues)[number];
+export type OperationalStage = (typeof operationalStageValues)[number];
 export type WebsiteIngestionStatus = (typeof websiteIngestionStatusValues)[number];
 export type MeasurementImportStatus = (typeof measurementImportStatusValues)[number];
 export type DiagnosisStatus = (typeof diagnosisStatusValues)[number];
@@ -514,12 +655,16 @@ export type LedgerTransitionSignal = z.infer<typeof ledgerTransitionSignalSchema
 export type ConnectorHealthSignal = z.infer<typeof connectorHealthSignalSchema>;
 export type QueueWorkerSignal = z.infer<typeof queueWorkerSignalSchema>;
 export type TenantAccessDenialSignal = z.infer<typeof tenantAccessDenialSignalSchema>;
+export type DataErasureSignal = z.infer<typeof dataErasureSignalSchema>;
+export type OperationalLifecycle = z.infer<typeof operationalLifecycleSchema>;
+export type OperationalReferences = z.infer<typeof operationalReferencesSchema>;
 
 export const operationalPrimitiveSchemas = {
   boundedCountSchema,
   durationMsSchema,
   safeCodeSchema,
   sha256Schema,
+  safeVersionRefSchema,
   eventIdSchema,
   correlationAliasSchema,
   scopeAliasSchema,

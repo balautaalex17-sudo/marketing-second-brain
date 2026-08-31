@@ -1,16 +1,25 @@
 # CI and Repository Governance Review
 
+**Reverified:** 2026-08-31
+
+**Remote `main`:** `6c3717480b5af3c137e296cc70d9da3197839838`
+
 ## Status
 
-`CI_READY_GOVERNANCE_BLOCKED`
+`CI_REQUIRED_CHECKS_PASS_GOVERNANCE_OPEN`
 
 The workflow defines stable `Integration checks / offline` and `Integration checks / database`
 contexts. Database CI rebuilds the committed migrations at the Candidate.4, Candidate.5/enum, M1
 staging, and final Experiment Ledger source boundaries instead of running historical contracts only
-on the latest schema.
+on the latest schema. Pull request
+[#2](https://github.com/balautaalex17-sudo/marketing-second-brain/pull/2) preserves those boundaries
+and adds hash-verified compatibility copies for the immutable Candidate.5 and Candidate.6 tests.
 
-The first GitHub execution of the corrected workflow is still pending. No CI result, approval, or
-protection state is fabricated in this report.
+Workflow run
+[`33380293471`](https://github.com/balautaalex17-sudo/marketing-second-brain/actions/runs/33380293471)
+passes both required jobs at commit `aec71e26003824a6003a94a223fa0c6e91f2d884`. The combined local
+gate passes 70 files and 761 tests. Read-only Settings inspection found no configured classic
+`main` branch protection; no protection mutation or approval is fabricated here.
 
 ## Boundary matrix
 
@@ -25,6 +34,61 @@ Migration `20260828211631_product_brain_user_confirmation_enum.sql` is committed
 Candidate.5. A reset through `20260828211632` therefore commits `USER_CONFIRMATION` in one migration
 before Candidate.5 consumes it in the next migration, matching PostgreSQL's enum rule.
 
+The ordered migration list has no later Candidate.4 migration after `20260825181500`. Candidate.4's
+test calls the public legacy context RPC that Candidate.6 moves to a private schema, so test 004 must
+run at the Candidate.4 boundary. The Candidate.5 migration blob at `HEAD` is
+`691bb230cdd110060afdd9da21b382a102f9e389`, identical to the blob at frozen implementation commit
+`0bb0a0de5eccf684bc67fadb6f07d838623f1171`; the separate enum migration fixed clean replay without
+rewriting Candidate.5.
+
+## First remote execution
+
+Run `33334499302` provides the first remote evidence for the corrected four-boundary workflow:
+
+| Job        | Result | Verified failure boundary                                                                                                                                |
+| ---------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `offline`  | Failed | 693 of 705 tests passed and 12 were skipped; A8 setup stopped at `Cannot pin A1 manifest hash for MC-A1-SRC-020`.                                        |
+| `database` | Failed | Historical boundary work reached the final source reset; Ledger migration `20260830230000` then failed at SQL alias `authorization`, before final pgTAP. |
+
+The offline failure was a cross-platform source-generation defect, not a workflow-order defect.
+`build-a8-seo-geo.mjs` preserved semantic subpack identifiers as uppercase `A1` and `A5`, then used
+that value directly as a directory name even though Git tracks lowercase `a1` and `a5` paths.
+Windows' case-insensitive filesystem hid the mismatch. The integration candidate lowercases only the
+filesystem segment and adds regression coverage while retaining uppercase semantic identifiers.
+
+The database failure belonged to the Experiment Ledger migration rather than CI orchestration. The
+integration candidate replaces the reserved `authorization` aliases and parenthesizes a second
+ambiguous `IS DISTINCT FROM CASE` expression found by PostgreSQL 17 staging execution. The corrected
+migration applied on nonproduction staging and its final suite passes 136/136. The workflow reached
+the intended source boundaries, so these source-parser fixes did not require a workflow-order edit.
+
+## Successful pull-request execution
+
+Three predecessor pull-request runs reached progressively later frozen-boundary privilege failures:
+
+- `33376386512`: Candidate.5 could not inspect `sources` as `service_role`;
+- `33378287105`: Candidate.5 next reached `ingestion_runs` without direct table access;
+- `33378960016`: Candidate.4 and Candidate.5 passed, then Candidate.6 reached the same historical
+  inspection mismatch.
+
+PostgreSQL checks table privileges before RLS. The frozen tests switch to `service_role` and directly
+inspect state, while the clean historical schemas intentionally grant that role RPC execution rather
+than general table reads. Editing the frozen SQL or migrations would invalidate their pinned history.
+The integration therefore verifies each frozen test's exact SHA-256, writes an ignored generated
+copy, and adds only the required `SELECT` grants inside its existing transaction. The grants roll
+back with the test; production privileges do not change.
+
+Run `33380293471` then passed every boundary:
+
+| Boundary                              |  Result |
+| ------------------------------------- | ------: |
+| Candidate.4                           |   93/93 |
+| Candidate.5 generated historical copy |   74/74 |
+| Candidate.6 through Measurement M1    | 299/299 |
+| Final M2, advisor, Decision, Ledger   | 179/179 |
+
+The parallel `offline` job passed 70/70 Vitest files, 761/761 tests, and the production build.
+
 ## GitHub governance blocker
 
 No external mutation was made.
@@ -32,14 +96,18 @@ No external mutation was made.
 - `gh auth status` could not run because `gh` is not installed or on `PATH`.
 - `where.exe gh` found no executable in the common GitHub CLI locations.
 - Neither `GH_TOKEN` nor `GITHUB_TOKEN` is present in the environment.
-- Without authenticated repository-administration access, current protection cannot be safely read,
-  compared, or strengthened.
+- The private repository's unauthenticated Actions and branch-metadata endpoints returned `404`, the
+  branch-protection endpoint returned `401`, and the rulesets endpoint returned `404`.
+- Live job evidence confirms both contexts passed in run `33380293471`. Read-only Settings
+  inspection found no configured classic branch-protection rule for `main`; explicit mutation
+  approval is still required before creating one.
 - A read-only remote query confirmed `origin/main` at
-  `eb834346d176525f21293aa03ca83c2e24ac0fef` and returned no remote tag refs.
+  `6c3717480b5af3c137e296cc70d9da3197839838` and returned no remote tag refs.
 
 ## Non-weakening administrator procedure
 
-Run this only as a repository administrator after the two CI contexts have completed at least once.
+Run this only as a repository administrator after confirming that the two CI contexts have
+completed successfully at least once.
 
 1. Install GitHub CLI, then authenticate with repository-administration access:
 
@@ -88,24 +156,27 @@ Run this only as a repository administrator after the two CI contexts have compl
 
 ## Local verification
 
-- `npx prettier --check .github/workflows/ci.yml STATE.md BACKLOG.md CHANGELOG.md docs/release/CURRENT_RELEASE_STATE.md reports/repository/CI_GOVERNANCE_2026-08-30.md`: passed; the workflow parses as YAML and all changed governance files match repository formatting.
+- `npx prettier --check .github/workflows/ci.yml docs/release/CURRENT_RELEASE_STATE.md reports/repository/CI_GOVERNANCE_2026-08-30.md`: passed; the workflow parses as YAML and all current governance files match repository formatting.
 - `npm run docs:check`: passed for all 40 required files and local links.
-- Focused CI-boundary assertions: passed for the stable job names and all four migration/test boundaries.
-- The complete local `npm run check` gate passed 63 Vitest files and 705 tests, every explicit Node
-  suite, candidate validator, type check, lint check, documentation check, and production build.
+- Focused CI-boundary assertions: passed for the stable job names, all four migration/test
+  boundaries, both historical materializers, the enum-before-Candidate.5 ordering, and frozen source
+  identity.
+- The eight-track integration's complete local `npm run check` gate passes 70 Vitest files and 761
+  tests, every explicit Node suite, candidate validator, type check, lint check, documentation
+  check, and production build.
 - Candidate.5 remained byte-for-byte unchanged; the Product Brain runtime suites passed 13/13 files
-  and 65/65 tests on both invocations reached by the gate.
-- This is local source evidence only. The GitHub jobs and the final database migration/pgTAP sequence
-  have not executed.
-- `docker --version` and `podman --version`: both commands are unavailable, so database resets and pgTAP could not execute locally.
+  and 67/67 tests on both invocations reached by the gate. Candidate.6 frozen SQL and migration also
+  remained unchanged.
+- Pull-request run `33380293471` passed both required jobs and all four database boundaries.
+- Local Docker engine access and `psql` remain unavailable, so the Ledger two-session concurrency
+  harness did not execute. Equivalent final-boundary nonproduction rollback pgTAP passes 179/179.
 - `git diff --check`: passed.
 
 ## Remaining release blockers
 
-- first real GitHub `offline` and `database` pass;
 - administrator-enforced non-weakening branch protection;
-- local Docker/Podman database parity;
-- Supabase advisor disposition;
+- local database parity and Ledger two-session concurrency;
+- Supabase advisor and private Ledger-table RLS disposition;
 - required human, rights/legal, and release-owner decisions;
 - authorized live model, provider, and customer evidence.
 

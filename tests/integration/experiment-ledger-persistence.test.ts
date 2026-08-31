@@ -188,6 +188,9 @@ describe("Experiment Ledger v0 persistence source contract", () => {
     expect(migration).toContain(
       "p_analysis #> '{next_decision,action_authorized}' is distinct from 'false'::jsonb",
     );
+    expect(migration).toMatch(
+      /analysis_validity'[\s\S]*?is distinct from\s*\(\s*case when v_expected_causal = 'INVALID_MEASUREMENT' then 'INVALID' else 'VALID' end\s*\) then/u,
+    );
     expect(migration).not.toMatch(
       /(?:->>\s*'(?:action_authorized|spend_authorized|required_for_scaling)'|#>>\s*'\{[^}]*,(?:action_authorized|spend_authorized|required_for_scaling)\}')/u,
     );
@@ -343,8 +346,9 @@ describe("Experiment Ledger v0 persistence source contract", () => {
     const migration = await loadMigration();
 
     expect(migration).toContain("product_brain_private.business_erasure_authorizations");
-    expect(migration).toContain("authorization.transaction_id = txid_current()");
-    expect(migration).toContain("authorization.actor_user_id = auth.uid()");
+    expect(migration).toContain("erasure_auth.transaction_id = txid_current()");
+    expect(migration).toContain("erasure_auth.actor_user_id = auth.uid()");
+    expect(migration).not.toMatch(/\bauthorization\s*(?:\n|\r|\s)*where\b/u);
     expect(migration).toContain("Experiment Ledger evidence and history are append-only.");
   });
 

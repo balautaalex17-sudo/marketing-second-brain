@@ -42,29 +42,62 @@ describe("Product Brain export and erasure service", () => {
       audit_receipt_retained: true,
     };
     const rpc = vi.fn().mockResolvedValue({ data: receipt, error: null });
+    const report = vi.fn().mockResolvedValue(null);
     createSupabaseServerClient.mockResolvedValue({ rpc });
 
     await expect(
-      eraseProductBrainBusiness({
-        businessId,
-        confirmation: `DELETE ${businessId}`,
-      }),
+      eraseProductBrainBusiness(
+        {
+          businessId,
+          confirmation: `DELETE ${businessId}`,
+        },
+        { operationalReporter: { report }, clockMs: () => 100 },
+      ),
     ).resolves.toEqual(receipt);
     expect(rpc).toHaveBeenCalledWith("erase_product_brain_business", {
       p_business_id: businessId,
       p_confirmation: `DELETE ${businessId}`,
     });
+    expect(report.mock.calls.map(([event]) => event.signal.status)).toEqual([
+      "STARTED",
+      "SUCCEEDED",
+    ]);
   });
 
   it("does not hide database authority failures", async () => {
     const rpc = vi.fn().mockResolvedValue({
       data: null,
-      error: { message: "Only a current business owner may erase Product Brain data." },
+      error: {
+        code: "42501",
+        message: "Only a current business owner may erase Product Brain data.",
+      },
     });
+    const report = vi.fn().mockResolvedValue(null);
     createSupabaseServerClient.mockResolvedValue({ rpc });
 
     await expect(
-      eraseProductBrainBusiness({ businessId, confirmation: `DELETE ${businessId}` }),
+      eraseProductBrainBusiness(
+        { businessId, confirmation: `DELETE ${businessId}` },
+        { operationalReporter: { report }, clockMs: () => 100 },
+      ),
     ).rejects.toThrow("Only a current business owner");
+    expect(report.mock.calls.map(([event]) => event.signal.status)).toEqual(["STARTED", "DENIED"]);
+  });
+
+  it("reports an invalid erasure receipt as a typed failure", async () => {
+    const rpc = vi.fn().mockResolvedValue({ data: { status: "ERASED" }, error: null });
+    const report = vi.fn().mockResolvedValue(null);
+    createSupabaseServerClient.mockResolvedValue({ rpc });
+
+    await expect(
+      eraseProductBrainBusiness(
+        { businessId, confirmation: `DELETE ${businessId}` },
+        { operationalReporter: { report }, clockMs: () => 100 },
+      ),
+    ).rejects.toThrow();
+    expect(report.mock.calls.map(([event]) => event.signal.status)).toEqual(["STARTED", "FAILED"]);
+    expect(report.mock.calls.at(-1)?.[0].signal.reason_code).toBe(
+      "BUSINESS_ERASURE_RECEIPT_INVALID",
+    );
   });
 });

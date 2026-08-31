@@ -2,11 +2,11 @@
 
 ## Purpose and boundary
 
-Track H calls `lib/product-brain/v0.1.1/website-ingestion.mjs` without changing it. The benchmark
-uses fixed synthetic HTML, a fixed clock, a fixed public test address, and an in-memory pinned
-transport. It evaluates the pure static-HTML candidate extractor and the bounded ingestion
-orchestrator. It does not execute the authenticated Inngest worker, PostgreSQL persistence or RLS,
-browser JavaScript rendering, live redirects, or the public network.
+Track H calls the current `lib/product-brain/v0.1.1/website-ingestion.mjs`. The benchmark uses fixed
+synthetic HTML, a fixed clock, a fixed public test address, and an in-memory pinned transport. It
+evaluates the pure static-HTML candidate extractor and the bounded ingestion orchestrator. It does
+not execute the authenticated Inngest worker, PostgreSQL persistence or RLS, browser JavaScript
+rendering, live redirects, or the public network.
 
 The expected labels are deterministic. Website-authored product, price, audience, offer, feature,
 documentation, and competitor claims are expected to remain `HYPOTHESIS` until review. An empty
@@ -49,6 +49,14 @@ it is never silently converted to a passing score.
 a JSONL failure registry, and a run manifest with SHA-256 hashes for the extractor, fixtures, and
 outputs. The fixed timestamp and stable ordering make two runs byte-for-byte repeatable.
 
+Extractor changes may update generated reports and extractor/output hashes. They must not update
+the manifest, fixtures, gold labels, or scoring logic; reporting-only benchmark changes must be
+called out explicitly. The v2 run keeps all frozen fixture hashes identical to the baseline.
+
+Non-gold structure and paraphrase cases live in the benchmark test file beside, but outside, the
+frozen manifest-driven run. They are a regression check against obvious fixture-specific rules, but
+they are not added to the frozen Track H metric denominators.
+
 ## Interpretation limits
 
 - Fact precision and recall measure review-candidate coverage. They do not authorize promotion to
@@ -59,3 +67,6 @@ outputs. The fixed timestamp and stable ordering make two runs byte-for-byte rep
   existing PB2 network-security tests or live authenticated staging evidence.
 - Synthetic fixtures expose reproducible weaknesses but do not estimate performance on the open
   web or customer websites.
+- A perfect frozen-fixture score means the fixed expectations are covered. It is not a claim of
+  perfect extraction, injection detection, contradiction detection, or calibration on unseen
+  websites.
