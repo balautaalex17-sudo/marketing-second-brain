@@ -38,9 +38,15 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 - Added privacy-safe observability lifecycle hooks across Product, Measurement, Decision, Diagnosis,
   Ledger, connectors, access denial, retry, and erasure. Production composition remains no-op with
   no approved transport, alias key, persistence, dashboard, alerting, or SLO approval.
-- Passed the final combined local gate: 68 Vitest files, 759 tests, all explicit Node suites,
+- Passed the final combined local gate: 70 Vitest files, 761 tests, all explicit Node suites,
   candidate validators, formatting, lint, strict TypeScript, documentation validation, and the
-  production build. A fresh pull-request CI run and enforced branch protection remain open.
+  production build.
+- Opened pull request #2 and passed both required GitHub jobs in run `33380293471`: offline repeats
+  the 70-file/761-test gate and build; database passes Candidate.4 93/93, Candidate.5 74/74,
+  Candidate.6 through M1 299/299, and the final M2/advisor/Decision/Ledger boundary 179/179. Added
+  SHA-256-pinned, rollback-only compatibility copies so the immutable Candidate.5 and Candidate.6
+  tests can inspect their historical state without changing frozen SQL or production privileges.
+  Enforced branch protection remains open.
 - Added the comprehensive
   [next-phase evidence report](reports/release/CLOSED_LOOP_NEXT_PHASE_2026-08-31.md), which records a
   72% whole-project roadmap estimate, `NO` for a real-business read-only pilot, and `NO` for

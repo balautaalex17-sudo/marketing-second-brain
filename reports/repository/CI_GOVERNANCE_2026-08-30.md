@@ -6,19 +6,20 @@
 
 ## Status
 
-`CI_SOURCE_REPAIRED_RERUN_PENDING_GOVERNANCE_OPEN`
+`CI_REQUIRED_CHECKS_PASS_GOVERNANCE_OPEN`
 
 The workflow defines stable `Integration checks / offline` and `Integration checks / database`
 contexts. Database CI rebuilds the committed migrations at the Candidate.4, Candidate.5/enum, M1
 staging, and final Experiment Ledger source boundaries instead of running historical contracts only
-on the latest schema. The corrected source is now committed on remote `main`.
+on the latest schema. Pull request
+[#2](https://github.com/balautaalex17-sudo/marketing-second-brain/pull/2) preserves those boundaries
+and adds hash-verified compatibility copies for the immutable Candidate.5 and Candidate.6 tests.
 
-Corrected workflow run
-[`33334499302`](https://github.com/balautaalex17-sudo/marketing-second-brain/actions/runs/33334499302)
-executed on `main`; both required jobs failed. The two source defects are fixed on
-`integrate/closed-loop-next-phase-20260831`, whose combined local gate passes 68 files and 759
-tests. A fresh pull-request run is pending. Read-only Settings inspection found no configured
-classic `main` branch protection; no protection mutation or approval is fabricated here.
+Workflow run
+[`33380293471`](https://github.com/balautaalex17-sudo/marketing-second-brain/actions/runs/33380293471)
+passes both required jobs at commit `aec71e26003824a6003a94a223fa0c6e91f2d884`. The combined local
+gate passes 70 files and 761 tests. Read-only Settings inspection found no configured classic
+`main` branch protection; no protection mutation or approval is fabricated here.
 
 ## Boundary matrix
 
@@ -59,7 +60,34 @@ The database failure belonged to the Experiment Ledger migration rather than CI 
 integration candidate replaces the reserved `authorization` aliases and parenthesizes a second
 ambiguous `IS DISTINCT FROM CASE` expression found by PostgreSQL 17 staging execution. The corrected
 migration applied on nonproduction staging and its final suite passes 136/136. The workflow reached
-the intended source boundaries, so no `.github/workflows/ci.yml` edit was made.
+the intended source boundaries, so these source-parser fixes did not require a workflow-order edit.
+
+## Successful pull-request execution
+
+Three predecessor pull-request runs reached progressively later frozen-boundary privilege failures:
+
+- `33376386512`: Candidate.5 could not inspect `sources` as `service_role`;
+- `33378287105`: Candidate.5 next reached `ingestion_runs` without direct table access;
+- `33378960016`: Candidate.4 and Candidate.5 passed, then Candidate.6 reached the same historical
+  inspection mismatch.
+
+PostgreSQL checks table privileges before RLS. The frozen tests switch to `service_role` and directly
+inspect state, while the clean historical schemas intentionally grant that role RPC execution rather
+than general table reads. Editing the frozen SQL or migrations would invalidate their pinned history.
+The integration therefore verifies each frozen test's exact SHA-256, writes an ignored generated
+copy, and adds only the required `SELECT` grants inside its existing transaction. The grants roll
+back with the test; production privileges do not change.
+
+Run `33380293471` then passed every boundary:
+
+| Boundary                              |  Result |
+| ------------------------------------- | ------: |
+| Candidate.4                           |   93/93 |
+| Candidate.5 generated historical copy |   74/74 |
+| Candidate.6 through Measurement M1    | 299/299 |
+| Final M2, advisor, Decision, Ledger   | 179/179 |
+
+The parallel `offline` job passed 70/70 Vitest files, 761/761 tests, and the production build.
 
 ## GitHub governance blocker
 
@@ -70,9 +98,9 @@ No external mutation was made.
 - Neither `GH_TOKEN` nor `GITHUB_TOKEN` is present in the environment.
 - The private repository's unauthenticated Actions and branch-metadata endpoints returned `404`, the
   branch-protection endpoint returned `401`, and the rulesets endpoint returned `404`.
-- Live job evidence was supplied separately for run `33334499302`. Later read-only Settings
-  inspection found no configured classic branch-protection rule for `main`; protection still must
-  not be changed until both contexts pass and explicit mutation approval is present.
+- Live job evidence confirms both contexts passed in run `33380293471`. Read-only Settings
+  inspection found no configured classic branch-protection rule for `main`; explicit mutation
+  approval is still required before creating one.
 - A read-only remote query confirmed `origin/main` at
   `6c3717480b5af3c137e296cc70d9da3197839838` and returned no remote tag refs.
 
@@ -131,21 +159,21 @@ completed successfully at least once.
 - `npx prettier --check .github/workflows/ci.yml docs/release/CURRENT_RELEASE_STATE.md reports/repository/CI_GOVERNANCE_2026-08-30.md`: passed; the workflow parses as YAML and all current governance files match repository formatting.
 - `npm run docs:check`: passed for all 40 required files and local links.
 - Focused CI-boundary assertions: passed for the stable job names, all four migration/test
-  boundaries, the enum-before-Candidate.5 ordering, and Candidate.5 frozen-blob identity.
-- The eight-track integration's complete local `npm run check` gate passes 68 Vitest files and 759
+  boundaries, both historical materializers, the enum-before-Candidate.5 ordering, and frozen source
+  identity.
+- The eight-track integration's complete local `npm run check` gate passes 70 Vitest files and 761
   tests, every explicit Node suite, candidate validator, type check, lint check, documentation
   check, and production build.
 - Candidate.5 remained byte-for-byte unchanged; the Product Brain runtime suites passed 13/13 files
-  and 65/65 tests on both invocations reached by the gate.
-- Remote run `33334499302` failed both required jobs. The database job reached but did not complete
-  the final migration/pgTAP boundary.
+  and 67/67 tests on both invocations reached by the gate. Candidate.6 frozen SQL and migration also
+  remained unchanged.
+- Pull-request run `33380293471` passed both required jobs and all four database boundaries.
 - Local Docker engine access and `psql` remain unavailable, so the Ledger two-session concurrency
   harness did not execute. Equivalent final-boundary nonproduction rollback pgTAP passes 179/179.
 - `git diff --check`: passed.
 
 ## Remaining release blockers
 
-- successful GitHub `offline` and `database` rerun;
 - administrator-enforced non-weakening branch protection;
 - local database parity and Ledger two-session concurrency;
 - Supabase advisor and private Ledger-table RLS disposition;
