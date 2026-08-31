@@ -4,6 +4,8 @@ import {
   operationalDataClassification,
   operationalObservabilitySchemaVersion,
   type OperationalEvent,
+  type OperationalLifecycle,
+  type OperationalReferences,
   type OperationalSignal,
 } from "./contracts";
 import { parsePrivacySafeOperationalEvent } from "./privacy";
@@ -20,6 +22,8 @@ export const noOpOperationalTransport: OperationalTransport = Object.freeze({
 export interface OperationalEventContext {
   readonly correlationAlias?: string;
   readonly scopeAlias?: string;
+  readonly lifecycle?: OperationalLifecycle;
+  readonly references?: OperationalReferences;
 }
 
 export interface OperationalEmitter {
@@ -51,6 +55,8 @@ export function createOperationalEmitter(
         data_classification: operationalDataClassification,
         ...(context.correlationAlias ? { correlation_alias: context.correlationAlias } : {}),
         ...(context.scopeAlias ? { scope_alias: context.scopeAlias } : {}),
+        ...(context.lifecycle ? { lifecycle: context.lifecycle } : {}),
+        ...(context.references ? { references: context.references } : {}),
         signal,
       });
       await transport.emit(event);

@@ -28,6 +28,7 @@ import {
   type ConnectorStagingRecord,
 } from "@/lib/measurement/connectors";
 import { prepareMeasurementManualImport } from "@/lib/measurement/persistence";
+import type { OperationalReportInput, OperationalReporter } from "@/lib/observability";
 import {
   adCostSimulator,
   billingSimulator,
@@ -92,6 +93,27 @@ describe("Measurement connector conformance command", () => {
     const serialized = JSON.stringify(machineReport);
     expect(JSON.parse(serialized)).toEqual(machineReport);
     process.stdout.write(`MEASUREMENT_CONNECTOR_CONFORMANCE_REPORT=${serialized}\n`);
+  });
+
+  it("reports the synthetic fetch, staging, and reconciliation lifecycle", async () => {
+    const reported: OperationalReportInput[] = [];
+    const operationalReporter: OperationalReporter = {
+      async report(input) {
+        reported.push(input);
+        return null;
+      },
+    };
+
+    await runConnectorConformance(productAnalyticsSimulator, {
+      evaluatedAt,
+      operationalReporter,
+    });
+
+    expect(reported.map((input) => input.stage)).toEqual(["FETCH", "STAGE", "RECONCILE"]);
+    expect(reported.map((input) => input.signal.status)).toEqual(["STARTED", "STARTED", "HEALTHY"]);
+    expect(
+      reported.every((input) => input.correlationReference === reported[0]?.correlationReference),
+    ).toBe(true);
   });
 });
 

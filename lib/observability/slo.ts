@@ -276,7 +276,7 @@ export function deriveOperationalSloCounters(
 ): OperationalSloCounters {
   const events = eventInputs.map(parsePrivacySafeOperationalEvent);
   const terminalContextBuilds = events.filter(
-    (event) => event.signal.event_kind === "CONTEXT_BUILD",
+    (event) => event.signal.event_kind === "CONTEXT_BUILD" && event.signal.status !== "STARTED",
   );
   const evaluatedImports = events.filter(
     (event) =>
@@ -301,7 +301,9 @@ export function deriveOperationalSloCounters(
   const tenantDenials = events.filter(
     (event) => event.signal.event_kind === "TENANT_ACCESS_DENIAL",
   );
-  const diagnoses = events.filter((event) => event.signal.event_kind === "DIAGNOSTICIAN");
+  const diagnoses = events.filter(
+    (event) => event.signal.event_kind === "DIAGNOSTICIAN" && event.signal.status !== "STARTED",
+  );
 
   return countersSchema.parse({
     contextBuildAttempts: terminalContextBuilds.length,

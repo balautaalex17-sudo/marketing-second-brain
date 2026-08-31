@@ -1,6 +1,7 @@
 import {
   connectorHealthSignalSchema,
   contextBuildSignalSchema,
+  dataErasureSignalSchema,
   diagnosticianSignalSchema,
   ledgerTransitionSignalSchema,
   measurementImportSignalSchema,
@@ -13,6 +14,7 @@ import {
   type AffectedUse,
   type ConnectorHealthSignal,
   type ContextBuildSignal,
+  type DataErasureSignal,
   type DiagnosisStatus,
   type DiagnosticianSignal,
   type ExperimentState,
@@ -148,6 +150,7 @@ export interface SnapshotProjectionInput {
   readonly status: SnapshotSignal["status"];
   readonly revision: number;
   readonly recordCount: number;
+  readonly durationMs?: number;
   readonly reasonCode?: string;
 }
 
@@ -158,6 +161,7 @@ export function projectSnapshotStatus(input: SnapshotProjectionInput): SnapshotS
     revision: input.revision,
     record_count: input.recordCount,
     hash_algorithm: "SHA-256",
+    ...(input.durationMs === undefined ? {} : { duration_ms: input.durationMs }),
     ...(input.reasonCode === undefined ? {} : { reason_code: input.reasonCode }),
   });
 }
@@ -196,6 +200,22 @@ export interface LedgerTransitionProjectionInput {
   readonly applied: boolean;
   readonly durationMs?: number;
   readonly rejectionCode?: string;
+}
+
+export interface LedgerTransitionStartedProjectionInput {
+  readonly fromState: ExperimentState;
+  readonly toState: ExperimentState;
+}
+
+export function projectLedgerTransitionStarted(
+  input: LedgerTransitionStartedProjectionInput,
+): LedgerTransitionSignal {
+  return ledgerTransitionSignalSchema.parse({
+    event_kind: "LEDGER_TRANSITION",
+    status: "STARTED",
+    from_state: input.fromState,
+    to_state: input.toState,
+  });
 }
 
 export function projectLedgerTransitionStatus(
@@ -289,5 +309,24 @@ export function projectTenantAccessDenialStatus(
     boundary: input.boundary,
     attempted_operation: input.attemptedOperation,
     reason_code: input.reasonCode,
+  });
+}
+
+export interface DataErasureProjectionInput {
+  readonly status: DataErasureSignal["status"];
+  readonly deletedRecordCount: number;
+  readonly auditReceiptRetained: boolean;
+  readonly durationMs?: number;
+  readonly reasonCode?: string;
+}
+
+export function projectDataErasureStatus(input: DataErasureProjectionInput): DataErasureSignal {
+  return dataErasureSignalSchema.parse({
+    event_kind: "DATA_ERASURE",
+    status: input.status,
+    deleted_record_count: input.deletedRecordCount,
+    audit_receipt_retained: input.auditReceiptRetained,
+    ...(input.durationMs === undefined ? {} : { duration_ms: input.durationMs }),
+    ...(input.reasonCode === undefined ? {} : { reason_code: input.reasonCode }),
   });
 }

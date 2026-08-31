@@ -3,6 +3,15 @@ import { RetryAfterError } from "inngest";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import {
+  boundedOperationalDuration,
+  asBestEffortOperationalReporter,
+  operationalErrorCode,
+  projectQueueWorkerStatus,
+  projectWebsiteIngestionStatus,
+  reportOperationally,
+  type OperationalReporter,
+} from "@/lib/observability";
+import {
   createWebsiteAuthorization,
   fetchAuthorizedWebsite,
   type WebsiteAuthorization,
@@ -334,6 +343,39 @@ export interface WebsiteWorkerOptions {
   readonly now?: Date | string | (() => Date | string);
   readonly leaseOwner?: string;
   readonly terminalFailure?: boolean;
+  readonly operationalReporter?: OperationalReporter;
+  readonly attempt?: number;
+  readonly maxRetries?: number;
+  readonly clockMs?: () => number;
+}
+
+function completedPageCount(plan: readonly WebsitePagePlanEntry[]): number {
+  return plan.filter((page) => page.state === "STAGED" || page.state === "UNCHANGED").length;
+}
+
+function persistedRetryCount(plan: readonly WebsitePagePlanEntry[]): number {
+  return plan.reduce(
+    (total, page) => total + (Number.isInteger(page.retry_count) ? (page.retry_count ?? 0) : 0),
+    0,
+  );
+}
+
+async function reportWebsiteStatus(
+  reporter: OperationalReporter,
+  run: WebsiteIngestionRun,
+  input: Parameters<typeof projectWebsiteIngestionStatus>[0],
+  stage: "CLAIM" | "PROCESS" | "RETRY" | "TERMINAL",
+  attempt: number,
+): Promise<void> {
+  await reportOperationally(reporter, () => ({
+    correlationReference: `website-ingestion:${run.id}`,
+    stage,
+    attempt,
+    scope: { tenantId: run.tenant_id, businessId: run.business_id },
+    versionRefs: [PARSER_VERSION],
+    artifactHashes: [PARSER_SHA256],
+    signal: projectWebsiteIngestionStatus(input),
+  }));
 }
 
 interface FetchedPage {
@@ -364,6 +406,11 @@ async function processRun(
   options: WebsiteWorkerOptions,
 ): Promise<WebsiteWorkerResult> {
   const adapter = options.adapter ?? createSupabaseWebsiteWorkerAdapter();
+  const reporter = asBestEffortOperationalReporter(options.operationalReporter);
+  const attempt = Math.max(1, Math.trunc(options.attempt ?? 1));
+  const maxRetries = Math.max(attempt, Math.trunc(options.maxRetries ?? 3));
+  const clockMs = options.clockMs ?? Date.now;
+  const startedAtMs = clockMs();
   const leaseOwner = options.leaseOwner ?? `product-brain-worker:${process.pid}:${randomUUID()}`;
   const claimed = await adapter.claim(runId, leaseOwner);
   if (!claimed) return { runId, status: "SKIPPED", pagesProcessed: 0, candidatesStaged: 0 };
@@ -375,12 +422,55 @@ async function processRun(
         ? Math.max(parsedExpiry + 1_000, Date.now() + 1_000)
         : Date.now() + 121_000,
     );
+    await reportWebsiteStatus(
+      reporter,
+      run,
+      {
+        status: "LEASE_HELD",
+        pagesPlanned: run.planned_pages.length,
+        pagesProcessed: completedPageCount(run.planned_pages),
+        candidatesStaged: 0,
+        retryCount: persistedRetryCount(run.planned_pages),
+      },
+      "CLAIM",
+      attempt,
+    );
+    await reportOperationally(reporter, () => ({
+      correlationReference: `website-ingestion:${run.id}`,
+      stage: "RETRY",
+      attempt,
+      scope: { tenantId: run.tenant_id, businessId: run.business_id },
+      versionRefs: [PARSER_VERSION],
+      artifactHashes: [PARSER_SHA256],
+      signal: projectQueueWorkerStatus({
+        outcome: "PENDING",
+        queueLagMs: 0,
+        lagThresholdMs: 0,
+        retryCount: Math.min(maxRetries, Math.max(1, attempt)),
+        maxRetries,
+        retryAfterMs: Math.max(0, retryAt.getTime() - clockMs()),
+      }),
+    }));
     throw new RetryAfterError(
       "Website ingestion is owned by another active lease; retry after its recovery window.",
       retryAt,
     );
   }
   if (run.status !== "RUNNING") {
+    await reportWebsiteStatus(
+      reporter,
+      run,
+      {
+        status: run.status === "CANCELLED" ? "CANCELLED" : "SKIPPED",
+        pagesPlanned: run.planned_pages.length,
+        pagesProcessed: completedPageCount(run.planned_pages),
+        candidatesStaged: 0,
+        retryCount: persistedRetryCount(run.planned_pages),
+        durationMs: boundedOperationalDuration(startedAtMs, clockMs()),
+      },
+      "TERMINAL",
+      attempt,
+    );
     return {
       runId,
       status: run.status === "CANCELLED" ? "CANCELLED" : "SKIPPED",
@@ -392,6 +482,21 @@ async function processRun(
   const authorization = buildPageAuthorization(run);
   const prefetched = new Map<string, FetchedPage>();
   let plan = run.planned_pages;
+  await reportWebsiteStatus(
+    reporter,
+    run,
+    {
+      status: "RUNNING",
+      pagesPlanned: plan.length,
+      pagesProcessed: completedPageCount(plan),
+      candidatesStaged: 0,
+      retryCount: persistedRetryCount(plan),
+    },
+    "PROCESS",
+    attempt,
+  );
+  let pagesProcessed = 0;
+  let candidatesStaged = 0;
   try {
     if (!run.plan_initialized) {
       const homepage = await fetchPage(authorization, run.canonical_url, options);
@@ -419,8 +524,6 @@ async function processRun(
       );
     }
 
-    let pagesProcessed = 0;
-    let candidatesStaged = 0;
     for (const planned of plan) {
       if (planned.state === "STAGED" || planned.state === "UNCHANGED") continue;
       if (planned.state !== "PENDING") {
@@ -486,12 +589,40 @@ async function processRun(
       candidatesStaged += Number(checkpoint.inserted_candidates ?? 0);
     }
     await adapter.finish(run.id, run.lease_token, "SUCCEEDED", null);
+    await reportWebsiteStatus(
+      reporter,
+      run,
+      {
+        status: "SUCCEEDED",
+        pagesPlanned: plan.length,
+        pagesProcessed: completedPageCount(plan) + pagesProcessed,
+        candidatesStaged,
+        retryCount: persistedRetryCount(plan),
+        durationMs: boundedOperationalDuration(startedAtMs, clockMs()),
+      },
+      "TERMINAL",
+      attempt,
+    );
     return { runId: run.id, status: "SUCCEEDED", pagesProcessed, candidatesStaged };
   } catch (error) {
     if (isCancellationError(error)) {
       await adapter
         .finish(run.id, run.lease_token, "CANCELLED", "CANCELLED_BY_USER")
         .catch(() => undefined);
+      await reportWebsiteStatus(
+        reporter,
+        run,
+        {
+          status: "CANCELLED",
+          pagesPlanned: plan.length,
+          pagesProcessed: completedPageCount(plan) + pagesProcessed,
+          candidatesStaged,
+          retryCount: persistedRetryCount(plan),
+          durationMs: boundedOperationalDuration(startedAtMs, clockMs()),
+        },
+        "TERMINAL",
+        attempt,
+      );
       return { runId: run.id, status: "CANCELLED", pagesProcessed: 0, candidatesStaged: 0 };
     }
     if (options.terminalFailure) {
@@ -507,6 +638,40 @@ async function processRun(
         )
         .catch(() => undefined);
     }
+    const errorCode = operationalErrorCode(error, "WEBSITE_INGESTION_FAILED");
+    if (options.terminalFailure) {
+      await reportWebsiteStatus(
+        reporter,
+        run,
+        {
+          status: "FAILED",
+          pagesPlanned: plan.length,
+          pagesProcessed: completedPageCount(plan) + pagesProcessed,
+          candidatesStaged,
+          retryCount: persistedRetryCount(plan),
+          durationMs: boundedOperationalDuration(startedAtMs, clockMs()),
+          errorCode,
+        },
+        "TERMINAL",
+        attempt,
+      );
+    }
+    await reportOperationally(reporter, () => ({
+      correlationReference: `website-ingestion:${run.id}`,
+      stage: options.terminalFailure ? "TERMINAL" : "RETRY",
+      attempt,
+      scope: { tenantId: run.tenant_id, businessId: run.business_id },
+      versionRefs: [PARSER_VERSION],
+      artifactHashes: [PARSER_SHA256],
+      signal: projectQueueWorkerStatus({
+        outcome: options.terminalFailure ? "EXHAUSTED" : "PENDING",
+        queueLagMs: 0,
+        lagThresholdMs: 0,
+        retryCount: options.terminalFailure ? maxRetries : Math.min(maxRetries, attempt),
+        maxRetries,
+        reasonCode: options.terminalFailure ? errorCode : undefined,
+      }),
+    }));
     throw error;
   }
 }
@@ -527,7 +692,10 @@ export function processProductBrainWebsiteIngestion(
 /** Terminal Inngest failures reclaim the run and close it through the same lease authority. */
 export async function failProductBrainWebsiteIngestion(
   runId: string,
-  options: Pick<WebsiteWorkerOptions, "adapter" | "leaseOwner"> = {},
+  options: Pick<
+    WebsiteWorkerOptions,
+    "adapter" | "leaseOwner" | "operationalReporter" | "attempt" | "maxRetries" | "clockMs"
+  > = {},
 ): Promise<void> {
   const adapter = options.adapter ?? createSupabaseWebsiteWorkerAdapter();
   const claimed = await adapter.claim(
@@ -536,4 +704,39 @@ export async function failProductBrainWebsiteIngestion(
   );
   if (!claimed || claimed.status !== "RUNNING" || !claimed.lease_token) return;
   await adapter.finish(claimed.id, claimed.lease_token, "FAILED", "WEBSITE_INGESTION_FAILED");
+  const reporter = asBestEffortOperationalReporter(options.operationalReporter);
+  const attempt = Math.max(1, Math.trunc(options.attempt ?? options.maxRetries ?? 3));
+  const maxRetries = Math.max(attempt, Math.trunc(options.maxRetries ?? 3));
+  const run = normalizeRun(claimed);
+  await reportWebsiteStatus(
+    reporter,
+    run,
+    {
+      status: "FAILED",
+      pagesPlanned: claimed.planned_pages.length,
+      pagesProcessed: completedPageCount(claimed.planned_pages),
+      candidatesStaged: 0,
+      retryCount: persistedRetryCount(claimed.planned_pages),
+      durationMs: 0,
+      errorCode: "WEBSITE_INGESTION_FAILED",
+    },
+    "TERMINAL",
+    attempt,
+  );
+  await reportOperationally(reporter, () => ({
+    correlationReference: `website-ingestion:${run.id}`,
+    stage: "TERMINAL",
+    attempt,
+    scope: { tenantId: run.tenant_id, businessId: run.business_id },
+    versionRefs: [PARSER_VERSION],
+    artifactHashes: [PARSER_SHA256],
+    signal: projectQueueWorkerStatus({
+      outcome: "EXHAUSTED",
+      queueLagMs: 0,
+      lagThresholdMs: 0,
+      retryCount: maxRetries,
+      maxRetries,
+      reasonCode: "WEBSITE_INGESTION_FAILED",
+    }),
+  }));
 }

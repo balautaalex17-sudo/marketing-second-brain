@@ -2,6 +2,14 @@ import http from "node:http";
 import https from "node:https";
 import net from "node:net";
 
+import {
+  boundedOperationalDuration,
+  asBestEffortOperationalReporter,
+  projectConnectorHealthStatus,
+  reportOperationally,
+  type OperationalReporter,
+} from "@/lib/observability";
+
 import { canonicalJson } from "../snapshot";
 import {
   ConnectorCheckpointRefusedError,
@@ -601,13 +609,39 @@ function emptySummary(): Record<ConnectorConformanceStatus, number> {
 
 export async function runConnectorConformance<TRawRecord>(
   fixture: ConnectorConformanceFixture<TRawRecord>,
-  options: { readonly evaluatedAt?: string } = {},
+  options: {
+    readonly evaluatedAt?: string;
+    readonly operationalReporter?: OperationalReporter;
+    readonly clockMs?: () => number;
+  } = {},
 ): Promise<ConnectorConformanceReport> {
+  const reporter = asBestEffortOperationalReporter(options.operationalReporter);
+  const clockMs = options.clockMs ?? Date.now;
+  const startedAtMs = clockMs();
   assertConformance(
     fixture.fixtureMode === "SYNTHETIC_LOCAL",
     "Conformance must run against a synthetic local fixture.",
   );
   const identityConnector = fixture.createConnector();
+  const correlationReference = `measurement-connector:${fixture.context.connectionId}:${identityConnector.identity.id}`;
+  const scope = {
+    tenantId: fixture.context.tenantId,
+    businessId: fixture.context.businessId,
+  };
+  await reportOperationally(reporter, () => ({
+    correlationReference,
+    stage: "FETCH",
+    scope,
+    versionRefs: [identityConnector.identity.version, identityConnector.identity.contractVersion],
+    signal: projectConnectorHealthStatus({
+      status: "STARTED",
+      authenticationState: "UNKNOWN",
+      rateLimitState: "UNKNOWN",
+      schemaDriftState: "UNKNOWN",
+      watermarkStatus: "UNAVAILABLE",
+      reconciliationStatus: "UNAVAILABLE",
+    }),
+  }));
   assertConformance(
     !connectorTextRequiresRedaction(
       canonicalJson(identityConnector.identity),
@@ -619,13 +653,27 @@ export async function runConnectorConformance<TRawRecord>(
   for (const caseId of connectorConformanceCaseValues) {
     cases.push(await runCase(caseId, fixture, identityConnector));
   }
+  await reportOperationally(reporter, () => ({
+    correlationReference,
+    stage: "STAGE",
+    scope,
+    versionRefs: [identityConnector.identity.version, identityConnector.identity.contractVersion],
+    signal: projectConnectorHealthStatus({
+      status: "STARTED",
+      authenticationState: "UNKNOWN",
+      rateLimitState: "UNKNOWN",
+      schemaDriftState: "UNKNOWN",
+      watermarkStatus: "UNAVAILABLE",
+      reconciliationStatus: "UNAVAILABLE",
+    }),
+  }));
 
   const summary = emptySummary();
   for (const result of cases) summary[result.status] += 1;
   const status: ConnectorConformanceStatus =
     summary.FAIL > 0 ? "FAIL" : summary.BLOCKED_BY_PROVIDER > 0 ? "BLOCKED_BY_PROVIDER" : "PASS";
 
-  return {
+  const report: ConnectorConformanceReport = {
     schemaVersion: measurementConnectorReportVersion,
     connector: identityConnector.identity,
     fixtureMode: fixture.fixtureMode,
@@ -639,4 +687,38 @@ export async function runConnectorConformance<TRawRecord>(
     canonicalWrites: false,
     actionsEnabled: false,
   };
+  const operationalStatus =
+    status === "PASS" ? "HEALTHY" : status === "BLOCKED_BY_PROVIDER" ? "DEGRADED" : "BLOCKED";
+  await reportOperationally(reporter, () => ({
+    correlationReference,
+    stage: "RECONCILE",
+    scope,
+    versionRefs: [identityConnector.identity.version, identityConnector.identity.contractVersion],
+    signal: projectConnectorHealthStatus({
+      status: operationalStatus,
+      authenticationState: status === "PASS" ? "AUTHENTICATED" : "UNKNOWN",
+      rateLimitState: status === "PASS" ? "AVAILABLE" : "UNKNOWN",
+      schemaDriftState: status === "PASS" ? "STABLE" : "UNKNOWN",
+      watermarkStatus: identityConnector.capabilities.has("SOURCE_WATERMARKS")
+        ? status === "PASS"
+          ? "COMPLETE"
+          : "UNAVAILABLE"
+        : "UNAVAILABLE",
+      reconciliationStatus: identityConnector.capabilities.has("RECONCILIATION")
+        ? status === "PASS"
+          ? "MATCH"
+          : "UNAVAILABLE"
+        : "UNAVAILABLE",
+      issueCodes:
+        status === "PASS"
+          ? []
+          : [
+              status === "BLOCKED_BY_PROVIDER"
+                ? "CONNECTOR_PROVIDER_BLOCKED"
+                : "CONNECTOR_CONFORMANCE_FAILED",
+            ],
+      durationMs: boundedOperationalDuration(startedAtMs, clockMs()),
+    }),
+  }));
+  return report;
 }
