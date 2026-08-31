@@ -46,7 +46,10 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
   Candidate.6 through M1 299/299, and the final M2/advisor/Decision/Ledger boundary 179/179. Added
   SHA-256-pinned, rollback-only compatibility copies so the immutable Candidate.5 and Candidate.6
   tests can inspect their historical state without changing frozen SQL or production privileges.
-  Enforced branch protection remains open.
+- Repeated both passing jobs in final run `33381353961` and merged pull request #2 to `main` as
+  `07cbf1b6e27c566de7d91e0451cd8e7977f622fc`. GitHub reported that branch protection would not be
+  enforced on the current private personal repository plan, so no ineffective rule was saved.
+  Production deployment and consequential actions remain disabled.
 - Added the comprehensive
   [next-phase evidence report](reports/release/CLOSED_LOOP_NEXT_PHASE_2026-08-31.md), which records a
   72% whole-project roadmap estimate, `NO` for a real-business read-only pilot, and `NO` for

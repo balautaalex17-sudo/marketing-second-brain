@@ -1,19 +1,19 @@
 # Current Release State
 
 **Verified:** 2026-08-31
-**Remote `main`:** `6c3717480b5af3c137e296cc70d9da3197839838`, confirmed with a read-only
-`git ls-remote` query
+**Integration merge on remote `main`:** `07cbf1b6e27c566de7d91e0451cd8e7977f622fc`
 **Production deployment:** No
 **Consequential actions:** Disabled
 
-The previously local 2026-08-30 candidate is now on remote `main`. The eight-track next-phase
-candidate is on
-[`integrate/closed-loop-next-phase-20260831`](https://github.com/balautaalex17-sudo/marketing-second-brain/pull/2).
-Pull-request workflow run
-[`33380293471`](https://github.com/balautaalex17-sudo/marketing-second-brain/actions/runs/33380293471)
-passes both required jobs at verified CI head `aec71e26003824a6003a94a223fa0c6e91f2d884`. The
-candidate has not been merged to `main`, tagged, or deployed. Read-only inspection found no
-configured classic `main` protection; no branch-protection mutation has been made.
+The eight-track next-phase candidate was merged through
+[`pull request #2`](https://github.com/balautaalex17-sudo/marketing-second-brain/pull/2) to remote
+`main`. Final pull-request workflow run
+[`33381353961`](https://github.com/balautaalex17-sudo/marketing-second-brain/actions/runs/33381353961)
+passes both required jobs at verified integration head
+`ec213b2aaecf93a4fb81038400c8aaf7ef7ecbb9`. The source is merged, but it has not been tagged or
+deployed. GitHub reported that classic protection would not be enforced on the current private
+personal repository plan; the user chose not to save an ineffective rule, so `main` remains
+unprotected.
 
 ## Release identity
 
@@ -69,7 +69,7 @@ complete local `npm run check` gate passes 70 Vitest files and 761 tests, all ex
 candidate validators, and the production build. The focused connector command passes 4 files and
 64 tests without network calls or writes. Final-boundary nonproduction pgTAP passes 179/179.
 
-GitHub run `33380293471` passes both required jobs:
+GitHub run `33381353961` passes both required jobs:
 
 - `offline`: 70/70 Vitest files, 761/761 tests, and the production build pass;
 - `database`: Candidate.4 passes 93/93, Candidate.5 passes 74/74, Candidate.6 through Measurement M1
@@ -88,8 +88,9 @@ semantic identifiers, renaming the Ledger SQL aliases, and parenthesizing the am
 privileges in frozen Candidate.5 and Candidate.6 role-switching assertions. The hash-pinned,
 rollback-only compatibility materializers fixed that CI-only inspection boundary without changing
 the frozen artifacts. Read-only repository inspection found no classic `main` branch protection.
-The required contexts have now passed, but governance mutation still needs explicit approval. See the
-[CI governance report](../../reports/repository/CI_GOVERNANCE_2026-08-30.md).
+The required contexts passed, but GitHub will not enforce classic protection on this private
+personal repository until it moves to a Team or Enterprise organization. No ineffective rule was
+saved. See the [CI governance report](../../reports/repository/CI_GOVERNANCE_2026-08-30.md).
 
 ## Evidence boundaries
 

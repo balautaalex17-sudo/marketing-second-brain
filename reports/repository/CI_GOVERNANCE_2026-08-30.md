@@ -2,11 +2,11 @@
 
 **Reverified:** 2026-08-31
 
-**Remote `main`:** `6c3717480b5af3c137e296cc70d9da3197839838`
+**Integration merge on remote `main`:** `07cbf1b6e27c566de7d91e0451cd8e7977f622fc`
 
 ## Status
 
-`CI_REQUIRED_CHECKS_PASS_GOVERNANCE_OPEN`
+`CI_REQUIRED_CHECKS_PASS_MERGED_PROTECTION_PLAN_BLOCKED`
 
 The workflow defines stable `Integration checks / offline` and `Integration checks / database`
 contexts. Database CI rebuilds the committed migrations at the Candidate.4, Candidate.5/enum, M1
@@ -15,11 +15,12 @@ on the latest schema. Pull request
 [#2](https://github.com/balautaalex17-sudo/marketing-second-brain/pull/2) preserves those boundaries
 and adds hash-verified compatibility copies for the immutable Candidate.5 and Candidate.6 tests.
 
-Workflow run
-[`33380293471`](https://github.com/balautaalex17-sudo/marketing-second-brain/actions/runs/33380293471)
-passes both required jobs at commit `aec71e26003824a6003a94a223fa0c6e91f2d884`. The combined local
-gate passes 70 files and 761 tests. Read-only Settings inspection found no configured classic
-`main` branch protection; no protection mutation or approval is fabricated here.
+Final workflow run
+[`33381353961`](https://github.com/balautaalex17-sudo/marketing-second-brain/actions/runs/33381353961)
+passes both required jobs at commit `ec213b2aaecf93a4fb81038400c8aaf7ef7ecbb9`. Pull request #2 is
+merged to `main`, and the combined local gate passes 70 files and 761 tests. Settings inspection
+found no classic protection or ruleset. GitHub stated that a saved rule would not be enforced on the
+current private personal repository plan, so the user chose not to save an ineffective rule.
 
 ## Boundary matrix
 
@@ -88,26 +89,30 @@ Run `33380293471` then passed every boundary:
 | Final M2, advisor, Decision, Ledger   | 179/179 |
 
 The parallel `offline` job passed 70/70 Vitest files, 761/761 tests, and the production build.
+Final run `33381353961` repeated the same passing jobs on the evidence-complete head, which was then
+merged through pull request #2.
 
 ## GitHub governance blocker
 
-No external mutation was made.
+No branch-protection mutation was made.
 
 - `gh auth status` could not run because `gh` is not installed or on `PATH`.
 - `where.exe gh` found no executable in the common GitHub CLI locations.
 - Neither `GH_TOKEN` nor `GITHUB_TOKEN` is present in the environment.
 - The private repository's unauthenticated Actions and branch-metadata endpoints returned `404`, the
   branch-protection endpoint returned `401`, and the rulesets endpoint returned `404`.
-- Live job evidence confirms both contexts passed in run `33380293471`. Read-only Settings
-  inspection found no configured classic branch-protection rule for `main`; explicit mutation
-  approval is still required before creating one.
-- A read-only remote query confirmed `origin/main` at
-  `6c3717480b5af3c137e296cc70d9da3197839838` and returned no remote tag refs.
+- Live job evidence confirms both contexts passed in final run `33381353961`.
+- Settings inspection found no classic rule and no ruleset. The approved rule was prepared with
+  pull requests, strict/up-to-date status, `offline`, `database`, blocked force pushes, and blocked
+  deletions. GitHub warned that it would not be enforced until the private repository moves to a
+  Team or Enterprise organization, and the user chose not to save it.
+- A read-only remote query confirmed pull request #2 merge commit
+  `07cbf1b6e27c566de7d91e0451cd8e7977f622fc` on `origin/main` and returned no remote tag refs.
 
 ## Non-weakening administrator procedure
 
-Run this only as a repository administrator after confirming that the two CI contexts have
-completed successfully at least once.
+Run this only after moving the private repository to a GitHub Team or Enterprise organization and
+confirming that the two CI contexts have completed successfully at least once.
 
 1. Install GitHub CLI, then authenticate with repository-administration access:
 
@@ -167,14 +172,15 @@ completed successfully at least once.
 - Candidate.5 remained byte-for-byte unchanged; the Product Brain runtime suites passed 13/13 files
   and 67/67 tests on both invocations reached by the gate. Candidate.6 frozen SQL and migration also
   remained unchanged.
-- Pull-request run `33380293471` passed both required jobs and all four database boundaries.
+- Final pull-request run `33381353961` passed both required jobs and all four database boundaries;
+  pull request #2 was merged to `main` as `07cbf1b6e27c566de7d91e0451cd8e7977f622fc`.
 - Local Docker engine access and `psql` remain unavailable, so the Ledger two-session concurrency
   harness did not execute. Equivalent final-boundary nonproduction rollback pgTAP passes 179/179.
 - `git diff --check`: passed.
 
 ## Remaining release blockers
 
-- administrator-enforced non-weakening branch protection;
+- a GitHub plan/ownership state that can enforce non-weakening branch protection;
 - local database parity and Ledger two-session concurrency;
 - Supabase advisor and private Ledger-table RLS disposition;
 - required human, rights/legal, and release-owner decisions;

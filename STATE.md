@@ -2,8 +2,8 @@
 
 **Last updated:** 2026-08-31
 **Project stage:** Product Brain Candidate.6, Measurement M1/M2, advisor remediation, Decision Context 009, and Experiment Ledger persistence are verified on authorized nonproduction staging. Product extraction v2, Professional retrieval v2, Experiment Planner v0, read-only provider adapters, the launch/review packs, and source-wired observability are integrated source candidates
-**Implementation status:** The final-boundary staging suites pass 179/179 assertions and live generated types match exactly. The combined local integration gate passes 70 Vitest files and 761 tests, all explicit Node suites, candidate validators, and the production build. GitHub pull-request run `33380293471` passes both required jobs and all four historical/final database boundaries. Branch protection remains open. Production and consequential actions remain disabled
-**Current source of truth:** Remote `main` at `6c3717480b5af3c137e296cc70d9da3197839838`, plus pull request #2 from integration branch `integrate/closed-loop-next-phase-20260831`; verified CI head `aec71e26003824a6003a94a223fa0c6e91f2d884`
+**Implementation status:** The final-boundary staging suites pass 179/179 assertions and live generated types match exactly. The combined local integration gate passes 70 Vitest files and 761 tests, all explicit Node suites, candidate validators, and the production build. Final GitHub run `33381353961` passes both required jobs and all four historical/final database boundaries. Pull request #2 is merged to `main`; branch protection remains unenforced. Production and consequential actions remain disabled
+**Current source of truth:** Remote `main` contains pull request #2 merge commit `07cbf1b6e27c566de7d91e0451cd8e7977f622fc`; verified integration head `ec213b2aaecf93a4fb81038400c8aaf7ef7ecbb9`
 
 ## Current position
 
@@ -55,7 +55,7 @@ no live customer/provider or production claim is supported.
 - **Lane B — Marketing-science v0.2 Candidate:** CANDIDATE; deterministic validation and focused tests pass. Human review, scholarly correction/retraction confirmation, cross-lane evaluation, and authorized live retrieval remain open.
 - **Lanes C, D, E, F, G, and I — v0.2 Candidates:** CANDIDATE; frozen manifests and deterministic validators reproduce after clean source-control integration.
 - **Marketing Core v0.3 unified synthesis:** CANDIDATE; all frozen inputs and references validate, 14/14 synthesis negative fixtures pass, and the review disposition is `SHIP_AFTER_FIX_FIRST`. Human, rights/legal, model, live retrieval, import, and release-owner gates remain open.
-- **Private Product Brain v0.1.1 Candidate.6:** NONPRODUCTION STAGING AND PULL-REQUEST CI VERIFIED, NOT PRODUCTION APPROVED; hosted pgTAP, generated types, historical/final GitHub database boundaries, the final local combined source gate, authenticated browser/Inngest ingestion, export, erasure, and cleanup pass. Branch protection, human/legal/release gates, and live integration remain open.
+- **Private Product Brain v0.1.1 Candidate.6:** SOURCE MERGED TO MAIN; NONPRODUCTION STAGING AND PULL-REQUEST CI VERIFIED; NOT PRODUCTION APPROVED. Hosted pgTAP, generated types, historical/final GitHub database boundaries, the final local combined source gate, authenticated browser/Inngest ingestion, export, erasure, and cleanup pass. Enforced branch protection, human/legal/release gates, and live integration remain open.
 - **Marketing Core v0.3.1 hardened control overlay:** CANDIDATE; 103/103 deterministic audit regressions pass and frozen inputs are unchanged. Consequential action authority is not configured, so it is not action-capable or approved for production.
 - **Measurement M0/M1/M2:** M0 CONTRACT COMPLETE; M1 and M2 NONPRODUCTION STAGING VERIFIED. The final local and GitHub offline gates pass 70 Vitest files and 761 tests. M1 hosted pgTAP passes 123/123 and final-boundary M2 pgTAP passes 15/15. Live providers and production import remain unauthorized.
 - **Decision Context and Growth Diagnostician:** DECISION CONTEXT 009 NONPRODUCTION STAGING VERIFIED; concrete authenticated read-only adapters, exact financial hash handling, and its 16/16 RLS/hash suite pass. Growth remains advisory source integration without live model/customer evidence or action authority.
@@ -82,7 +82,7 @@ No external marketing source ingestion belongs in this milestone.
 ## Current major risks
 
 - Local Supabase parity and the Ledger two-session concurrency harness have not run because a usable Docker engine and `psql` are unavailable, although final-boundary hosted pgTAP passes 179/179.
-- GitHub `main` does not yet enforce the required offline and database checks through branch protection, although both contexts passed on pull request #2 in run `33380293471`.
+- GitHub `main` does not enforce the required offline and database checks through branch protection, although both contexts passed on pull request #2 in final run `33381353961`. GitHub reported that a saved rule would not be enforced on this private personal repository until it moves to a Team or Enterprise organization, so the user chose not to save an ineffective rule.
 - The staging advisor rerun retains 56 authenticated `SECURITY DEFINER` warnings, one no-policy informational finding, 41 unindexed foreign keys, and 80 unused indexes. These need explicit production disposition rather than silent suppression.
 - `experiment_ledger_private.mutation_authorizations` is outside the API schema and has direct privileges revoked, but RLS is disabled; a reviewed defense-in-depth migration remains open.
 - Product extraction clears the frozen fixture, but JavaScript rendering, live networking, authenticated persistence/RLS, customer pages, and open-web false-positive/recall behavior remain untested.
@@ -100,8 +100,8 @@ No external marketing source ingestion belongs in this milestone.
 
 ## Immediate next actions
 
-1. With explicit approval, have a repository administrator preserve any stronger rule while requiring pull requests, up-to-date branches, both passing checks, and blocked force pushes/deletion on `main`.
-2. Keep pull request #2 unmerged until the remaining release-owner and governance decisions are explicit; do not treat green CI as production approval.
+1. Decide whether to move the private repository to a GitHub Team or Enterprise organization; only then configure enforced pull requests, up-to-date branches, both passing checks, and blocked force pushes/deletion on `main`.
+2. Treat pull request #2's merge as source promotion only; do not treat green CI or code on `main` as production approval.
 3. Run the two-session Experiment Ledger concurrency harness in an approved PostgreSQL environment and review a defense-in-depth RLS migration for its private authorization table.
 4. Select the first real launch business and category; assign all owners; approve definitions, mappings, source authority, windows, thresholds, quality blockers, and signatures.
 5. Approve nonproduction GA4, Stripe, and Meta accounts plus vault/OAuth/callback paths, then verify read-only pagination, drift, watermarks, reconciliation, erasure, and RLS with no canonical write authority.

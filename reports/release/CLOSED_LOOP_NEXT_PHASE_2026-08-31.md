@@ -8,9 +8,11 @@
 
 **Integration branch:** `integrate/closed-loop-next-phase-20260831`
 
-**Verified CI head:** `aec71e26003824a6003a94a223fa0c6e91f2d884`
+**Verified CI head:** `ec213b2aaecf93a4fb81038400c8aaf7ef7ecbb9`
 
 **Pull request:** [#2](https://github.com/balautaalex17-sudo/marketing-second-brain/pull/2)
+
+**Merge commit on `main`:** `07cbf1b6e27c566de7d91e0451cd8e7977f622fc`
 
 **Production deployment:** No
 
@@ -21,9 +23,9 @@
 All eight bounded tracks were reviewed and integrated in the required order. The combined local
 gate passes 70 Vitest files and 761 tests, all explicit Node suites and candidate validators, strict
 TypeScript, lint, formatting, documentation checks, and the production build. The final-boundary
-nonproduction Supabase suites pass 179/179 assertions. Pull-request workflow run
-[`33380293471`](https://github.com/balautaalex17-sudo/marketing-second-brain/actions/runs/33380293471)
-passes both required GitHub jobs on the verified CI head.
+nonproduction Supabase suites pass 179/179 assertions. Final pull-request workflow run
+[`33381353961`](https://github.com/balautaalex17-sudo/marketing-second-brain/actions/runs/33381353961)
+passes both required GitHub jobs on the verified CI head, and pull request #2 is merged to `main`.
 
 This is a verified integration candidate, not a production release. No production deployment,
 spend, publishing, campaign mutation, autonomous execution, or global lesson promotion was enabled.
@@ -32,7 +34,7 @@ spend, publishing, campaign mutation, autonomous execution, or global lesson pro
 
 | Track                            | Delivered evidence                                                                                                                                                                                                                 | Remaining boundary                                                                                                                                                    |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A: Release and CI truth          | Reconciled release state, verified remote `main`, preserved Candidate.4/Candidate.5/Candidate.6/M1/final database boundaries, fixed the Linux-only Lane A path defect, and passed both required jobs in GitHub run `33380293471`   | Enforced non-weakening `main` protection remains required                                                                                                             |
+| A: Release and CI truth          | Reconciled release state, preserved Candidate.4/Candidate.5/Candidate.6/M1/final database boundaries, passed both required jobs in final GitHub run `33381353961`, and merged pull request #2 to `main`                            | The current private personal repository plan will not enforce branch protection; Team or Enterprise organization ownership remains required                           |
 | B: Staging database candidates   | Applied M2, advisor remediation, Decision Context 009, and Experiment Ledger to authorized nonproduction staging; final pgTAP passed 179/179; generated types exactly match the live schema                                        | Two-session concurrency is unexecuted; advisor findings and private Ledger-table RLS need follow-up                                                                   |
 | C: Product extraction            | Added bounded static HTML parser `PB11_BOUNDED_WEBSITE_V2`; frozen precision, recall, hypothesis accuracy, locator correctness/recall, injection recall, and contradiction recall are all 1.0; six unseen perturbation groups pass | Frozen injection and contradiction denominators are only 1 each; JavaScript rendering, live pages, authenticated runtime, and open-web generalization remain unproved |
 | D: Professional retrieval        | Removed rejected prompt-shaped heuristics; raw-query route equality is 40/40; Professional critical recall improved from 0.2799 to 0.4826 and guardrailed critical recall from 0.1343 to 0.2774                                    | 24/40 probes match, qualification recall regressed, 90% targets are unmet, and model comparison is `NOT_EXECUTED`                                                     |
@@ -53,7 +55,7 @@ spend, publishing, campaign mutation, autonomous execution, or global lesson pro
 
 ### GitHub pull-request gate
 
-- Run `33380293471` on commit `aec71e26003824a6003a94a223fa0c6e91f2d884`: pass
+- Run `33381353961` on commit `ec213b2aaecf93a4fb81038400c8aaf7ef7ecbb9`: pass
 - `Integration checks / offline`: 70/70 Vitest files, 761/761 tests, and production build pass
 - `Integration checks / database`: Candidate.4 93/93, Candidate.5 74/74,
   Candidate.6 through Measurement M1 299/299, and final M2/advisor/Decision/Ledger 179/179 pass
@@ -112,8 +114,8 @@ client was available and the remote database tool cannot hold two concurrent ses
 
 ## Release blockers
 
-1. The now-passing required GitHub checks must be enforced on `main` without weakening any stronger
-   existing repository rule.
+1. The now-passing required GitHub checks cannot be enforced on this private personal repository's
+   current plan. Moving it to a Team or Enterprise organization remains a governance prerequisite.
 2. The two-session Experiment Ledger archive/write concurrency harness remains unexecuted.
 3. A real launch business, data owner, definitions, event mappings, source authority, thresholds,
    and approvals remain unsigned and open.
