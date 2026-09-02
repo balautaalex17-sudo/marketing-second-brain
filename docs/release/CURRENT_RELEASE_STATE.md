@@ -27,7 +27,9 @@ boundaries that produced it; it does not verify this cycle's new Ledger policy m
 Real-business read-only pilot remains **NO**. Controlled execution and autonomous marketing remain
 **NO**. The complete local gate passes 76/76 Vitest files, 801/801 tests, all explicit Node suites,
 documentation, formatting, lint, strict TypeScript, validators, and the production build with 16
-generated pages. See the
+generated pages. Final independent hard judgment is 86% engineering completion, 46% read-only
+production readiness, and 38% of the whole autonomous vision, with verdict
+`NEEDS_MORE_ENGINEERING`. See the
 [current cycle report](../../reports/release/READ_ONLY_PRODUCTION_CYCLE_2026-09-02.md).
 
 ## Historical remote integration
@@ -144,6 +146,7 @@ The next-phase evidence remains bounded:
 - Diagnosis and Planner v2 remain synthetic and advisory-only. Observability can persist bounded
   local test evidence but has no approved production operational backend.
 
-Final hard percentage scores are pending the full gate and independent adversarial review. The
-candidate is not ready for a real-business read-only pilot, controlled execution, or autonomous
-marketing. See the [current cycle report](../../reports/release/READ_ONLY_PRODUCTION_CYCLE_2026-09-02.md).
+Final independent hard scores are 86% engineering completion, 46% read-only production readiness,
+and 38% of the whole autonomous vision. The verdict is `NEEDS_MORE_ENGINEERING`. The candidate is
+not ready for a real-business read-only pilot, controlled execution, or autonomous marketing. See
+the [current cycle report](../../reports/release/READ_ONLY_PRODUCTION_CYCLE_2026-09-02.md).

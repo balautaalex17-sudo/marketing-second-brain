@@ -23,7 +23,9 @@ Local integration branch `integrate/read-only-production-v2-20260902` is based o
 - [x] Add bounded persistent local observability and fixed dashboard/SLO projections.
 - [x] Run the complete final repository gate: 76/76 Vitest files, 801/801 tests, explicit Node suites,
   documentation, formatting, lint, strict TypeScript, validators, and the 16-page production build pass.
-- [ ] Complete independent adversarial reviews and repair any reproduced HIGH or CRITICAL defect.
+- [x] Complete Luna and Terra adversarial reviews; repair the Product evidence-integrity HIGH, the
+  Planner audit-lineage MEDIUM, and the nested identity defense-in-depth finding. No unresolved HIGH
+  or CRITICAL source defect was reproduced after fixes.
 - [ ] Apply the current migration and run pgTAP 142, RLS/runtime, generated-type, advisor, and
   two-session concurrency gates in an approved PostgreSQL environment.
 - [ ] Execute authorized live provider, human-label, customer, browser, production telemetry, and

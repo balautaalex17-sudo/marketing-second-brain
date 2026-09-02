@@ -6,6 +6,8 @@
 
 **Remote main baseline:** `96cf51eb84b2e6df8268581c81895d236e5c300a`
 
+**Final reviewed code commit:** `e7ccb836672b6e393e73d228283a7fe0e020bee0`
+
 **Production deployment:** NO
 
 **Consequential authority:** DISABLED
@@ -19,8 +21,21 @@ provider boundaries are closer to their real read-only APIs, and direct Ledger w
 source policy. Professional retrieval remains far below target, and live database, provider, human,
 customer, production-observability, and real-outcome gates remain unexecuted.
 
-The final percentage scores and one-of-three verdict will be recorded after the complete gate and
-independent adversarial reviews. No score may convert missing empirical evidence into completion.
+Final independent hard judgment:
+
+```yaml
+engineering_completion_percent: 86
+read_only_production_readiness_percent: 46
+whole_original_autonomous_vision_percent: 38
+verdict: NEEDS_MORE_ENGINEERING
+ready_for_real_business_read_only_pilot: NO
+ready_for_controlled_execution: NO
+ready_for_autonomous_marketing: NO
+```
+
+No unresolved HIGH or CRITICAL source defect was reproduced after the review fixes. This is not a
+production-security sign-off. Professional retrieval remains an internal engineering blocker, while
+the database, provider, human, customer, and operational items below remain external evidence gates.
 
 ## Evidence by track
 

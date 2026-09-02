@@ -16,8 +16,10 @@ v2 could label one selected candidate while carrying another candidate's v1 Ledg
 The orchestrator may persist only an immutable Ledger `DRAFT`; it cannot approve, execute, spend,
 publish, mutate campaigns, submit outcomes, or promote lessons. Professional critical recall is only
 49.50%, guardrailed critical recall 31.09%, and qualification recall 40.04%. No claim of live
-superiority, production readiness, or real business impact is supported. Final hard percentage scores
-and the one-of-three verdict remain pending the full gate and independent adversarial review.
+superiority, production readiness, or real business impact is supported. The final independent hard
+judgment is 86% engineering completion, 46% read-only production readiness, and 38% of the whole
+autonomous vision, with verdict `NEEDS_MORE_ENGINEERING`. No unresolved HIGH or CRITICAL source
+defect was reproduced after the review fixes; this is not a production-security sign-off.
 
 The product vision, governed second-brain architecture, memory states, experiment model, technical direction, evaluation approach, privacy rules, and development sequence are documented. The required documentation workspace was verified and committed in Phase 0.
 
