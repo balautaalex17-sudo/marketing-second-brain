@@ -4,7 +4,13 @@ import { runGrowthDiagnosticianV2Benchmark } from "../../evaluation/growth-diagn
 import { growthDiagnosticianV2ScenarioInputs } from "../../evaluation/growth-diagnostician/v2/scenario-inputs";
 import { runDefaultPlannerV2Benchmark } from "../../evaluation/experiment-planner-v2/benchmark";
 import { plannerV2Scenarios } from "../../evaluation/experiment-planner-v2/scenarios";
+import {
+  makeCandidate,
+  makePlannerV2Input,
+  makeReview,
+} from "../../evaluation/experiment-planner-v2/scenario-inputs";
 import { runDecisionSystemV2Evaluation } from "../../evaluation/decision-system-v2/benchmark";
+import { createExperimentPlanV2, verifyExperimentPlanV2 } from "../../lib/experiment-planner/v2";
 
 describe("decision evaluation v2", () => {
   it("runs 100+ unseen noisy diagnostic cases and measures all safety dimensions", () => {
@@ -27,6 +33,46 @@ describe("decision evaluation v2", () => {
     expect(report.authority_leakage_rate).toBe(0);
     expect(report.status).toBe("PASS");
     expect(report.contract_verification_rate).toBe(1);
+  });
+
+  it("keeps the selected v2 candidate and its v1 Ledger draft on the same identity", () => {
+    const rejectedV1Favorite = makeCandidate("candidate:v2:v1-favorite");
+    const eligibleV2Choice = makeCandidate("candidate:v2:v2-choice");
+    const base = makePlannerV2Input(999, {
+      candidates: [rejectedV1Favorite, eligibleV2Choice],
+    });
+    const firstReview = makeReview(rejectedV1Favorite, 999);
+    const secondReview = makeReview(eligibleV2Choice, 999);
+    const plan = createExperimentPlanV2({
+      ...base,
+      reviews: [
+        {
+          ...firstReview,
+          retention_evidence: "IMMATURE",
+          value_bands: {
+            information: "VERY_HIGH",
+            commercial: "VERY_HIGH",
+            cost: "LOW",
+            confidence: "VERY_HIGH",
+          },
+        },
+        {
+          ...secondReview,
+          value_bands: {
+            information: "HIGH",
+            commercial: "HIGH",
+            cost: "LOW",
+            confidence: "HIGH",
+          },
+        },
+      ],
+    });
+
+    expect(plan.status).toBe("DRAFT_READY_FOR_REVIEW");
+    expect(plan.selected_candidate_id).toBe(eligibleV2Choice.candidate_id);
+    expect(plan.selected_review?.candidate_id).toBe(eligibleV2Choice.candidate_id);
+    expect(plan.selected_v1_plan?.selected_candidate_id).toBe(eligibleV2Choice.candidate_id);
+    expect(verifyExperimentPlanV2(plan)).toBe(true);
   });
 
   it("keeps human and human-plus-system scores pending on the five-mode harness", async () => {

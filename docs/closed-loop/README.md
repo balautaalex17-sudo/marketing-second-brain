@@ -1,31 +1,45 @@
-# Read-only closed loop v0
+# Read-only closed loop v1 candidate
 
 ## Boundary
 
-The server-only orchestrator coordinates:
+The original v0 orchestrator remains available. The v1 server-only orchestrator coordinates:
 
 ```text
 authenticated Decision Context
 → hash-pinned Growth Diagnosis
-→ governed Planner v1 proposal
+→ governed Planner v2 proposal
 → immutable Experiment Ledger DRAFT persistence
 ```
 
 It accepts a narrow Decision Context request, not a caller-supplied evidence bundle. Both
 `EXPERIMENT_ANALYSIS` and `GROWTH_DIAGNOSIS` eligibility checks are mandatory. Before persistence it
-rechecks tenant/business scope and the Product, Measurement, Professional, route, Decision Context,
-and diagnosis hashes.
+rechecks the Decision Context's own hash, tenant/business scope, Product snapshot and context,
+Measurement snapshot, metric-definition versions, quality assessments, Professional release, route,
+and Diagnosis identities. Planner v2 also verifies that its selected review, selected Planner v1
+artifact, and Ledger draft all describe the same candidate.
 
 The only write is exact DRAFT persistence through the existing authenticated Ledger service. The
-orchestrator has no transition, approval, execution, provider mutation, spending, publishing,
-campaign-change, result-submission, or lesson-promotion port. A blocked plan performs no Ledger write.
+result always records `PENDING_HUMAN_REVIEW`, while the orchestrator has no transition, approval,
+execution, provider mutation, spending, publishing, campaign-change, result-submission, or
+lesson-promotion port. Human review of the draft happens outside this pipeline. A blocked plan
+performs no Ledger write.
 
-Focused tests cover exact DRAFT persistence, metric-pin blocking, cross-bundle diagnosis rejection,
-changed persistence receipts, and rejection of client-supplied Decision Context.
+Every v1 result contains an immutable audit trace with:
+
+- exact upstream artifact identities;
+- Diagnosis status, bottleneck, supporting/counter evidence, unknowns, and rule trace;
+- the selected v2 experiment review and uncertainty;
+- included and omitted evidence;
+- per-candidate eligibility and blocker codes;
+- a SHA-256 trace hash linked into the final result hash.
+
+Focused tests cover exact DRAFT persistence, all required stale/tampered identity classes, invalid
+Decision Context hashes, blocked proposals, observability, and replay behavior. The replay test
+changes one Product context hash and proves that the Decision Context, Diagnosis, Planner, Ledger,
+audit-trace, and result hashes all change downstream.
 
 ## Evaluation
 
-The four-mode harness compares a fixed baseline, the v0 evidence system, the full v1 read-only
-system, and a human-assisted mode. The full system outperforms the fixed baseline only on the current
-synthetic deterministic fixtures. Human-assisted evaluation is `PENDING_HUMAN_LABELS`; real business
-outcomes are `NOT_EXECUTED`.
+The five-mode v2 harness compares a fixed baseline, Professional Brain only, the full read-only
+system, a human marketer, and human plus system across 60 real-world-style synthetic cases. Human
+modes remain `PENDING_HUMAN_LABELS`; real business outcomes are `NOT_EXECUTED`.

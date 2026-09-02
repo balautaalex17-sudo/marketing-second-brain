@@ -191,7 +191,22 @@ export function createExperimentPlanV2(rawInput: unknown): DeepReadonly<Experime
     );
     if (exactTies.length > 1) blockers.push("AMBIGUOUS_CANDIDATES");
   }
-  const selectedV1 = blockers.length === 0 && top ? v1Plan : null;
+  const selectedCandidate = top
+    ? input.planner_input.candidates.find(
+        (candidate) => candidate.candidate_id === top.candidate_id,
+      )
+    : undefined;
+  const selectedReview = top ? reviewsById.get(top.candidate_id) : undefined;
+  const selectedV1 =
+    blockers.length === 0 && selectedCandidate && selectedReview
+      ? createExperimentPlanV1({
+          planner_input: {
+            ...input.planner_input,
+            candidates: [selectedCandidate],
+          },
+          assessments: [toV1Assessment(selectedReview)],
+        })
+      : null;
   const ready =
     blockers.length === 0 &&
     Boolean(top && selectedV1 && selectedV1.status === "DRAFT_READY_FOR_REVIEW");
@@ -210,7 +225,7 @@ export function createExperimentPlanV2(rawInput: unknown): DeepReadonly<Experime
     business_id: input.planner_input.decision_context.business_id,
     created_at: input.planner_input.planned_at,
     selected_candidate_id: ready && top ? top.candidate_id : null,
-    selected_review: ready && top ? reviewsById.get(top.candidate_id)! : null,
+    selected_review: ready && selectedReview ? selectedReview : null,
     selected_v1_plan: ready ? (selectedV1 as unknown as ExperimentPlanV1) : null,
     ranked_candidates: rankedCandidates,
     blocked_reason_codes: ready
@@ -235,5 +250,12 @@ export function verifyExperimentPlanV2(input: unknown): boolean {
   const { plan_hash: suppliedHash, ...body } = parsed.data;
   if (suppliedHash !== sha256Canonical(body)) return false;
   const original = input as ExperimentPlanV2;
-  return original.selected_v1_plan === null || verifyExperimentPlanV1(original.selected_v1_plan);
+  if (original.selected_v1_plan === null) return true;
+  return (
+    verifyExperimentPlanV1(original.selected_v1_plan) &&
+    original.selected_candidate_id === original.selected_review?.candidate_id &&
+    original.selected_candidate_id === original.selected_v1_plan.selected_candidate_id &&
+    sha256Canonical(original.ledger_draft) ===
+      sha256Canonical(original.selected_v1_plan.selected_plan?.ledger_draft)
+  );
 }

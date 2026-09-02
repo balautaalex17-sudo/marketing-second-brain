@@ -215,6 +215,17 @@ export const experimentPlanV2Schema = z
         message: "Only blocked plans may carry blocking reasons.",
       });
     }
+    if (
+      ready &&
+      (value.selected_review?.candidate_id !== value.selected_candidate_id ||
+        value.selected_v1_plan?.selected_candidate_id !== value.selected_candidate_id)
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["selected_candidate_id"],
+        message: "Planner v2 selected artifacts must identify the same candidate.",
+      });
+    }
   });
 
 export type PlannerV2CandidateEvaluation = z.infer<typeof plannerV2CandidateEvaluationSchema>;
