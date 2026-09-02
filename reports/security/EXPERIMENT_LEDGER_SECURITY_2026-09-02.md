@@ -1,6 +1,7 @@
 # Experiment Ledger database and security review
 
-Date: 2026-09-02  
+Date: 2026-09-02
+
 Scope: `20260830230000_experiment_ledger_persistence.sql`, the forward write-RLS hardening migration, Ledger pgTAP source, and the two-session archive/write harness. No production or staging state was changed.
 
 ## Disposition

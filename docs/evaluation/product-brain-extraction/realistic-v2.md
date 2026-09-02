@@ -1,7 +1,9 @@
 # Product Brain Extraction Realistic V2
 
-**Status:** OFFLINE CONTROLLED EVALUATION  
-**Benchmark ID:** `PRODUCT_BRAIN_EXTRACTION_REALISTIC_V2`  
+**Status:** OFFLINE CONTROLLED EVALUATION
+
+**Benchmark ID:** `PRODUCT_BRAIN_EXTRACTION_REALISTIC_V2`
+
 **Fixture date:** 2026-09-02
 
 ## Purpose and evidence boundary

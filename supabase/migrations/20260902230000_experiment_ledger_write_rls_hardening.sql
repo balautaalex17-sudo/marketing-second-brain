@@ -13,7 +13,6 @@ for all
 to public
 using (false)
 with check (false);
-
 create policy "experiment_ledger_transitions_deny_direct_writes"
 on public.experiment_ledger_transitions
 for all
@@ -48,4 +47,3 @@ for all
 to public
 using (false)
 with check (false);
-

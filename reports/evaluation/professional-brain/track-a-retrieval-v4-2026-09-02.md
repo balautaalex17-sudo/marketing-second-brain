@@ -1,8 +1,11 @@
 # Track A: Professional Retrieval v4
 
-Run date: 2026-09-02 (deterministic effective date: 2026-08-30)  
-Baseline run: `55fb...` (pre-v4 retrieval)  
-Current run: `b2a72a8cb8811a75`  
+Run date: 2026-09-02 (deterministic effective date: 2026-08-30)
+
+Baseline run: `55fb...` (pre-v4 retrieval)
+
+Current run: `b2a72a8cb8811a75`
+
 Scenario denominator: 98 (89 existing + 9 adversarial)
 
 ## Result

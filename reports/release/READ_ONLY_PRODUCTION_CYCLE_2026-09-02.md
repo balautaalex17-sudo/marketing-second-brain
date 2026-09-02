@@ -1,9 +1,13 @@
 # Read-only production engineering cycle
 
-**Date:** 2026-09-02  
-**Integration branch:** `integrate/read-only-production-v2-20260902`  
-**Remote main baseline:** `96cf51eb84b2e6df8268581c81895d236e5c300a`  
-**Production deployment:** NO  
+**Date:** 2026-09-02
+
+**Integration branch:** `integrate/read-only-production-v2-20260902`
+
+**Remote main baseline:** `96cf51eb84b2e6df8268581c81895d236e5c300a`
+
+**Production deployment:** NO
+
 **Consequential authority:** DISABLED
 
 ## Outcome
