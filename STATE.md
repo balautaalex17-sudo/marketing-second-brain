@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-09-02
 **Project stage:** A stronger production-oriented read-only source candidate is integrated locally. It includes Professional retrieval v4, realistic Product extraction v2, provider sandbox transports, Ledger direct-write RLS hardening, Diagnosis and Planner v2, a verified server-only DRAFT loop, and bounded local observability
-**Implementation status:** The complete local gate passes 76/76 Vitest files and 800/800 tests, all explicit Node suites, documentation, formatting, lint, strict TypeScript, validators, and the production build with 16 generated pages. The current Ledger migration has not been applied because no usable Docker/PostgreSQL runtime is available. Live providers, customer/browser evidence, human labels, current pgTAP/RLS/concurrency evidence, production telemetry, deployment, and consequential actions remain disabled or unexecuted
+**Implementation status:** The complete local gate passes 76/76 Vitest files and 801/801 tests, all explicit Node suites, documentation, formatting, lint, strict TypeScript, validators, and the production build with 16 generated pages. The current Ledger migration has not been applied because no usable Docker/PostgreSQL runtime is available. Live providers, customer/browser evidence, human labels, current pgTAP/RLS/concurrency evidence, production telemetry, deployment, and consequential actions remain disabled or unexecuted
 **Current source of truth:** Remote `main` remains `96cf51eb84b2e6df8268581c81895d236e5c300a`. The new work exists only on local branch `integrate/read-only-production-v2-20260902`; it has not been pushed, deployed, or production-approved
 
 ## Current position

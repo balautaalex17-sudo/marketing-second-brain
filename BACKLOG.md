@@ -21,7 +21,7 @@ Local integration branch `integrate/read-only-production-v2-20260902` is based o
 - [x] Add closed-loop v1 exact evidence-chain verification, immutable trace output, ten tamper classes,
   and DRAFT-only observability events.
 - [x] Add bounded persistent local observability and fixed dashboard/SLO projections.
-- [x] Run the complete final repository gate: 76/76 Vitest files, 800/800 tests, explicit Node suites,
+- [x] Run the complete final repository gate: 76/76 Vitest files, 801/801 tests, explicit Node suites,
   documentation, formatting, lint, strict TypeScript, validators, and the 16-page production build pass.
 - [ ] Complete independent adversarial reviews and repair any reproduced HIGH or CRITICAL defect.
 - [ ] Apply the current migration and run pgTAP 142, RLS/runtime, generated-type, advisor, and

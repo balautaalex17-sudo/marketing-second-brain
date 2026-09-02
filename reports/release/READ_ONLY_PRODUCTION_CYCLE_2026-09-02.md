@@ -51,7 +51,7 @@ among the selected candidate, review, v1 plan, and canonical Ledger draft.
 - Focused observability suites: 35/35 PASS.
 - Focused closed-loop and decision-system suites: 9/9 PASS.
 - Professional retrieval benchmark: PASS as a reproducibility gate; quality targets FAIL.
-- Full repository gate: PASS; 76/76 Vitest files, 800/800 tests, all explicit Node suites,
+- Full repository gate: PASS; 76/76 Vitest files, 801/801 tests, all explicit Node suites,
   documentation, formatting, lint, strict TypeScript, validators, and the production build with 16
   generated pages pass.
 - Current migration apply, generated types, pgTAP 142, RLS runtime, advisors, and concurrency:
