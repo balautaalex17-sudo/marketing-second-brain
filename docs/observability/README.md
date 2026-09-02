@@ -3,11 +3,11 @@
 ## Status
 
 This is a provider-neutral, source-wired candidate for the modular monolith. It defines privacy-safe
-operational events, deterministic status projections, a no-op-by-default transport boundary, and
-candidate SLO calculations. Narrow injectable hooks now cover the current Product, Measurement,
-Decision, Diagnosis, Ledger, connector, access-denial, retry, and erasure boundaries. It does not
-select an external telemetry vendor, persist events, add a dashboard, or activate a production
-transport.
+operational events, deterministic status projections, a no-op-by-default transport boundary, a
+bounded in-memory local-development transport, and candidate SLO calculations. Narrow injectable
+hooks cover Product, Measurement, Decision, Diagnosis, Ledger, connector, access-denial, retry, and
+erasure boundaries. It does not select an external telemetry vendor, persist production events, add
+a dashboard, or activate a production transport.
 
 ## Contract boundary
 
@@ -88,6 +88,10 @@ Feature services accept an optional `OperationalReporter`. Their normal producti
 the no-op reporter until a reviewed server-only alias key and approved transport are injected. This
 means source wiring is present without claiming that runtime collection exists.
 
+`createBoundedLocalOperationalTransport` is explicitly `LOCAL_DEV_ONLY`. It prunes events by both
+age and count, stores only already-validated operational events, and reports
+`productionPersistence: false`. It is evidence for retention mechanics, not a production sink.
+
 ```ts
 const emitter = createOperationalEmitter({ transport: approvedServerTransport });
 
@@ -115,11 +119,12 @@ coverage returns `NO_DATA`, not `MET`.
 | Stale source                     | stale watermarks / observed connector watermarks          | at most 50,000 PPM   |
 | Worker retry                     | terminal worker runs with retries / terminal worker runs  | at most 100,000 PPM  |
 | Snapshot reproducibility failure | failed hash checks / snapshot hash checks                 | 0 PPM                |
-| Cross-tenant denial              | denial count while authorization decisions were observed  | count 0              |
+| Cross-tenant denial              | explicit cross-tenant codes with authorization coverage    | count 0              |
 | Diagnosis bad-data block         | explicit bad-data-blocked diagnoses / diagnoses attempted | at most 100,000 PPM  |
 
 These thresholds are candidate alert settings, not empirically validated product facts. A release
-owner and data owner must approve production targets. Integrations must emit one terminal event per
+owner and data owner must approve production targets. Ordinary authentication or authorization
+denials are not counted as cross-tenant attempts. Integrations must emit one terminal event per
 operation and one connector-health observation per source per evaluation window; otherwise lifecycle
 duplicates would distort ratios.
 

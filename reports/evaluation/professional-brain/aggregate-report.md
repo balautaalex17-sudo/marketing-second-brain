@@ -20,8 +20,8 @@ These are retrieval measurements, not model-answer quality scores. Context token
 | ------------------------------ | -----------------------: | -------------------: | ------------------: | -------------------: | ----------------------: |
 | generic_model                  |                        0 |                    0 |                   0 |                    0 |                       0 |
 | raw_rag                        |       0.2898009950248756 |                    0 |                   0 |                    0 |       1735.642857142857 |
-| professional_brain             |      0.48258706467661694 |                    0 |                   0 |                    0 |      1760.9897959183672 |
-| guardrailed_professional_brain |        0.277363184079602 |  0.36991869918699183 |                 0.5 |   0.6666666666666666 |      1778.5510204081634 |
+| professional_brain             |      0.48258706467661694 |                    0 |                   0 |                    0 |      1763.9285714285713 |
+| guardrailed_professional_brain |      0.30223880597014924 |  0.36991869918699183 |  0.5666666666666667 |   0.6666666666666666 |      1780.2244897959183 |
 
 ### Immutable frozen comparison rubric
 
@@ -31,12 +31,12 @@ Rubric SHA-256: `d3ffa2f1f696eb466ba435d61b0294102dcda7fc2e295761a578ed9c44c9951
 | ------------------------------ | -----------------------: | -------------------: | ------------------: | -------------------: | ----------------------: |
 | generic_model                  |                        0 |                    0 |                 N/A |                    0 |                       0 |
 | raw_rag                        |       0.2898009950248756 |                    0 |                 N/A |                    0 |       1735.642857142857 |
-| professional_brain             |      0.48258706467661694 |                    0 |                 N/A |                    0 |      1760.9897959183672 |
-| guardrailed_professional_brain |        0.277363184079602 |   0.2724358974358974 |                 N/A |   0.6666666666666666 |      1778.5510204081634 |
+| professional_brain             |      0.48258706467661694 |                    0 |                 N/A |                    0 |      1763.9285714285713 |
+| guardrailed_professional_brain |      0.30223880597014924 |   0.2724358974358974 |                 N/A |   0.6666666666666666 |      1780.2244897959183 |
 
 Returned contexts use the production-aligned 1800-token default and 2500-token hard ceiling. Candidate-count limits are diagnostic ranking pools only.
 
-Inherited retrieval specifications ran as query-only probes: 24/40 matched. This is not the source hardened-control 40/40 contract result.
+Inherited retrieval specifications ran as query-only probes: 25/40 matched. This is not the source hardened-control 40/40 contract result.
 
 ## Comparative claim
 
@@ -44,7 +44,7 @@ Claims of superiority supported: **NOT_EXECUTED**.
 
 ## Blockers and next action
 
-- Production-aligned deterministic recall remains below target: critical 0.277363184079602, qualification 0.36991869918699183, relationship 0.5, contradiction 0.6666666666666666.
+- Production-aligned deterministic recall remains below target: critical 0.30223880597014924, qualification 0.36991869918699183, relationship 0.5666666666666667, contradiction 0.6666666666666666.
 - Immutable frozen-rubric qualification recall is 0.2724358974358974.
 - No explicitly authorized benchmark model and grader configuration was available.
 - Judgment metrics, citation behavior, answer calibration, and comparative model claims remain unexecuted.

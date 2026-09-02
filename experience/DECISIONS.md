@@ -147,6 +147,15 @@ Accepted project decisions are append-only. If a decision changes, add a new ent
 
 **Revisit when:** Both required GitHub checks and branch protection pass, Ledger concurrency is verified, launch definitions and owners are signed, live read-only provider evidence exists, observability is approved, and the remaining human/release gates close.
 
+## Decision — 2026-09-02
+
+**Context:** Decision Context, Growth Diagnosis, Experiment Planner, and Experiment Ledger existed as separate governed components, but combining them risked turning an advisory proposal into implied execution authority.
+**Decision:** Compose them only in a server-only, read-only evidence path that can persist the exact immutable Ledger `DRAFT`. Treat Planner v1 value and confidence fields as authored heuristics that must cite the exact supporting record set and required metric versions. Expose no approval, transition, execution, spend, publishing, campaign, result, or lesson-promotion port.
+**Alternatives considered:** Accept caller-built evidence bundles; let a valid plan advance Ledger state; rank uncited value estimates; add disabled action methods for later use.
+**Rationale:** A valid proposal is not authorization. Removing capabilities is a stronger boundary than relying on a runtime flag, while exact evidence pins make subjective ranking assumptions reviewable.
+**Consequences:** The source can create a reviewable experiment draft from verified evidence without enabling consequential behavior. Ranking quality, live database composition, human judgment, and business outcomes remain unproved.
+**Revisit when:** Human-assisted evaluation, real provider/customer evidence, Ledger concurrency, and a separately reviewed capability contract justify a new authority boundary.
+
 ## Decision — YYYY-MM-DD
 
 **Context:**  

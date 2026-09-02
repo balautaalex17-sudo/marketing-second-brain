@@ -158,7 +158,8 @@ describe("privacy-safe operational transport", () => {
       tenantId: "raw-tenant-id",
       userId: "raw-user-id",
       metadata: { html: "private body", value: "private body under generic key", safeCount: 2 },
-    });
+      injectedPrivateField: "must-not-survive",
+    } as never);
 
     const serialized = String(log.mock.calls[0]?.[0]);
     expect(JSON.parse(serialized)).toMatchObject({
@@ -171,6 +172,8 @@ describe("privacy-safe operational transport", () => {
     expect(serialized).not.toContain("private body");
     expect(serialized).not.toContain("generic key");
     expect(serialized).not.toContain("raw-tenant-id");
+    expect(serialized).not.toContain("injectedPrivateField");
+    expect(serialized).not.toContain("must-not-survive");
     log.mockRestore();
   });
 

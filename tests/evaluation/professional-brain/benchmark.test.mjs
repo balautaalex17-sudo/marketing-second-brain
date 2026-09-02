@@ -364,8 +364,8 @@ test("all existing retrieval specifications run as query-only probes", async () 
     );
   }
   assert.equal(grades.length, 40);
-  assert.equal(grades.filter((grade) => grade.deterministic_match).length, 24);
-  assert.equal(grades.filter((grade) => grade.mismatch_taxonomy.includes("ranking")).length, 14);
+  assert.equal(grades.filter((grade) => grade.deterministic_match).length, 25);
+  assert.equal(grades.filter((grade) => grade.mismatch_taxonomy.includes("ranking")).length, 13);
   assert.equal(grades.filter((grade) => grade.mismatch_taxonomy.includes("route")).length, 8);
   assert.equal(
     grades.filter((grade) => grade.mismatch_taxonomy.includes("classification")).length,

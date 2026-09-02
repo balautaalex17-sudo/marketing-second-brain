@@ -2,6 +2,42 @@
 
 All meaningful changes to the permanent project workspace are recorded here. Dates use ISO 8601.
 
+## 2026-09-02
+
+### Engineering 85–90 candidate
+
+- Added a generalized Professional retrieval tuning candidate without changing frozen scenarios or
+  rubrics. Query probes improve from 24/40 to 25/40, guardrailed critical recall from 27.74% to
+  30.22%, and relationship recall from 50.00% to 56.67%; qualification and contradiction recall do
+  not regress. The 90% target and model comparison remain unmet.
+- Added a separate eight-check browser-shaped Product extraction harness covering rendered DOM,
+  secure redirects, duplicate discovery, unchanged/changed pages, supersession, injection,
+  contradiction, and visible candidate truncation. Approved browser sessions, customer pages, and
+  live networking remain `NOT_EXECUTED`.
+- Added a server-only read-only credential broker with exact provider scopes, refresh, expiry,
+  revocation, provider revalidation, disconnect, and erasure boundaries. Hardened GA4, Stripe, and
+  Meta authentication evidence and prevented GA4 from claiming a complete watermark before fetch.
+  Provider evidence remains synthetic.
+- Added a bounded local-development observability transport, strict compatibility-log field
+  allowlisting, and cross-tenant SLO classification based only on explicit cross-tenant reason codes.
+  No production telemetry backend, dashboard, alerts, or approved SLO exists.
+- Added Experiment Planner v1 as an evidence-pinned heuristic ranking layer over v0. It records
+  information value, commercial value, exact cost, confidence, invalidation interpretation, basis
+  record IDs, and metric versions; passes a 50-scenario synthetic benchmark; and retains every
+  no-authority literal.
+- Added the server-only Decision Context → Growth Diagnosis → Planner v1 → Experiment Ledger chain.
+  It accepts no client evidence bundle, rechecks exact scope and hashes, and may persist only an
+  immutable Ledger `DRAFT`; it has no transition or consequential-action port.
+- Added a four-mode deterministic evaluation harness. The full read-only system outperforms the
+  fixed baseline on the synthetic fixture only; human-assisted labels are pending and real business
+  outcomes remain unexecuted.
+- Corrected stale Ledger documentation to record the existing 136/136 nonproduction staging pass,
+  exact generated types, and still-open two-session concurrency gate.
+- Passed 72 Vitest files and 781 tests before final review, all focused Node benchmarks, connector
+  conformance, launch-pack checks, lint, strict TypeScript, formatting, documentation validation,
+  whitespace checks, and the 16-route Webpack production build. Production deployment and all
+  consequential actions remain disabled.
+
 ## 2026-08-31
 
 ### Closed-loop next-phase integration candidate

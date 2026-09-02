@@ -73,5 +73,6 @@ npm run typecheck
 npm run lint
 ```
 
-The focused suite currently passes 10/10 authored synthetic tests. See [Evaluation](EVALUATION.md)
-for coverage and limitations.
+The v0/v1/closed-loop focused suite now passes 20 authored tests. Planner v1 additionally passes a
+50-scenario synthetic selection/blocking benchmark with zero authority leakage. See
+[Planner v1](V1.md) and [Evaluation](EVALUATION.md) for coverage and limitations.

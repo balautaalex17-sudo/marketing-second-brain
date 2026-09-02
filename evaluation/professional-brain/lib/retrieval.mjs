@@ -137,7 +137,7 @@ function bm25Scores(nodes, query) {
   const rawTerms = semanticTerms(query.raw);
   const expandedTerms = semanticTerms(query.expanded);
   const queryWeights = new Map();
-  for (const term of expandedTerms) queryWeights.set(term, 0.45);
+  for (const term of expandedTerms) queryWeights.set(term, 0.8);
   for (const term of rawTerms) queryWeights.set(term, 2.5);
   const profiles = nodes.map((node) => nodeTermProfile(node));
   const averageLength =
@@ -406,7 +406,7 @@ function rankRouted(documents, query, routePlan, limit) {
       const sourceBoost = isRoutingTemplate(node) ? 2 : 0;
       const score =
         bm25[index] +
-        routedRelevance(query, nodeText(node)) * 0.2 +
+        routedRelevance(query, nodeText(node)) * 2 +
         problemMatches * 0.75 +
         routeRoleBoost(routePlan, lane) * 0.25 +
         sourceBoost * lexicalScore(query.raw, `${node.title} ${node.statement}`) * 4;

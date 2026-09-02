@@ -335,10 +335,20 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
         missingScopes: ["stripe.read"],
       };
     }
-    const evidence = await this.options.transport.inspectAuthentication({
-      credentialReference: context.credentialReference!,
-    });
-    return { ...evidence, credentialReference: context.credentialReference };
+    try {
+      const evidence = await this.options.transport.inspectAuthentication({
+        credentialReference: context.credentialReference!,
+      });
+      return { ...evidence, credentialReference: context.credentialReference };
+    } catch {
+      return {
+        status: "PERMISSION_LOST",
+        checkedAt: this.options.now(),
+        grantedScopes: [],
+        missingScopes: ["stripe.read"],
+        credentialReference: context.credentialReference,
+      };
+    }
   }
 
   async getSourceSchema(_context: ConnectorContext): Promise<ConnectorSourceSchema> {
@@ -357,21 +367,45 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
   }
 
   private failForAuthentication(state: ConnectorAuthenticationState): void {
-    const code =
-      state.status === "EXPIRED"
-        ? "AUTH_EXPIRED"
-        : state.status === "REVOKED"
-          ? "AUTH_REVOKED"
-          : state.status === "PERMISSION_LOST"
-            ? "PERMISSION_LOST"
-            : "AUTH_EXPIRED";
-    if (state.status !== "AUTHENTICATED") {
+    const now = Date.parse(this.options.now());
+    const expiresAt = state.expiresAt ? Date.parse(state.expiresAt) : null;
+    const revokedAt = state.revokedAt ? Date.parse(state.revokedAt) : null;
+    if (
+      !Number.isFinite(now) ||
+      (state.expiresAt && !Number.isFinite(expiresAt)) ||
+      (state.revokedAt && !Number.isFinite(revokedAt))
+    ) {
       throw new ConnectorFetchError({
-        code,
-        message: "Stripe read access is unavailable.",
+        code: "PERMISSION_LOST",
+        message: "Stripe authentication evidence is invalid.",
         retryable: false,
       });
     }
+    if (state.status === "REVOKED" || (revokedAt !== null && revokedAt <= now)) {
+      throw new ConnectorFetchError({
+        code: "AUTH_REVOKED",
+        message: "Stripe read access was revoked.",
+        retryable: false,
+      });
+    }
+    if (state.status === "EXPIRED" || (expiresAt !== null && expiresAt <= now)) {
+      throw new ConnectorFetchError({
+        code: "AUTH_EXPIRED",
+        message: "Stripe read access expired.",
+        retryable: false,
+      });
+    }
+    const exactReadOnlyScope =
+      state.status === "AUTHENTICATED" &&
+      state.grantedScopes.length === 1 &&
+      state.grantedScopes[0] === "stripe.read" &&
+      state.missingScopes.length === 0;
+    if (exactReadOnlyScope) return;
+    throw new ConnectorFetchError({
+      code: "PERMISSION_LOST",
+      message: "Stripe connector requires the exact read-only scope.",
+      retryable: false,
+    });
   }
 
   private handleFailure(response: StripeTransportResponse): never {

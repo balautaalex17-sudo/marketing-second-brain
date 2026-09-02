@@ -182,6 +182,16 @@
 
 **Next action:** Add approved browser-rendered customer pages and human-reviewed open-web labels before using Track H to support pilot readiness.
 
+## Lesson — 2026-09-02
+
+**Context:** The credential broker verified provider identity before refresh, then accepted refreshed metadata without repeating that check.
+**Observation:** Refresh is a new trust boundary because the returned credential metadata can change independently of the original reference.
+**Lesson:** Revalidate provider identity, exact scope, expiry, and revocation after every credential refresh, not only before it.
+**Evidence:** The independent integration review reproduced the gap; refresh-provider mismatch now fails closed and its regression test passes in the 781-test suite.
+**Confidence:** LOCAL_LESSON.
+**Applicability:** OAuth refresh, API-key rotation, secret migration, session renewal, and any credential broker that returns updated metadata.
+**Next action:** Require post-mutation identity validation in every future credential lifecycle adapter.
+
 ## Lesson — YYYY-MM-DD
 
 **Context:**  

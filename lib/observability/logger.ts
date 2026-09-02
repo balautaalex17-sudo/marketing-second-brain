@@ -87,7 +87,6 @@ function write(level: LogLevel, message: string, context: LogContext = {}): void
     level,
     message: safeLogLabel.test(message) ? message : "application.error.redacted",
     timestamp: new Date().toISOString(),
-    ...context,
     requestId: context.requestId ? redacted : undefined,
     tenantId: context.tenantId ? redacted : undefined,
     userId: context.userId ? redacted : undefined,
@@ -99,6 +98,12 @@ function write(level: LogLevel, message: string, context: LogContext = {}): void
       context.errorCode && safeOperationalCode.test(context.errorCode)
         ? context.errorCode
         : context.errorCode && redacted,
+    durationMs:
+      typeof context.durationMs === "number" &&
+      Number.isFinite(context.durationMs) &&
+      context.durationMs >= 0
+        ? context.durationMs
+        : undefined,
     metadata: context.metadata
       ? (redactStrictLogMetadata(redactSafeMetadata(context.metadata)) as SafeMetadata)
       : undefined,

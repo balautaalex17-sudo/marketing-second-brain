@@ -1,7 +1,13 @@
 # Experiment Ledger v0 Persistence Candidate Report
 
 **Date:** 2026-08-30
-**Status:** SOURCE COMPLETE, DATABASE NOT EXECUTED
+**Status:** SUPERSEDED BY NONPRODUCTION STAGING VERIFICATION; CONCURRENCY OPEN
+
+This dated source-candidate report was superseded on 2026-08-31. The migration applied to authorized
+nonproduction PostgreSQL 17 staging, pgTAP passed 136/136, generated types matched exactly, and RLS,
+append-only, erasure, and rollback-empty checks passed. The two-session archive/write harness remains
+unexecuted. See
+[`STAGING_CLOSED_LOOP_FOUNDATION_2026-08-31.md`](../release/STAGING_CLOSED_LOOP_FOUNDATION_2026-08-31.md).
 
 ## Delivered source
 
@@ -41,10 +47,10 @@
 | Prettier check                        | Passed                                                           |
 | Documentation validation              | Passed for 40 required files                                     |
 | Git whitespace/error check            | Passed                                                           |
-| pgTAP on PostgreSQL                   | Not executed; no Docker, Podman, or `psql` runtime was available |
+| pgTAP on PostgreSQL                   | Passed 136/136 on authorized nonproduction staging               |
 | Concurrent multi-session retry test   | Not executed; uniqueness and row-lock source only                |
 | Archive-vs-write two-session harness  | Source complete; not executed because `psql` is unavailable      |
-| Generated types and database advisors | Not executed                                                     |
+| Generated types                        | Exact live-schema match                                          |
 | Authenticated API/browser flow        | Not implemented or executed                                      |
 | Deployment or external actions        | Not authorized and not executed                                  |
 

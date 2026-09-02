@@ -135,6 +135,15 @@
 **Prevention:** Avoid reserved aliases, parenthesize compound expressions in ambiguous grammar positions, parse the full migration in a rollback transaction, and retain focused source regressions before applying it.
 **Reusable lesson:** SQL text validation cannot replace parsing the complete migration on the target PostgreSQL version.
 
+## Failure — 2026-09-02
+
+**What was attempted:** Verify that Planner v1 preserved the immutable selected Planner v0 result after schema validation.
+**What failed:** The first verifier checked the schema-parsed selected plan and rejected a valid result because the parsed object was no longer deeply frozen.
+**Root cause:** Zod validation returns a cloned value. Immutability belongs to the original signed object, so checking the clone tested parser behavior instead of the integrity boundary.
+**Detection:** The focused planner test failed twice at the deep-freeze assertion while the original selected plan and hashes remained valid.
+**Prevention:** Use parsed data for shape validation, then verify deep immutability and hashes on the original object that crossed the trust boundary.
+**Reusable lesson:** A validator clone can preserve values while losing runtime properties such as freezing; verify each property on the object that actually carries it.
+
 ## Failure — YYYY-MM-DD
 
 **What was attempted:**  

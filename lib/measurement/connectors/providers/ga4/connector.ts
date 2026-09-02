@@ -654,6 +654,7 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
   private readonly config: ValidatedGa4Config;
   private readonly dependencies: Ga4ReadOnlyConnectorDependencies;
   private quota?: Ga4QuotaSnapshot;
+  private lastWatermark?: ConnectorWatermark;
   private lastFetchIssue?: ConnectorFetchError["code"];
   private lastRetryAfterSeconds?: number;
 
@@ -724,17 +725,26 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
         retryable: false,
       });
     }
+    const expiresAt = authentication.expiresAt ? Date.parse(authentication.expiresAt) : null;
+    const revokedAt = authentication.revokedAt ? Date.parse(authentication.revokedAt) : null;
     if (
-      authentication.status === "EXPIRED" ||
-      (authentication.expiresAt && Date.parse(authentication.expiresAt) <= now)
+      (authentication.expiresAt && !Number.isFinite(expiresAt)) ||
+      (authentication.revokedAt && !Number.isFinite(revokedAt))
     ) {
+      throw new ConnectorFetchError({
+        code: "PERMISSION_LOST",
+        message: "GA4 authentication evidence is invalid.",
+        retryable: false,
+      });
+    }
+    if (authentication.status === "EXPIRED" || (expiresAt !== null && expiresAt <= now)) {
       throw new ConnectorFetchError({
         code: "AUTH_EXPIRED",
         message: "GA4 authentication is expired.",
         retryable: false,
       });
     }
-    if (authentication.status === "REVOKED") {
+    if (authentication.status === "REVOKED" || (revokedAt !== null && revokedAt <= now)) {
       throw new ConnectorFetchError({
         code: "AUTH_REVOKED",
         message: "GA4 authentication is revoked.",
@@ -779,15 +789,8 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
     return null;
   }
 
-  async getWatermark(): Promise<ConnectorWatermark> {
-    const capturedAt = this.dependencies.clock();
-    return {
-      sourceIdentity: `ga4-property:${sha256(this.config.property).slice(0, 24)}`,
-      occurredThrough: `${this.config.dateRange.endDate}T23:59:59.999Z`,
-      receivedThrough: capturedAt,
-      capturedAt,
-      status: "COMPLETE",
-    };
+  async getWatermark(): Promise<ConnectorWatermark | undefined> {
+    return this.lastWatermark;
   }
 
   async fetchPage(request: ConnectorFetchRequest): Promise<ConnectorFetchPage<Ga4ReportRecord>> {
@@ -854,6 +857,14 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
       parsed.caveats.dataLossFromOtherRow ||
       parsed.caveats.schemaRestricted ||
       parsed.caveats.truncatedByConnectorRowLimit;
+    const watermark: ConnectorWatermark = {
+      sourceIdentity: `ga4-property:${sha256(this.config.property).slice(0, 24)}`,
+      occurredThrough: `${this.config.dateRange.endDate}T23:59:59.999Z`,
+      receivedThrough: fetchedAt,
+      capturedAt: fetchedAt,
+      status: partial ? "PARTIAL" : "COMPLETE",
+    };
+    this.lastWatermark = watermark;
     return {
       responseId: `ga4:${sha256(canonicalJson({ request: providerRequest, rowCount: parsed.rowCount, records: parsed.records })).slice(0, 32)}`,
       records: parsed.records,
@@ -862,13 +873,7 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
       partial,
       fetchedAt,
       sourceSchema,
-      watermark: {
-        sourceIdentity: `ga4-property:${sha256(this.config.property).slice(0, 24)}`,
-        occurredThrough: `${this.config.dateRange.endDate}T23:59:59.999Z`,
-        receivedThrough: fetchedAt,
-        capturedAt: fetchedAt,
-        status: partial ? "PARTIAL" : "COMPLETE",
-      },
+      watermark,
     };
   }
 

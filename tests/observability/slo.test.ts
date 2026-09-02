@@ -216,6 +216,14 @@ describe("deterministic operational SLOs", () => {
         }),
         11,
       ),
+      event(
+        projectTenantAccessDenialStatus({
+          boundary: "SERVER_AUTHORIZATION",
+          attemptedOperation: "READ",
+          reasonCode: "AUTHENTICATION_REQUIRED",
+        }),
+        16,
+      ),
       event(projectDiagnosticianStatus({ status: "DIAGNOSIS_AVAILABLE" }), 12),
       event(
         projectDiagnosticianStatus({

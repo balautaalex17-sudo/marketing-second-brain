@@ -16,6 +16,7 @@ import {
 import {
   stripeFixtureApiVersion,
   stripeFixtureContext,
+  stripeFixtureNow,
   stripeFixtureSecret,
   StripeSyntheticTransport,
 } from "@/fixtures/measurement-connectors";
@@ -24,6 +25,7 @@ function connector(transport = new StripeSyntheticTransport()) {
   return createStripeReadonlyBillingConnector({
     transport,
     expectedApiVersion: stripeFixtureApiVersion,
+    now: () => stripeFixtureNow,
   });
 }
 
@@ -50,6 +52,53 @@ async function drain(transport = new StripeSyntheticTransport()) {
 }
 
 describe("Stripe read-only billing connector candidate", () => {
+  it("rechecks expiry, revocation, and exact read-only scope before transport", async () => {
+    const cases = [
+      {
+        evidence: {
+          status: "AUTHENTICATED" as const,
+          checkedAt: stripeFixtureNow,
+          grantedScopes: ["stripe.read"],
+          missingScopes: [],
+          expiresAt: "2026-08-29T00:00:00.000Z",
+        },
+        code: "AUTH_EXPIRED",
+      },
+      {
+        evidence: {
+          status: "AUTHENTICATED" as const,
+          checkedAt: stripeFixtureNow,
+          grantedScopes: ["stripe.read"],
+          missingScopes: [],
+          revokedAt: "2026-08-29T00:00:00.000Z",
+        },
+        code: "AUTH_REVOKED",
+      },
+      {
+        evidence: {
+          status: "AUTHENTICATED" as const,
+          checkedAt: stripeFixtureNow,
+          grantedScopes: ["stripe.read", "stripe.write"],
+          missingScopes: [],
+        },
+        code: "PERMISSION_LOST",
+      },
+    ] as const;
+
+    for (const testCase of cases) {
+      const transport = new StripeSyntheticTransport();
+      vi.spyOn(transport, "inspectAuthentication").mockResolvedValue(testCase.evidence);
+      await expect(
+        connector(transport).fetchPage({
+          context: stripeFixtureContext,
+          cursor: null,
+          pageSize: 2,
+        }),
+      ).rejects.toMatchObject({ code: testCase.code, retryable: false });
+      expect(transport.calls).toHaveLength(0);
+    }
+  });
+
   it("walks six bounded list endpoints into M0-valid untrusted staging only", async () => {
     const result = await drain();
     expect(result.candidate.identity.contractVersion).toBe(measurementConnectorContractVersion);

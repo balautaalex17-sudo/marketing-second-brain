@@ -475,7 +475,8 @@ async function executeCase<TRawRecord>(
     }
 
     case "source_watermark": {
-      const watermark = await connector.getWatermark(context);
+      const { page } = await fetchAndNormalize(connector, context);
+      const watermark = page.watermark ?? (await connector.getWatermark(context));
       assertConformance(watermark, "Connector did not report a source watermark.");
       assertConformance(watermark.status === "COMPLETE", "Fixture watermark was not complete.");
       assertConformance(

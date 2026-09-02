@@ -2,10 +2,12 @@
 
 ## Status
 
-This is a source-complete PostgreSQL candidate, not a deployed capability. The migration, rollback-only
-pgTAP suite, and deterministic source checks are present. No local or hosted database execution,
-generated database types, authenticated browser flow, deployment, or external action has occurred in
-this track.
+This PostgreSQL candidate is verified on authorized nonproduction staging, not production. The
+migration applied, the rollback-only pgTAP suite passed 136/136, generated database types matched the
+live schema, tenant/business denial and erasure checks passed, and rollback verification left the six
+public Ledger tables empty. The two-session archive/write concurrency harness remains unexecuted
+because this machine has no usable Docker engine or `psql` client. No production deployment or
+external action has occurred.
 
 ## Stored records
 
@@ -78,7 +80,7 @@ recording uses the same lock and one transaction, while unique constraints enfor
 analysis per experiment plus a business-scoped submission key. Exact retries return the original IDs;
 changed retries fail. Lesson promotions lock the lesson projection, require chronological sequential
 local states, and require comparable same-business evidence. These constraints protect concurrent
-duplicate writes even though the source-only suite does not claim a live concurrency run.
+duplicate writes, but the separate two-session harness still has no live execution evidence.
 
 All recorded lifecycle and evidence timestamps must be no more than five minutes ahead of the database
 clock. That bounded allowance handles ordinary clock skew without letting an editor pin a projection in
@@ -86,6 +88,14 @@ the future. Result sample counts must be non-negative, analyzed cannot exceed ex
 exceed assigned for assigned designs, and exposed cannot exceed the immutable maximum.
 
 ## Evidence boundary
+
+Verified nonproduction evidence:
+
+- migration application on PostgreSQL 17 nonproduction staging;
+- 136/136 rollback-only pgTAP assertions;
+- exact generated-type match to the live schema;
+- same-tenant nonmember and cross-tenant denials, append-only history, erasure, and empty rollback
+  state.
 
 Source-complete evidence:
 
@@ -100,12 +110,11 @@ Source-complete evidence:
 
 Unexecuted evidence:
 
-- migration application or rollback on real PostgreSQL;
-- pgTAP behavior and concurrent-session behavior;
+- local migration/pgTAP parity and concurrent-session behavior;
 - the parameterized two-`psql`-session archive-vs-write harness in
   `../../tests/experiment-ledger/archive-write-concurrency.ps1`;
-- Supabase database advisors and generated types;
 - authenticated API/browser integration;
 - deployment, live Measurement lookup, customer evidence, and external action paths.
 
-The candidate must remain source-only until those separate gates are explicitly authorized and run.
+The candidate remains nonproduction until the separate concurrency, authenticated integration,
+advisor-disposition, human-review, and release gates are explicitly authorized and run.

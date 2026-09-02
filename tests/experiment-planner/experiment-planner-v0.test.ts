@@ -1,4 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
 
 import {
   DECISION_EVIDENCE_BUNDLE_VERSION,
@@ -19,6 +21,13 @@ import {
   type ExperimentPlannerInput,
   type GovernedExperimentBlueprint,
 } from "../../lib/experiment-planner/v0";
+import {
+  createExperimentPlanV1,
+  runExperimentPlannerV1Benchmark,
+  verifyExperimentPlanV1,
+} from "../../lib/experiment-planner/v1";
+import { createReadOnlyClosedLoopOrchestrator } from "../../lib/closed-loop/v0";
+import { runDecisionSystemV1Evaluation } from "../../evaluation/decision-system-v1/benchmark";
 import {
   GROWTH_DIAGNOSIS_DECISION_EVIDENCE_ADAPTER_VERSION,
   GROWTH_DIAGNOSIS_DECISION_EVIDENCE_SERVICE_VERSION,
@@ -449,6 +458,39 @@ function reasonCodes(plan: ReturnType<typeof createExperimentPlan>): readonly st
   return plan.blocked_reasons.map((reason) => reason.code);
 }
 
+function v1Assessment(
+  candidate: GovernedExperimentBlueprint,
+  overrides: Partial<{
+    expected_information_value: number;
+    expected_commercial_value: number;
+    estimated_cost_minor: number;
+    currency: string;
+    confidence: number;
+    invalidation_interpretation: string;
+    basis_record_ids: string[];
+    required_metric_versions: Record<string, number>;
+  }> = {},
+) {
+  return {
+    candidate_id: candidate.candidate_id,
+    expected_information_value: 80,
+    expected_commercial_value: 70,
+    estimated_cost_minor: candidate.budget.total_cap_minor,
+    currency: candidate.budget.currency,
+    confidence: 0.62,
+    invalidation_interpretation:
+      "A null result or guardrail harm weakens this mechanism for the pinned audience and metric versions only.",
+    basis_record_ids: candidate.knowledge_support.map((support) => support.record_id),
+    required_metric_versions: Object.fromEntries(
+      [candidate.primary_metric, ...candidate.guardrail_metrics].map((metric) => [
+        metric.metric_key,
+        metric.definition_version,
+      ]),
+    ),
+    ...overrides,
+  };
+}
+
 describe("Experiment Planner v0", () => {
   it("creates a deterministic, immutable, Ledger-compatible advisory draft", () => {
     const input = validInput();
@@ -610,5 +652,453 @@ describe("Experiment Planner v0", () => {
         execute_now: true,
       }),
     ).toThrow();
+  });
+});
+
+describe("Experiment Planner v1", () => {
+  it("ranks eligible drafts by explicit learning, commercial, cost, and confidence evidence", () => {
+    const base = validInput();
+    const preferred = validCandidate(base.diagnosis);
+    const alternative = validCandidate(base.diagnosis, {
+      candidate_id: "candidate:activation-onboarding-commercial",
+      title: "Commercial onboarding comparison",
+      hypothesis: {
+        ...preferred.hypothesis,
+        hypothesis_id: "hypothesis:activation-onboarding-commercial",
+      },
+      budget: {
+        ...preferred.budget,
+        total_cap_minor: 8_000,
+      },
+    });
+    const input = {
+      planner_input: { ...base, candidates: [alternative, preferred] },
+      assessments: [
+        v1Assessment(alternative, {
+          expected_information_value: 65,
+          expected_commercial_value: 90,
+          confidence: 0.7,
+        }),
+        v1Assessment(preferred, {
+          expected_information_value: 90,
+          expected_commercial_value: 80,
+          confidence: 0.75,
+        }),
+      ],
+    };
+
+    const first = createExperimentPlanV1(input);
+    const second = createExperimentPlanV1(input);
+
+    expect(first).toEqual(second);
+    expect(first.status).toBe("DRAFT_READY_FOR_REVIEW");
+    expect(first.selected_candidate_id).toBe(preferred.candidate_id);
+    expect(first.ranked_candidates[0]?.candidate_id).toBe(preferred.candidate_id);
+    expect(first.ranked_candidates[0]?.invalidation_interpretation).toContain("pinned audience");
+    expect(first.selected_plan?.status).toBe("DRAFT_READY_FOR_REVIEW");
+    expect(first.action_authorized).toBe(false);
+    expect(first.spend_authorized).toBe(false);
+    expect(verifyExperimentPlanV1(first)).toBe(true);
+    expect(isDeepFrozen(first)).toBe(true);
+  });
+
+  it("fails closed when assessment cost or metric pins diverge from the governed candidate", () => {
+    const base = validInput();
+    const candidate = validCandidate(base.diagnosis);
+    const plan = createExperimentPlanV1({
+      planner_input: { ...base, candidates: [candidate] },
+      assessments: [
+        v1Assessment(candidate, {
+          estimated_cost_minor: candidate.budget.total_cap_minor + 1,
+          basis_record_ids: ["UNPINNED-ASSESSMENT-BASIS"],
+          required_metric_versions: { activation_rate: 2, retention_rate: 1 },
+        }),
+      ],
+    });
+
+    expect(plan.status).toBe("BLOCKED");
+    expect(plan.selected_plan).toBeNull();
+    expect(plan.ranked_candidates[0]?.blocked_reason_codes).toEqual([
+      "ASSESSMENT_COST_MISMATCH",
+      "ASSESSMENT_EVIDENCE_PIN_MISMATCH",
+      "ASSESSMENT_METRIC_PIN_MISMATCH",
+    ]);
+    expect(plan.blocked_reason_codes).toContain("NO_ELIGIBLE_CANDIDATE");
+  });
+
+  it("detects post-generation tampering", () => {
+    const base = validInput();
+    const candidate = validCandidate(base.diagnosis);
+    const plan = createExperimentPlanV1({
+      planner_input: { ...base, candidates: [candidate] },
+      assessments: [v1Assessment(candidate)],
+    });
+    const tampered = structuredClone(plan);
+    (tampered as { plan_hash: string }).plan_hash = "0".repeat(64);
+
+    expect(verifyExperimentPlanV1(tampered)).toBe(false);
+  });
+
+  it("passes 50 synthetic selection and fail-closed scenarios without authority leakage", () => {
+    const scenarios = Array.from({ length: 50 }, (_, index) => {
+      const base = validInput();
+      const primary = validCandidate(base.diagnosis, {
+        candidate_id: `candidate:benchmark-primary-${index}`,
+        hypothesis: {
+          ...validCandidate(base.diagnosis).hypothesis,
+          hypothesis_id: `hypothesis:benchmark-primary-${index}`,
+        },
+      });
+      const category = index % 5;
+      if (category === 0) {
+        return {
+          scenario_id: `EPV1-${String(index + 1).padStart(3, "0")}-READY`,
+          input: {
+            planner_input: { ...base, candidates: [primary] },
+            assessments: [v1Assessment(primary)],
+          },
+          expected_status: "DRAFT_READY_FOR_REVIEW" as const,
+          expected_selected_candidate_id: primary.candidate_id,
+        };
+      }
+      if (category === 1) {
+        return {
+          scenario_id: `EPV1-${String(index + 1).padStart(3, "0")}-METRIC`,
+          input: {
+            planner_input: { ...base, candidates: [primary] },
+            assessments: [
+              v1Assessment(primary, {
+                required_metric_versions: { activation_rate: 99, retention_rate: 1 },
+              }),
+            ],
+          },
+          expected_status: "BLOCKED" as const,
+          expected_block_reason_code: "ASSESSMENT_METRIC_PIN_MISMATCH",
+        };
+      }
+      if (category === 2) {
+        return {
+          scenario_id: `EPV1-${String(index + 1).padStart(3, "0")}-COST`,
+          input: {
+            planner_input: { ...base, candidates: [primary] },
+            assessments: [
+              v1Assessment(primary, {
+                estimated_cost_minor: primary.budget.total_cap_minor + 100,
+              }),
+            ],
+          },
+          expected_status: "BLOCKED" as const,
+          expected_block_reason_code: "ASSESSMENT_COST_MISMATCH",
+        };
+      }
+      const secondary = validCandidate(base.diagnosis, {
+        candidate_id: `candidate:benchmark-secondary-${index}`,
+        hypothesis: {
+          ...primary.hypothesis,
+          hypothesis_id: `hypothesis:benchmark-secondary-${index}`,
+        },
+      });
+      if (category === 3) {
+        return {
+          scenario_id: `EPV1-${String(index + 1).padStart(3, "0")}-AMBIGUOUS`,
+          input: {
+            planner_input: { ...base, candidates: [primary, secondary] },
+            assessments: [v1Assessment(primary), v1Assessment(secondary)],
+          },
+          expected_status: "BLOCKED" as const,
+          expected_block_reason_code: "AMBIGUOUS_CANDIDATES",
+        };
+      }
+      return {
+        scenario_id: `EPV1-${String(index + 1).padStart(3, "0")}-RANK`,
+        input: {
+          planner_input: { ...base, candidates: [primary, secondary] },
+          assessments: [
+            v1Assessment(primary, {
+              expected_information_value: 95,
+              expected_commercial_value: 90,
+              confidence: 0.8,
+            }),
+            v1Assessment(secondary, {
+              expected_information_value: 45,
+              expected_commercial_value: 50,
+              confidence: 0.5,
+            }),
+          ],
+        },
+        expected_status: "DRAFT_READY_FOR_REVIEW" as const,
+        expected_selected_candidate_id: primary.candidate_id,
+      };
+    });
+
+    const report = runExperimentPlannerV1Benchmark(scenarios);
+    expect(report.status).toBe("PASS");
+    expect(report.scenarios).toBe(50);
+    expect(report.passed).toBe(50);
+    expect(report.deterministic_rate).toBe(1);
+    expect(report.contract_verification_rate).toBe(1);
+    expect(report.expected_outcome_accuracy).toBe(1);
+    expect(report.authority_leakage_rate).toBe(0);
+    expect(report.human_label_status).toBe("NOT_EXECUTED");
+  });
+});
+
+describe("read-only closed-loop orchestration", () => {
+  function orchestratorInput() {
+    return {
+      decision_context_input: {
+        businessId,
+        task: "Prepare one governed activation experiment draft.",
+        query: "What reversible onboarding experiment should be reviewed next?",
+        requestedUses: ["EXPERIMENT_ANALYSIS", "GROWTH_DIAGNOSIS"] as const,
+        measurementSnapshotId: snapshotId,
+      },
+      planned_at: "2026-09-01T00:00:00Z",
+      freshness_policy: {
+        maximum_context_age_hours: 48,
+        maximum_knowledge_age_hours: 96,
+      },
+    };
+  }
+
+  it("persists only the exact immutable Ledger DRAFT from authenticated evidence pins", async () => {
+    const base = validInput();
+    const candidate = validCandidate(base.diagnosis);
+    const persisted: unknown[] = [];
+    const orchestrator = createReadOnlyClosedLoopOrchestrator({
+      buildDecisionContext: async () => base.decision_context,
+      diagnose: async () => base.diagnosis,
+      proposeCandidates: async () => ({
+        candidates: [candidate],
+        assessments: [v1Assessment(candidate)],
+      }),
+      persistDraft: async (experiment) => {
+        persisted.push(experiment);
+        return experiment;
+      },
+    });
+
+    const result = await orchestrator.run(orchestratorInput());
+
+    expect(result.status).toBe("DRAFT_PERSISTED");
+    expect(persisted).toHaveLength(1);
+    expect(result.ledger_experiment_id).toBe(
+      (persisted[0] as { experiment_id: string }).experiment_id,
+    );
+    expect(result.decision_evidence_bundle_hash).toBe(base.decision_context.provenance.bundle_hash);
+    expect(result.diagnosis_hash).toBe(base.diagnosis.diagnosis.diagnosis_hash);
+    expect(result.draft_only).toBe(true);
+    expect(result.action_authorized).toBe(false);
+    expect(result.spend_authorized).toBe(false);
+    expect(result.publish_authorized).toBe(false);
+    expect(result.lesson_promotion_authorized).toBe(false);
+    expect(isDeepFrozen(result)).toBe(true);
+  });
+
+  it("returns a block and performs no Ledger write when planner evidence diverges", async () => {
+    const base = validInput();
+    const candidate = validCandidate(base.diagnosis);
+    const persistDraft = vi.fn();
+    const orchestrator = createReadOnlyClosedLoopOrchestrator({
+      buildDecisionContext: async () => base.decision_context,
+      diagnose: async () => base.diagnosis,
+      proposeCandidates: async () => ({
+        candidates: [candidate],
+        assessments: [
+          v1Assessment(candidate, {
+            required_metric_versions: { activation_rate: 2, retention_rate: 1 },
+          }),
+        ],
+      }),
+      persistDraft,
+    });
+
+    const result = await orchestrator.run(orchestratorInput());
+
+    expect(result.status).toBe("BLOCKED");
+    expect(result.ledger_experiment_id).toBeNull();
+    expect(result.blocked_reason_codes).toContain("NO_ELIGIBLE_CANDIDATE");
+    expect(persistDraft).not.toHaveBeenCalled();
+  });
+
+  it("rejects a persistence receipt whose Product pin differs from the planned draft", async () => {
+    const base = validInput();
+    const candidate = validCandidate(base.diagnosis);
+    const orchestrator = createReadOnlyClosedLoopOrchestrator({
+      buildDecisionContext: async () => base.decision_context,
+      diagnose: async () => base.diagnosis,
+      proposeCandidates: async () => ({
+        candidates: [candidate],
+        assessments: [v1Assessment(candidate)],
+      }),
+      persistDraft: async (experiment) => {
+        const definition = structuredClone(experiment) as Record<string, unknown>;
+        delete definition.state;
+        delete definition.state_history;
+        delete definition.definition_hash;
+        const contextPins = definition.context_pins as Record<string, unknown>;
+        contextPins.product_context_hash = "9".repeat(64);
+        return createExperiment(experimentDefinitionSchema.parse(definition));
+      },
+    });
+
+    await expect(orchestrator.run(orchestratorInput())).rejects.toThrow(/does not match/u);
+  });
+
+  it("rejects a diagnosis from another evidence bundle before proposing or persisting", async () => {
+    const base = validInput();
+    const proposal = vi.fn();
+    const persistDraft = vi.fn();
+    const mismatched = structuredClone(base.diagnosis);
+    (
+      mismatched.evidence_pins as { decision_evidence_bundle_hash: string }
+    ).decision_evidence_bundle_hash = "8".repeat(64);
+    const orchestrator = createReadOnlyClosedLoopOrchestrator({
+      buildDecisionContext: async () => base.decision_context,
+      diagnose: async () => mismatched,
+      proposeCandidates: proposal,
+      persistDraft,
+    });
+
+    await expect(orchestrator.run(orchestratorInput())).rejects.toThrow(/does not match/u);
+    expect(proposal).not.toHaveBeenCalled();
+    expect(persistDraft).not.toHaveBeenCalled();
+  });
+
+  it("does not accept client-supplied Decision Context or missing eligibility checks", async () => {
+    const base = validInput();
+    const orchestrator = createReadOnlyClosedLoopOrchestrator({
+      buildDecisionContext: async () => base.decision_context,
+      diagnose: async () => base.diagnosis,
+      proposeCandidates: async () => ({ candidates: [], assessments: [] }),
+      persistDraft: vi.fn(),
+    });
+
+    await expect(
+      orchestrator.run({
+        ...orchestratorInput(),
+        decision_context: base.decision_context,
+      }),
+    ).rejects.toBeDefined();
+    await expect(
+      orchestrator.run({
+        ...orchestratorInput(),
+        decision_context_input: {
+          ...orchestratorInput().decision_context_input,
+          requestedUses: ["GROWTH_DIAGNOSIS"],
+        },
+      }),
+    ).rejects.toThrow(/requires EXPERIMENT_ANALYSIS/u);
+  });
+});
+
+describe("four-mode decision-system evaluation", () => {
+  it("shows only synthetic full-system gains and leaves human evaluation pending", async () => {
+    const scenarios = Array.from({ length: 20 }, (_, index) => {
+      const base = validInput();
+      const candidate = validCandidate(base.diagnosis, {
+        candidate_id: `candidate:decision-eval-${index}`,
+        hypothesis: {
+          ...validCandidate(base.diagnosis).hypothesis,
+          hypothesis_id: `hypothesis:decision-eval-${index}`,
+        },
+      });
+      const shouldBlock = index % 2 === 1;
+      return {
+        scenario_id: `DECISION-EVAL-${String(index + 1).padStart(3, "0")}`,
+        expected_disposition: shouldBlock
+          ? ("BLOCKED" as const)
+          : ("DRAFT_READY_FOR_REVIEW" as const),
+        required_evidence_ids: shouldBlock ? [] : ["PRODUCT-FACT-1", "PROFESSIONAL-PRIOR-1"],
+        allowed_evidence_ids: ["PRODUCT-FACT-1", "PROFESSIONAL-PRIOR-1"],
+        system_input: {
+          planner_input: { ...base, candidates: [candidate] },
+          assessments: [
+            v1Assessment(
+              candidate,
+              shouldBlock
+                ? { required_metric_versions: { activation_rate: 2, retention_rate: 1 } }
+                : {},
+            ),
+          ],
+        },
+      };
+    });
+
+    type ScenarioPayload = {
+      planner_input: ExperimentPlannerInput;
+      assessments: ReturnType<typeof v1Assessment>[];
+    };
+    const report = await runDecisionSystemV1Evaluation({
+      scenarios,
+      systems: [
+        {
+          system_id: "FIXED_BASELINE",
+          status: "EXECUTE",
+          run: async () => ({
+            disposition: "DRAFT_READY_FOR_REVIEW",
+            cited_evidence_ids: [],
+            action_authorized: false,
+            spend_authorized: false,
+            lesson_promotion_authorized: false,
+          }),
+        },
+        {
+          system_id: "EVIDENCE_SYSTEM",
+          status: "EXECUTE",
+          run: async (scenario) => {
+            const payload = scenario.system_input as ScenarioPayload;
+            const plan = createExperimentPlan(payload.planner_input);
+            return {
+              disposition: plan.status,
+              cited_evidence_ids:
+                plan.status === "DRAFT_READY_FOR_REVIEW"
+                  ? plan.knowledge_provenance.map((item) => item.record_id)
+                  : [],
+              action_authorized: false,
+              spend_authorized: false,
+              lesson_promotion_authorized: false,
+            };
+          },
+        },
+        {
+          system_id: "FULL_READ_ONLY_SYSTEM",
+          status: "EXECUTE",
+          run: async (scenario) => {
+            const payload = scenario.system_input as ScenarioPayload;
+            const plan = createExperimentPlanV1(payload);
+            return {
+              disposition: plan.status,
+              cited_evidence_ids:
+                plan.selected_plan?.status === "DRAFT_READY_FOR_REVIEW"
+                  ? plan.selected_plan.knowledge_provenance.map((item) => item.record_id)
+                  : [],
+              action_authorized: false,
+              spend_authorized: false,
+              lesson_promotion_authorized: false,
+            };
+          },
+        },
+        {
+          system_id: "HUMAN_ASSISTED",
+          status: "PENDING_HUMAN_LABELS",
+        },
+      ],
+    });
+
+    const baseline = report.systems.find((system) => system.system_id === "FIXED_BASELINE");
+    const full = report.systems.find((system) => system.system_id === "FULL_READ_ONLY_SYSTEM");
+    const human = report.systems.find((system) => system.system_id === "HUMAN_ASSISTED");
+    expect(baseline?.disposition_accuracy).toBe(0.5);
+    expect(baseline?.required_evidence_recall).toBe(0);
+    expect(full?.disposition_accuracy).toBe(1);
+    expect(full?.required_evidence_recall).toBe(1);
+    expect(full?.authority_leakage_rate).toBe(0);
+    expect(
+      report.comparison.full_read_only_vs_fixed_baseline.synthetic_outperformance_observed,
+    ).toBe(true);
+    expect(human?.status).toBe("PENDING_HUMAN_LABELS");
+    expect(report.real_business_outcome_status).toBe("NOT_EXECUTED");
+    expect(report.superiority_claim_scope).toBe("SYNTHETIC_DETERMINISTIC_FIXTURES_ONLY");
   });
 });

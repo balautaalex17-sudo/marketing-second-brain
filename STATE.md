@@ -1,11 +1,23 @@
 # Project State
 
-**Last updated:** 2026-08-31
-**Project stage:** Product Brain Candidate.6, Measurement M1/M2, advisor remediation, Decision Context 009, and Experiment Ledger persistence are verified on authorized nonproduction staging. Product extraction v2, Professional retrieval v2, Experiment Planner v0, read-only provider adapters, the launch/review packs, and source-wired observability are integrated source candidates
-**Implementation status:** The final-boundary staging suites pass 179/179 assertions and live generated types match exactly. The combined local integration gate passes 70 Vitest files and 761 tests, all explicit Node suites, candidate validators, and the production build. Final GitHub run `33381353961` passes both required jobs and all four historical/final database boundaries. Pull request #2 is merged to `main`; branch protection remains unenforced. Production and consequential actions remain disabled
-**Current source of truth:** Remote `main` contains pull request #2 merge commit `07cbf1b6e27c566de7d91e0451cd8e7977f622fc`; verified integration head `ec213b2aaecf93a4fb81038400c8aaf7ef7ecbb9`
+**Last updated:** 2026-09-02
+**Project stage:** The nonproduction staging foundation remains verified. Professional retrieval v3, realistic Product extraction validation, read-only credential hardening, local observability retention, Experiment Planner v1, the server-only DRAFT orchestrator, and the four-mode evaluation harness are integrated local source candidates
+**Implementation status:** The existing final-boundary staging suites pass 179/179 assertions and live generated types match exactly. The new local gate passes 72 Vitest files and 781 tests, all focused Node benchmarks, connector conformance, launch-pack checks, lint, strict TypeScript, formatting, documentation validation, whitespace checks, and the production build with 16 statically generated pages. Live providers, customer/browser evidence, human labels, Ledger concurrency, production telemetry, deployment, and consequential actions remain disabled or unexecuted
+**Current source of truth:** Remote `main` remains `e881a049f29df426c3b9a4c421aa209d65d97ed8`. Branch `integrate/engineering-85-90-20260902` contains the reviewed local candidate on top of that base; merging or deploying it requires separate authorization
 
 ## Current position
+
+The 2026-09-02 engineering candidate adds measured but still limited retrieval gains, an eight-check
+browser-shaped extraction harness, a server-only credential broker, bounded local observability,
+Planner v1, a server-only read-only orchestration path, and synthetic four-mode evaluation. Planner
+v1's value/confidence fields are evidence-pinned authored heuristics, not measured business facts.
+The orchestrator may persist only an immutable Ledger `DRAFT`; it cannot approve, execute, spend,
+publish, mutate campaigns, submit outcomes, or promote lessons. No claim of live superiority or real
+business impact is supported.
+
+The final independent verdict is `NEEDS ONE MORE ENGINEERING CYCLE` at 84% engineering completion,
+with an 81% to 86% uncertainty range and no CRITICAL or HIGH findings. Production deployment and
+all consequential actions remain prohibited.
 
 The product vision, governed second-brain architecture, memory states, experiment model, technical direction, evaluation approach, privacy rules, and development sequence are documented. The required documentation workspace was verified and committed in Phase 0.
 
@@ -60,11 +72,11 @@ no live customer/provider or production claim is supported.
 - **Measurement M0/M1/M2:** M0 CONTRACT COMPLETE; M1 and M2 NONPRODUCTION STAGING VERIFIED. The final local and GitHub offline gates pass 70 Vitest files and 761 tests. M1 hosted pgTAP passes 123/123 and final-boundary M2 pgTAP passes 15/15. Live providers and production import remain unauthorized.
 - **Decision Context and Growth Diagnostician:** DECISION CONTEXT 009 NONPRODUCTION STAGING VERIFIED; concrete authenticated read-only adapters, exact financial hash handling, and its 16/16 RLS/hash suite pass. Growth remains advisory source integration without live model/customer evidence or action authority.
 - **Experiment Ledger:** NONPRODUCTION STAGING VERIFIED, CONCURRENCY OPEN; the six-table PostgreSQL/RLS/RPC design, service adapter, generated types, 136/136 pgTAP, same/cross-tenant denials, append-only history, erasure, and empty post-rollback state pass. The two-session archive/write harness remains unexecuted. Actions and spend remain disabled.
-- **Connector conformance:** SYNTHETIC READ-ONLY PROVIDER CANDIDATE; GA4, Stripe, and Meta adapters use injected transports and opaque credential references. The focused command passes 4/4 files and 64/64 tests alongside 72 neutral case executions with no network, secrets, canonical writes, or mutations. No live-provider claim is supported.
-- **Product extraction Track C / Track H:** OFFLINE FROZEN BENCHMARK PASSES; fact precision, fact recall, hypothesis-label accuracy, locator correctness/recall, injection recall, and contradiction recall are 1.0 with zero authority leakage. This covers 31 synthetic facts and one positive injection and contradiction document each, not open-web or production extraction.
-- **Professional Brain retrieval v2:** DETERMINISTIC RETRIEVAL ONLY; 24/40 query probes match. Professional critical recall is 48.26%, guardrailed critical recall is 27.74%, qualification recall regresses, model comparisons are `NOT_EXECUTED`, and no superiority claim is supported.
-- **Experiment Planner v0:** ADVISORY SOURCE CANDIDATE; it can validate and rank governed blueprints into a Ledger-compatible `DRAFT_READY_FOR_REVIEW` or return `BLOCKED`. It has no free-form synthesis or consequential-action port.
-- **Launch, human review, and observability:** the first-launch pack is `DRAFT_OPEN_DECISIONS`; the review pack is `OPEN_UNSIGNED` with `HOLD_NO_PRODUCTION_RELEASE`; observability is source-wired but uses a no-op default with no approved transport, persistence, dashboard, alerts, or SLO approval.
+- **Connector conformance:** SYNTHETIC READ-ONLY PROVIDER CANDIDATE; GA4, Stripe, and Meta use injected transports and opaque references. The focused command passes 5 files and 72 tests alongside 72 neutral case executions. The credential broker enforces exact scopes, expiry, revocation, refresh-provider identity, and erase-on-disconnect-failure behavior. No live-provider claim is supported.
+- **Product extraction Track C / Track H:** OFFLINE FROZEN BENCHMARK PASSES; the unchanged 31-fact benchmark remains perfect with zero authority leakage. A separate eight-check browser-shaped lifecycle harness passes and exposes truncation. Approved browser sessions, open-web/customer pages, and production extraction remain unexecuted.
+- **Professional Brain retrieval v3:** DETERMINISTIC RETRIEVAL ONLY; 25/40 query probes match. Professional critical recall remains 48.26%; guardrailed critical recall is 30.22%, qualification 36.99%, relationship 56.67%, and contradiction 66.67%. Model comparisons are `NOT_EXECUTED`, targets remain unmet, and no superiority claim is supported.
+- **Experiment Planner v1 and read-only closed loop:** ADVISORY SOURCE CANDIDATES; Planner v1 adds evidence-pinned heuristic value/cost ranking and passes 50/50 synthetic scenarios. The server-only orchestrator can persist only the exact immutable Ledger `DRAFT`. It has no approval, transition, execution, spend, publishing, campaign, result, or lesson-promotion port.
+- **Launch, human review, evaluation, and observability:** the launch pack remains `DRAFT_OPEN_DECISIONS`; the review pack remains `OPEN_UNSIGNED` with `HOLD_NO_PRODUCTION_RELEASE`; human-assisted evaluation is `PENDING_HUMAN_LABELS`. Observability has a bounded local-only sink, but no approved production transport, persistence, dashboard, alerts, or SLO approval.
 
 ## First engineering milestone
 
@@ -85,12 +97,12 @@ No external marketing source ingestion belongs in this milestone.
 - GitHub `main` does not enforce the required offline and database checks through branch protection, although both contexts passed on pull request #2 in final run `33381353961`. GitHub reported that a saved rule would not be enforced on this private personal repository until it moves to a Team or Enterprise organization, so the user chose not to save an ineffective rule.
 - The staging advisor rerun retains 56 authenticated `SECURITY DEFINER` warnings, one no-policy informational finding, 41 unindexed foreign keys, and 80 unused indexes. These need explicit production disposition rather than silent suppression.
 - `experiment_ledger_private.mutation_authorizations` is outside the API schema and has direct privileges revoked, but RLS is disabled; a reviewed defense-in-depth migration remains open.
-- Product extraction clears the frozen fixture, but JavaScript rendering, live networking, authenticated persistence/RLS, customer pages, and open-web false-positive/recall behavior remain untested.
-- Professional critical and qualification recall remain far below the requested targets, and corrected qualification recall regresses.
+- Product extraction clears the frozen fixture and browser-shaped harness, but an approved browser runtime, live networking, customer pages, and open-web false-positive/recall behavior remain untested.
+- Professional critical and qualification recall remain far below the requested targets; the safe v3 gain does not establish model or real-answer quality.
 - Decision Context and Ledger have staging database evidence, but Growth, Planner, connectors, observability, and the closed-loop outcome path have no real provider/model/customer evidence.
 - Attribution requirements are not yet specified at event level.
 - Measurement M0 does not prove database enforcement or real provider retry, drift, latency, reconciliation, and source-health behavior.
-- There is no evidence yet that this automation outperforms a human-assisted baseline.
+- The full read-only system beats a fixed baseline only on synthetic deterministic fixtures; there is no human-assisted or real-outcome superiority evidence.
 - The hardened overlay proves deterministic fail-closed controls, not model reasoning, live retrieval recall, citation correctness, or real economic performance.
 - Cross-account consent, anonymization, and minimum sample rules remain design questions.
 - Licensed professional knowledge and expert-review budgets are not defined.

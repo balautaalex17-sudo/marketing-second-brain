@@ -299,7 +299,11 @@ export function deriveOperationalSloCounters(
       (event.signal.status === "VERIFIED" || event.signal.status === "REPRODUCIBILITY_FAILED"),
   );
   const tenantDenials = events.filter(
-    (event) => event.signal.event_kind === "TENANT_ACCESS_DENIAL",
+    (event) =>
+      event.signal.event_kind === "TENANT_ACCESS_DENIAL" &&
+      /^(?:CROSS_TENANT_|TENANT_SCOPE_MISMATCH$|BUSINESS_SCOPE_MISMATCH$)/u.test(
+        event.signal.reason_code,
+      ),
   );
   const diagnoses = events.filter(
     (event) => event.signal.event_kind === "DIAGNOSTICIAN" && event.signal.status !== "STARTED",

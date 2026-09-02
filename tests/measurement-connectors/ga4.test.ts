@@ -193,6 +193,15 @@ describe("GA4 read-only connector candidate", () => {
         "AUTH_REVOKED",
       ],
       [
+        {
+          status: "AUTHENTICATED",
+          checkedAt: GA4_FIXTURE_NOW,
+          revokedAt: "2026-08-29T00:00:00.000Z",
+          grantedScopes: [ga4ReadOnlyScope],
+        },
+        "AUTH_REVOKED",
+      ],
+      [
         { status: "PERMISSION_LOST", checkedAt: GA4_FIXTURE_NOW, grantedScopes: [] },
         "PERMISSION_LOST",
       ],

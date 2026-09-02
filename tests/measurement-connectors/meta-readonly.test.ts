@@ -232,6 +232,22 @@ describe("Meta Marketing API read-only connector", () => {
     await expect(
       excessScope.fetchPage({ context: metaReadonlyFixtureContext, cursor: null, pageSize: 25 }),
     ).rejects.toMatchObject({ code: "PERMISSION_LOST" });
+    const revokedTimestamp = createMetaReadonlyFixture(undefined, {
+      authentication: {
+        status: "AUTHENTICATED",
+        checkedAt: "2026-08-30T08:00:00.000Z",
+        grantedScopes: ["ads_read"],
+        expiresAt: "2026-09-30T00:00:00.000Z",
+        revokedAt: "2026-08-29T00:00:00.000Z",
+      },
+    }).connector;
+    await expect(
+      revokedTimestamp.fetchPage({
+        context: metaReadonlyFixtureContext,
+        cursor: null,
+        pageSize: 25,
+      }),
+    ).rejects.toMatchObject({ code: "AUTH_REVOKED" });
   });
 
   it.each([

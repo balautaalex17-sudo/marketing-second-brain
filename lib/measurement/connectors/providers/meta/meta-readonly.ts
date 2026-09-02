@@ -563,17 +563,28 @@ export class MetaReadonlyConnector implements MeasurementConnector<MetaRawRecord
 
   private assertAuthentication(): void {
     const auth = this.config.authentication;
+    const now = Date.parse(this.config.now());
+    const expiresAt = auth.expiresAt ? Date.parse(auth.expiresAt) : null;
+    const revokedAt = auth.revokedAt ? Date.parse(auth.revokedAt) : null;
     if (
-      auth.status === "EXPIRED" ||
-      (auth.expiresAt && Date.parse(auth.expiresAt) <= Date.parse(this.config.now()))
+      !Number.isFinite(now) ||
+      (auth.expiresAt && !Number.isFinite(expiresAt)) ||
+      (auth.revokedAt && !Number.isFinite(revokedAt))
     ) {
+      throw new ConnectorFetchError({
+        code: "PERMISSION_LOST",
+        message: "Meta authentication evidence is invalid.",
+        retryable: false,
+      });
+    }
+    if (auth.status === "EXPIRED" || (expiresAt !== null && expiresAt <= now)) {
       throw new ConnectorFetchError({
         code: "AUTH_EXPIRED",
         message: "Meta read authentication expired.",
         retryable: false,
       });
     }
-    if (auth.status === "REVOKED") {
+    if (auth.status === "REVOKED" || (revokedAt !== null && revokedAt <= now)) {
       throw new ConnectorFetchError({
         code: "AUTH_REVOKED",
         message: "Meta read authentication was revoked.",

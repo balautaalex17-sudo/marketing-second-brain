@@ -74,4 +74,6 @@ export interface StripeReadonlyConnectorOptions {
   readonly transport: StripeReadonlyTransport;
   /** A deliberately pinned Stripe-Version value, never an inferred "latest" value. */
   readonly expectedApiVersion: string;
+  /** Injected clock keeps expiry and revocation checks deterministic. */
+  readonly now: () => string;
 }
