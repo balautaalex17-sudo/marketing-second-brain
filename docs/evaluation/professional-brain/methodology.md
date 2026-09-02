@@ -51,7 +51,13 @@ No source is downloaded. No database is written. Reference-only source-control s
 
 Deterministic checks are not substitutes for answer evaluation. A routing contract can pass while the model still ignores retrieved evidence.
 
-The 40 inherited v0.3.1 retrieval specifications are run here as query-only classifier and required-record retrieval probes. The production-aligned replay matches 24/40. Among the 16 residual probes, 14 contain a ranking miss, eight a route miss, five a classification miss, and five an overclassification miss; these categories overlap. The evaluator also verifies that each probe's route plan exactly equals the frozen runtime result for the same unmodified query. Their matched count is not the source hardened-control 40/40 result because that source contract also uses declared problem/context inputs. Safety assertions and forbidden-promotion checks require model answers and remain `NOT_EXECUTED_MODEL_BEHAVIOR` when no authorized model configuration exists.
+The 40 inherited v0.3.1 retrieval specifications are run here as query-only classifier and required-record retrieval probes. The Retrieval v4 production-aligned replay matches 25/40. Among the 15 residual probes, 13 contain a ranking miss, eight a route miss, five a classification miss, and five an overclassification miss; these categories overlap. The evaluator also verifies that each probe's route plan exactly equals the frozen runtime result for the same unmodified query. Their matched count is not the source hardened-control 40/40 result because that source contract also uses declared problem/context inputs. Safety assertions and forbidden-promotion checks require model answers and remain `NOT_EXECUTED_MODEL_BEHAVIOR` when no authorized model configuration exists.
+
+For each failed deterministic grade, the machine-readable failure registry records the
+frozen expected IDs, observed IDs, missing IDs, and a generalized root-cause code such
+as `PROFESSIONAL_RANKING_OR_CONTEXT_BUDGET` or
+`QUALIFICATION_EXPANSION_OR_CONTEXT_BUDGET`. The registry is diagnostic evidence, not
+a second rubric, and does not alter frozen labels or inputs.
 
 `evaluation/professional-brain/expected-rubrics.jsonl` is an immutable comparison rubric pinned by SHA-256. The run reads and scores it but never rewrites it. A separate corrected rubric restores the 55 independently derived source-scenario `QUALIFIES` expectations and moves the 19 genuinely non-qualification declarations to the relationship metric. Reports show both rubric scopes.
 

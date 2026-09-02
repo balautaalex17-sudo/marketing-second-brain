@@ -52,6 +52,12 @@ export function scoreRetrieval({ scenario, rubric, retrieval }) {
     relationship_recall: setRecall(rubric.required_relationship_ids ?? [], relationshipIds),
     contradiction_recall: setRecall(rubric.required_contradiction_ids, contradictionIds),
     context_token_cost: retrieval.context_token_cost,
+    expected_ids: {
+      critical_evidence: rubric.critical_evidence_ids,
+      qualifications: rubric.required_qualification_ids ?? [],
+      relationships: rubric.required_relationship_ids ?? [],
+      contradictions: rubric.required_contradiction_ids ?? [],
+    },
     expected_counts: {
       critical_evidence: rubric.critical_evidence_ids.length,
       qualifications: rubric.required_qualification_ids.length,

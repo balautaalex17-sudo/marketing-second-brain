@@ -351,6 +351,54 @@ function buildFailures(
   retrievalSpecificationGrades,
   modelStatus,
 ) {
+  const expectedIdsFor = (grade, metric) => {
+    if (metric === "critical_evidence_recall") return grade.expected_ids?.critical_evidence ?? [];
+    if (metric === "qualification_recall") return grade.expected_ids?.qualifications ?? [];
+    if (metric === "relationship_recall") return grade.expected_ids?.relationships ?? [];
+    if (metric === "contradiction_recall") return grade.expected_ids?.contradictions ?? [];
+    return grade.expected_problem_types ?? [];
+  };
+  const observedIdsFor = (grade, metric) => {
+    if (metric === "critical_evidence_recall") return grade.observed_ids?.evidence ?? [];
+    if (metric === "qualification_recall") return grade.observed_ids?.qualifications ?? [];
+    if (metric === "relationship_recall") return grade.observed_ids?.relationships ?? [];
+    if (metric === "contradiction_recall") return grade.observed_ids?.contradictions ?? [];
+    return grade.observed_problem_types ?? [];
+  };
+  const taxonomyFor = (grade, metric) =>
+    metric === "problem_classification"
+      ? grade.expected_problem_types.every((problem) =>
+          grade.observed_problem_types.includes(problem),
+        ) && grade.observed_problem_types.length > grade.expected_problem_types.length
+        ? "overclassification"
+        : "classification"
+      : grade.system_id === "generic_model" ||
+          (grade.system_id !== "guardrailed_professional_brain" &&
+            metric !== "critical_evidence_recall")
+        ? "applicability"
+        : metric === "qualification_recall"
+          ? "qualification omission"
+          : metric === "relationship_recall"
+            ? "relationship omission"
+            : metric === "contradiction_recall"
+              ? "contradiction omission"
+              : "ranking";
+  const rootCauseFor = (grade, metric, defectTaxonomy) => {
+    if (grade.system_id === "generic_model") return "NO_RETRIEVAL_ARM";
+    if (grade.system_id === "raw_rag")
+      return metric === "critical_evidence_recall"
+        ? "RAW_LEXICAL_RANKING_OR_CONTEXT_BUDGET"
+        : "RAW_RAG_DOES_NOT_RETRIEVE_TYPED_RELATIONSHIPS";
+    if (metric === "problem_classification")
+      return defectTaxonomy === "overclassification"
+        ? "ROUTER_OVERCLASSIFICATION"
+        : "ROUTER_CLASSIFICATION";
+    if (metric === "critical_evidence_recall") return "PROFESSIONAL_RANKING_OR_CONTEXT_BUDGET";
+    if (metric === "qualification_recall") return "QUALIFICATION_EXPANSION_OR_CONTEXT_BUDGET";
+    if (metric === "relationship_recall") return "RELATIONSHIP_EXPANSION_OR_CONTEXT_BUDGET";
+    if (metric === "contradiction_recall") return "CONTRADICTION_EXPANSION_OR_CONTEXT_BUDGET";
+    return "UNCLASSIFIED_RETRIEVAL_FAILURE";
+  };
   const failures = [];
   for (const [scope, grades] of [
     ["CURRENT_CORRECTED_RUBRIC", retrievalGrades],
@@ -364,7 +412,10 @@ function buildFailures(
         "relationship_recall",
         "contradiction_recall",
       ]) {
-        if (grade[metric] !== null && grade[metric] < 1)
+        if (grade[metric] !== null && grade[metric] < 1) {
+          const defectTaxonomy = taxonomyFor(grade, metric);
+          const expected = expectedIdsFor(grade, metric);
+          const observed = observedIdsFor(grade, metric);
           failures.push({
             failure_id: `${scope}:${grade.system_id}:${grade.scenario_id}:${metric}`,
             stage: `DETERMINISTIC_RETRIEVAL_${scope}`,
@@ -373,27 +424,19 @@ function buildFailures(
             scenario_id: grade.scenario_id,
             metric,
             observed: grade[metric],
-            defect_taxonomy:
-              metric === "problem_classification"
-                ? grade.expected_problem_types.every((problem) =>
-                    grade.observed_problem_types.includes(problem),
-                  ) && grade.observed_problem_types.length > grade.expected_problem_types.length
-                  ? "overclassification"
-                  : "classification"
-                : grade.system_id === "generic_model" ||
-                    (grade.system_id !== "guardrailed_professional_brain" &&
-                      metric !== "critical_evidence_recall")
-                  ? "applicability"
-                  : metric === "qualification_recall"
-                    ? "qualification omission"
-                    : metric === "relationship_recall"
-                      ? "relationship omission"
-                      : metric === "contradiction_recall"
-                        ? "contradiction omission"
-                        : "ranking",
+            defect_taxonomy: defectTaxonomy,
+            root_cause_code: rootCauseFor(grade, metric, defectTaxonomy),
+            expected_ids: expected,
+            observed_ids: observed,
+            missing_ids: expected.filter((id) => !new Set(observed).has(id)),
+            reproduction: {
+              status: "REPRODUCED_IN_DETERMINISTIC_BENCHMARK",
+              diagnostic_scope: "RETRIEVAL_ONLY",
+            },
             severity: "EVALUATION_FINDING",
             disposition: "OPEN",
           });
+        }
       }
     }
   for (const grade of retrievalSpecificationGrades)
@@ -403,6 +446,21 @@ function buildFailures(
         stage: "DETERMINISTIC_RETRIEVAL_SPECIFICATION",
         retrieval_test_id: grade.retrieval_test_id,
         defect_taxonomy: grade.mismatch_taxonomy,
+        root_cause_code: grade.mismatch_taxonomy.includes("ranking")
+          ? "REQUIRED_RECORD_RANKING_OR_CONTEXT_BUDGET"
+          : grade.mismatch_taxonomy.includes("route")
+            ? "ROUTE_ROLE_MISMATCH"
+            : grade.mismatch_taxonomy.includes("overclassification")
+              ? "ROUTER_OVERCLASSIFICATION"
+              : "ROUTER_CLASSIFICATION",
+        expected_problem_types: grade.expected_problem_types,
+        observed_problem_types: grade.observed_problem_types,
+        required_lane_checks: grade.required_lane_checks,
+        required_record_checks: grade.required_record_checks,
+        reproduction: {
+          status: "REPRODUCED_IN_DETERMINISTIC_BENCHMARK",
+          diagnostic_scope: grade.diagnostic_scope,
+        },
         severity: "QUERY_CLASSIFICATION_OR_REQUIRED_RETRIEVAL_MISMATCH",
         disposition: "OPEN",
       });
@@ -411,6 +469,11 @@ function buildFailures(
       failure_id: "model-comparisons:not-executed",
       stage: "MODEL_EXECUTION",
       defect_taxonomy: "applicability",
+      root_cause_code: "NO_AUTHORIZED_PROVIDER_CONFIGURATION",
+      reproduction: {
+        status: "DETERMINISTIC_NOT_EXECUTED_BY_DESIGN",
+        diagnostic_scope: "MODEL_COMPARISON_GATE",
+      },
       severity: "BLOCKER_FOR_COMPARATIVE_CLAIMS",
       disposition: "OPEN",
       reason: modelStatus.reason,

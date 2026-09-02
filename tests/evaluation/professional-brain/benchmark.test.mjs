@@ -532,3 +532,32 @@ test("frozen baseline evidence and current run identity stay separate", async ()
     access(path.join(benchmarkRoot, "grades", "blinded-structured-grades.jsonl")),
   );
 });
+
+test("failure registry records a reproducible root cause for every deterministic miss", async () => {
+  const failures = await readJsonl(
+    path.join(root, "reports", "evaluation", "professional-brain", "failure-registry.jsonl"),
+  );
+  const deterministic = failures.filter(({ stage }) =>
+    stage.startsWith("DETERMINISTIC_RETRIEVAL_"),
+  );
+  assert.ok(deterministic.length > 0);
+  for (const failure of deterministic) {
+    assert.equal(typeof failure.root_cause_code, "string");
+    assert.ok(failure.root_cause_code.length > 0);
+    assert.equal(failure.reproduction.status, "REPRODUCED_IN_DETERMINISTIC_BENCHMARK");
+    assert.ok(
+      ["RETRIEVAL_ONLY", "QUERY_ONLY_CLASSIFIER_AND_RETRIEVAL_PROBE"].includes(
+        failure.reproduction.diagnostic_scope,
+      ),
+    );
+    if (failure.metric) {
+      assert.ok(Array.isArray(failure.expected_ids));
+      assert.ok(Array.isArray(failure.observed_ids));
+      assert.ok(Array.isArray(failure.missing_ids));
+    }
+  }
+  const modelGate = failures.find(
+    ({ failure_id }) => failure_id === "model-comparisons:not-executed",
+  );
+  assert.equal(modelGate?.root_cause_code, "NO_AUTHORIZED_PROVIDER_CONFIGURATION");
+});

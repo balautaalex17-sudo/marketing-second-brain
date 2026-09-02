@@ -113,6 +113,35 @@ const irregularTerms = new Map([
   ["trials", "trial"],
 ]);
 
+// Lightweight domain aliases make lexical matching robust to normal
+// marketing language variation without introducing query-specific IDs. These
+// terms are only a secondary signal; route classification still uses the
+// frozen production router and its original query.
+const semanticAliasTerms = new Map([
+  ["roa", ["roas", "attribution", "incrementality", "spend", "efficiency"]],
+  ["roas", ["attribution", "incrementality", "spend", "efficiency"]],
+  ["retain", ["retention", "churn", "cohort", "downstream", "value"]],
+  ["retention", ["churn", "cohort", "downstream", "value"]],
+  ["contribution", ["margin", "profit", "economics"]],
+  ["rise", ["increase", "improve", "gain", "lift"]],
+  ["fall", ["decline", "decrease", "drop", "churn"]],
+  ["decline", ["decrease", "drop", "churn"]],
+  ["activation", ["onboarding", "first", "value", "usage"]],
+  ["signup", ["registration", "conversion", "account"]],
+  ["conversion", ["signup", "registration"]],
+  ["click", ["visit", "landing", "page", "owned"]],
+  ["landing", ["visit", "page", "owned", "load"]],
+  ["brand", ["branded", "search", "salience", "awareness"]],
+  ["campaign", ["channel", "treatment", "intervention"]],
+  ["budget", ["spend", "scale", "marginal"]],
+  ["scale", ["spend", "budget", "marginal"]],
+  ["price", ["pricing", "offer", "package", "willingness"]],
+  ["pricing", ["price", "offer", "package", "willingness"]],
+  ["cause", ["causal", "counterfactual", "experiment", "incrementality"]],
+  ["lift", ["effect", "incrementality", "impact"]],
+  ["evidence", ["measure", "proof", "support"]],
+]);
+
 function semanticTerms(value) {
   return tokenize(value)
     .filter((term) => !boilerplateTerms.has(term))
@@ -120,15 +149,32 @@ function semanticTerms(value) {
     .filter((term) => term.length > 1);
 }
 
+function semanticAliasText(value) {
+  return semanticTerms(value)
+    .flatMap((term) => semanticAliasTerms.get(term) ?? [])
+    .join(" ");
+}
+
 const nodeTermCache = new WeakMap();
 
 function nodeTermProfile(node) {
   let profile = nodeTermCache.get(node);
   if (profile) return profile;
-  const terms = semanticTerms(nodeCoreText(node));
+  // Keep the authored node fields dominant, while allowing source-linked
+  // metadata to contribute a smaller relevance signal.  The previous profile
+  // ignored `benchmark_search_text` entirely, which made a canonical record
+  // with useful locator/source wording invisible when its title was terse.
+  const coreTerms = semanticTerms(nodeCoreText(node));
+  const sourceTerms = semanticTerms(node.benchmark_search_text ?? "");
   const frequencies = new Map();
-  for (const term of terms) frequencies.set(term, (frequencies.get(term) ?? 0) + 1);
-  profile = { frequencies, length: Math.max(1, terms.length) };
+  for (const term of coreTerms) frequencies.set(term, (frequencies.get(term) ?? 0) + 1);
+  // Source text is intentionally down-weighted.  It improves recall without
+  // allowing repeated raw JSON metadata to overpower the node statement.
+  for (const term of sourceTerms) frequencies.set(term, (frequencies.get(term) ?? 0) + 0.35);
+  profile = {
+    frequencies,
+    length: Math.max(1, coreTerms.length + sourceTerms.length * 0.35),
+  };
   nodeTermCache.set(node, profile);
   return profile;
 }
@@ -136,8 +182,11 @@ function nodeTermProfile(node) {
 function bm25Scores(nodes, query) {
   const rawTerms = semanticTerms(query.raw);
   const expandedTerms = semanticTerms(query.expanded);
+  const aliasTerms = semanticTerms(semanticAliasText(query.raw));
   const queryWeights = new Map();
   for (const term of expandedTerms) queryWeights.set(term, 0.8);
+  for (const term of aliasTerms)
+    queryWeights.set(term, Math.max(queryWeights.get(term) ?? 0, 1.25));
   for (const term of rawTerms) queryWeights.set(term, 2.5);
   const profiles = nodes.map((node) => nodeTermProfile(node));
   const averageLength =
@@ -243,8 +292,35 @@ function routeRoleBoost(routePlan, lane) {
   return 0;
 }
 
+function evidenceQualityBoost(node) {
+  const strength = String(node.evidence_profile?.evidence_strength ?? "").toUpperCase();
+  const causalStrength = String(node.evidence_profile?.causal_strength ?? "").toUpperCase();
+  const causalBoost = causalStrength.startsWith("CAUSAL_REPLICATED")
+    ? 2.2
+    : causalStrength.startsWith("CAUSAL_CONTEXTUAL")
+      ? 1.1
+      : causalStrength.startsWith("NON_CAUSAL")
+        ? 0
+        : causalStrength.startsWith("DIAGNOSTIC")
+          ? 0.2
+          : 0;
+  if (strength.startsWith("A1")) return 2.4 + causalBoost;
+  if (strength.startsWith("A2")) return 2.1 + causalBoost;
+  if (strength.startsWith("B1")) return 1.8 + causalBoost;
+  if (strength.startsWith("B2")) return 1.4 + causalBoost;
+  if (strength.includes("OFFICIAL")) return 1.2 + causalBoost;
+  if (strength.includes("CONTROLLED")) return 1.1 + causalBoost;
+  if (strength.includes("METHOD_LIMITS")) return 0.4 + causalBoost;
+  if (strength.includes("PARTIALLY_SUPPORTED")) return 0.3 + causalBoost;
+  return causalBoost;
+}
+
 function routedRelevance(query, text) {
-  return lexicalScore(query.raw, text) * 30 + lexicalScore(query.expanded, text) * 12;
+  return (
+    lexicalScore(query.raw, text) * 30 +
+    lexicalScore(query.expanded, text) * 12 +
+    lexicalScore(semanticAliasText(query.raw), text) * 8
+  );
 }
 
 function rankRaw(documents, query, limit) {
@@ -318,7 +394,9 @@ export function propagateOneHopScores(ranked, limit, decay = 0.55) {
   }
   return immutable.map((candidate) => ({
     ...candidate,
-    score: Math.max(candidate.baseScore, propagatedByNode.get(candidate.node.node_id) ?? 0),
+    score:
+      Math.max(candidate.baseScore, propagatedByNode.get(candidate.node.node_id) ?? 0) +
+      evidenceQualityBoost(candidate.node) * 0.1,
   }));
 }
 
@@ -348,7 +426,9 @@ function propagateRelatedScores(ranked, limit, decay = 0.4) {
           );
   return immutable.map((candidate) => ({
     ...candidate,
-    score: Math.max(candidate.score, propagatedByNode.get(candidate.node.node_id) ?? 0),
+    score:
+      Math.max(candidate.score, propagatedByNode.get(candidate.node.node_id) ?? 0) +
+      evidenceQualityBoost(candidate.node) * 0.1,
   }));
 }
 
@@ -409,15 +489,22 @@ function rankRouted(documents, query, routePlan, limit) {
         routedRelevance(query, nodeText(node)) * 2 +
         problemMatches * 0.75 +
         routeRoleBoost(routePlan, lane) * 0.25 +
+        evidenceQualityBoost(node) +
         sourceBoost * lexicalScore(query.raw, `${node.title} ${node.statement}`) * 4;
       return { node, score, baseScore: score };
     })
     .filter(({ score }) => score > 0);
   const supported = propagateOneHopScores(ranked, limit).sort(
-    (a, b) => b.score - a.score || a.node.node_id.localeCompare(b.node.node_id),
+    (a, b) =>
+      b.score - a.score ||
+      b.baseScore - a.baseScore ||
+      a.node.node_id.localeCompare(b.node.node_id),
   );
   const propagated = propagateRelatedScores(supported, limit).sort(
-    (a, b) => b.score - a.score || a.node.node_id.localeCompare(b.node.node_id),
+    (a, b) =>
+      b.score - a.score ||
+      b.baseScore - a.baseScore ||
+      a.node.node_id.localeCompare(b.node.node_id),
   );
   return {
     evidence: selectDiversified(
@@ -622,7 +709,12 @@ const contextBudgetShares = {
 
 function inferenceContextEntry(entry) {
   return Object.fromEntries(
-    Object.entries(entry).filter(([field]) => !["rank", "score"].includes(field)),
+    Object.entries(entry).filter(([field, value]) => {
+      if (["rank", "score"].includes(field)) return false;
+      if (value == null) return false;
+      if (Array.isArray(value) && value.length === 0) return false;
+      return true;
+    }),
   );
 }
 
@@ -828,3 +920,21 @@ export function checkRetrievalSpecification(specification, corpus, config) {
     model_execution_status: "NOT_EXECUTED_BY_QUERY_ONLY_PROBE",
   };
 }
+
+// These pure helpers are exported for benchmark diagnostics and focused
+// regression tests. They do not expose any additional authority or storage
+// path.
+export {
+  rankRouted,
+  selectQualifications,
+  selectRelationships,
+  selectContradictions,
+  bm25Scores,
+  isRoutingTemplate,
+  lanesFor,
+  nodeText,
+  routeRoleBoost,
+  routedRelevance,
+  semanticTerms,
+  selectDiversified,
+};
