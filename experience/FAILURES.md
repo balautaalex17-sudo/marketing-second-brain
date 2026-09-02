@@ -162,6 +162,15 @@
 **Prevention:** Rebuild the nested plan from the final selected candidate and fail closed on any candidate, review, plan, or draft mismatch.
 **Reusable lesson:** Local schema validity does not prove composed referential identity.
 
+## Failure — 2026-09-02
+
+**What was attempted:** Present Product extraction v2 as independently labeled evidence.
+**What failed:** The same script generated each synthetic page and its expected facts from one scenario template.
+**Root cause:** File separation and pre-run label creation were mistaken for independent authorship.
+**Detection:** Independent Terra architecture review traced the shared `addScenario` input to both checked-in outputs.
+**Prevention:** Record label provenance explicitly; reserve "independent" for a separate author or derivation path that cannot observe the system fixture template or output.
+**Reusable lesson:** A frozen gold-label file can still be coupled to its input generator and support only regression, not generalization, evidence.
+
 ## Failure — YYYY-MM-DD
 
 **What was attempted:**  

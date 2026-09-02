@@ -43,12 +43,12 @@ No product or marketing experiments have run yet. Planning examples in schema do
 **Hypothesis:** The enlarged controlled Product extraction, Diagnosis, and Planner suites will expose unsafe inference, authority leakage, abstention, economic-alignment, and lifecycle defects that tiny fixtures miss.
 **Control:** Earlier small synthetic fixtures and contracts.
 **Treatment:** 120-document Product extraction v2, 120-case Diagnosis v2, 130-case Planner v2, and composed closed-loop tamper tests.
-**Metric:** Independently labeled extraction metrics, diagnosis dimensions, Planner disposition/identity, tamper blocking, and authority leakage.
+**Metric:** Template-derived controlled extraction metrics, diagnosis dimensions, Planner disposition/identity, tamper blocking, and authority leakage.
 **Expected outcome:** Pass controlled contracts while retaining explicit unknowns and zero consequential authority.
 **Actual outcome:** Controlled suites pass, and integration found and repaired one cross-layer Planner selected-draft identity defect. Human labels, customer pages, live providers, real outcomes, and production behavior were not executed.
 **Confidence:** SYNTHETIC_EVALUATION_ONLY.
-**Lesson:** Larger independent fixtures improve regression evidence, but composition testing can find defects that component benchmarks miss.
-**Next experiment:** Pre-register human labels and run the same evidence chain on consented read-only customer data after database, privacy, provider, and observability gates pass.
+**Lesson:** Larger controlled fixtures improve regression evidence, but shared page/label templates do not prove independent generalization; composition testing can still find defects that component benchmarks miss.
+**Next experiment:** Create a separately authored held-out extraction corpus, then pre-register human labels and run the same evidence chain on consented read-only customer data after database, privacy, provider, and observability gates pass.
 
 ## Experiment — YYYY-MM-DD
 

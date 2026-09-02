@@ -10,7 +10,7 @@ Local integration branch `integrate/read-only-production-v2-20260902` is based o
 - [x] Integrate Professional retrieval v4 with unchanged frozen inputs, explicit failure taxonomy,
   and reproducible outputs. Targets remain unmet: 49.50% Professional critical, 31.09% guardrailed
   critical, and 40.04% qualification recall.
-- [x] Add realistic Product extraction v2 with 120 independent controlled labels, 10 business types,
+- [x] Add realistic Product extraction v2 with 120 template-derived controlled labels, 10 business types,
   15 structures, 30 adversarial cases, 367 facts, and 50 dynamic checks.
 - [x] Add server-only provider credential/callback boundaries and injected GA4, Stripe, and Meta
   sandbox HTTP transports without credentials or network execution.
@@ -28,6 +28,8 @@ Local integration branch `integrate/read-only-production-v2-20260902` is based o
   two-session concurrency gates in an approved PostgreSQL environment.
 - [ ] Execute authorized live provider, human-label, customer, browser, production telemetry, and
   real-outcome evaluation.
+- [ ] Create a separately authored held-out Product extraction corpus; keep its labels outside the
+  fixture generator and freeze them before extractor evaluation.
 - [ ] Improve Professional retrieval materially before any read-only customer pilot.
 - [ ] Keep execution, spend, publishing, campaign mutation, result acceptance, and lesson promotion
   absent until separate capability, security, human, and release gates are approved.

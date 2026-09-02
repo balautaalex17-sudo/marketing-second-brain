@@ -148,7 +148,7 @@ export const plannerV2CandidateEvaluationSchema = plannerV2CandidateReviewSchema
   status: z.enum(["ELIGIBLE", "INELIGIBLE"]),
   ranking_score: z.number().int().nullable(),
   blocked_reason_codes: z.array(stableIdSchema),
-  v1_plan_hash: hashSchema,
+  v0_plan_hash: hashSchema,
 });
 
 const fixedCapabilityShape = {

@@ -64,7 +64,7 @@ function validateCorpus(manifest, pages, goldLabels) {
     throw new Error("V2 must remain controlled rendered-DOM evidence.");
   }
   if (!Array.isArray(manifest.scenarios) || manifest.scenarios.length < 100) {
-    throw new Error("V2 requires at least 100 independently labeled pages/documents.");
+    throw new Error("V2 requires at least 100 template-derived controlled pages/documents.");
   }
   const scenarioIds = new Set(manifest.scenarios.map((scenario) => scenario.id));
   const pageIds = new Set(pages.map((page) => page.id));
@@ -80,7 +80,7 @@ function validateCorpus(manifest, pages, goldLabels) {
     pages.length !== manifest.scenarios.length ||
     goldLabels.length !== manifest.scenarios.length
   ) {
-    throw new Error("Every page must have exactly one independently authored gold-label row.");
+    throw new Error("Every page must have exactly one template-derived gold-label row.");
   }
   for (const scenario of manifest.scenarios) {
     if (!pageIds.has(scenario.id) || !labelIds.has(scenario.id)) {
@@ -115,7 +115,7 @@ function validateCorpus(manifest, pages, goldLabels) {
         expected.expected_state !== "HYPOTHESIS" ||
         !expected.locator
       ) {
-        throw new Error(`Invalid independently authored gold label ${label.id}:${expected.id}.`);
+        throw new Error(`Invalid template-derived gold label ${label.id}:${expected.id}.`);
       }
     }
   }
@@ -521,7 +521,7 @@ function reportMarkdown(report) {
     .filter((entry) => typeof entry[1] === "number" || entry[1] === null)
     .map(([key, value]) => `| ${key} | ${value ?? "N/A"} |`)
     .join("\n");
-  return `# Product Brain Extraction Realistic V2\n\n**Status:** ${report.status}\n\nThis controlled rendered-DOM benchmark contains ${report.metrics.counts.labeled_pages} independently labeled pages/documents across ${report.metrics.counts.business_types} business types and ${report.metrics.counts.page_structures} page/attack structures. It contains ${report.metrics.counts.adversarial_cases} adversarial cases. Gold labels were authored independently from extractor output and remain frozen for this run.\n\n## Metrics\n\n| Metric | Score |\n| --- | ---: |\n${metricRows}\n\n## Evidence boundary\n\n- Controlled synthetic rendered-DOM/static HTML only; no customer pages or open-web claims.\n- The approved browser runtime was not available for this run, so JavaScript shells are evaluated as honest UNKNOWN cases.\n- No authenticated worker, PostgreSQL persistence/RLS, human labels, live provider, production telemetry, fact promotion, authority, spend, publishing, or deployment executed.\n- All candidates remained review-gated HYPOTHESIS or UNKNOWN with zero authoritative writes.\n\n## Reproducibility\n\nThe manifest, page corpus, independently authored gold labels, extractor source, and report outputs are SHA-256 pinned in the run manifest.\n`;
+  return `# Product Brain Extraction Realistic V2\n\n**Status:** ${report.status}\n\nThis controlled rendered-DOM benchmark contains ${report.metrics.counts.labeled_pages} template-derived synthetic pages/documents across ${report.metrics.counts.business_types} business types and ${report.metrics.counts.page_structures} page/attack structures. It contains ${report.metrics.counts.adversarial_cases} adversarial cases. Each gold label was authored from the same scenario template as its page before extractor execution. The labels are separate from extractor output and frozen for this run, but they are not independently authored held-out judgments.\n\n## Metrics\n\n| Metric | Score |\n| --- | ---: |\n${metricRows}\n\n## Evidence boundary\n\n- Controlled synthetic rendered-DOM/static HTML only; no customer pages or open-web claims.\n- Labels and pages share one fixture-template source; the scores are regression evidence, not independent generalization evidence.\n- The approved browser runtime was not available for this run, so JavaScript shells are evaluated as honest UNKNOWN cases.\n- No authenticated worker, PostgreSQL persistence/RLS, human labels, live provider, production telemetry, fact promotion, authority, spend, publishing, or deployment executed.\n- All candidates remained review-gated HYPOTHESIS or UNKNOWN with zero authoritative writes.\n\n## Reproducibility\n\nThe manifest, page corpus, template-derived gold labels, extractor source, and report outputs are SHA-256 pinned in the run manifest.\n`;
 }
 
 export async function runProductBrainExtractionRealisticV2Benchmark({

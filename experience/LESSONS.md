@@ -202,6 +202,16 @@
 **Applicability:** Ranked plans, approvals, payments, jobs, model tool calls, and any pipeline that selects an item before persisting a nested artifact.
 **Next action:** Add a composed identity assertion whenever a later layer can override an earlier selection.
 
+## Lesson — 2026-09-02
+
+**Context:** Product v2 stored page fixtures and gold labels in separate files and authored labels before extractor execution.
+**Observation:** One generator still emitted both from the same scenario template, so separate files and pre-execution timing did not make the labels independent.
+**Lesson:** Evaluation independence depends on separate authorship or derivation paths, not file separation. Call shared-template labels controlled synthetic ground truth.
+**Evidence:** Terra traced `addScenario` through the page and label writes; all overclaims were downgraded while metrics remained unchanged.
+**Confidence:** LOCAL_LESSON.
+**Applicability:** Extraction, retrieval, model, recommendation, and classification benchmarks generated from paired templates.
+**Next action:** Keep independently authored held-out labels outside the fixture generator and freeze them before evaluation.
+
 ## Lesson — YYYY-MM-DD
 
 **Context:**  

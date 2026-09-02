@@ -72,6 +72,15 @@ describe("decision evaluation v2", () => {
     expect(plan.selected_candidate_id).toBe(eligibleV2Choice.candidate_id);
     expect(plan.selected_review?.candidate_id).toBe(eligibleV2Choice.candidate_id);
     expect(plan.selected_v1_plan?.selected_candidate_id).toBe(eligibleV2Choice.candidate_id);
+    expect(
+      plan.ranked_candidates.find(
+        ({ candidate_id }) => candidate_id === eligibleV2Choice.candidate_id,
+      )?.v0_plan_hash,
+    ).toBe(
+      plan.selected_v1_plan?.ranked_candidates.find(
+        ({ candidate_id }) => candidate_id === eligibleV2Choice.candidate_id,
+      )?.v0_plan_hash,
+    );
     expect(verifyExperimentPlanV2(plan)).toBe(true);
   });
 

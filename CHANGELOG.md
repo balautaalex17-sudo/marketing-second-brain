@@ -10,7 +10,9 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
   evidence-strength tie breaks, bounded context cleanup, and a reproducible failure registry. The
   frozen inputs remain unchanged. Gains are small and targets remain badly unmet.
 - Added a separate 120-document Product extraction v2 benchmark covering 10 business types, 15
-  structures, 30 adversarial cases, 367 gold facts, and 50 change/supersession checks.
+  structures, 30 adversarial cases, 367 gold facts, and 50 change/supersession checks. The pages and
+  labels share fixture templates, so this is controlled regression evidence, not independent held-out
+  validation.
 - Added server-only live-credential resolution and OAuth callback boundaries plus injected sandbox
   HTTP transports for GA4, Stripe, and Meta. No credential or live network call was used.
 - Added deny-all direct-write RLS source policies across six Experiment Ledger tables and expanded
@@ -19,12 +21,16 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
   human modes explicitly `PENDING_HUMAN_LABELS`.
 - Fixed a Planner v2 identity defect that could label one selected candidate while carrying another
   candidate's Planner v1 Ledger draft.
+- Fixed nested v0/v1 selected-candidate verification and renamed Planner v2's audit hash field from
+  `v1_plan_hash` to the truthful `v0_plan_hash`.
 - Added closed-loop v1 evidence-chain verification from Decision Context through the immutable Ledger
   `DRAFT`, with tamper blocking, audit trace, and no approval or action port.
 - Added bounded persistent local observability, privacy-reviewer scoped deletion, fixed dashboard
   projections, and SLO alert candidates. Production telemetry remains unimplemented.
 - Recorded the current static security review and hard evidence boundaries. No push, deployment,
   live provider, customer pilot, execution, spend, campaign mutation, or lesson promotion occurred.
+- Corrected a HIGH evidence overclaim found by independent architecture review: Product v2 labels are
+  template-derived, not independently authored.
 
 ### Engineering 85–90 candidate
 

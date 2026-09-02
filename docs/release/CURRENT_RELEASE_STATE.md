@@ -54,7 +54,7 @@ identifiers only:
 | Supabase advisor remediation             | Authorized nonproduction staging; 12/12 pgTAP pass; live advisors rerun                                    | Retained findings require production disposition                     |
 | Decision Context v0                      | Migration 009 on nonproduction staging; exact hash/RLS suite passes 16/16                                  | No live customer/model or action evidence                            |
 | Growth Diagnostician v0                  | Integrated deterministic advisory source candidate                                                         | No live model, customer, or action evidence                          |
-| Product extraction realistic v2          | 120 independently labeled controlled documents; 367 facts; 50 dynamic checks; reported metrics pass        | Not open-web, customer, approved-browser, or production proof        |
+| Product extraction realistic v2          | 120 template-derived controlled documents; 367 facts; 50 dynamic checks; reported metrics pass             | Not independent held-out, open-web, customer, approved-browser, or production proof |
 | Read-only provider sandbox v2            | Server-only credential/OAuth boundary and GA4, Stripe, Meta sandbox transports; 78 focused tests pass       | No network, credential, live account, canonical write, or mutation   |
 | Professional retrieval v4                | 25/40 probes; 49.50% Professional critical and 31.09% guardrailed critical recall                           | Qualification 40.04%; targets unmet; models `NOT_EXECUTED`           |
 | Diagnosis and Experiment Planner v2      | 120 Diagnosis and 130 Planner synthetic cases; exact selected-draft identity regression passes              | Advisory only; human labels, outcomes, and execution not run         |
@@ -125,9 +125,9 @@ Those reports do not claim production deployment, human approval, or live custom
 
 The next-phase evidence remains bounded:
 
-- Product extraction now reaches 1.0 across a separate 120-document independently labeled controlled
-  v2 suite with 30 adversarial cases and 50 dynamic checks. No open-web, approved-browser, customer,
-  or production claim is supported.
+- Product extraction reaches 1.0 across a separate 120-document template-derived controlled v2
+  suite with 30 adversarial cases and 50 dynamic checks. Pages and labels share fixture templates;
+  no independent held-out, open-web, approved-browser, customer, or production claim is supported.
 - GA4, Stripe, and Meta adapters are read-only and transport-injected, with a server-only credential
   and callback boundary, but all provider evidence is synthetic and no credential, network call,
   canonical write, or mutation was added.

@@ -9,7 +9,7 @@ import {
   runProductBrainExtractionRealisticV2Benchmark,
 } from "../../../evaluation/product-brain-extraction/realistic-v2-benchmark.mjs";
 
-test("V2 corpus has independently labeled pages, business types, structures, and adversarial coverage", async () => {
+test("V2 corpus has template-derived controlled labels, business types, structures, and adversarial coverage", async () => {
   const manifest = JSON.parse(
     await readFile(path.join(PRODUCT_EXTRACTION_V2_FIXTURE_ROOT, "manifest.json"), "utf8"),
   );

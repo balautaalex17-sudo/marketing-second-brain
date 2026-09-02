@@ -27,7 +27,7 @@ independent adversarial reviews. No score may convert missing empirical evidence
 | Track | Executed evidence | Result | Boundary |
 | --- | --- | --- | --- |
 | Professional retrieval v4 | 98 frozen/corrected-rubric scenarios and 40 inherited query probes | Professional critical recall 49.50%; guardrailed critical 31.09%; qualification 40.04%; relationship 56.67%; contradiction 66.67%; 25/40 probes | Targets unmet; model comparisons `NOT_EXECUTED` |
-| Product extraction realistic v2 | 120 independently labeled controlled documents, 10 business types, 15 structures, 30 adversarial cases, 367 facts, 50 dynamic checks | All reported positive accuracy/recall metrics 1.0; unsupported inference and authority leakage 0 | Synthetic rendered-DOM/static HTML only; no customer/open-web/browser-runtime proof |
+| Product extraction realistic v2 | 120 template-derived controlled documents, 10 business types, 15 structures, 30 adversarial cases, 367 facts, 50 dynamic checks | All reported positive accuracy/recall metrics 1.0; unsupported inference and authority leakage 0 | Pages and labels share fixture templates; no independent held-out, customer, open-web, or browser-runtime proof |
 | Provider adapters | Focused synthetic transport, credential, callback, pagination, and security tests | GA4, Stripe, and Meta sandbox source paths pass | No authorized credentials, OAuth callback, network call, live account, or reconciliation run |
 | Ledger hardening | Static migration/policy contracts and focused service tests | Six Ledger tables gain deny-all direct-write RLS policies; pgTAP source plan expands to 142 | Current migration not applied; pgTAP, RLS runtime, and two-session concurrency `NOT_EXECUTED` |
 | Growth Diagnostician v2 | 120 unseen/noisy synthetic cases across eight dimensions | Synthetic benchmark passes | No model, human labels, live provider, customer, or outcome proof |
@@ -83,3 +83,14 @@ among the selected candidate, review, v1 plan, and canonical Ledger draft.
    telemetry, rollback, erasure, and incident ownership.
 5. Design any consequential-action capability as a separate security and governance milestone. It is
    intentionally absent from this candidate.
+
+## Independent architecture review corrections
+
+The first Terra review reproduced one HIGH evidence-integrity defect: Product v2 pages and labels
+were both emitted by the same fixture generator, contradicting the phrase "independently labeled."
+All claims now classify them as template-derived controlled synthetic ground truth. The 1.0 scores
+remain regression evidence only; independently authored held-out validation remains open.
+
+The review also found one MEDIUM audit-lineage defect: Planner v2 stored a v0 plan hash in a field
+named `v1_plan_hash`. The field is now truthfully named `v0_plan_hash` and a regression test ties it
+to the nested v1 candidate evaluation.

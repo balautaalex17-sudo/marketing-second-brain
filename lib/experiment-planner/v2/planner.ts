@@ -166,7 +166,7 @@ export function createExperimentPlanV2(rawInput: unknown): DeepReadonly<Experime
         status: eligible ? "ELIGIBLE" : "INELIGIBLE",
         ranking_score: rankingScore,
         blocked_reason_codes: blocked,
-        v1_plan_hash: v1Candidate?.v0_plan_hash ?? "0".repeat(64),
+        v0_plan_hash: v1Candidate?.v0_plan_hash ?? "0".repeat(64),
       };
     })
     .sort(

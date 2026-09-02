@@ -24,9 +24,11 @@ node --input-type=module -e "import('./evaluation/product-brain-extraction/reali
 node --test tests/evaluation/product-brain-extraction/realistic-v2-benchmark.test.mjs
 ```
 
-V2 contains 120 independently labelled pages/documents, 30 adversarial cases,
+V2 contains 120 template-derived controlled pages/documents, 30 adversarial cases,
 10 business types, 15 page/attack structures, and 10 change/supersession pairs.
-Its labels live in a separate frozen JSONL file and its report measures explicit
+Its labels live in a separate frozen JSONL file, but the same fixture generator
+creates each page and its expected labels from one scenario template. The set is
+regression evidence, not independently authored held-out validation. Its report measures explicit
 fact precision/recall, hypothesis labels, unknown detection, locator precision,
 contradiction/injection recall, authority leakage, unsupported inference,
 change detection, and supersession. See
