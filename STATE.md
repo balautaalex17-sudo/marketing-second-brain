@@ -3,7 +3,7 @@
 **Last updated:** 2026-09-02
 **Project stage:** The nonproduction staging foundation remains verified. Professional retrieval v3, realistic Product extraction validation, read-only credential hardening, local observability retention, Experiment Planner v1, the server-only DRAFT orchestrator, and the four-mode evaluation harness are integrated local source candidates
 **Implementation status:** The existing final-boundary staging suites pass 179/179 assertions and live generated types match exactly. The new local gate passes 72 Vitest files and 781 tests, all focused Node benchmarks, connector conformance, launch-pack checks, lint, strict TypeScript, formatting, documentation validation, whitespace checks, and the production build with 16 statically generated pages. Live providers, customer/browser evidence, human labels, Ledger concurrency, production telemetry, deployment, and consequential actions remain disabled or unexecuted
-**Current source of truth:** Remote `main` remains `e881a049f29df426c3b9a4c421aa209d65d97ed8`. Branch `integrate/engineering-85-90-20260902` contains the reviewed local candidate on top of that base; merging or deploying it requires separate authorization
+**Current source of truth:** Remote `main` contains the reviewed engineering candidate through implementation commit `a1b4620da9b7c56a20c7b23765747c37f62b7514`. This is source promotion only; production deployment still requires separate authorization
 
 ## Current position
 

@@ -37,6 +37,9 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
   conformance, launch-pack checks, lint, strict TypeScript, formatting, documentation validation,
   whitespace checks, and the 16-route Webpack production build. Production deployment and all
   consequential actions remain disabled.
+- Promoted the reviewed source candidate to remote `main` as implementation commit
+  `a1b4620da9b7c56a20c7b23765747c37f62b7514`. This was source promotion only; no production
+  deployment or consequential action occurred.
 
 ## 2026-08-31
 
