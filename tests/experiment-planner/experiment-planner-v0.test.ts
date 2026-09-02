@@ -9,7 +9,7 @@ import {
   type MeasurementDefinitionVersion,
   type MeasurementQualityAssessmentRow,
 } from "../../lib/decision-context/v0/contract";
-import { sha256Canonical } from "../../lib/decision-context/v0/canonical";
+import { deepFreeze, sha256Canonical } from "../../lib/decision-context/v0/canonical";
 import {
   createExperiment,
   experimentDefinitionSchema,
@@ -737,6 +737,55 @@ describe("Experiment Planner v1", () => {
     (tampered as { plan_hash: string }).plan_hash = "0".repeat(64);
 
     expect(verifyExperimentPlanV1(tampered)).toBe(false);
+  });
+
+  it("rejects rehashed selected-candidate identity mismatches across planner layers", () => {
+    const base = validInput();
+    const candidate = validCandidate(base.diagnosis);
+    const plan = createExperimentPlanV1({
+      planner_input: { ...base, candidates: [candidate] },
+      assessments: [v1Assessment(candidate)],
+    });
+    expect(plan.selected_plan).not.toBeNull();
+
+    const rehash = (value: { plan_hash: string }) => {
+      const body = { ...value } as Record<string, unknown>;
+      delete body.plan_hash;
+      value.plan_hash = sha256Canonical(body);
+    };
+
+    const inconsistentV0 = structuredClone(plan.selected_plan!);
+    const inconsistentV0Mutable = inconsistentV0 as unknown as {
+      selected_candidate_id: string;
+      plan_hash: string;
+    };
+    inconsistentV0Mutable.selected_candidate_id = "candidate:forged";
+    rehash(inconsistentV0Mutable);
+    deepFreeze(inconsistentV0);
+    expect(verifyExperimentPlan(inconsistentV0)).toBe(false);
+
+    const inconsistentV1 = structuredClone(plan);
+    const inconsistentV1Mutable = inconsistentV1 as unknown as {
+      selected_candidate_id: string;
+      selected_plan: {
+        selected_candidate_id: string;
+        candidates_considered: Array<{ candidate_id: string }>;
+        plan_hash: string;
+      };
+      plan_hash: string;
+    };
+    inconsistentV1Mutable.selected_plan.selected_candidate_id = "candidate:forged";
+    const selectedConsidered = inconsistentV1Mutable.selected_plan.candidates_considered.find(
+      ({ candidate_id }) => candidate_id === candidate.candidate_id,
+    );
+    expect(selectedConsidered).toBeDefined();
+    selectedConsidered!.candidate_id = "candidate:forged";
+    rehash(inconsistentV1Mutable.selected_plan);
+    rehash(inconsistentV1Mutable);
+    deepFreeze(inconsistentV1);
+
+    expect(verifyExperimentPlan(inconsistentV1Mutable.selected_plan)).toBe(true);
+    expect(verifyExperimentPlanV1(inconsistentV1)).toBe(false);
   });
 
   it("passes 50 synthetic selection and fail-closed scenarios without authority leakage", () => {

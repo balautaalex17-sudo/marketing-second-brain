@@ -303,33 +303,46 @@ const fixedCapabilityShape = {
   lesson_promotion_authorized: z.literal(false),
 };
 
-export const readyExperimentPlanSchema = z.strictObject({
-  schema_version: z.literal(EXPERIMENT_PLANNER_SCHEMA_VERSION),
-  policy_version: z.literal(EXPERIMENT_PLANNER_POLICY_VERSION),
-  plan_id: z.string().regex(/^epv0_[a-f0-9]{24}$/u),
-  status: z.literal("DRAFT_READY_FOR_REVIEW"),
-  tenant_id: z.uuid(),
-  business_id: z.uuid(),
-  created_at: utcTimestampSchema,
-  selected_candidate_id: stableIdSchema,
-  hypothesis: hypothesisSchema,
-  primary_metric: primaryMetricSchema,
-  guardrails: z.array(guardrailMetricSchema).min(1),
-  variants: z.array(variantSchema).min(1),
-  audience: statementSchema,
-  minimum_runtime_hours: z.number().int().positive(),
-  minimum_sample_size: z.number().int().positive(),
-  failure_criteria: z.array(failureCriterionSchema).min(1),
-  rollback_criteria: z.array(rollbackCriterionSchema).min(1),
-  knowledge_provenance: z.array(knowledgeProvenanceSchema).min(1),
-  provenance_hashes: plannerProvenanceHashesSchema,
-  blocked_reasons: z.array(blockedReasonSchema).length(0),
-  candidates_considered: z.array(candidateDecisionSchema),
-  required_approvals: z.array(stableIdSchema).min(1),
-  ledger_draft: experimentDefinitionSchema,
-  ...fixedCapabilityShape,
-  plan_hash: hashSchema,
-});
+export const readyExperimentPlanSchema = z
+  .strictObject({
+    schema_version: z.literal(EXPERIMENT_PLANNER_SCHEMA_VERSION),
+    policy_version: z.literal(EXPERIMENT_PLANNER_POLICY_VERSION),
+    plan_id: z.string().regex(/^epv0_[a-f0-9]{24}$/u),
+    status: z.literal("DRAFT_READY_FOR_REVIEW"),
+    tenant_id: z.uuid(),
+    business_id: z.uuid(),
+    created_at: utcTimestampSchema,
+    selected_candidate_id: stableIdSchema,
+    hypothesis: hypothesisSchema,
+    primary_metric: primaryMetricSchema,
+    guardrails: z.array(guardrailMetricSchema).min(1),
+    variants: z.array(variantSchema).min(1),
+    audience: statementSchema,
+    minimum_runtime_hours: z.number().int().positive(),
+    minimum_sample_size: z.number().int().positive(),
+    failure_criteria: z.array(failureCriterionSchema).min(1),
+    rollback_criteria: z.array(rollbackCriterionSchema).min(1),
+    knowledge_provenance: z.array(knowledgeProvenanceSchema).min(1),
+    provenance_hashes: plannerProvenanceHashesSchema,
+    blocked_reasons: z.array(blockedReasonSchema).length(0),
+    candidates_considered: z.array(candidateDecisionSchema),
+    required_approvals: z.array(stableIdSchema).min(1),
+    ledger_draft: experimentDefinitionSchema,
+    ...fixedCapabilityShape,
+    plan_hash: hashSchema,
+  })
+  .superRefine((value, context) => {
+    const matchingCandidates = value.candidates_considered.filter(
+      (candidate) => candidate.candidate_id === value.selected_candidate_id,
+    );
+    if (matchingCandidates.length !== 1 || matchingCandidates[0]?.status !== "ELIGIBLE") {
+      context.addIssue({
+        code: "custom",
+        path: ["selected_candidate_id"],
+        message: "The selected candidate must identify one eligible considered candidate.",
+      });
+    }
+  });
 
 export const blockedExperimentPlanSchema = z.strictObject({
   schema_version: z.literal(EXPERIMENT_PLANNER_SCHEMA_VERSION),

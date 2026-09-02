@@ -117,6 +117,13 @@ export const experimentPlanV1Schema = z
         message: "A selected v0 plan must be ready for human review.",
       });
     }
+    if (ready && value.selected_plan?.selected_candidate_id !== value.selected_candidate_id) {
+      context.addIssue({
+        code: "custom",
+        path: ["selected_candidate_id"],
+        message: "Planner v1 and its selected v0 plan must identify the same candidate.",
+      });
+    }
     if (ready !== (value.blocked_reason_codes.length === 0)) {
       context.addIssue({
         code: "custom",

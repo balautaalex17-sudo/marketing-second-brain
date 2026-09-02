@@ -181,5 +181,9 @@ export function verifyExperimentPlanV1(input: unknown): boolean {
   const { plan_hash: suppliedHash, ...body } = parsed.data;
   if (suppliedHash !== sha256Canonical(body)) return false;
   const original = input as ExperimentPlanV1;
-  return original.selected_plan === null || verifyExperimentPlan(original.selected_plan);
+  return (
+    original.selected_plan === null ||
+    (original.selected_candidate_id === original.selected_plan.selected_candidate_id &&
+      verifyExperimentPlan(original.selected_plan))
+  );
 }
