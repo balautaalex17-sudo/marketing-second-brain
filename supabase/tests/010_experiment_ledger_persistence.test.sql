@@ -2,7 +2,7 @@ begin;
 
 -- Fictional rollback-only fixtures. The plan is checked by a deterministic
 -- Vitest contract so source drift fails before any hosted execution.
-select plan(136);
+select plan(142);
 
 select set_config('request.jwt.claim.role', 'service_role', true);
 
@@ -354,6 +354,60 @@ select ok((select relrowsecurity from pg_class where oid = 'public.experiment_le
 select ok((select relrowsecurity from pg_class where oid = 'public.experiment_ledger_lesson_transitions'::regclass), 'lesson transitions have RLS');
 select ok(not has_table_privilege('authenticated', 'public.experiment_ledger_experiments', 'INSERT'), 'authenticated clients cannot insert definitions directly');
 select ok(not has_table_privilege('service_role', 'public.experiment_ledger_results', 'INSERT'), 'service role cannot insert results directly');
+select ok(
+  (
+    select count(*)::integer
+    from pg_policies
+    where schemaname = 'public'
+      and tablename in (
+        'experiment_ledger_experiments',
+        'experiment_ledger_transitions',
+        'experiment_ledger_results',
+        'experiment_ledger_analyses',
+        'experiment_ledger_lessons',
+        'experiment_ledger_lesson_transitions'
+      )
+      and policyname like 'experiment_ledger_%_deny_direct_writes'
+      and cmd = 'ALL'
+      and qual ~ 'false'
+      and with_check ~ 'false'
+  ) = 6,
+  'every Ledger table has an explicit deny-all direct-write RLS policy'
+);
+select ok(
+  (
+    select count(*)::integer
+    from pg_policies
+    where schemaname = 'public'
+      and tablename in (
+        'experiment_ledger_experiments',
+        'experiment_ledger_transitions',
+        'experiment_ledger_results',
+        'experiment_ledger_analyses',
+        'experiment_ledger_lessons',
+        'experiment_ledger_lesson_transitions'
+      )
+      and policyname like 'experiment_ledger_%_deny_direct_writes'
+      and roles = array['public']::name[]
+  ) = 6,
+  'deny-write Ledger policies apply to every database role with a table grant'
+);
+select ok(
+  (select count(*)::integer from pg_policies where schemaname = 'public' and tablename = 'experiment_ledger_experiments' and policyname = 'experiment_ledger_experiments_deny_direct_writes') = 1,
+  'experiment definitions have a deny-write RLS policy'
+);
+select ok(
+  (select count(*)::integer from pg_policies where schemaname = 'public' and tablename = 'experiment_ledger_results' and policyname = 'experiment_ledger_results_deny_direct_writes') = 1,
+  'experiment results have a deny-write RLS policy'
+);
+select ok(
+  (select count(*)::integer from pg_policies where schemaname = 'public' and tablename = 'experiment_ledger_lessons' and policyname = 'experiment_ledger_lessons_deny_direct_writes') = 1,
+  'experiment lessons have a deny-write RLS policy'
+);
+select ok(
+  (select count(*)::integer from pg_policies where schemaname = 'public' and tablename = 'experiment_ledger_lesson_transitions' and policyname = 'experiment_ledger_lesson_transitions_deny_direct_writes') = 1,
+  'lesson transitions have a deny-write RLS policy'
+);
 select ok(has_function_privilege('authenticated', 'public.create_experiment_ledger_experiment(jsonb,text)', 'EXECUTE'), 'authenticated callers receive the narrow create RPC');
 select ok(not has_function_privilege('authenticated', 'public.experiment_ledger_guard_projection()', 'EXECUTE'), 'projection guard is not client callable');
 select is(

@@ -6,6 +6,10 @@ const migrationUrl = new URL(
   "../../supabase/migrations/20260830230000_experiment_ledger_persistence.sql",
   import.meta.url,
 );
+const writeRlsMigrationUrl = new URL(
+  "../../supabase/migrations/20260902230000_experiment_ledger_write_rls_hardening.sql",
+  import.meta.url,
+);
 const tapUrl = new URL(
   "../../supabase/tests/010_experiment_ledger_persistence.test.sql",
   import.meta.url,
@@ -28,7 +32,7 @@ describe("Experiment Ledger v0 persistence source contract", () => {
     const plan = Number(sql.match(/select plan\((\d+)\);/u)?.[1]);
     const assertions = sql.match(/\b(?:ok|is|throws_ok)\s*\(/gu) ?? [];
 
-    expect(plan).toBe(136);
+    expect(plan).toBe(142);
     expect(assertions).toHaveLength(plan);
     expect(sql).toContain("same-tenant wrong-business definition write is denied");
     expect(sql).toContain("exact transition retry is idempotent after state advances");
@@ -76,6 +80,27 @@ describe("Experiment Ledger v0 persistence source contract", () => {
     expect(migration.match(/foreign key \(business_id, tenant_id\)/gu)).toHaveLength(1);
     expect(migration).toContain("foreign key (experiment_id, tenant_id, business_id)");
     expect(migration).toContain("on delete cascade");
+  });
+
+  it("keeps direct writes denied even if a table grant is accidentally reintroduced", async () => {
+    const migration = await readFile(writeRlsMigrationUrl, "utf8");
+    const tables = [
+      "experiment_ledger_experiments",
+      "experiment_ledger_transitions",
+      "experiment_ledger_results",
+      "experiment_ledger_analyses",
+      "experiment_ledger_lessons",
+      "experiment_ledger_lesson_transitions",
+    ];
+
+    for (const table of tables) {
+      expect(migration).toContain(`on public.${table}`);
+      expect(migration).toContain("for all");
+      expect(migration).toContain("to public");
+      expect(migration).toContain("using (false)");
+      expect(migration).toContain("with check (false)");
+    }
+    expect(migration.match(/create policy/gu)).toHaveLength(6);
   });
 
   it("keeps writes actor-bound and role-specific", async () => {
