@@ -3,6 +3,7 @@ import {
   contextBuildSignalSchema,
   dataErasureSignalSchema,
   diagnosticianSignalSchema,
+  experimentDraftSignalSchema,
   ledgerTransitionSignalSchema,
   measurementImportSignalSchema,
   qualityBlockerSignalSchema,
@@ -17,6 +18,7 @@ import {
   type DataErasureSignal,
   type DiagnosisStatus,
   type DiagnosticianSignal,
+  type ExperimentDraftSignal,
   type ExperimentState,
   type LedgerTransitionSignal,
   type MeasurementImportSignal,
@@ -190,6 +192,25 @@ export function projectDiagnosticianStatus(
     status: input.status,
     bad_data_blocked: badDataDiagnosisStatuses.has(input.status),
     reason_codes: sortedCodes(input.reasonCodes ?? []),
+    ...(input.durationMs === undefined ? {} : { duration_ms: input.durationMs }),
+  });
+}
+
+export interface ExperimentDraftProjectionInput {
+  readonly status: ExperimentDraftSignal["status"];
+  readonly candidateCount: number;
+  readonly blockedReasonCodes?: readonly string[];
+  readonly durationMs?: number;
+}
+
+export function projectExperimentDraftStatus(
+  input: ExperimentDraftProjectionInput,
+): ExperimentDraftSignal {
+  return experimentDraftSignalSchema.parse({
+    event_kind: "EXPERIMENT_DRAFT",
+    status: input.status,
+    candidate_count: input.candidateCount,
+    blocked_reason_codes: sortedCodes(input.blockedReasonCodes ?? []),
     ...(input.durationMs === undefined ? {} : { duration_ms: input.durationMs }),
   });
 }

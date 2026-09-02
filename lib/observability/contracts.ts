@@ -11,6 +11,7 @@ export const operationalEventKindValues = [
   "QUALITY_BLOCKER",
   "SNAPSHOT",
   "DIAGNOSTICIAN",
+  "EXPERIMENT_DRAFT",
   "LEDGER_TRANSITION",
   "CONNECTOR_HEALTH",
   "QUEUE_WORKER",
@@ -29,6 +30,7 @@ export const operationalStageValues = [
   "VERIFY_SNAPSHOT",
   "BUILD_CONTEXT",
   "DIAGNOSE",
+  "PLAN",
   "TRANSITION",
   "FETCH",
   "STAGE",
@@ -324,6 +326,7 @@ export const snapshotSignalSchema = z
       "CREATED",
       "VERIFYING",
       "VERIFIED",
+      "STALE",
       "REPRODUCIBILITY_FAILED",
       "BLOCKED",
     ]),
@@ -334,7 +337,10 @@ export const snapshotSignalSchema = z
     reason_code: safeCodeSchema.optional(),
   })
   .superRefine((value, context) => {
-    const requiresReason = value.status === "REPRODUCIBILITY_FAILED" || value.status === "BLOCKED";
+    const requiresReason =
+      value.status === "STALE" ||
+      value.status === "REPRODUCIBILITY_FAILED" ||
+      value.status === "BLOCKED";
     if (requiresReason !== Boolean(value.reason_code)) {
       context.addIssue({
         code: "custom",
@@ -391,6 +397,26 @@ export const diagnosticianSignalSchema = z
         code: "custom",
         path: ["reason_codes"],
         message: "A bad-data-blocked diagnosis requires a stable reason code.",
+      });
+    }
+  });
+
+export const experimentDraftSignalSchema = z
+  .strictObject({
+    ...signalBaseShape,
+    event_kind: z.literal("EXPERIMENT_DRAFT"),
+    status: z.enum(["CREATED", "BLOCKED", "PERSIST_FAILED"]),
+    candidate_count: boundedCountSchema,
+    blocked_reason_codes: z.array(safeCodeSchema).max(50),
+    duration_ms: durationMsSchema.optional(),
+  })
+  .superRefine((value, context) => {
+    const blocked = value.status !== "CREATED";
+    if (blocked !== value.blocked_reason_codes.length > 0) {
+      context.addIssue({
+        code: "custom",
+        path: ["blocked_reason_codes"],
+        message: "A blocked or failed experiment draft requires stable reason codes.",
       });
     }
   });
@@ -606,6 +632,7 @@ export const operationalSignalSchema = z.discriminatedUnion("event_kind", [
   qualityBlockerSignalSchema,
   snapshotSignalSchema,
   diagnosticianSignalSchema,
+  experimentDraftSignalSchema,
   ledgerTransitionSignalSchema,
   connectorHealthSignalSchema,
   queueWorkerSignalSchema,
@@ -651,6 +678,7 @@ export type RoutePlanMismatchSignal = z.infer<typeof routePlanMismatchSignalSche
 export type QualityBlockerSignal = z.infer<typeof qualityBlockerSignalSchema>;
 export type SnapshotSignal = z.infer<typeof snapshotSignalSchema>;
 export type DiagnosticianSignal = z.infer<typeof diagnosticianSignalSchema>;
+export type ExperimentDraftSignal = z.infer<typeof experimentDraftSignalSchema>;
 export type LedgerTransitionSignal = z.infer<typeof ledgerTransitionSignalSchema>;
 export type ConnectorHealthSignal = z.infer<typeof connectorHealthSignalSchema>;
 export type QueueWorkerSignal = z.infer<typeof queueWorkerSignalSchema>;

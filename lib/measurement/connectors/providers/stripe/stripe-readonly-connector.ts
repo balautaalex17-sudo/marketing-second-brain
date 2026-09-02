@@ -332,7 +332,7 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
         status: "NOT_CONFIGURED",
         checkedAt: "1970-01-01T00:00:00.000Z",
         grantedScopes: [],
-        missingScopes: ["stripe.read"],
+        missingScopes: ["read_only"],
       };
     }
     try {
@@ -345,7 +345,7 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
         status: "PERMISSION_LOST",
         checkedAt: this.options.now(),
         grantedScopes: [],
-        missingScopes: ["stripe.read"],
+        missingScopes: ["read_only"],
         credentialReference: context.credentialReference,
       };
     }
@@ -398,7 +398,7 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
     const exactReadOnlyScope =
       state.status === "AUTHENTICATED" &&
       state.grantedScopes.length === 1 &&
-      state.grantedScopes[0] === "stripe.read" &&
+      state.grantedScopes[0] === "read_only" &&
       state.missingScopes.length === 0;
     if (exactReadOnlyScope) return;
     throw new ConnectorFetchError({

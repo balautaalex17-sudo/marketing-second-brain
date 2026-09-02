@@ -58,7 +58,7 @@ describe("Stripe read-only billing connector candidate", () => {
         evidence: {
           status: "AUTHENTICATED" as const,
           checkedAt: stripeFixtureNow,
-          grantedScopes: ["stripe.read"],
+          grantedScopes: ["read_only"],
           missingScopes: [],
           expiresAt: "2026-08-29T00:00:00.000Z",
         },
@@ -68,7 +68,7 @@ describe("Stripe read-only billing connector candidate", () => {
         evidence: {
           status: "AUTHENTICATED" as const,
           checkedAt: stripeFixtureNow,
-          grantedScopes: ["stripe.read"],
+          grantedScopes: ["read_only"],
           missingScopes: [],
           revokedAt: "2026-08-29T00:00:00.000Z",
         },
@@ -78,7 +78,7 @@ describe("Stripe read-only billing connector candidate", () => {
         evidence: {
           status: "AUTHENTICATED" as const,
           checkedAt: stripeFixtureNow,
-          grantedScopes: ["stripe.read", "stripe.write"],
+          grantedScopes: ["read_only", "read_write"],
           missingScopes: [],
         },
         code: "PERMISSION_LOST",

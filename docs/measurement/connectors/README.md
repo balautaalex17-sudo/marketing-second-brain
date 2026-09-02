@@ -1,8 +1,11 @@
 # Measurement Connector Conformance
 
 This package defines the contract every future analytics, billing, CRM, ad-cost, or product-event
-connector must satisfy before a provider sandbox is considered. It contains no live integration,
-credentials, network transport, database change, action authority, or Product Brain bridge.
+connector must satisfy before a provider sandbox is considered. Server-only GA4, Stripe, and Meta
+HTTP transports plus a bounded OAuth callback boundary now make sandbox reads implementable without
+placing credential material in connector state. No provider sandbox was contacted in this cycle,
+and this package still contains no production credential store, database change, action authority,
+or Product Brain bridge.
 
 ## One command
 
@@ -58,3 +61,23 @@ See [CONNECTOR_CONTRACT.md](CONNECTOR_CONTRACT.md) for implementation rules and
   verification. It is not a live connector.
 - [Meta read-only paid media](META_READ_ONLY.md): bounded GET-only account, campaign, ad set, ad,
   and daily-spend adapter with an injected transport and synthetic official-shape verification.
+
+## Sandbox-ready server boundary
+
+`live-credential.ts` resolves an opaque credential reference only on the server and rejects the
+request unless provider identity, exact read-only scopes, account binding, expiry, and revision are
+valid. `oauth-callback.ts` consumes one-time state, requires an HTTPS callback, exchanges a code,
+stores secrets through an injected vault writer, and returns only an opaque reference and a hashed
+account binding. It permits only sandbox credentials and never authorizes provider writes.
+
+The server-only HTTP transports are deliberately narrow:
+
+- GA4 calls `runReport` for the credential-bound property, with a timeout and typed failure mapping.
+- Stripe performs bounded GET list reads with an explicit API version, connected-account binding,
+  cursor pagination, and safe rate-limit headers. The OAuth callback rejects Stripe platform flows;
+  the `read_only` OAuth permission is limited to Stripe Apps/Extension integrations.
+- Meta performs version-pinned GET reads for the configured business/account and supports a
+  server-computed `appsecret_proof` without exposing it to connector output.
+
+Automated tests inject fake HTTP responses. Therefore `sandboxReady` is true at the source-contract
+level, while `liveProviderRun`, `liveCredentialsVerified`, and `customerDataVerified` remain false.

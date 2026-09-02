@@ -1,13 +1,14 @@
-# Operational Observability v1
+# Operational Observability v2 candidate
 
 ## Status
 
 This is a provider-neutral, source-wired candidate for the modular monolith. It defines privacy-safe
-operational events, deterministic status projections, a no-op-by-default transport boundary, a
-bounded in-memory local-development transport, and candidate SLO calculations. Narrow injectable
-hooks cover Product, Measurement, Decision, Diagnosis, Ledger, connector, access-denial, retry, and
-erasure boundaries. It does not select an external telemetry vendor, persist production events, add
-a dashboard, or activate a production transport.
+operational events, deterministic status projections, a no-op-by-default transport boundary,
+bounded in-memory and durable local/test transports, dashboard-ready views, and candidate SLO and
+alert calculations. Narrow injectable hooks cover Product, Measurement, Decision, Diagnosis,
+experiment drafts, Ledger, connector, access-denial, retry, and erasure boundaries. It does not
+select an external telemetry vendor, persist production events, add a hosted dashboard, dispatch
+notifications, or activate a production transport.
 
 ## Contract boundary
 
@@ -34,6 +35,7 @@ strict Zod object, so unknown fields fail before transport.
 | `QUALITY_BLOCKER`      | affected use, eligibility state, stable issue codes                        |
 | `SNAPSHOT`             | creation/verification/reproducibility status, revision, record count       |
 | `DIAGNOSTICIAN`        | diagnosis status and explicit bad-data-blocked flag                        |
+| `EXPERIMENT_DRAFT`     | draft creation/block/persistence status and bounded candidate count        |
 | `LEDGER_TRANSITION`    | from/to state and applied/rejected result                                  |
 | `CONNECTOR_HEALTH`     | authentication, rate-limit, drift, watermark, and reconciliation states    |
 | `QUEUE_WORKER`         | lag, retry, completion, exhaustion, and blocking states                    |
@@ -92,6 +94,13 @@ means source wiring is present without claiming that runtime collection exists.
 age and count, stores only already-validated operational events, and reports
 `productionPersistence: false`. It is evidence for retention mechanics, not a production sink.
 
+`createDurableLocalOperationalStore` is a server-only JSONL backend for local and test evidence. It
+serializes concurrent operations, validates every event again before persistence, reloads after a
+process restart, caps retention at 30 days and 100,000 events, and requires one of four controlled
+review roles for reads. Only `PRIVACY_REVIEWER` can delete a pseudonymous scope. It also reports
+`productionPersistence: false`; file-backed local storage is not an approved production telemetry
+system.
+
 ```ts
 const emitter = createOperationalEmitter({ transport: approvedServerTransport });
 
@@ -119,7 +128,7 @@ coverage returns `NO_DATA`, not `MET`.
 | Stale source                     | stale watermarks / observed connector watermarks          | at most 50,000 PPM   |
 | Worker retry                     | terminal worker runs with retries / terminal worker runs  | at most 100,000 PPM  |
 | Snapshot reproducibility failure | failed hash checks / snapshot hash checks                 | 0 PPM                |
-| Cross-tenant denial              | explicit cross-tenant codes with authorization coverage    | count 0              |
+| Cross-tenant denial              | explicit cross-tenant codes with authorization coverage   | count 0              |
 | Diagnosis bad-data block         | explicit bad-data-blocked diagnoses / diagnoses attempted | at most 100,000 PPM  |
 
 These thresholds are candidate alert settings, not empirically validated product facts. A release
@@ -129,6 +138,15 @@ operation and one connector-health observation per source per evaluation window;
 duplicates would distort ratios.
 
 Lifecycle-start events are deliberately excluded from terminal SLO denominators.
+
+## Dashboard-ready views and alerts
+
+`buildOperationalDashboard` produces ten deterministic views: ingestion failures, provider health,
+Measurement blockers, stale snapshots, context failures, diagnosis status, experiment drafts,
+Ledger transition failures, database RLS denials, and erasure failures. It evaluates the candidate
+SLOs from the same validated events and creates `ALERT_READY` records for breaches. Those records
+always state `notificationDispatched: false`; alert delivery, escalation ownership, and a hosted
+dashboard remain unimplemented.
 
 The Diagnostician projection counts these statuses as bad-data blockers:
 `NEEDS_TRACKING_FIX`, `NEEDS_DEFINITION`, `BUSINESS_EVIDENCE_CONFLICT`,
@@ -159,5 +177,6 @@ The Diagnostician projection counts these statuses as bad-data blockers:
 - Database-native RLS denials, cache boundaries, export denials, and authorization-decision coverage
   counters remain unwired where the application process cannot observe the database decision.
 - Connector evidence remains synthetic; no live provider sandbox or customer data is claimed here.
-- No production telemetry persistence, retention/deletion policy, access policy, incident process,
-  dashboard, SLO approval, or alert routing exists.
+- Local/test persistence now has bounded retention, role-gated reads, and scoped deletion, but no
+  approved production backend, incident process, hosted dashboard, SLO approval, or alert routing
+  exists.

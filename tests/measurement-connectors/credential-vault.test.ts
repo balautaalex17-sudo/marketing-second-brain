@@ -209,7 +209,7 @@ describe("read-only credential vault boundary", () => {
     const fixture = vaultFixture({
       provider: "STRIPE",
       status: "ACTIVE",
-      grantedScopes: ["stripe.read"],
+      grantedScopes: ["read_only"],
       refreshable: false,
       revision: 1,
     });

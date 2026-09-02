@@ -8,7 +8,7 @@ export type ReadOnlyProvider = (typeof readOnlyProviderValues)[number];
 export const readOnlyProviderRequiredScopes: Readonly<Record<ReadOnlyProvider, readonly string[]>> =
   Object.freeze({
     GA4: Object.freeze(["https://www.googleapis.com/auth/analytics.readonly"]),
-    STRIPE: Object.freeze(["stripe.read"]),
+    STRIPE: Object.freeze(["read_only"]),
     META: Object.freeze(["ads_read"]),
   });
 

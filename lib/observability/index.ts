@@ -1,5 +1,6 @@
 export * from "./contracts";
 export * from "./bounded-local-transport";
+export * from "./dashboard";
 export * from "./error-reporter";
 export * from "./integration";
 export * from "./logger";

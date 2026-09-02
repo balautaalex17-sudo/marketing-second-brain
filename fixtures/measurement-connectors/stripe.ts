@@ -153,13 +153,13 @@ export class StripeSyntheticTransport implements StripeReadonlyTransport {
         status: "PERMISSION_LOST",
         checkedAt: stripeFixtureNow,
         grantedScopes: [],
-        missingScopes: ["stripe.read"],
+        missingScopes: ["read_only"],
       };
     }
     return {
       status: "AUTHENTICATED",
       checkedAt: stripeFixtureNow,
-      grantedScopes: ["stripe.read"],
+      grantedScopes: ["read_only"],
       missingScopes: [],
       expiresAt: "2026-08-31T08:05:00.000Z",
     };
