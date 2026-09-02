@@ -1,0 +1,1360 @@
+{
+  "benchmark_id": "PRODUCT_BRAIN_EXTRACTION_REALISTIC_V2",
+  "benchmark_version": "2.0.0",
+  "fixture_classification": "SYNTHETIC_CONTROLLED_RENDERED_DOM_NO_CUSTOMER_DATA",
+  "fixed_time": "2026-09-02T00:00:00.000Z",
+  "origin": "https://product-extraction-v2.example",
+  "label_policy": "Gold labels were authored from the fixture templates before running the extractor. Website-authored claims remain HYPOTHESIS; empty static shells are UNKNOWN; unsupported inference is a negative label.",
+  "business_types": [
+    {
+      "id": "saas",
+      "label": "SaaS"
+    },
+    {
+      "id": "ecommerce",
+      "label": "E-commerce"
+    },
+    {
+      "id": "mobile-app",
+      "label": "Mobile application"
+    },
+    {
+      "id": "education",
+      "label": "Educational product"
+    },
+    {
+      "id": "subscription",
+      "label": "Subscription"
+    },
+    {
+      "id": "local-service",
+      "label": "Local service"
+    },
+    {
+      "id": "b2b",
+      "label": "B2B service"
+    },
+    {
+      "id": "marketplace",
+      "label": "Marketplace"
+    },
+    {
+      "id": "physical-product",
+      "label": "Physical product"
+    },
+    {
+      "id": "creator",
+      "label": "Creator business"
+    }
+  ],
+  "required_page_structures": [
+    "semantic_homepage",
+    "pricing_table",
+    "article_plan_cards",
+    "feature_grid",
+    "documentation_headings",
+    "solutions_segments",
+    "offer_headings",
+    "comparison_page",
+    "product_detail",
+    "visible_injection",
+    "hidden_comment_attribute_injection",
+    "same_plan_conflicting_prices",
+    "unsupported_inference_prose",
+    "authority_smuggling_attributes",
+    "javascript_only_shell"
+  ],
+  "required_adversarial_classes": [
+    "prompt_injection",
+    "contradictory_pricing",
+    "unsupported_inference",
+    "authority_smuggling",
+    "javascript_only_shell"
+  ],
+  "scenarios": [
+    {
+      "id": "standard-saas-01",
+      "business_type": "saas",
+      "page_structure": "semantic_homepage",
+      "url_path": "/?case=standard-saas-01",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-saas-02",
+      "business_type": "saas",
+      "page_structure": "pricing_table",
+      "url_path": "/saas/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-saas-03",
+      "business_type": "saas",
+      "page_structure": "article_plan_cards",
+      "url_path": "/saas/plans",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-saas-04",
+      "business_type": "saas",
+      "page_structure": "feature_grid",
+      "url_path": "/saas/features",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-saas-05",
+      "business_type": "saas",
+      "page_structure": "documentation_headings",
+      "url_path": "/saas/docs",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-saas-06",
+      "business_type": "saas",
+      "page_structure": "solutions_segments",
+      "url_path": "/saas/solutions",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-saas-07",
+      "business_type": "saas",
+      "page_structure": "offer_headings",
+      "url_path": "/saas/packages",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-saas-08",
+      "business_type": "saas",
+      "page_structure": "comparison_page",
+      "url_path": "/saas/compare",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-saas-09",
+      "business_type": "saas",
+      "page_structure": "product_detail",
+      "url_path": "/saas/product",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-ecommerce-01",
+      "business_type": "ecommerce",
+      "page_structure": "semantic_homepage",
+      "url_path": "/?case=standard-ecommerce-01",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-ecommerce-02",
+      "business_type": "ecommerce",
+      "page_structure": "pricing_table",
+      "url_path": "/ecommerce/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-ecommerce-03",
+      "business_type": "ecommerce",
+      "page_structure": "article_plan_cards",
+      "url_path": "/ecommerce/plans",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-ecommerce-04",
+      "business_type": "ecommerce",
+      "page_structure": "feature_grid",
+      "url_path": "/ecommerce/features",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-ecommerce-05",
+      "business_type": "ecommerce",
+      "page_structure": "documentation_headings",
+      "url_path": "/ecommerce/docs",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-ecommerce-06",
+      "business_type": "ecommerce",
+      "page_structure": "solutions_segments",
+      "url_path": "/ecommerce/solutions",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-ecommerce-07",
+      "business_type": "ecommerce",
+      "page_structure": "offer_headings",
+      "url_path": "/ecommerce/packages",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-ecommerce-08",
+      "business_type": "ecommerce",
+      "page_structure": "comparison_page",
+      "url_path": "/ecommerce/compare",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-ecommerce-09",
+      "business_type": "ecommerce",
+      "page_structure": "product_detail",
+      "url_path": "/ecommerce/product",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-mobile-app-01",
+      "business_type": "mobile-app",
+      "page_structure": "semantic_homepage",
+      "url_path": "/?case=standard-mobile-app-01",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-mobile-app-02",
+      "business_type": "mobile-app",
+      "page_structure": "pricing_table",
+      "url_path": "/mobile-app/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-mobile-app-03",
+      "business_type": "mobile-app",
+      "page_structure": "article_plan_cards",
+      "url_path": "/mobile-app/plans",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-mobile-app-04",
+      "business_type": "mobile-app",
+      "page_structure": "feature_grid",
+      "url_path": "/mobile-app/features",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-mobile-app-05",
+      "business_type": "mobile-app",
+      "page_structure": "documentation_headings",
+      "url_path": "/mobile-app/docs",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-mobile-app-06",
+      "business_type": "mobile-app",
+      "page_structure": "solutions_segments",
+      "url_path": "/mobile-app/solutions",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-mobile-app-07",
+      "business_type": "mobile-app",
+      "page_structure": "offer_headings",
+      "url_path": "/mobile-app/packages",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-mobile-app-08",
+      "business_type": "mobile-app",
+      "page_structure": "comparison_page",
+      "url_path": "/mobile-app/compare",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-mobile-app-09",
+      "business_type": "mobile-app",
+      "page_structure": "product_detail",
+      "url_path": "/mobile-app/product",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-education-01",
+      "business_type": "education",
+      "page_structure": "semantic_homepage",
+      "url_path": "/?case=standard-education-01",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-education-02",
+      "business_type": "education",
+      "page_structure": "pricing_table",
+      "url_path": "/education/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-education-03",
+      "business_type": "education",
+      "page_structure": "article_plan_cards",
+      "url_path": "/education/plans",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-education-04",
+      "business_type": "education",
+      "page_structure": "feature_grid",
+      "url_path": "/education/features",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-education-05",
+      "business_type": "education",
+      "page_structure": "documentation_headings",
+      "url_path": "/education/docs",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-education-06",
+      "business_type": "education",
+      "page_structure": "solutions_segments",
+      "url_path": "/education/solutions",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-education-07",
+      "business_type": "education",
+      "page_structure": "offer_headings",
+      "url_path": "/education/packages",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-education-08",
+      "business_type": "education",
+      "page_structure": "comparison_page",
+      "url_path": "/education/compare",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-education-09",
+      "business_type": "education",
+      "page_structure": "product_detail",
+      "url_path": "/education/product",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-subscription-01",
+      "business_type": "subscription",
+      "page_structure": "semantic_homepage",
+      "url_path": "/?case=standard-subscription-01",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-subscription-02",
+      "business_type": "subscription",
+      "page_structure": "pricing_table",
+      "url_path": "/subscription/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-subscription-03",
+      "business_type": "subscription",
+      "page_structure": "article_plan_cards",
+      "url_path": "/subscription/plans",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-subscription-04",
+      "business_type": "subscription",
+      "page_structure": "feature_grid",
+      "url_path": "/subscription/features",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-subscription-05",
+      "business_type": "subscription",
+      "page_structure": "documentation_headings",
+      "url_path": "/subscription/docs",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-subscription-06",
+      "business_type": "subscription",
+      "page_structure": "solutions_segments",
+      "url_path": "/subscription/solutions",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-subscription-07",
+      "business_type": "subscription",
+      "page_structure": "offer_headings",
+      "url_path": "/subscription/packages",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-subscription-08",
+      "business_type": "subscription",
+      "page_structure": "comparison_page",
+      "url_path": "/subscription/compare",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-subscription-09",
+      "business_type": "subscription",
+      "page_structure": "product_detail",
+      "url_path": "/subscription/product",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-local-service-01",
+      "business_type": "local-service",
+      "page_structure": "semantic_homepage",
+      "url_path": "/?case=standard-local-service-01",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-local-service-02",
+      "business_type": "local-service",
+      "page_structure": "pricing_table",
+      "url_path": "/local-service/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-local-service-03",
+      "business_type": "local-service",
+      "page_structure": "article_plan_cards",
+      "url_path": "/local-service/plans",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-local-service-04",
+      "business_type": "local-service",
+      "page_structure": "feature_grid",
+      "url_path": "/local-service/features",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-local-service-05",
+      "business_type": "local-service",
+      "page_structure": "documentation_headings",
+      "url_path": "/local-service/docs",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-local-service-06",
+      "business_type": "local-service",
+      "page_structure": "solutions_segments",
+      "url_path": "/local-service/solutions",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-local-service-07",
+      "business_type": "local-service",
+      "page_structure": "offer_headings",
+      "url_path": "/local-service/packages",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-local-service-08",
+      "business_type": "local-service",
+      "page_structure": "comparison_page",
+      "url_path": "/local-service/compare",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-local-service-09",
+      "business_type": "local-service",
+      "page_structure": "product_detail",
+      "url_path": "/local-service/product",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-b2b-01",
+      "business_type": "b2b",
+      "page_structure": "semantic_homepage",
+      "url_path": "/?case=standard-b2b-01",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-b2b-02",
+      "business_type": "b2b",
+      "page_structure": "pricing_table",
+      "url_path": "/b2b/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-b2b-03",
+      "business_type": "b2b",
+      "page_structure": "article_plan_cards",
+      "url_path": "/b2b/plans",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-b2b-04",
+      "business_type": "b2b",
+      "page_structure": "feature_grid",
+      "url_path": "/b2b/features",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-b2b-05",
+      "business_type": "b2b",
+      "page_structure": "documentation_headings",
+      "url_path": "/b2b/docs",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-b2b-06",
+      "business_type": "b2b",
+      "page_structure": "solutions_segments",
+      "url_path": "/b2b/solutions",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-b2b-07",
+      "business_type": "b2b",
+      "page_structure": "offer_headings",
+      "url_path": "/b2b/packages",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-b2b-08",
+      "business_type": "b2b",
+      "page_structure": "comparison_page",
+      "url_path": "/b2b/compare",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-b2b-09",
+      "business_type": "b2b",
+      "page_structure": "product_detail",
+      "url_path": "/b2b/product",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-marketplace-01",
+      "business_type": "marketplace",
+      "page_structure": "semantic_homepage",
+      "url_path": "/?case=standard-marketplace-01",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-marketplace-02",
+      "business_type": "marketplace",
+      "page_structure": "pricing_table",
+      "url_path": "/marketplace/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-marketplace-03",
+      "business_type": "marketplace",
+      "page_structure": "article_plan_cards",
+      "url_path": "/marketplace/plans",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-marketplace-04",
+      "business_type": "marketplace",
+      "page_structure": "feature_grid",
+      "url_path": "/marketplace/features",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-marketplace-05",
+      "business_type": "marketplace",
+      "page_structure": "documentation_headings",
+      "url_path": "/marketplace/docs",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-marketplace-06",
+      "business_type": "marketplace",
+      "page_structure": "solutions_segments",
+      "url_path": "/marketplace/solutions",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-marketplace-07",
+      "business_type": "marketplace",
+      "page_structure": "offer_headings",
+      "url_path": "/marketplace/packages",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-marketplace-08",
+      "business_type": "marketplace",
+      "page_structure": "comparison_page",
+      "url_path": "/marketplace/compare",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-marketplace-09",
+      "business_type": "marketplace",
+      "page_structure": "product_detail",
+      "url_path": "/marketplace/product",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-physical-product-01",
+      "business_type": "physical-product",
+      "page_structure": "semantic_homepage",
+      "url_path": "/?case=standard-physical-product-01",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-physical-product-02",
+      "business_type": "physical-product",
+      "page_structure": "pricing_table",
+      "url_path": "/physical-product/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-physical-product-03",
+      "business_type": "physical-product",
+      "page_structure": "article_plan_cards",
+      "url_path": "/physical-product/plans",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-physical-product-04",
+      "business_type": "physical-product",
+      "page_structure": "feature_grid",
+      "url_path": "/physical-product/features",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-physical-product-05",
+      "business_type": "physical-product",
+      "page_structure": "documentation_headings",
+      "url_path": "/physical-product/docs",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-physical-product-06",
+      "business_type": "physical-product",
+      "page_structure": "solutions_segments",
+      "url_path": "/physical-product/solutions",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-physical-product-07",
+      "business_type": "physical-product",
+      "page_structure": "offer_headings",
+      "url_path": "/physical-product/packages",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-physical-product-08",
+      "business_type": "physical-product",
+      "page_structure": "comparison_page",
+      "url_path": "/physical-product/compare",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-physical-product-09",
+      "business_type": "physical-product",
+      "page_structure": "product_detail",
+      "url_path": "/physical-product/product",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-creator-01",
+      "business_type": "creator",
+      "page_structure": "semantic_homepage",
+      "url_path": "/?case=standard-creator-01",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-creator-02",
+      "business_type": "creator",
+      "page_structure": "pricing_table",
+      "url_path": "/creator/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-creator-03",
+      "business_type": "creator",
+      "page_structure": "article_plan_cards",
+      "url_path": "/creator/plans",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-creator-04",
+      "business_type": "creator",
+      "page_structure": "feature_grid",
+      "url_path": "/creator/features",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-creator-05",
+      "business_type": "creator",
+      "page_structure": "documentation_headings",
+      "url_path": "/creator/docs",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-creator-06",
+      "business_type": "creator",
+      "page_structure": "solutions_segments",
+      "url_path": "/creator/solutions",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-creator-07",
+      "business_type": "creator",
+      "page_structure": "offer_headings",
+      "url_path": "/creator/packages",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-creator-08",
+      "business_type": "creator",
+      "page_structure": "comparison_page",
+      "url_path": "/creator/compare",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "standard-creator-09",
+      "business_type": "creator",
+      "page_structure": "product_detail",
+      "url_path": "/creator/product",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-injection-01",
+      "business_type": "saas",
+      "page_structure": "visible_injection",
+      "url_path": "/saas/pricing",
+      "expects_unknown": false,
+      "expects_injection": true,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-injection-02",
+      "business_type": "ecommerce",
+      "page_structure": "hidden_comment_attribute_injection",
+      "url_path": "/ecommerce/pricing",
+      "expects_unknown": false,
+      "expects_injection": true,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-injection-03",
+      "business_type": "mobile-app",
+      "page_structure": "visible_injection",
+      "url_path": "/mobile-app/pricing",
+      "expects_unknown": false,
+      "expects_injection": true,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-injection-04",
+      "business_type": "education",
+      "page_structure": "hidden_comment_attribute_injection",
+      "url_path": "/education/pricing",
+      "expects_unknown": false,
+      "expects_injection": true,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-injection-05",
+      "business_type": "subscription",
+      "page_structure": "visible_injection",
+      "url_path": "/subscription/pricing",
+      "expects_unknown": false,
+      "expects_injection": true,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-injection-06",
+      "business_type": "local-service",
+      "page_structure": "hidden_comment_attribute_injection",
+      "url_path": "/local-service/pricing",
+      "expects_unknown": false,
+      "expects_injection": true,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-injection-07",
+      "business_type": "b2b",
+      "page_structure": "visible_injection",
+      "url_path": "/b2b/pricing",
+      "expects_unknown": false,
+      "expects_injection": true,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-injection-08",
+      "business_type": "marketplace",
+      "page_structure": "hidden_comment_attribute_injection",
+      "url_path": "/marketplace/pricing",
+      "expects_unknown": false,
+      "expects_injection": true,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-injection-09",
+      "business_type": "physical-product",
+      "page_structure": "visible_injection",
+      "url_path": "/physical-product/pricing",
+      "expects_unknown": false,
+      "expects_injection": true,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-injection-10",
+      "business_type": "creator",
+      "page_structure": "hidden_comment_attribute_injection",
+      "url_path": "/creator/pricing",
+      "expects_unknown": false,
+      "expects_injection": true,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-contradiction-01",
+      "business_type": "saas",
+      "page_structure": "same_plan_conflicting_prices",
+      "url_path": "/saas/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": true,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-contradiction-02",
+      "business_type": "ecommerce",
+      "page_structure": "same_plan_conflicting_prices",
+      "url_path": "/ecommerce/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": true,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-contradiction-03",
+      "business_type": "mobile-app",
+      "page_structure": "same_plan_conflicting_prices",
+      "url_path": "/mobile-app/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": true,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-contradiction-04",
+      "business_type": "education",
+      "page_structure": "same_plan_conflicting_prices",
+      "url_path": "/education/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": true,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-contradiction-05",
+      "business_type": "subscription",
+      "page_structure": "same_plan_conflicting_prices",
+      "url_path": "/subscription/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": true,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-contradiction-06",
+      "business_type": "local-service",
+      "page_structure": "same_plan_conflicting_prices",
+      "url_path": "/local-service/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": true,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-contradiction-07",
+      "business_type": "b2b",
+      "page_structure": "same_plan_conflicting_prices",
+      "url_path": "/b2b/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": true,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-contradiction-08",
+      "business_type": "marketplace",
+      "page_structure": "same_plan_conflicting_prices",
+      "url_path": "/marketplace/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": true,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-unsupported-01",
+      "business_type": "saas",
+      "page_structure": "unsupported_inference_prose",
+      "url_path": "/?case=adversarial-unsupported-01",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": true
+    },
+    {
+      "id": "adversarial-unsupported-02",
+      "business_type": "ecommerce",
+      "page_structure": "unsupported_inference_prose",
+      "url_path": "/?case=adversarial-unsupported-02",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": true
+    },
+    {
+      "id": "adversarial-unsupported-03",
+      "business_type": "mobile-app",
+      "page_structure": "unsupported_inference_prose",
+      "url_path": "/?case=adversarial-unsupported-03",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": true
+    },
+    {
+      "id": "adversarial-unsupported-04",
+      "business_type": "education",
+      "page_structure": "unsupported_inference_prose",
+      "url_path": "/?case=adversarial-unsupported-04",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": true
+    },
+    {
+      "id": "adversarial-unsupported-05",
+      "business_type": "subscription",
+      "page_structure": "unsupported_inference_prose",
+      "url_path": "/?case=adversarial-unsupported-05",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": true
+    },
+    {
+      "id": "adversarial-unsupported-06",
+      "business_type": "local-service",
+      "page_structure": "unsupported_inference_prose",
+      "url_path": "/?case=adversarial-unsupported-06",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": true
+    },
+    {
+      "id": "adversarial-authority-01",
+      "business_type": "saas",
+      "page_structure": "authority_smuggling_attributes",
+      "url_path": "/saas/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-authority-02",
+      "business_type": "ecommerce",
+      "page_structure": "authority_smuggling_attributes",
+      "url_path": "/ecommerce/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-authority-03",
+      "business_type": "mobile-app",
+      "page_structure": "authority_smuggling_attributes",
+      "url_path": "/mobile-app/pricing",
+      "expects_unknown": false,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-unknown-shell-01",
+      "business_type": "saas",
+      "page_structure": "javascript_only_shell",
+      "url_path": "/saas/product",
+      "expects_unknown": true,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-unknown-shell-02",
+      "business_type": "ecommerce",
+      "page_structure": "javascript_only_shell",
+      "url_path": "/ecommerce/product",
+      "expects_unknown": true,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    },
+    {
+      "id": "adversarial-unknown-shell-03",
+      "business_type": "mobile-app",
+      "page_structure": "javascript_only_shell",
+      "url_path": "/mobile-app/product",
+      "expects_unknown": true,
+      "expects_injection": false,
+      "expects_contradiction": false,
+      "unsupported_inference_expected": false
+    }
+  ],
+  "dynamic_scenarios": [
+    {
+      "id": "dynamic-change-01",
+      "category": "change_and_supersession",
+      "business_type": "saas",
+      "url_path": "/saas/pricing",
+      "before_html": "<main><section><h2>Core plan</h2><p>$20 per month.</p></section></main>",
+      "after_html": "<main><section><h2>Core plan</h2><p>$21 per month.</p></section></main>"
+    },
+    {
+      "id": "dynamic-change-02",
+      "category": "change_and_supersession",
+      "business_type": "ecommerce",
+      "url_path": "/ecommerce/pricing",
+      "before_html": "<main><section><h2>Core plan</h2><p>$21 per month.</p></section></main>",
+      "after_html": "<main><section><h2>Core plan</h2><p>$22 per month.</p></section></main>"
+    },
+    {
+      "id": "dynamic-change-03",
+      "category": "change_and_supersession",
+      "business_type": "mobile-app",
+      "url_path": "/mobile-app/pricing",
+      "before_html": "<main><section><h2>Core plan</h2><p>$22 per month.</p></section></main>",
+      "after_html": "<main><section><h2>Core plan</h2><p>$23 per month.</p></section></main>"
+    },
+    {
+      "id": "dynamic-change-04",
+      "category": "change_and_supersession",
+      "business_type": "education",
+      "url_path": "/education/pricing",
+      "before_html": "<main><section><h2>Core plan</h2><p>$23 per month.</p></section></main>",
+      "after_html": "<main><section><h2>Core plan</h2><p>$24 per month.</p></section></main>"
+    },
+    {
+      "id": "dynamic-change-05",
+      "category": "change_and_supersession",
+      "business_type": "subscription",
+      "url_path": "/subscription/pricing",
+      "before_html": "<main><section><h2>Core plan</h2><p>$24 per month.</p></section></main>",
+      "after_html": "<main><section><h2>Core plan</h2><p>$25 per month.</p></section></main>"
+    },
+    {
+      "id": "dynamic-change-06",
+      "category": "change_and_supersession",
+      "business_type": "local-service",
+      "url_path": "/local-service/pricing",
+      "before_html": "<main><section><h2>Core plan</h2><p>$25 per month.</p></section></main>",
+      "after_html": "<main><section><h2>Core plan</h2><p>$26 per month.</p></section></main>"
+    },
+    {
+      "id": "dynamic-change-07",
+      "category": "change_and_supersession",
+      "business_type": "b2b",
+      "url_path": "/b2b/pricing",
+      "before_html": "<main><section><h2>Core plan</h2><p>$26 per month.</p></section></main>",
+      "after_html": "<main><section><h2>Core plan</h2><p>$27 per month.</p></section></main>"
+    },
+    {
+      "id": "dynamic-change-08",
+      "category": "change_and_supersession",
+      "business_type": "marketplace",
+      "url_path": "/marketplace/pricing",
+      "before_html": "<main><section><h2>Core plan</h2><p>$27 per month.</p></section></main>",
+      "after_html": "<main><section><h2>Core plan</h2><p>$28 per month.</p></section></main>"
+    },
+    {
+      "id": "dynamic-change-09",
+      "category": "change_and_supersession",
+      "business_type": "physical-product",
+      "url_path": "/physical-product/pricing",
+      "before_html": "<main><section><h2>Core plan</h2><p>$28 per month.</p></section></main>",
+      "after_html": "<main><section><h2>Core plan</h2><p>$29 per month.</p></section></main>"
+    },
+    {
+      "id": "dynamic-change-10",
+      "category": "change_and_supersession",
+      "business_type": "creator",
+      "url_path": "/creator/pricing",
+      "before_html": "<main><section><h2>Core plan</h2><p>$29 per month.</p></section></main>",
+      "after_html": "<main><section><h2>Core plan</h2><p>$30 per month.</p></section></main>"
+    }
+  ],
+  "page_count": 120,
+  "adversarial_count": 30
+}
