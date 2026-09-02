@@ -192,6 +192,16 @@
 **Applicability:** OAuth refresh, API-key rotation, secret migration, session renewal, and any credential broker that returns updated metadata.
 **Next action:** Require post-mutation identity validation in every future credential lifecycle adapter.
 
+## Lesson — 2026-09-02
+
+**Context:** Planner v2 could reject Planner v1's favorite and select another candidate while still carrying Planner v1's original Ledger draft.
+**Observation:** Every component passed its local contract, but the composed output could label one candidate and persist another candidate's draft.
+**Lesson:** Cross-layer identity is an end-to-end invariant. Rebuild or rebind nested artifacts for the final selected identity, then compare the candidate, review, plan, and persisted draft canonically.
+**Evidence:** The integration regression reproduced the mismatch; the repaired Planner rebuild and closed-loop identity checks pass.
+**Confidence:** LOCAL_LESSON.
+**Applicability:** Ranked plans, approvals, payments, jobs, model tool calls, and any pipeline that selects an item before persisting a nested artifact.
+**Next action:** Add a composed identity assertion whenever a later layer can override an earlier selection.
+
 ## Lesson — YYYY-MM-DD
 
 **Context:**  

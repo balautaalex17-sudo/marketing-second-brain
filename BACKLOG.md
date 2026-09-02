@@ -2,9 +2,40 @@
 
 Items are ordered within each section. Moving an item requires updating `STATE.md` when it changes the project’s actual stage or milestone.
 
+## CURRENT READ-ONLY PRODUCTION CYCLE
+
+Local integration branch `integrate/read-only-production-v2-20260902` is based on remote `main`
+`96cf51eb84b2e6df8268581c81895d236e5c300a`. It is not pushed, deployed, or production-approved.
+
+- [x] Integrate Professional retrieval v4 with unchanged frozen inputs, explicit failure taxonomy,
+  and reproducible outputs. Targets remain unmet: 49.50% Professional critical, 31.09% guardrailed
+  critical, and 40.04% qualification recall.
+- [x] Add realistic Product extraction v2 with 120 independent controlled labels, 10 business types,
+  15 structures, 30 adversarial cases, 367 facts, and 50 dynamic checks.
+- [x] Add server-only provider credential/callback boundaries and injected GA4, Stripe, and Meta
+  sandbox HTTP transports without credentials or network execution.
+- [x] Add deny-all direct-write policies for all six Experiment Ledger tables and expand the source
+  pgTAP plan to 142 assertions.
+- [x] Add 120-case Diagnosis v2, 130-case Planner v2, and exact selected-candidate-to-Ledger-draft
+  identity verification.
+- [x] Add closed-loop v1 exact evidence-chain verification, immutable trace output, ten tamper classes,
+  and DRAFT-only observability events.
+- [x] Add bounded persistent local observability and fixed dashboard/SLO projections.
+- [x] Run the complete final repository gate: 76/76 Vitest files, 800/800 tests, explicit Node suites,
+  documentation, formatting, lint, strict TypeScript, validators, and the 16-page production build pass.
+- [ ] Complete independent adversarial reviews and repair any reproduced HIGH or CRITICAL defect.
+- [ ] Apply the current migration and run pgTAP 142, RLS/runtime, generated-type, advisor, and
+  two-session concurrency gates in an approved PostgreSQL environment.
+- [ ] Execute authorized live provider, human-label, customer, browser, production telemetry, and
+  real-outcome evaluation.
+- [ ] Improve Professional retrieval materially before any read-only customer pilot.
+- [ ] Keep execution, spend, publishing, campaign mutation, result acceptance, and lesson promotion
+  absent until separate capability, security, human, and release gates are approved.
+
 ## VERIFIED PHASE STATUS
 
-Repository state verified on `main` at `eb834346d176525f21293aa03ca83c2e24ac0fef` on 2026-08-30.
+Historical phase state was verified on `main` at `eb834346d176525f21293aa03ca83c2e24ac0fef`
+on 2026-08-30. The current local cycle uses the newer `96cf51e` main baseline stated above.
 
 The accepted tracks described below are integrated only on the current local integration branch.
 Remote `main` is unchanged. No push, pull request, GitHub run, tag, production deployment, or branch

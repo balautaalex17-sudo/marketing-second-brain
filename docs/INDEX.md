@@ -57,6 +57,7 @@ This index is the navigation map for the permanent project workspace. Read `AGEN
 | [experiment-planner/V1.md](experiment-planner/V1.md)                                                     | Evidence-pinned heuristic value/cost ranking, 50 scenarios, and no-authority boundary.                                    |
 | [closed-loop/README.md](closed-loop/README.md)                                                           | Server-only Decision → Diagnosis → Planner → Ledger DRAFT composition and evaluation limits.                              |
 | [evaluation/product-brain-extraction/README.md](evaluation/product-brain-extraction/README.md)           | Track H frozen v2 metrics, perturbation coverage, and offline/generalization limits.                                      |
+| [evaluation/product-brain-extraction/realistic-v2.md](evaluation/product-brain-extraction/realistic-v2.md) | Independently labeled 120-document controlled extraction benchmark and explicit live limits.                            |
 | [evaluation/product-brain-extraction/methodology.md](evaluation/product-brain-extraction/methodology.md) | Product extraction benchmark metrics, fixtures, scoring, and interpretation.                                              |
 | [evaluation/professional-brain/README.md](evaluation/professional-brain/README.md)                       | Deterministic Professional retrieval and unexecuted model-comparison status.                                              |
 | [evaluation/professional-brain/methodology.md](evaluation/professional-brain/methodology.md)             | Immutable-rubric Professional benchmark methodology and limits.                                                           |
@@ -93,6 +94,14 @@ This index is the navigation map for the permanent project workspace. Read `AGEN
 | [Product extraction v2](../reports/evaluation/product-brain-extraction/TRACK_C_EXTRACTION_V2.md)         | Bounded parser changes, frozen before/after metrics, perturbation tests, and limits.                           |
 | [Professional retrieval v2](../reports/evaluation/professional-brain/track-d-retrieval-v2-2026-08-31.md) | Corrected non-overfit retrieval metrics, miss analysis, immutable inputs, and blockers.                        |
 | [Read-only provider sandbox](../reports/measurement/READ_ONLY_PROVIDER_SANDBOX.md)                       | GA4, Stripe, and Meta source adapters, synthetic conformance, and live blockers.                               |
+| [Read-only provider verification v2](../reports/measurement/READ_ONLY_PROVIDER_VERIFICATION_V2.md)       | Server-only credential/callback boundary, sandbox HTTP transports, tests, and unexecuted live gates.           |
+| [Product extraction realistic v2](../reports/evaluation/product-brain-extraction/v2/aggregate-report.md) | 120 controlled labels, metrics, manifest, and customer/open-web/browser-runtime limits.                       |
+| [Professional retrieval v4](../reports/evaluation/professional-brain/track-a-retrieval-v4-2026-09-02.md) | Corrected-rubric gains, residual failure taxonomy, unchanged frozen inputs, and unmet targets.                 |
+| [Experiment Ledger security](../reports/security/EXPERIMENT_LEDGER_SECURITY_2026-09-02.md)                | Direct-write RLS source hardening and blocked database/concurrency gates.                                      |
+| [Closed-loop v1](../reports/closed-loop/READ_ONLY_CLOSED_LOOP_V1.md)                                      | Exact cross-layer identity chain, tamper blocking, DRAFT-only boundary, and trace evidence.                    |
+| [Observability v2](../reports/observability/OPERATIONALIZATION_V2.md)                                     | Bounded local persistence, projection/SLO checks, privacy controls, and production limits.                     |
+| [Production-readiness security review](../reports/security/PRODUCTION_READINESS_2026-09-02.md)            | Static RLS, service-role, secret, function, and migration inventory with runtime limits.                        |
+| [Current read-only production cycle](../reports/release/READ_ONLY_PRODUCTION_CYCLE_2026-09-02.md)         | Integrated evidence, repaired cross-layer defect, blockers, verification, and readiness gates.                 |
 
 ## Schemas
 

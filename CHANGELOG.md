@@ -4,6 +4,28 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 
 ## 2026-09-02
 
+### Read-only production engineering cycle
+
+- Added Professional retrieval v4 with generalized aliases, source-aware lexical ranking,
+  evidence-strength tie breaks, bounded context cleanup, and a reproducible failure registry. The
+  frozen inputs remain unchanged. Gains are small and targets remain badly unmet.
+- Added a separate 120-document Product extraction v2 benchmark covering 10 business types, 15
+  structures, 30 adversarial cases, 367 gold facts, and 50 change/supersession checks.
+- Added server-only live-credential resolution and OAuth callback boundaries plus injected sandbox
+  HTTP transports for GA4, Stripe, and Meta. No credential or live network call was used.
+- Added deny-all direct-write RLS source policies across six Experiment Ledger tables and expanded
+  its pgTAP plan to 142 assertions. Runtime database checks remain environment-blocked.
+- Added 120-case Diagnosis v2, 130-case Planner v2, and 60-case four-mode decision evaluation with
+  human modes explicitly `PENDING_HUMAN_LABELS`.
+- Fixed a Planner v2 identity defect that could label one selected candidate while carrying another
+  candidate's Planner v1 Ledger draft.
+- Added closed-loop v1 evidence-chain verification from Decision Context through the immutable Ledger
+  `DRAFT`, with tamper blocking, audit trace, and no approval or action port.
+- Added bounded persistent local observability, privacy-reviewer scoped deletion, fixed dashboard
+  projections, and SLO alert candidates. Production telemetry remains unimplemented.
+- Recorded the current static security review and hard evidence boundaries. No push, deployment,
+  live provider, customer pilot, execution, spend, campaign mutation, or lesson promotion occurred.
+
 ### Engineering 85–90 candidate
 
 - Added a generalized Professional retrieval tuning candidate without changing frozen scenarios or

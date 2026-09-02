@@ -32,7 +32,7 @@
     "tests/unit/product-brain-candidate-6-release.test.mjs",
     "supabase/tests/006_product_brain_candidate_6_hardening.test.sql"
   ],
-  "test_sha256": "3b66ca3b4d33bb3ddff66c4f1c1ce9754a00664e83ec45e42da4563df0384bbc",
+  "test_sha256": "7de457c4f07f6add10a0407363e706c5796bb33d9ad354ba4c0583eaea6b3ab1",
   "implementation_files": [
     "app/(protected)/app/actions.ts",
     "app/(protected)/app/businesses/[businessId]/memory/page.tsx",
@@ -46,7 +46,7 @@
     "supabase/migrations/20260829120000_product_brain_candidate_6_hardening.sql",
     "workers/inngest/product-brain-website.ts"
   ],
-  "implementation_sha256": "a20dd12dbe8a279db3959468591e0c7a24dbeaa43da016915abfa6835715b486",
+  "implementation_sha256": "74f02d2a894ee440de0d1fb3636c59f2d57e4a46d1d1d886e784abb6178f5add",
   "status": {
     "live": false,
     "deployed": false,
@@ -66,5 +66,5 @@
     "required_branch_checks_configured": false,
     "human_legal_release_gates_passed": false
   },
-  "content_hash": "8779133a175a41d28c2c8a5edae2d5409efb6435eae663d09227946c29f72f5e"
+  "content_hash": "0821515998bf1a3cdff3927935fb55496bbe8699445b2dfdbce6cd2efff80976"
 }

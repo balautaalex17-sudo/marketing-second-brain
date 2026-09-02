@@ -26,6 +26,30 @@ No product or marketing experiments have run yet. Planning examples in schema do
 **Lesson:** The composed contracts can outperform a trivial baseline on their designed fixture, but this does not establish model, human, customer, or commercial superiority.
 **Next experiment:** Pre-register human-assisted labels and run the same four modes on approved real-business cases before making a product-quality claim.
 
+## Evaluation experiment — 2026-09-02
+
+**Hypothesis:** Generalized lexical aliases, source-linked locator text, and bounded evidence-quality tie breaks can improve Professional retrieval without changing frozen inputs or adding scenario-specific rules.
+**Control:** Pre-v4 deterministic retrieval on the same 98-scenario corrected rubric.
+**Treatment:** Professional retrieval v4.
+**Metric:** Critical, qualification, relationship, and contradiction recall; inherited query probes; context-token ceiling.
+**Expected outcome:** Material recall improvement without authority leakage, frozen-label changes, or exceeding 2,500 estimated context tokens.
+**Actual outcome:** Professional critical recall rose from 48.26% to 49.50%, guardrailed critical from 30.22% to 31.09%, and qualification from 36.99% to 40.04%. Relationship and contradiction stayed at 56.67% and 66.67%; probes stayed 25/40; mean context was about 1,780 tokens.
+**Confidence:** SYNTHETIC_DETERMINISTIC_EVALUATION_ONLY.
+**Lesson:** The changes are safe and measurable but too small to close the retrieval-quality gap.
+**Next experiment:** Add independently authored blinded queries and relevance judgments, then evaluate retrieval, answer citation, calibration, and ablations with an authorized model endpoint.
+
+## Evaluation experiment — 2026-09-02
+
+**Hypothesis:** The enlarged controlled Product extraction, Diagnosis, and Planner suites will expose unsafe inference, authority leakage, abstention, economic-alignment, and lifecycle defects that tiny fixtures miss.
+**Control:** Earlier small synthetic fixtures and contracts.
+**Treatment:** 120-document Product extraction v2, 120-case Diagnosis v2, 130-case Planner v2, and composed closed-loop tamper tests.
+**Metric:** Independently labeled extraction metrics, diagnosis dimensions, Planner disposition/identity, tamper blocking, and authority leakage.
+**Expected outcome:** Pass controlled contracts while retaining explicit unknowns and zero consequential authority.
+**Actual outcome:** Controlled suites pass, and integration found and repaired one cross-layer Planner selected-draft identity defect. Human labels, customer pages, live providers, real outcomes, and production behavior were not executed.
+**Confidence:** SYNTHETIC_EVALUATION_ONLY.
+**Lesson:** Larger independent fixtures improve regression evidence, but composition testing can find defects that component benchmarks miss.
+**Next experiment:** Pre-register human labels and run the same evidence chain on consented read-only customer data after database, privacy, provider, and observability gates pass.
+
 ## Experiment — YYYY-MM-DD
 
 **Hypothesis:**  

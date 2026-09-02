@@ -1,19 +1,42 @@
 # Current Release State
 
-**Verified:** 2026-08-31
-**Integration merge on remote `main`:** `07cbf1b6e27c566de7d91e0451cd8e7977f622fc`
+**Verified:** 2026-09-02
+**Remote `main` baseline:** `96cf51eb84b2e6df8268581c81895d236e5c300a`
+**Latest local candidate:** `integrate/read-only-production-v2-20260902`
 **Production deployment:** No
 **Consequential actions:** Disabled
 
-The eight-track next-phase candidate was merged through
-[`pull request #2`](https://github.com/balautaalex17-sudo/marketing-second-brain/pull/2) to remote
-`main`. Final pull-request workflow run
-[`33381353961`](https://github.com/balautaalex17-sudo/marketing-second-brain/actions/runs/33381353961)
-passes both required jobs at verified integration head
-`ec213b2aaecf93a4fb81038400c8aaf7ef7ecbb9`. The source is merged, but it has not been tagged or
-deployed. GitHub reported that classic protection would not be enforced on the current private
-personal repository plan; the user chose not to save an ineffective rule, so `main` remains
-unprotected.
+The newest read-only engineering cycle exists only on the local integration branch. It has not been
+pushed, merged, tagged, or deployed. Remote `main` retains the preceding engineering candidate.
+Historical staging and CI evidence below remains evidence only for the exact commits and migration
+boundaries that produced it; it does not verify this cycle's new Ledger policy migration.
+
+## Latest local candidate
+
+| Area | Current result | Evidence boundary |
+| --- | --- | --- |
+| Professional retrieval v4 | 25/40 probes; 49.50% Professional critical, 31.09% guardrailed critical, 40.04% qualification, 56.67% relationship, and 66.67% contradiction recall | Far below targets; model comparison not executed |
+| Product extraction realistic v2 | 120 controlled documents, 367 gold facts, and 50 dynamic checks; reported positive metrics 1.0, unsupported inference and authority leakage 0 | Synthetic rendered-DOM/static HTML only |
+| Provider sandbox v2 | Server-only credential/OAuth boundary and injected GA4, Stripe, and Meta HTTP transports; 78/78 focused tests pass | No credential, network, or live account used |
+| Ledger policy hardening | Direct writes denied in source across six Ledger tables; focused tests pass and pgTAP source plan is 142 | Migration apply, live RLS, pgTAP, generated types, advisors, and concurrency not executed |
+| Diagnosis and Planner v2 | 120 Diagnosis and 130 Planner synthetic cases pass; integration repairs cross-layer selected-draft identity | Human labels and real outcomes not executed |
+| Closed-loop v1 | Exact Product/Measurement/Professional/Diagnosis/Planner/Ledger identity chain and tamper blocking pass | Can create only a reviewable DRAFT; no action authority exists |
+| Observability v2 | Bounded persistent local transport and fixed dashboard/SLO projections pass focused tests | Not an approved production telemetry service or operational process |
+| Security | Static cycle-diff review found no HIGH or CRITICAL source defect | Not a live database, external, or production security sign-off |
+
+Real-business read-only pilot remains **NO**. Controlled execution and autonomous marketing remain
+**NO**. The complete local gate passes 76/76 Vitest files, 800/800 tests, all explicit Node suites,
+documentation, formatting, lint, strict TypeScript, validators, and the production build with 16
+generated pages. See the
+[current cycle report](../../reports/release/READ_ONLY_PRODUCTION_CYCLE_2026-09-02.md).
+
+## Historical remote integration
+
+The preceding eight-track candidate was merged through pull request #2. Its final workflow run
+`33381353961` passed both required jobs at integration head
+`ec213b2aaecf93a4fb81038400c8aaf7ef7ecbb9`. It was source promotion, not production deployment.
+GitHub reported that classic protection would not be enforced on the current private personal
+repository plan, so `main` remains unprotected.
 
 ## Release identity
 
@@ -31,12 +54,12 @@ identifiers only:
 | Supabase advisor remediation             | Authorized nonproduction staging; 12/12 pgTAP pass; live advisors rerun                                    | Retained findings require production disposition                     |
 | Decision Context v0                      | Migration 009 on nonproduction staging; exact hash/RLS suite passes 16/16                                  | No live customer/model or action evidence                            |
 | Growth Diagnostician v0                  | Integrated deterministic advisory source candidate                                                         | No live model, customer, or action evidence                          |
-| Product extraction Track C / Track H     | Frozen synthetic metrics reach 1.0 with six unseen perturbation groups                                     | Not open-web, browser-rendered, customer, or production proof        |
-| Read-only provider sandbox               | GA4, Stripe, and Meta injected adapters; 4 files/64 tests and 72 neutral cases pass                        | No network, OAuth/vault, live account, canonical write, or mutation  |
-| Professional retrieval v2                | 24/40 probes; 48.26% critical and 27.74% guardrailed critical recall                                       | Qualification regresses; targets unmet; models `NOT_EXECUTED`        |
-| Experiment Planner v0                    | Deterministic governed-blueprint selection into a Ledger-compatible draft                                  | Advisory only; no free-form synthesis or execution port              |
-| Experiment Ledger persistence            | Authorized nonproduction staging; 136/136 pgTAP, RLS, append-only, and erasure checks pass                 | Two-session concurrency remains unexecuted                           |
-| Operational observability v1             | Privacy-safe source hooks and deterministic projections integrated                                         | No-op transport; no persistence, dashboard, alerts, or SLO approval  |
+| Product extraction realistic v2          | 120 independently labeled controlled documents; 367 facts; 50 dynamic checks; reported metrics pass        | Not open-web, customer, approved-browser, or production proof        |
+| Read-only provider sandbox v2            | Server-only credential/OAuth boundary and GA4, Stripe, Meta sandbox transports; 78 focused tests pass       | No network, credential, live account, canonical write, or mutation   |
+| Professional retrieval v4                | 25/40 probes; 49.50% Professional critical and 31.09% guardrailed critical recall                           | Qualification 40.04%; targets unmet; models `NOT_EXECUTED`           |
+| Diagnosis and Experiment Planner v2      | 120 Diagnosis and 130 Planner synthetic cases; exact selected-draft identity regression passes              | Advisory only; human labels, outcomes, and execution not run         |
+| Experiment Ledger current source         | Earlier 136/136 staging evidence retained; new direct-write denial source and 142-assertion plan added       | Current migration, pgTAP, generated types, advisors, concurrency open |
+| Operational observability v2             | Bounded persistent local transport and fixed dashboard/SLO projections                                      | No approved production backend, dashboard, alerting, or SLO owner    |
 
 No tag should be created until the relevant human, rights/legal, release-owner, branch-protection,
 advisor, and live-evidence gates are truthfully resolved. Source-control integration and
@@ -102,24 +125,25 @@ Those reports do not claim production deployment, human approval, or live custom
 
 The next-phase evidence remains bounded:
 
-- Product extraction now reaches 1.0 across the unchanged frozen metrics and passes six unseen
-  perturbation groups. The frozen injection and contradiction denominators are one each, and no
-  live/browser/customer claim is supported.
-- GA4, Stripe, and Meta adapters are read-only and transport-injected, but all provider evidence is
-  synthetic and no credential, network call, canonical write, or mutation was added.
+- Product extraction now reaches 1.0 across a separate 120-document independently labeled controlled
+  v2 suite with 30 adversarial cases and 50 dynamic checks. No open-web, approved-browser, customer,
+  or production claim is supported.
+- GA4, Stripe, and Meta adapters are read-only and transport-injected, with a server-only credential
+  and callback boundary, but all provider evidence is synthetic and no credential, network call,
+  canonical write, or mutation was added.
 - The staging advisor rerun reports 56 authenticated-definer warnings, one no-policy information
   finding, 41 unindexed foreign keys, and 80 unused indexes. The private Ledger authorization table
   has direct API privileges revoked but still needs a reviewed RLS defense-in-depth decision.
 - The first-launch pack remains `DRAFT_OPEN_DECISIONS`; the review pack remains `OPEN_UNSIGNED` with
   `HOLD_NO_PRODUCTION_RELEASE`.
-- M2, advisor remediation, Decision Context 009, and Ledger are applied only to authorized
-  nonproduction staging. Their 179 assertions pass, but Ledger's two-session concurrency harness
-  remains unexecuted.
-- Professional retrieval improves critical recall but remains below target and regresses on
-  qualification; model comparison remains `NOT_EXECUTED`.
-- Experiment Planner is advisory-only, and observability uses a no-op default without an approved
-  operational backend.
+- M2, advisor remediation, Decision Context 009, and the earlier Ledger boundary are applied only to
+  authorized nonproduction staging. Their historical 179 assertions pass. This cycle's Ledger policy
+  migration, 142-assertion pgTAP plan, generated types, advisors, and concurrency remain unexecuted.
+- Professional retrieval improves slightly but remains far below critical and qualification targets;
+  model comparison remains `NOT_EXECUTED`.
+- Diagnosis and Planner v2 remain synthetic and advisory-only. Observability can persist bounded
+  local test evidence but has no approved production operational backend.
 
-The whole-project roadmap estimate is 72% with roughly a five-point uncertainty range. It is not
-ready for a real-business read-only pilot and is not ready for autonomous execution. See the
-[complete next-phase report](../../reports/release/CLOSED_LOOP_NEXT_PHASE_2026-08-31.md).
+Final hard percentage scores are pending the full gate and independent adversarial review. The
+candidate is not ready for a real-business read-only pilot, controlled execution, or autonomous
+marketing. See the [current cycle report](../../reports/release/READ_ONLY_PRODUCTION_CYCLE_2026-09-02.md).

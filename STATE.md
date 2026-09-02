@@ -1,23 +1,23 @@
 # Project State
 
 **Last updated:** 2026-09-02
-**Project stage:** The nonproduction staging foundation remains verified. Professional retrieval v3, realistic Product extraction validation, read-only credential hardening, local observability retention, Experiment Planner v1, the server-only DRAFT orchestrator, and the four-mode evaluation harness are integrated local source candidates
-**Implementation status:** The existing final-boundary staging suites pass 179/179 assertions and live generated types match exactly. The new local gate passes 72 Vitest files and 781 tests, all focused Node benchmarks, connector conformance, launch-pack checks, lint, strict TypeScript, formatting, documentation validation, whitespace checks, and the production build with 16 statically generated pages. Live providers, customer/browser evidence, human labels, Ledger concurrency, production telemetry, deployment, and consequential actions remain disabled or unexecuted
-**Current source of truth:** Remote `main` contains the reviewed engineering candidate through implementation commit `a1b4620da9b7c56a20c7b23765747c37f62b7514`. This is source promotion only; production deployment still requires separate authorization
+**Project stage:** A stronger production-oriented read-only source candidate is integrated locally. It includes Professional retrieval v4, realistic Product extraction v2, provider sandbox transports, Ledger direct-write RLS hardening, Diagnosis and Planner v2, a verified server-only DRAFT loop, and bounded local observability
+**Implementation status:** The complete local gate passes 76/76 Vitest files and 800/800 tests, all explicit Node suites, documentation, formatting, lint, strict TypeScript, validators, and the production build with 16 generated pages. The current Ledger migration has not been applied because no usable Docker/PostgreSQL runtime is available. Live providers, customer/browser evidence, human labels, current pgTAP/RLS/concurrency evidence, production telemetry, deployment, and consequential actions remain disabled or unexecuted
+**Current source of truth:** Remote `main` remains `96cf51eb84b2e6df8268581c81895d236e5c300a`. The new work exists only on local branch `integrate/read-only-production-v2-20260902`; it has not been pushed, deployed, or production-approved
 
 ## Current position
 
-The 2026-09-02 engineering candidate adds measured but still limited retrieval gains, an eight-check
-browser-shaped extraction harness, a server-only credential broker, bounded local observability,
-Planner v1, a server-only read-only orchestration path, and synthetic four-mode evaluation. Planner
-v1's value/confidence fields are evidence-pinned authored heuristics, not measured business facts.
-The orchestrator may persist only an immutable Ledger `DRAFT`; it cannot approve, execute, spend,
-publish, mutate campaigns, submit outcomes, or promote lessons. No claim of live superiority or real
-business impact is supported.
+The latest 2026-09-02 cycle adds safe but inadequate retrieval gains, a 120-document controlled
+Product benchmark, source-realistic provider sandbox transports, deny-all direct-write Ledger RLS,
+120-case Diagnosis v2, 130-case Planner v2, an exact identity-verified DRAFT loop, and a bounded
+persistent local observability backend. During integration, a cross-layer Planner defect was fixed:
+v2 could label one selected candidate while carrying another candidate's v1 Ledger draft.
 
-The final independent verdict is `NEEDS ONE MORE ENGINEERING CYCLE` at 84% engineering completion,
-with an 81% to 86% uncertainty range and no CRITICAL or HIGH findings. Production deployment and
-all consequential actions remain prohibited.
+The orchestrator may persist only an immutable Ledger `DRAFT`; it cannot approve, execute, spend,
+publish, mutate campaigns, submit outcomes, or promote lessons. Professional critical recall is only
+49.50%, guardrailed critical recall 31.09%, and qualification recall 40.04%. No claim of live
+superiority, production readiness, or real business impact is supported. Final hard percentage scores
+and the one-of-three verdict remain pending the full gate and independent adversarial review.
 
 The product vision, governed second-brain architecture, memory states, experiment model, technical direction, evaluation approach, privacy rules, and development sequence are documented. The required documentation workspace was verified and committed in Phase 0.
 
@@ -71,12 +71,12 @@ no live customer/provider or production claim is supported.
 - **Marketing Core v0.3.1 hardened control overlay:** CANDIDATE; 103/103 deterministic audit regressions pass and frozen inputs are unchanged. Consequential action authority is not configured, so it is not action-capable or approved for production.
 - **Measurement M0/M1/M2:** M0 CONTRACT COMPLETE; M1 and M2 NONPRODUCTION STAGING VERIFIED. The final local and GitHub offline gates pass 70 Vitest files and 761 tests. M1 hosted pgTAP passes 123/123 and final-boundary M2 pgTAP passes 15/15. Live providers and production import remain unauthorized.
 - **Decision Context and Growth Diagnostician:** DECISION CONTEXT 009 NONPRODUCTION STAGING VERIFIED; concrete authenticated read-only adapters, exact financial hash handling, and its 16/16 RLS/hash suite pass. Growth remains advisory source integration without live model/customer evidence or action authority.
-- **Experiment Ledger:** NONPRODUCTION STAGING VERIFIED, CONCURRENCY OPEN; the six-table PostgreSQL/RLS/RPC design, service adapter, generated types, 136/136 pgTAP, same/cross-tenant denials, append-only history, erasure, and empty post-rollback state pass. The two-session archive/write harness remains unexecuted. Actions and spend remain disabled.
-- **Connector conformance:** SYNTHETIC READ-ONLY PROVIDER CANDIDATE; GA4, Stripe, and Meta use injected transports and opaque references. The focused command passes 5 files and 72 tests alongside 72 neutral case executions. The credential broker enforces exact scopes, expiry, revocation, refresh-provider identity, and erase-on-disconnect-failure behavior. No live-provider claim is supported.
-- **Product extraction Track C / Track H:** OFFLINE FROZEN BENCHMARK PASSES; the unchanged 31-fact benchmark remains perfect with zero authority leakage. A separate eight-check browser-shaped lifecycle harness passes and exposes truncation. Approved browser sessions, open-web/customer pages, and production extraction remain unexecuted.
-- **Professional Brain retrieval v3:** DETERMINISTIC RETRIEVAL ONLY; 25/40 query probes match. Professional critical recall remains 48.26%; guardrailed critical recall is 30.22%, qualification 36.99%, relationship 56.67%, and contradiction 66.67%. Model comparisons are `NOT_EXECUTED`, targets remain unmet, and no superiority claim is supported.
-- **Experiment Planner v1 and read-only closed loop:** ADVISORY SOURCE CANDIDATES; Planner v1 adds evidence-pinned heuristic value/cost ranking and passes 50/50 synthetic scenarios. The server-only orchestrator can persist only the exact immutable Ledger `DRAFT`. It has no approval, transition, execution, spend, publishing, campaign, result, or lesson-promotion port.
-- **Launch, human review, evaluation, and observability:** the launch pack remains `DRAFT_OPEN_DECISIONS`; the review pack remains `OPEN_UNSIGNED` with `HOLD_NO_PRODUCTION_RELEASE`; human-assisted evaluation is `PENDING_HUMAN_LABELS`. Observability has a bounded local-only sink, but no approved production transport, persistence, dashboard, alerts, or SLO approval.
+- **Experiment Ledger:** PREVIOUS NONPRODUCTION STAGING VERIFIED; CURRENT HARDENING NOT APPLIED. Historical 136/136 pgTAP evidence remains valid for its exact earlier migration boundary. The new policy source denies direct writes to all six Ledger tables and expands the pgTAP plan to 142, but current migration apply, RLS runtime, generated-type comparison, advisors, and the two-session harness are `NOT_EXECUTED_ENVIRONMENT_BLOCKED`. Actions and spend remain disabled.
+- **Connector conformance:** SYNTHETIC READ-ONLY PROVIDER CANDIDATE; GA4, Stripe, and Meta now have injected sandbox HTTP transports plus a server-only credential and OAuth callback boundary. Focused provider tests pass 78/78. No credential, network, authorized account, live pagination, reconciliation, or provider claim is supported.
+- **Product extraction Track C / Track H:** CONTROLLED V2 BENCHMARK PASSES; 120 independently labeled synthetic rendered documents cover 10 business types, 15 structures, 30 adversarial cases, 367 facts, and 50 dynamic checks. Reported positive metrics are 1.0 with zero unsupported inference and authority leakage. Customer pages, open-web behavior, an approved browser runtime, and production extraction remain unexecuted.
+- **Professional Brain retrieval v4:** DETERMINISTIC RETRIEVAL ONLY; 25/40 query probes match across 98 scenarios. Professional critical recall is 49.50%; guardrailed critical recall 31.09%; qualification 40.04%; relationship 56.67%; contradiction 66.67%. Model comparisons are `NOT_EXECUTED`, targets remain badly unmet, and no superiority claim is supported.
+- **Diagnosis v2, Planner v2, and read-only closed loop:** ADVISORY SOURCE CANDIDATES; 120 Diagnosis and 130 Planner synthetic cases pass. Closed-loop v1 pins Product, Measurement, Professional, Diagnosis, Planner, Ledger draft, trace, and result identities and blocks ten tamper classes before write. It has no approval, transition, execution, spend, publishing, campaign, result-submission, or lesson-promotion port.
+- **Launch, human review, evaluation, and observability:** the launch pack remains `DRAFT_OPEN_DECISIONS`; the review pack remains `OPEN_UNSIGNED` with `HOLD_NO_PRODUCTION_RELEASE`; human-assisted evaluation is `PENDING_HUMAN_LABELS`. Observability has bounded persistent local JSONL storage and deterministic dashboard/SLO projections, but no approved production telemetry backend, dashboard, alert delivery, or SLO ownership.
 
 ## First engineering milestone
 
@@ -93,13 +93,13 @@ No external marketing source ingestion belongs in this milestone.
 
 ## Current major risks
 
-- Local Supabase parity and the Ledger two-session concurrency harness have not run because a usable Docker engine and `psql` are unavailable, although final-boundary hosted pgTAP passes 179/179.
+- Local Supabase parity and the Ledger two-session concurrency harness have not run because the Docker CLI cannot reach a Docker Desktop Linux engine and `psql` is unavailable. Historical final-boundary hosted pgTAP passes 179/179, but this cycle's new 142-assertion Ledger boundary is not applied or executed.
 - GitHub `main` does not enforce the required offline and database checks through branch protection, although both contexts passed on pull request #2 in final run `33381353961`. GitHub reported that a saved rule would not be enforced on this private personal repository until it moves to a Team or Enterprise organization, so the user chose not to save an ineffective rule.
 - The staging advisor rerun retains 56 authenticated `SECURITY DEFINER` warnings, one no-policy informational finding, 41 unindexed foreign keys, and 80 unused indexes. These need explicit production disposition rather than silent suppression.
 - `experiment_ledger_private.mutation_authorizations` is outside the API schema and has direct privileges revoked, but RLS is disabled; a reviewed defense-in-depth migration remains open.
-- Product extraction clears the frozen fixture and browser-shaped harness, but an approved browser runtime, live networking, customer pages, and open-web false-positive/recall behavior remain untested.
-- Professional critical and qualification recall remain far below the requested targets; the safe v3 gain does not establish model or real-answer quality.
-- Decision Context and Ledger have staging database evidence, but Growth, Planner, connectors, observability, and the closed-loop outcome path have no real provider/model/customer evidence.
+- Product extraction clears a much larger controlled v2 fixture, but an approved browser runtime, live networking, customer pages, and open-web false-positive/recall behavior remain untested.
+- Professional critical and qualification recall remain far below the requested targets; v4's small gains do not establish model or real-answer quality.
+- Decision Context and the earlier Ledger boundary have staging evidence, but the current Ledger policies, Growth, Planner, connectors, observability, and the closed-loop outcome path have no current live database/provider/model/customer evidence.
 - Attribution requirements are not yet specified at event level.
 - Measurement M0 does not prove database enforcement or real provider retry, drift, latency, reconciliation, and source-health behavior.
 - The full read-only system beats a fixed baseline only on synthetic deterministic fixtures; there is no human-assisted or real-outcome superiority evidence.
@@ -112,12 +112,12 @@ No external marketing source ingestion belongs in this milestone.
 
 ## Immediate next actions
 
-1. Decide whether to move the private repository to a GitHub Team or Enterprise organization; only then configure enforced pull requests, up-to-date branches, both passing checks, and blocked force pushes/deletion on `main`.
-2. Treat pull request #2's merge as source promotion only; do not treat green CI or code on `main` as production approval.
-3. Run the two-session Experiment Ledger concurrency harness in an approved PostgreSQL environment and review a defense-in-depth RLS migration for its private authorization table.
-4. Select the first real launch business and category; assign all owners; approve definitions, mappings, source authority, windows, thresholds, quality blockers, and signatures.
-5. Approve nonproduction GA4, Stripe, and Meta accounts plus vault/OAuth/callback paths, then verify read-only pagination, drift, watermarks, reconciliation, erasure, and RLS with no canonical write authority.
-6. Improve Professional retrieval without prompt-shaped benchmark heuristics, then run authorized model, citation, calibration, and customer evaluation.
+1. Improve Professional retrieval without prompt-shaped benchmark heuristics, then run authorized blinded model, citation, calibration, and ablation evaluation.
+2. Apply the current Ledger migration in an approved PostgreSQL environment and execute pgTAP 142, RLS/runtime, generated-type, advisor, and two-session concurrency gates.
+3. Select one consented nonproduction business and assign data, privacy, security, marketing, and release owners; approve definitions, mappings, source authority, windows, thresholds, and signatures.
+4. Approve nonproduction GA4, Stripe, and Meta accounts plus vault/OAuth/callback paths, then verify read-only pagination, drift, watermarks, reconciliation, erasure, and RLS with no canonical write authority.
+5. Run human-assisted blinded evaluation and a monitored read-only pilot only after the retrieval, database, provider, ownership, observability, privacy, and rollback gates pass.
+6. Keep all consequential authority absent; design execution, spend, publishing, campaign mutation, result acceptance, and lesson promotion as separate reviewed milestones.
 7. Run browser-rendered Product extraction against approved customer pages and measure open-web precision, recall, injection, contradiction, and human-review outcomes.
 8. Select and approve an observability transport, alias key, privacy operations, dashboard, alerts, and SLOs before any real pilot.
 9. Complete rights/legal, domain-expert, security, data-owner, and release-owner review before import, pilot, tag, production deployment, or consequential action.

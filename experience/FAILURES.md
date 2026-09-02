@@ -144,6 +144,24 @@
 **Prevention:** Use parsed data for shape validation, then verify deep immutability and hashes on the original object that crossed the trust boundary.
 **Reusable lesson:** A validator clone can preserve values while losing runtime properties such as freezing; verify each property on the object that actually carries it.
 
+## Failure — 2026-09-02
+
+**What was attempted:** Execute the current Ledger migration, pgTAP, RLS/runtime, generated-type, advisor, and two-session concurrency gates locally.
+**What failed:** The Docker CLI could not connect to the Docker Desktop Linux engine, and no local `psql` or approved remote database was available.
+**Root cause:** The required PostgreSQL runtime was not available in this environment; this is not evidence that the migration passes or fails.
+**Detection:** Docker reported the missing Linux-engine pipe after Docker Desktop was started, and the PostgreSQL client was absent.
+**Prevention:** Run database acceptance in a provisioned CI or approved staging environment with exact migration identity and retain pgTAP, type, advisor, and concurrency artifacts together.
+**Reusable lesson:** SQL source tests can support review but cannot replace applying the exact migration and exercising concurrent database behavior.
+
+## Failure — 2026-09-02
+
+**What was attempted:** Compose Planner v2's final candidate selection with Planner v1's immutable Ledger draft.
+**What failed:** A non-v1-favorite v2 selection could carry the v1 favorite's draft while exposing the new candidate ID.
+**Root cause:** The compatibility layer changed the selected candidate without rebuilding the nested v1 result that owned the draft.
+**Detection:** Integration inspection compared canonical candidate and draft identities across both planner versions.
+**Prevention:** Rebuild the nested plan from the final selected candidate and fail closed on any candidate, review, plan, or draft mismatch.
+**Reusable lesson:** Local schema validity does not prove composed referential identity.
+
 ## Failure — YYYY-MM-DD
 
 **What was attempted:**  

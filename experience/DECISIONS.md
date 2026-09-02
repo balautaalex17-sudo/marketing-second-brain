@@ -156,6 +156,15 @@ Accepted project decisions are append-only. If a decision changes, add a new ent
 **Consequences:** The source can create a reviewable experiment draft from verified evidence without enabling consequential behavior. Ranking quality, live database composition, human judgment, and business outcomes remain unproved.
 **Revisit when:** Human-assisted evaluation, real provider/customer evidence, Ledger concurrency, and a separately reviewed capability contract justify a new authority boundary.
 
+## Decision — 2026-09-02
+
+**Context:** The newest cycle improves source boundaries and controlled evaluation, but Professional retrieval remains far below target and current database/provider/human/customer evidence is absent.
+**Decision:** Keep the integrated candidate read-only, advisory, and local; accept only safe reproducible improvements; keep pilot status `NO`; and record every live or human gate as `NOT_EXECUTED` or `PENDING_HUMAN_LABELS` instead of inferring readiness from synthetic scores.
+**Alternatives considered:** Continue benchmark tuning until an arbitrary score moved; call the expanded controlled suites production evidence; begin a real-business pilot using historical database results.
+**Rationale:** Retrieval quality is an internal engineering gap, while database, provider, ownership, privacy, and operational proof are separate external gates. Neither kind can substitute for the other.
+**Consequences:** The candidate can be reviewed as stronger source code but cannot be presented as production-ready, pilot-ready, or outcome-proven. Consequential authority remains absent.
+**Revisit when:** Frozen and blinded retrieval improves materially, the exact current database boundary passes, live read-only providers and production telemetry are verified, and human/customer gates are approved.
+
 ## Decision — YYYY-MM-DD
 
 **Context:**  
