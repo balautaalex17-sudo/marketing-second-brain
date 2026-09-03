@@ -29,11 +29,11 @@ created.
 | --- | --- | --- | --- |
 | Professional retrieval v4 | 98 scenarios, immutable and corrected rubrics, 40 inherited query probes, 1,125 machine-readable miss records | Professional critical 51.99%; guardrailed critical 35.57%; qualification 44.92%; relationship 56.67%; contradiction 66.67%; 22/40 probes | Targets fail; model answer/grader arms `NOT_EXECUTED` |
 | Product extraction realistic v2 | Chromium 151 rendered all 120 controlled pages with networking disabled | Precision, recall, injection recall, contradiction recall, hypothesis/unknown/locator/change/supersession accuracy 1.0; contradiction false-positive, unsupported-inference, and authority-leakage rates 0 | Template-derived pages and labels are coupled; no customer/open-web/generalization proof |
-| Read-only providers v3 | 84 focused simulator tests across GA4, Stripe, Meta, credentials, and callback boundaries | Exact tenant/business/connection/account binding, monotonic refresh, stale/cyclic cursor rejection, typed failure preservation, and quality-signal handoff pass | No live credential, account, request, quota, reconciliation, or revocation run |
+| Read-only providers v3 | 87 focused simulator tests across GA4, Stripe, Meta, credentials, and callback boundaries | Exact vault/tenant/business/connection/account binding, scoped record UUIDs, monotonic refresh, stale/cyclic cursor rejection, typed failure preservation, and quality-signal handoff pass | No live credential, account, request, quota, reconciliation, or revocation run |
 | Experiment Ledger | Existing source migration and 142-assertion pgTAP plan | No new database code in this cycle | Current migration, pgTAP, RLS, generated types, advisors, and multi-session concurrency `NOT_EXECUTED_ENVIRONMENT_BLOCKED` |
 | Growth Diagnostician | Existing 120 authored synthetic cases | No evidence change in this cycle | External validity, human labels, and real outcomes remain open |
 | Experiment Planner v2 | Existing 130 synthetic cases plus new semantic tamper and ranking checks | Review hypothesis/evidence/guardrails/invalidation/stopping/economic claims must match the selected candidate and authoritative evidence | Authored heuristic policy, not learned prediction; no execution authority |
-| Read-only closed loop | 35 focused Planner/loop tests on the feature branch | Missing/future Professional freshness, caller-widened freshness, review tampering, and pre-write authoritative drift fail closed | Only an immutable Ledger `DRAFT` may be written |
+| Read-only closed loop | 36 focused Planner/loop tests | Missing/future Professional freshness, caller-widened freshness, review tampering, authoritative drift, and a mismatched atomic-precondition receipt fail closed | Production atomic persistence adapter not implemented; only an immutable Ledger `DRAFT` is permitted |
 | Observability | Existing bounded local JSONL backend and deterministic projections | No evidence change in this cycle | Production transport, dashboards, alert delivery, SLO owner, and on-call process remain external |
 | Human benchmark | Existing deterministic infrastructure | `PENDING_HUMAN_LABELS` | No fabricated human result or superiority claim |
 
@@ -55,15 +55,15 @@ The detailed current accounting is in
 HIGH/CRITICAL defect in the integrated cycle before independent final review. That is not a live
 database, penetration, dependency, or production-security sign-off.
 
-## Verification state before final review
+## Verification state before final release review
 
 | Check | Result |
 | --- | --- |
 | Retrieval branch full check | PASS: 76 Vitest files, 801 tests, explicit Node suites, typecheck, lint, docs, validators, build |
 | Product controlled browser | PASS: 120/120 pages; no external requests; no authority violations |
-| Provider focused suite | PASS: 6 files, 84 tests |
-| Planner/closed-loop focused suite | PASS: 35 tests |
-| Combined post-integration check | PASS: 76 Vitest files, 812 tests, explicit Node suites, docs, formatting, lint, strict TypeScript, validators, 16-page build |
+| Provider focused suite | PASS: 6 files, 87 tests |
+| Planner/closed-loop focused suite | PASS: 36 tests |
+| Combined post-review check | PASS: 76 Vitest files, 816 tests, explicit Node suites, docs, formatting, lint, strict TypeScript, validators, 16-page build |
 | Current PostgreSQL reset/migrations/pgTAP/RLS/concurrency/advisors | NOT EXECUTED |
 | Authorized model benchmark | NOT EXECUTED |
 | Live provider sandboxes | NOT EXECUTED |
@@ -81,6 +81,15 @@ database, penetration, dependency, or production-security sign-off.
    customer pilot.
 5. Approve production telemetry transport, access/retention/deletion policy, alerts, SLO owner,
    incident response, and remote release protection.
+
+## Independent architecture review #1
+
+Terra reviewed `origin/main..644d244` and reproduced no HIGH or CRITICAL defect. It found four
+MEDIUM source gaps: vault ownership was absent from the resolver contract, provider record UUIDs
+could collide across businesses, Professional overlays bypassed referenced-evidence eligibility, and
+the final closed-loop recheck was not an atomic persistence precondition. All four were fixed and
+covered by focused regressions. The closed loop now fails closed unless an injected adapter returns
+the exact atomic-precondition hash; a production adapter remains unimplemented and unclaimed.
 
 ## Readiness
 

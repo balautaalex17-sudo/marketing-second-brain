@@ -27,6 +27,12 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
   context immediately before the only permitted immutable Ledger `DRAFT` write.
 - Preserved all authority boundaries: no deployment, spend, publication, campaign mutation,
   result submission, global lesson promotion, credential fabrication, or customer-outcome claim.
+- Terra architecture review reproduced no HIGH/CRITICAL defect and four MEDIUM gaps. Fixed all four:
+  secret resolution is ownership-bound, provider record UUIDs are tenant/business-scoped,
+  Professional overlays inherit referenced-evidence eligibility, and closed-loop persistence now
+  requires a matching atomic-precondition receipt with no non-conditional production default.
+- Passed the complete post-review gate: 76 Vitest files and 816 tests, every explicit Node suite,
+  documentation, formatting, lint, strict TypeScript, validators, and the 16-page production build.
 
 ## 2026-09-02
 

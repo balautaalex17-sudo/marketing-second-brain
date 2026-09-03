@@ -4,7 +4,7 @@ import {
   resolveAuthorizedProviderCredential,
   type ProviderSecretResolver,
 } from "../../live-credential";
-import { ConnectorFetchError, type OpaqueCredentialReference } from "../../contracts";
+import { ConnectorFetchError } from "../../contracts";
 import type {
   StripeAuthenticationEvidence,
   StripeReadonlyTransport,
@@ -30,14 +30,14 @@ export function createStripeSandboxHttpTransport(
   }
 
   const transport: StripeReadonlyTransport = {
-    async inspectAuthentication(input: {
-      readonly credentialReference: OpaqueCredentialReference;
-    }): Promise<StripeAuthenticationEvidence> {
+    async inspectAuthentication(input): Promise<StripeAuthenticationEvidence> {
       const { credentialReference } = input;
       try {
         const credential = await resolveAuthorizedProviderCredential({
           provider: "STRIPE",
           credentialReference,
+          context: input.context,
+          providerAccountId: input.providerAccountId,
           resolver: options.credentials,
           now,
         });
@@ -59,12 +59,23 @@ export function createStripeSandboxHttpTransport(
     },
 
     async list(request: StripeTransportRequest): Promise<StripeTransportResponse> {
-      const credential = await resolveAuthorizedProviderCredential({
-        provider: "STRIPE",
-        credentialReference: request.credentialReference,
-        resolver: options.credentials,
-        now,
-      });
+      let credential;
+      try {
+        credential = await resolveAuthorizedProviderCredential({
+          provider: "STRIPE",
+          credentialReference: request.credentialReference,
+          context: request.context,
+          providerAccountId: request.providerAccountId,
+          resolver: options.credentials,
+          now,
+        });
+      } catch {
+        throw new ConnectorFetchError({
+          code: "PERMISSION_LOST",
+          message: "Stripe credential ownership could not be verified.",
+          retryable: false,
+        });
+      }
       if (credential.providerAccountId !== request.providerAccountId) {
         throw new ConnectorFetchError({
           code: "PERMISSION_LOST",

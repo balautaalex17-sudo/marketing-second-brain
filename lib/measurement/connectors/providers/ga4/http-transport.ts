@@ -1,6 +1,6 @@
 import "server-only";
 
-import type { ConnectorSourceSchema, OpaqueCredentialReference } from "../../contracts";
+import type { ConnectorSourceSchema } from "../../contracts";
 import {
   resolveAuthorizedProviderCredential,
   type ProviderSecretResolver,
@@ -56,13 +56,13 @@ export function createGa4SandboxHttpDependencies(
   }
 
   const authentication: Ga4AuthenticationInspector = {
-    async inspect(
-      credentialReference: OpaqueCredentialReference,
-    ): Promise<Ga4AuthenticationInspection> {
+    async inspect(input): Promise<Ga4AuthenticationInspection> {
       try {
         const credential = await resolveAuthorizedProviderCredential({
           provider: "GA4",
-          credentialReference,
+          credentialReference: input.credentialReference,
+          context: input.context,
+          providerAccountId: input.property,
           resolver: options.credentials,
           now,
         });
@@ -88,6 +88,8 @@ export function createGa4SandboxHttpDependencies(
       const credential = await resolveAuthorizedProviderCredential({
         provider: "GA4",
         credentialReference,
+        context: input.context,
+        providerAccountId: property,
         resolver: options.credentials,
         now,
       });
@@ -100,12 +102,19 @@ export function createGa4SandboxHttpDependencies(
 
   const transport: Ga4ReportTransport = {
     async runReport(input: Ga4TransportRequest): Promise<unknown> {
-      const credential = await resolveAuthorizedProviderCredential({
-        provider: "GA4",
-        credentialReference: input.credentialReference,
-        resolver: options.credentials,
-        now,
-      });
+      let credential;
+      try {
+        credential = await resolveAuthorizedProviderCredential({
+          provider: "GA4",
+          credentialReference: input.credentialReference,
+          context: input.context,
+          providerAccountId: input.property,
+          resolver: options.credentials,
+          now,
+        });
+      } catch {
+        throw new Ga4TransportError({ kind: "PERMISSION_LOST" });
+      }
       if (credential.providerAccountId !== input.property) {
         throw new Ga4TransportError({ kind: "PERMISSION_LOST" });
       }

@@ -64,12 +64,19 @@ export function createMetaSandboxHttpTransport(
         readonly credentialReference: OpaqueCredentialReference;
       },
     ): Promise<unknown> {
-      const credential = await resolveAuthorizedProviderCredential({
-        provider: "META",
-        credentialReference: context.credentialReference,
-        resolver: options.credentials,
-        now,
-      });
+      let credential;
+      try {
+        credential = await resolveAuthorizedProviderCredential({
+          provider: "META",
+          credentialReference: context.credentialReference,
+          context,
+          providerAccountId: request.metaBusinessId,
+          resolver: options.credentials,
+          now,
+        });
+      } catch {
+        throw new MetaReadonlyTransportError("PERMISSION_DENIED");
+      }
       if (credential.providerAccountId !== request.metaBusinessId) {
         throw new MetaReadonlyTransportError("PERMISSION_DENIED");
       }

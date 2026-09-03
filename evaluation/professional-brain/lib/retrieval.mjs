@@ -724,11 +724,39 @@ function rawRelationshipType(document) {
   return document.raw_record.relationship_type ?? document.raw_record.relationship ?? "UNKNOWN";
 }
 
-function selectQualifications(corpus, selected, query, limit) {
+export function overlayReferencesEligible(corpus, routePlan, { nodeIds = [], recordIds = [] }) {
+  const referenced = new Set([
+    ...nodeIds.map((nodeId) => corpus.nodeById.get(nodeId)).filter(Boolean),
+    ...recordIds.map((recordId) => corpus.nodeByOriginalRecordId.get(recordId)).filter(Boolean),
+  ]);
+  return (
+    referenced.size > 0 && [...referenced].every((node) => !retrievalEligibility(node, routePlan))
+  );
+}
+
+function rawOverlayEligible(corpus, routePlan, document, recordIds) {
+  const intrinsic = {
+    ...document,
+    ...document.raw_record,
+    evidence_profile: document.raw_record.evidence_profile,
+  };
+  return (
+    !retrievalEligibility(intrinsic, routePlan) &&
+    overlayReferencesEligible(corpus, routePlan, { recordIds })
+  );
+}
+
+function selectQualifications(corpus, selected, query, routePlan, limit) {
   const selectedNodeIds = new Set(selected.map(({ node }) => node.node_id));
   const selectedSourceIds = new Set(selected.flatMap(({ node }) => originalRecordIds(node)));
   const canonical = corpus.relationships
     .filter((relationship) => relationship.relationship_type === "QUALIFIES")
+    .filter((relationship) =>
+      overlayReferencesEligible(corpus, routePlan, {
+        nodeIds: [relationship.from_node_id, relationship.to_node_id],
+        recordIds: relationship.original_record_ids,
+      }),
+    )
     .map((relationship) => {
       const touchesSelection =
         selectedNodeIds.has(relationship.from_node_id) ||
@@ -754,6 +782,10 @@ function selectQualifications(corpus, selected, query, limit) {
         document.raw_record.relationship_type ?? document.raw_record.relationship,
       ),
     )
+    .filter((document) => {
+      const recordIds = rawRelationshipRecordIds(document);
+      return rawOverlayEligible(corpus, routePlan, document, recordIds);
+    })
     .map((document) => {
       const recordIds = rawRelationshipRecordIds(document);
       const touchesSelection = recordIds.some((recordId) => selectedSourceIds.has(recordId));
@@ -782,11 +814,17 @@ function selectQualifications(corpus, selected, query, limit) {
   }));
 }
 
-function selectRelationships(corpus, selected, query, limit) {
+function selectRelationships(corpus, selected, query, routePlan, limit) {
   const selectedNodeIds = new Set(selected.map(({ node }) => node.node_id));
   const selectedSourceIds = new Set(selected.flatMap(({ node }) => originalRecordIds(node)));
   const canonical = corpus.relationships
     .filter((relationship) => relationship.relationship_type !== "QUALIFIES")
+    .filter((relationship) =>
+      overlayReferencesEligible(corpus, routePlan, {
+        nodeIds: [relationship.from_node_id, relationship.to_node_id],
+        recordIds: relationship.original_record_ids,
+      }),
+    )
     .map((relationship) => {
       const touchesSelection =
         selectedNodeIds.has(relationship.from_node_id) ||
@@ -809,6 +847,10 @@ function selectRelationships(corpus, selected, query, limit) {
     .filter(
       (document) => !["QUALIFIES", "BOUNDARY_CONDITION"].includes(rawRelationshipType(document)),
     )
+    .filter((document) => {
+      const recordIds = rawRelationshipRecordIds(document);
+      return rawOverlayEligible(corpus, routePlan, document, recordIds);
+    })
     .map((document) => {
       const recordIds = rawRelationshipRecordIds(document);
       const touchesSelection = recordIds.some((recordId) => selectedSourceIds.has(recordId));
@@ -836,9 +878,15 @@ function selectRelationships(corpus, selected, query, limit) {
     }));
 }
 
-function selectContradictions(corpus, selected, query, limit) {
+function selectContradictions(corpus, selected, query, routePlan, limit) {
   const selectedSourceIds = new Set(selected.flatMap(({ node }) => originalRecordIds(node)));
   return corpus.conflicts
+    .filter((conflict) =>
+      overlayReferencesEligible(corpus, routePlan, {
+        nodeIds: [conflict.node_a, conflict.node_b],
+        recordIds: [conflict.record_a, conflict.record_b],
+      }),
+    )
     .map((conflict) => {
       const nodeA = corpus.nodeByOriginalRecordId.get(conflict.record_a);
       const nodeB = corpus.nodeByOriginalRecordId.get(conflict.record_b);
@@ -977,11 +1025,17 @@ export function retrieveForSystem({ system, scenario, corpus, config }) {
         formatEvidence(node, index + 1, score, routePlan),
       );
       if (system.include_qualifications)
-        context.push(...selectQualifications(corpus, selected, query, limits.qualification));
+        context.push(
+          ...selectQualifications(corpus, selected, query, routePlan, limits.qualification),
+        );
       if (system.include_relationships)
-        context.push(...selectRelationships(corpus, selected, query, limits.relationship));
+        context.push(
+          ...selectRelationships(corpus, selected, query, routePlan, limits.relationship),
+        );
       if (system.include_contradictions)
-        context.push(...selectContradictions(corpus, selected, query, limits.contradiction));
+        context.push(
+          ...selectContradictions(corpus, selected, query, routePlan, limits.contradiction),
+        );
     }
   }
 

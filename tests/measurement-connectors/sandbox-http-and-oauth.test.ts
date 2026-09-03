@@ -26,6 +26,12 @@ const credentialReference: OpaqueCredentialReference = {
   kind: "OPAQUE_REFERENCE",
   referenceId: "credential-ref://measurement/sandbox-connection",
 };
+const connectorContext = {
+  tenantId: "tenant-internal",
+  businessId: "business-internal",
+  connectionId: "connection-internal",
+  credentialReference,
+} as const;
 const now = () => new Date("2026-09-02T20:00:00.000Z");
 
 function providerAccountId(provider: ReadOnlyProvider): string {
@@ -36,7 +42,7 @@ function providerAccountId(provider: ReadOnlyProvider): string {
 
 function resolver(options: { readonly requestProof?: string } = {}): ProviderSecretResolver {
   return {
-    async resolve({ provider }) {
+    async resolve({ provider, tenantId, businessId, connectionId }) {
       return {
         provider,
         status: "ACTIVE",
@@ -44,6 +50,9 @@ function resolver(options: { readonly requestProof?: string } = {}): ProviderSec
         grantedScopes: readOnlyProviderRequiredScopes[provider],
         expiresAt: "2026-09-02T21:00:00.000Z",
         providerAccountId: providerAccountId(provider),
+        tenantId,
+        businessId,
+        connectionId,
         revision: 1,
         ...(options.requestProof ? { requestProof: options.requestProof } : {}),
       };
@@ -185,6 +194,8 @@ describe("resolved live credential boundary", () => {
       resolveAuthorizedProviderCredential({
         provider: "GA4",
         credentialReference,
+        context: connectorContext,
+        providerAccountId: "properties/123",
         resolver: {
           resolve: async () => ({
             provider: "GA4",
@@ -193,6 +204,9 @@ describe("resolved live credential boundary", () => {
             grantedScopes: ["https://www.googleapis.com/auth/analytics"],
             expiresAt: "2026-09-02T19:00:00.000Z",
             providerAccountId: "properties/not-a-number",
+            tenantId: connectorContext.tenantId,
+            businessId: connectorContext.businessId,
+            connectionId: connectorContext.connectionId,
             revision: 1,
           }),
         },
@@ -206,6 +220,8 @@ describe("resolved live credential boundary", () => {
       resolveAuthorizedProviderCredential({
         provider: "GA4",
         credentialReference,
+        context: connectorContext,
+        providerAccountId: "properties/123",
         resolver: {
           resolve: async () =>
             ({
@@ -214,12 +230,49 @@ describe("resolved live credential boundary", () => {
               accessToken: "sandbox_access_token",
               grantedScopes: ["https://www.googleapis.com/auth/analytics.readonly"],
               providerAccountId: "properties/123",
+              tenantId: connectorContext.tenantId,
+              businessId: connectorContext.businessId,
+              connectionId: connectorContext.connectionId,
               revision: 1,
             }) as never,
         },
         now,
       }),
     ).rejects.toThrow(/identity boundary/u);
+  });
+
+  it("binds secret resolution to tenant, business, connection, and provider account", async () => {
+    const resolve = vi.fn<ProviderSecretResolver["resolve"]>(async () => ({
+      provider: "GA4",
+      status: "ACTIVE",
+      accessToken: "sandbox_access_token",
+      grantedScopes: ["https://www.googleapis.com/auth/analytics.readonly"],
+      expiresAt: "2026-09-02T21:00:00.000Z",
+      providerAccountId: "properties/123",
+      tenantId: "different-tenant",
+      businessId: connectorContext.businessId,
+      connectionId: connectorContext.connectionId,
+      revision: 1,
+    }));
+
+    await expect(
+      resolveAuthorizedProviderCredential({
+        provider: "GA4",
+        credentialReference,
+        context: connectorContext,
+        providerAccountId: "properties/123",
+        resolver: { resolve },
+        now,
+      }),
+    ).rejects.toThrow(/identity boundary/u);
+    expect(resolve).toHaveBeenCalledWith(
+      expect.objectContaining({
+        tenantId: connectorContext.tenantId,
+        businessId: connectorContext.businessId,
+        connectionId: connectorContext.connectionId,
+        providerAccountId: "properties/123",
+      }),
+    );
   });
 });
 
@@ -234,6 +287,7 @@ describe("sandbox-ready provider HTTP transports", () => {
       now,
     });
     const response = await dependencies.transport.runReport({
+      context: connectorContext,
       property: "properties/123",
       credentialReference,
       request: {
@@ -271,6 +325,7 @@ describe("sandbox-ready provider HTTP transports", () => {
     });
     await expect(
       limited.transport.runReport({
+        context: connectorContext,
         property: "properties/123",
         credentialReference,
         request: {
@@ -308,6 +363,7 @@ describe("sandbox-ready provider HTTP transports", () => {
       now,
     });
     const response = await transport.list({
+      context: connectorContext,
       method: "GET",
       path: "/v1/charges",
       query: { limit: 25, starting_after: "ch_cursor" },
@@ -326,6 +382,7 @@ describe("sandbox-ready provider HTTP transports", () => {
 
     await expect(
       transport.list({
+        context: connectorContext,
         method: "GET",
         path: "/v1/charges",
         query: { limit: 25 },

@@ -721,7 +721,11 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
   async getAuthenticationState(context: ConnectorContext): Promise<ConnectorAuthenticationState> {
     const credentialReference = this.credentialReference(context);
     try {
-      const inspection = await this.dependencies.authentication.inspect(credentialReference);
+      const inspection = await this.dependencies.authentication.inspect({
+        context,
+        property: this.config.property,
+        credentialReference,
+      });
       return normalizeAuthentication(inspection, credentialReference);
     } catch {
       return {
@@ -799,6 +803,7 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
   async getSourceSchema(context: ConnectorContext): Promise<ConnectorSourceSchema> {
     const credentialReference = this.credentialReference(context);
     const observed = await this.dependencies.sourceSchema.inspect({
+      context,
       property: this.config.property,
       credentialReference,
     });
@@ -862,6 +867,7 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
     let parsed: ParsedGa4Response;
     try {
       const response = await this.dependencies.transport.runReport({
+        context: request.context,
         property: this.config.property,
         credentialReference,
         request: providerRequest,
@@ -958,7 +964,7 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
       const sourceRecordId = `daily-event:${sha256(`${raw.sourceDate}|${raw.eventName}`).slice(0, 32)}`;
       const fingerprint = queryFingerprint(this.config);
       const recordId = deterministicUuid(
-        `${ga4ConnectorId}|${sourceIdentity}|${sourceRecordId}|${fingerprint}`,
+        `${ga4ConnectorId}|${input.context.tenantId}|${input.context.businessId}|${sourceIdentity}|${sourceRecordId}|${fingerprint}`,
       );
       const metadata = {
         sourceAggregation: "GA4_RUN_REPORT_DATE_STREAM_EVENT",

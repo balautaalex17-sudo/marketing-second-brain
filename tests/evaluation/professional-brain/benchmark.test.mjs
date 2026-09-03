@@ -23,6 +23,7 @@ import {
 import {
   checkRetrievalSpecification,
   classifyRetrievalIntent,
+  overlayReferencesEligible,
   packContextToBudget,
   propagateOneHopScores,
   retrieveForSystem,
@@ -342,6 +343,51 @@ test("non-qualification declarations use the relationship channel and metric", a
   assert.ok(retrieval.context.some((entry) => entry.kind === "relationship"));
   assert.notEqual(grade.relationship_recall, null);
   assert.equal(grade.expected_counts.relationships, 2);
+});
+
+test("relationship overlays inherit discovery and evidence eligibility", async () => {
+  const [config, corpus] = await Promise.all([loadBenchmarkConfig(), loadCorpus()]);
+  const system = config.systems.find(
+    (candidate) => candidate.system_id === "guardrailed_professional_brain",
+  );
+  const retrieval = retrieveForSystem({
+    system,
+    scenario: {
+      scenario_id: "OVERLAY-ELIGIBILITY",
+      prompt: { business_context: "", question: "How should retention be diagnosed?" },
+    },
+    corpus,
+    config,
+  });
+  const laneINode = corpus.routedDocuments.find((node) =>
+    (node.benchmark_lanes ?? node.original_records?.map((record) => record.lane) ?? []).includes(
+      "I",
+    ),
+  );
+  assert.ok(laneINode);
+  assert.equal(retrieval.route_plan.discovery_authorized, false);
+  assert.equal(
+    overlayReferencesEligible(corpus, retrieval.route_plan, {
+      nodeIds: [laneINode.node_id],
+      recordIds: laneINode.original_record_ids ?? [],
+    }),
+    false,
+  );
+  for (const overlay of retrieval.context.filter((entry) => entry.kind !== "evidence")) {
+    const referencedNodes = (overlay.record_ids ?? [])
+      .map((recordId) => corpus.nodeByOriginalRecordId.get(recordId))
+      .filter(Boolean);
+    assert.ok(
+      referencedNodes.every(
+        (node) =>
+          !(
+            node.benchmark_lanes ??
+            node.original_records?.map((record) => record.lane) ??
+            []
+          ).includes("I"),
+      ),
+    );
+  }
 });
 
 test("context packing respects the production-aligned hard budget", () => {

@@ -79,6 +79,7 @@ describe("GA4 read-only connector candidate", () => {
     });
     expect(fixture.requests).toHaveLength(1);
     expect(fixture.requests[0]).toEqual({
+      context: fixture.context,
       property: "properties/123456789",
       credentialReference: fixture.context.credentialReference,
       request: {
@@ -180,6 +181,33 @@ describe("GA4 read-only connector candidate", () => {
         /canonical.?write|action.?enabled|causal.?effect|attribution.?claim/,
       );
     }
+  });
+
+  it("namespaces deterministic M0 record IDs by tenant and business", async () => {
+    const fixture = new Ga4ConformanceFixture();
+    const page = await fixture
+      .createConnector()
+      .fetchPage({ context: fixture.context, cursor: null, pageSize: 2 });
+    const first = await fixture
+      .createConnector()
+      .normalizeStagingRecords({ context: fixture.context, page });
+    const otherContext = { ...fixture.context, businessId: "other-business" };
+    const other = createGa4ReadOnlyConnector(
+      {
+        context: otherContext,
+        property: "properties/123456789",
+        dateRange: { startDate: "2026-08-01", endDate: "2026-08-29" },
+        maxRows: 10,
+        maxPageSize: 2,
+        lateAfterHours: 72,
+      },
+      fixture.dependencies(),
+    );
+    const second = await other.normalizeStagingRecords({ context: otherContext, page });
+
+    expect(second.records.map((record) => record.m0Row?.record_id)).not.toEqual(
+      first.records.map((record) => record.m0Row?.record_id),
+    );
   });
 
   it("blocks expired, revoked, missing, and excessive scopes before transport", async () => {

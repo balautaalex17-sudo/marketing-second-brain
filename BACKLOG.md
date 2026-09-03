@@ -21,14 +21,15 @@ production-approved.
 - [x] Add 120-case Diagnosis v2, 130-case Planner v2, and exact selected-candidate-to-Ledger-draft
   identity verification.
 - [x] Harden the closed loop with deep-frozen diagnosis input, fixed freshness ceilings, semantic
-  Planner review validation, and an authoritative re-read/re-diagnosis immediately before the
-  DRAFT-only write.
+  Planner review validation, and an authoritative atomic evidence/diagnosis precondition for the
+  DRAFT-only write. The production atomic adapter remains an external database task.
 - [x] Add bounded persistent local observability and fixed dashboard/SLO projections.
-- [x] Run the complete integrated repository gate: 76/76 Vitest files, 812/812 tests, explicit Node
+- [x] Rerun the complete integrated repository gate after the Terra review fixes. The final run
+  passed 76/76 Vitest files, 816/816 tests, explicit Node
   suites, documentation, formatting, lint, strict TypeScript, validators, and the 16-page production
-  build pass. Rerun after any final-review code fix.
-- [ ] Complete the reserved final Luna regression review and two Terra architecture/readiness reviews;
-  reproduce every HIGH/CRITICAL finding before changing code.
+  build.
+- [ ] Complete the reserved final Luna regression review and Terra readiness review; the first Terra
+  architecture review found no HIGH/CRITICAL defect and four fixed MEDIUM gaps.
 - [ ] Apply the current migration and run pgTAP 142, RLS/runtime, generated-type, advisor, and
   two-session concurrency gates in an approved PostgreSQL environment.
 - [ ] Execute authorized live provider, human-label, customer, production telemetry, and

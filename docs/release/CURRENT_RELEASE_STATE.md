@@ -17,17 +17,17 @@ boundaries that produced it; it does not verify this cycle's new Ledger policy m
 | --- | --- | --- |
 | Professional retrieval v4 | 22/40 probes; 51.99% Professional critical, 35.57% guardrailed critical, 44.92% qualification, 56.67% relationship, and 66.67% contradiction recall | Far below targets; model comparison not executed |
 | Product extraction realistic v2 | Chromium rendered 120 controlled documents with 367 labeled facts and 50 dynamic checks; reported positive metrics 1.0, contradiction false-positive rate, unsupported inference, and authority leakage 0 | Template-coupled synthetic labels; no customer/open-web proof |
-| Provider verification v3 | Exact tenant/business/connection/account binding, cursor and refresh hardening, and quality-signal handoff; 84/84 focused tests pass | No credential, network, or live account used |
+| Provider verification v3 | Exact vault/tenant/business/connection/account binding, scoped record UUIDs, cursor and refresh hardening, and quality-signal handoff; 87/87 focused tests pass | No credential, network, or live account used |
 | Ledger policy hardening | Direct writes denied in source across six Ledger tables; focused tests pass and pgTAP source plan is 142 | Migration apply, live RLS, pgTAP, generated types, advisors, and concurrency not executed |
 | Diagnosis and Planner v2 | Existing 120 Diagnosis and 130 Planner synthetic cases pass; reviews now bind semantically to the selected hypothesis, evidence, metrics, and blockers | Human labels and real outcomes not executed |
-| Closed-loop v1 | Exact identity chain plus fixed freshness ceilings and immediate pre-write authoritative re-read/re-diagnosis | Can create only a reviewable DRAFT; no action authority exists |
+| Closed-loop v1 | Exact identity chain, fixed freshness ceilings, and required atomic evidence/diagnosis precondition receipt | Production atomic persistence adapter not implemented; no action authority exists |
 | Observability v2 | Bounded persistent local transport and fixed dashboard/SLO projections pass focused tests | Not an approved production telemetry service or operational process |
 | Security | Static cycle-diff review found no HIGH or CRITICAL source defect | Not a live database, external, or production security sign-off |
 
 Real-business read-only pilot remains **NO**. Controlled execution and autonomous marketing remain
-**NO**. The integrated gate passes 76/76 Vitest files, 812/812 tests, all explicit Node suites,
+**NO**. The integrated gate passes 76/76 Vitest files, 816/816 tests, all explicit Node suites,
 validators, typecheck, lint, documentation, and the 16-page production build. Final independent
-reviews are pending. Professional retrieval is still an internal engineering blocker. Database,
+regression and readiness reviews are pending. Professional retrieval is still an internal engineering blocker. Database,
 provider, customer, human, and production-operation proof remain external gates.
 See the [current cycle report](../../reports/release/READ_ONLY_PRODUCTION_CYCLE_2026-09-03.md).
 
@@ -56,7 +56,7 @@ identifiers only:
 | Decision Context v0                      | Migration 009 on nonproduction staging; exact hash/RLS suite passes 16/16                                  | No live customer/model or action evidence                            |
 | Growth Diagnostician v0                  | Integrated deterministic advisory source candidate                                                         | No live model, customer, or action evidence                          |
 | Product extraction realistic v2          | 120 template-derived controlled documents executed in Chromium; 367 facts; 50 dynamic checks; reported metrics pass | Not independent held-out, open-web, customer, or production proof |
-| Read-only provider verification v3       | Exact connection/account/cursor/refresh boundaries; GA4, Stripe, Meta simulator paths; 84 focused tests pass | No network, credential, live account, canonical write, or mutation   |
+| Read-only provider verification v3       | Exact vault/connection/account/cursor/refresh boundaries; scoped UUIDs; 87 focused tests pass | No network, credential, live account, canonical write, or mutation   |
 | Professional retrieval v4                | 22/40 probes; 51.99% Professional critical and 35.57% guardrailed critical recall                           | Qualification 44.92%; targets unmet; models `NOT_EXECUTED`           |
 | Diagnosis and Experiment Planner v2      | 120 Diagnosis and 130 Planner synthetic cases; selected-draft and semantic-review regressions pass          | Advisory only; human labels, outcomes, and execution not run         |
 | Experiment Ledger current source         | Earlier 136/136 staging evidence retained; new direct-write denial source and 142-assertion plan added       | Current migration, pgTAP, generated types, advisors, concurrency open |
@@ -147,7 +147,7 @@ The next-phase evidence remains bounded:
 - Diagnosis and Planner v2 remain synthetic and advisory-only. Observability can persist bounded
   local test evidence but has no approved production operational backend.
 
-Final scores and verdict are pending the reserved independent architecture and release reviews. The
+Final scores and verdict are pending the reserved independent regression and readiness reviews. The
 candidate is not ready for a real-business read-only pilot, controlled execution, or autonomous
 marketing. See the
 [current cycle report](../../reports/release/READ_ONLY_PRODUCTION_CYCLE_2026-09-03.md).

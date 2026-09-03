@@ -1,19 +1,19 @@
 {
   "report_version": "1.0",
-  "run_id": "6a4f8259969b8fcd",
+  "run_id": "72f992f742955452",
   "run_identity": {
     "baseline_commit": "162ea858d16092f8fc520e064d001f6ca5130774",
     "effective_run_date": "2026-08-30T00:00:00.000Z",
     "config_sha256": "29e9cf40f530ee897d667b0de17086826cf13fca0e0beddc7ae24d21b2ffb943",
     "immutable_rubric_sha256": "d3ffa2f1f696eb466ba435d61b0294102dcda7fc2e295761a578ed9c44c99514",
     "active_corrected_rubric_sha256": "a7ae8881cb5a0b37faae50d298eb7a0a98634b7585fd709df21e7697d3a6e7ee",
-    "implementation_sha256": "f029f8322a1a8b78f07a91f01ae553b622a944f6898ab683371a05ed1ac5d574",
+    "implementation_sha256": "2037590057725d76640ac20c02225728183671f3d15e5e5eb5050d72d59dade2",
     "implementation_components": {
       "evaluation/professional-brain/run.mjs": "c5a4eac6ec82ae4799f00c60469ce70cd38aa30f1cdb7be7fc2a8cbe3ce5c6c0",
       "evaluation/professional-brain/lib/corpus.mjs": "3ad3ec495942446bb19a61948eb5bf8f32b8d118908acd7691f829c6cf7c035c",
       "evaluation/professional-brain/lib/io.mjs": "cb55eee2ae860887186fcaba9ca5e0c02a5a66d953efc75f6889b46be5436229",
       "evaluation/professional-brain/lib/provider.mjs": "1fd9a81ceeb9decd013b5ccd277037260e16f0397a010778d122d93512dacab6",
-      "evaluation/professional-brain/lib/retrieval.mjs": "1b120f878da0395cb163ea4f372c68653944b0592259e3d097aeaa605b87d6f1",
+      "evaluation/professional-brain/lib/retrieval.mjs": "14ce77a4732fcaf611085ef58e9f929fab19c28eeb5606c61dce9936dd8a2587",
       "evaluation/professional-brain/lib/scoring.mjs": "3183117a62e85652df4b3b81377ed0027d1fb7e11f82ad3335cbbc837a2c2289",
       "evaluation/professional-brain/prompts/answer-system.txt": "14b44e4c683d6991bacaf9d3573dc53f33fac3e4e63eca57cdca8d2cce0ca0d9",
       "evaluation/professional-brain/prompts/grader-system.txt": "30cc7f3cf831dcb29b25f7bdc8edb5b4eb14d186e155da4f0ed406132e419908",
@@ -174,8 +174,8 @@
         "qualification_recall": 0.4491869918699186,
         "relationship_recall": 0.5666666666666667,
         "contradiction_recall": 0.6666666666666666,
-        "mean_context_token_cost": 1780.561224489796,
-        "total_context_token_cost": 174495
+        "mean_context_token_cost": 1780.5714285714287,
+        "total_context_token_cost": 174496
       }
     },
     "immutable_frozen_comparison": {
@@ -257,8 +257,8 @@
           "qualification_recall": 0.3349358974358974,
           "relationship_recall": null,
           "contradiction_recall": 0.6666666666666666,
-          "mean_context_token_cost": 1780.561224489796,
-          "total_context_token_cost": 174495
+          "mean_context_token_cost": 1780.5714285714287,
+          "total_context_token_cost": 174496
         }
       }
     },

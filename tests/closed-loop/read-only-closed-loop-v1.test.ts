@@ -38,9 +38,13 @@ describe("read-only closed-loop v1", () => {
         candidates: fixture.planner_input.candidates,
         reviews: fixture.reviews,
       }),
-      persistDraft: async (experiment) => {
+      persistDraft: async ({ experiment, precondition }) => {
         persisted.push(experiment);
-        return experiment;
+        return {
+          experiment,
+          atomic_precondition_applied: true,
+          checked_precondition_hash: precondition.precondition_hash,
+        };
       },
       operationalReporter: {
         report: vi.fn(async (input) => {
@@ -307,6 +311,27 @@ describe("read-only closed-loop v1", () => {
     expect(persistDraft).not.toHaveBeenCalled();
   });
 
+  it("rejects a DRAFT writer that cannot prove the authoritative precondition was atomic", async () => {
+    const fixture = makePlannerV2Input(27);
+    const orchestrator = createReadOnlyClosedLoopV1Orchestrator({
+      buildDecisionContext: async () => fixture.planner_input.decision_context,
+      diagnose: async () => fixture.planner_input.diagnosis,
+      proposeCandidates: async () => ({
+        candidates: fixture.planner_input.candidates,
+        reviews: fixture.reviews,
+      }),
+      persistDraft: async ({ experiment }) => ({
+        experiment,
+        atomic_precondition_applied: true,
+        checked_precondition_hash: "0".repeat(64),
+      }),
+    });
+
+    await expect(
+      orchestrator.run(orchestratorInput(fixture.planner_input.decision_context)),
+    ).rejects.toThrow(/persistence receipt/u);
+  });
+
   it("changes every downstream identity when one upstream Product context hash changes", async () => {
     const first = makePlannerV2Input(24);
     const firstBundle = first.planner_input.decision_context;
@@ -383,7 +408,11 @@ describe("read-only closed-loop v1", () => {
         buildDecisionContext: async () => input.bundle,
         diagnose: async () => input.diagnosis,
         proposeCandidates: async () => ({ candidates: input.candidates, reviews: first.reviews }),
-        persistDraft: async (experiment) => experiment,
+        persistDraft: async ({ experiment, precondition }) => ({
+          experiment,
+          atomic_precondition_applied: true,
+          checked_precondition_hash: precondition.precondition_hash,
+        }),
       }).run(orchestratorInput(input.bundle));
     }
 

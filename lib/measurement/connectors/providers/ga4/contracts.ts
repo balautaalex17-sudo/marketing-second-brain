@@ -32,7 +32,11 @@ export interface Ga4AuthenticationInspection {
 }
 
 export interface Ga4AuthenticationInspector {
-  inspect(credentialReference: OpaqueCredentialReference): Promise<Ga4AuthenticationInspection>;
+  inspect(input: {
+    readonly context: ConnectorContext;
+    readonly property: string;
+    readonly credentialReference: OpaqueCredentialReference;
+  }): Promise<Ga4AuthenticationInspection>;
 }
 
 export interface Ga4RunReportRequest {
@@ -70,6 +74,7 @@ export interface Ga4RunReportRequest {
 }
 
 export interface Ga4TransportRequest {
+  readonly context: ConnectorContext;
   readonly property: string;
   readonly credentialReference: OpaqueCredentialReference;
   readonly request: Ga4RunReportRequest;
@@ -82,6 +87,7 @@ export interface Ga4ReportTransport {
 
 export interface Ga4SourceSchemaInspector {
   inspect(input: {
+    readonly context: ConnectorContext;
     readonly property: string;
     readonly credentialReference: OpaqueCredentialReference;
   }): Promise<ConnectorSourceSchema>;

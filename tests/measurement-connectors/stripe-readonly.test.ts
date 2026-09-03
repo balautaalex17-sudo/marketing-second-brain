@@ -190,6 +190,32 @@ describe("Stripe read-only billing connector candidate", () => {
     ).toBe(true);
   });
 
+  it("namespaces deterministic M0 record IDs by tenant and business", async () => {
+    const firstConnector = connector();
+    const page = await firstConnector.fetchPage({
+      context: stripeFixtureContext,
+      cursor: null,
+      pageSize: 2,
+    });
+    const first = await firstConnector.normalizeStagingRecords({
+      context: stripeFixtureContext,
+      page,
+    });
+    const otherContext = { ...stripeFixtureContext, businessId: "other-business" };
+    const otherConnector = createStripeReadonlyBillingConnector({
+      context: otherContext,
+      providerAccountId: "acct_1234567890",
+      transport: new StripeSyntheticTransport(),
+      expectedApiVersion: stripeFixtureApiVersion,
+      now: () => stripeFixtureNow,
+    });
+    const second = await otherConnector.normalizeStagingRecords({ context: otherContext, page });
+
+    expect(second.records.map((record) => record.m0Row?.record_id)).not.toEqual(
+      first.records.map((record) => record.m0Row?.record_id),
+    );
+  });
+
   it("uses starting_after pagination and refuses a partial-page checkpoint", async () => {
     const transport = new StripeSyntheticTransport();
     const candidate = connector(transport);

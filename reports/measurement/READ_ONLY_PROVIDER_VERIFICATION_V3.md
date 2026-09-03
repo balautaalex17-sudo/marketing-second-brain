@@ -5,14 +5,17 @@ Date: 2026-09-03
 ## Verdict
 
 The GA4, Stripe, and Meta packages remain synthetic, server-only engineering candidates. V3 closes
-reproduced connection-ownership, OAuth account-binding, refresh-replay, cursor, pagination-cycle,
+reproduced constructor and secret-resolver ownership, OAuth account-binding, refresh-replay, cursor, pagination-cycle,
 typed-error, and quality-signal handoff gaps. No live provider, credential, tenant, customer-data,
 canonical-write, or production run occurred.
 
 ## Deterministic fixes
 
 - GA4 and Stripe are constructor-bound to one tenant, business, connection, and opaque credential
-  reference; Stripe also pins the provider account ID.
+  reference; Stripe also pins the provider account ID. The secret resolver now receives and returns
+  the same ownership tuple and provider account, and mismatches fail before network access.
+- GA4 and Stripe deterministic M0 UUIDs include tenant and business scope, preventing equal provider
+  records from colliding at the database's global primary key.
 - GA4 malformed expiry/revocation evidence fails closed instead of being silently omitted.
 - OAuth state pins the selected provider account and rejects a mismatched or already-expired
   exchange before credential storage.
@@ -27,7 +30,7 @@ canonical-write, or production run occurred.
 
 | Check                       | Result                     |
 | --------------------------- | -------------------------- |
-| Connector Vitest suite      | PASS, 6 files and 84 tests |
+| Connector Vitest suite      | PASS, 6 files and 87 tests |
 | TypeScript                  | PASS                       |
 | Real provider network calls | NOT EXECUTED               |
 | Real credentials            | NOT AVAILABLE              |

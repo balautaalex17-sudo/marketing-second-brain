@@ -12,6 +12,7 @@ export const stripeResourceValues = [
 export type StripeResource = (typeof stripeResourceValues)[number];
 
 export interface StripeTransportRequest {
+  readonly context: ConnectorContext;
   readonly method: "GET";
   readonly path: `/v1/${StripeResource}`;
   readonly query: {
@@ -48,6 +49,8 @@ export interface StripeAuthenticationEvidence {
 /** The transport is injected. This package never creates a network client. */
 export interface StripeReadonlyTransport {
   inspectAuthentication(input: {
+    readonly context: ConnectorContext;
+    readonly providerAccountId: string;
     readonly credentialReference: OpaqueCredentialReference;
   }): Promise<StripeAuthenticationEvidence>;
   list(request: StripeTransportRequest): Promise<StripeTransportResponse>;

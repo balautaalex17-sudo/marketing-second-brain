@@ -10,7 +10,6 @@ import {
   type ExperimentRecord,
 } from "../../experiment-ledger/v0";
 import { createExperiment, verifyExperimentRecord } from "../../experiment-ledger/v0/experiment";
-import { persistExperimentLedgerExperiment } from "../../experiment-ledger/v0/persistence-service";
 import {
   EXPERIMENT_PLANNER_V2_POLICY_VERSION,
   EXPERIMENT_PLANNER_V2_SCHEMA_VERSION,
@@ -67,6 +66,28 @@ export interface ClosedLoopCandidateProposalV1 {
   readonly reviews: readonly PlannerV2CandidateReview[];
 }
 
+export interface ClosedLoopDraftPreconditionV1 {
+  readonly schema_version: "closed-loop-draft-precondition.v1";
+  readonly tenant_id: string;
+  readonly business_id: string;
+  readonly decision_evidence_bundle_hash: string;
+  readonly diagnosis_hash: string;
+  readonly product_context_hash: string;
+  readonly product_memory_snapshot_hash: string;
+  readonly measurement_snapshot_id: string;
+  readonly measurement_snapshot_hash: string;
+  readonly professional_release_id: string;
+  readonly professional_release_hash: string;
+  readonly route_plan_hash: string;
+  readonly precondition_hash: string;
+}
+
+export interface ClosedLoopAtomicDraftReceiptV1 {
+  readonly experiment: DeepReadonly<ExperimentRecord>;
+  readonly atomic_precondition_applied: true;
+  readonly checked_precondition_hash: string;
+}
+
 export interface ReadOnlyClosedLoopV1Dependencies {
   readonly buildDecisionContext?: (input: DecisionEvidenceInput) => Promise<DecisionEvidenceBundle>;
   readonly diagnose?: (
@@ -77,8 +98,11 @@ export interface ReadOnlyClosedLoopV1Dependencies {
     readonly diagnosis: DecisionEvidenceGrowthDiagnosis;
   }) => ClosedLoopCandidateProposalV1 | Promise<ClosedLoopCandidateProposalV1>;
   readonly persistDraft?: (
-    experiment: DeepReadonly<ExperimentRecord>,
-  ) => Promise<DeepReadonly<ExperimentRecord>>;
+    input: Readonly<{
+      experiment: DeepReadonly<ExperimentRecord>;
+      precondition: DeepReadonly<ClosedLoopDraftPreconditionV1>;
+    }>,
+  ) => Promise<ClosedLoopAtomicDraftReceiptV1>;
   readonly operationalReporter?: OperationalReporter;
   readonly clockMs?: () => number;
 }
@@ -311,12 +335,43 @@ function finalize(
   return deepFreeze({ ...body, result_hash: sha256Canonical(body) });
 }
 
+function draftPrecondition(
+  bundle: DecisionEvidenceBundle,
+  diagnosis: DecisionEvidenceGrowthDiagnosis,
+): DeepReadonly<ClosedLoopDraftPreconditionV1> {
+  const requiredPin = (value: string | null, label: string): string => {
+    if (!value) throw new Error(`Closed-loop ${label} is required for atomic DRAFT persistence.`);
+    return value;
+  };
+  const body = {
+    schema_version: "closed-loop-draft-precondition.v1" as const,
+    tenant_id: bundle.tenant_id,
+    business_id: bundle.business_id,
+    decision_evidence_bundle_hash: bundle.provenance.bundle_hash,
+    diagnosis_hash: diagnosis.diagnosis.diagnosis_hash,
+    product_context_hash: bundle.product.product_context_hash,
+    product_memory_snapshot_hash: bundle.product.product_memory_snapshot_hash,
+    measurement_snapshot_id: requiredPin(bundle.measurement.snapshot_id, "Measurement snapshot ID"),
+    measurement_snapshot_hash: requiredPin(
+      bundle.measurement.snapshot_hash,
+      "Measurement snapshot hash",
+    ),
+    professional_release_id: requiredPin(bundle.professional.release_id, "Professional release ID"),
+    professional_release_hash: requiredPin(
+      bundle.professional.release_hash,
+      "Professional release hash",
+    ),
+    route_plan_hash: requiredPin(bundle.professional.route_plan_hash, "route plan hash"),
+  };
+  return deepFreeze({ ...body, precondition_hash: sha256Canonical(body) });
+}
+
 export function createReadOnlyClosedLoopV1Orchestrator(
   dependencies: ReadOnlyClosedLoopV1Dependencies,
 ) {
   const buildContext = dependencies.buildDecisionContext ?? buildDecisionEvidenceBundle;
   const diagnose = dependencies.diagnose ?? projectDecisionEvidenceBundleForGrowthDiagnosis;
-  const persistDraft = dependencies.persistDraft ?? persistExperimentLedgerExperiment;
+  const persistDraft = dependencies.persistDraft;
   const reporter = asBestEffortOperationalReporter(dependencies.operationalReporter);
   const clockMs = dependencies.clockMs ?? Date.now;
 
@@ -426,8 +481,17 @@ export function createReadOnlyClosedLoopV1Orchestrator(
         if (!sameCanonical(currentDiagnosis, diagnosis)) {
           throw new Error("Closed-loop diagnosis changed before Ledger DRAFT persistence.");
         }
-        const persisted = await persistDraft(experiment);
+        if (!persistDraft) {
+          throw new Error(
+            "Closed-loop DRAFT persistence requires an atomic authoritative-precondition adapter.",
+          );
+        }
+        const precondition = draftPrecondition(currentBundle, currentDiagnosis);
+        const receipt = await persistDraft({ experiment, precondition });
+        const persisted = receipt.experiment;
         if (
+          receipt.atomic_precondition_applied !== true ||
+          receipt.checked_precondition_hash !== precondition.precondition_hash ||
           !isDeepFrozen(persisted) ||
           !verifyExperimentRecord(persisted) ||
           persisted.state !== "DRAFT" ||

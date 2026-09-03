@@ -1,6 +1,6 @@
 import "server-only";
 
-import type { OpaqueCredentialReference } from "./contracts";
+import type { ConnectorContext, OpaqueCredentialReference } from "./contracts";
 import { readOnlyProviderRequiredScopes, type ReadOnlyProvider } from "./credential-vault";
 import { isStrictOpaqueCredentialReference } from "./security";
 
@@ -11,6 +11,9 @@ export interface ResolvedProviderAccessCredential {
   readonly grantedScopes: readonly string[];
   readonly expiresAt: string;
   readonly providerAccountId: string;
+  readonly tenantId: string;
+  readonly businessId: string;
+  readonly connectionId: string;
   readonly revision: number;
   /** Optional provider-computed proof. The app secret itself never crosses this boundary. */
   readonly requestProof?: string;
@@ -20,6 +23,10 @@ export interface ProviderSecretResolver {
   resolve(input: {
     readonly provider: ReadOnlyProvider;
     readonly credentialReference: OpaqueCredentialReference;
+    readonly tenantId: string;
+    readonly businessId: string;
+    readonly connectionId: string;
+    readonly providerAccountId: string;
   }): Promise<ResolvedProviderAccessCredential>;
 }
 
@@ -40,6 +47,8 @@ function exactScopes(provider: ReadOnlyProvider, values: readonly string[]): boo
 export async function resolveAuthorizedProviderCredential(input: {
   readonly provider: ReadOnlyProvider;
   readonly credentialReference: OpaqueCredentialReference;
+  readonly context: ConnectorContext;
+  readonly providerAccountId: string;
   readonly resolver: ProviderSecretResolver;
   readonly now: () => Date;
 }): Promise<ResolvedProviderAccessCredential> {
@@ -49,10 +58,18 @@ export async function resolveAuthorizedProviderCredential(input: {
   const credential = await input.resolver.resolve({
     provider: input.provider,
     credentialReference: input.credentialReference,
+    tenantId: input.context.tenantId,
+    businessId: input.context.businessId,
+    connectionId: input.context.connectionId,
+    providerAccountId: input.providerAccountId,
   });
   const expiresAt = Date.parse(credential.expiresAt);
   if (
     credential.provider !== input.provider ||
+    credential.tenantId !== input.context.tenantId ||
+    credential.businessId !== input.context.businessId ||
+    credential.connectionId !== input.context.connectionId ||
+    credential.providerAccountId !== input.providerAccountId ||
     credential.status !== "ACTIVE" ||
     typeof credential.accessToken !== "string" ||
     credential.accessToken.length < 8 ||

@@ -281,7 +281,7 @@ function sourceIdentity(context: ConnectorContext): string {
 
 function originalChargeRecordId(context: ConnectorContext, chargeId: string): string {
   return deterministicUuid(
-    `${connectorIdentity.id}|${sourceIdentity(context)}|charges:${chargeId}|ORIGINAL`,
+    `${connectorIdentity.id}|${context.tenantId}|${context.businessId}|${sourceIdentity(context)}|charges:${chargeId}|ORIGINAL`,
   );
 }
 
@@ -383,6 +383,8 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
     }
     try {
       const evidence = await this.options.transport.inspectAuthentication({
+        context,
+        providerAccountId: this.options.providerAccountId,
         credentialReference: context.credentialReference!,
       });
       return { ...evidence, credentialReference: context.credentialReference };
@@ -508,6 +510,7 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
     let response: StripeTransportResponse;
     try {
       response = await this.options.transport.list({
+        context: request.context,
         method: "GET",
         path: `/v1/${resource}`,
         query: {
@@ -714,7 +717,9 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
       const recordId =
         raw.resource === "charges" && raw.status === "succeeded"
           ? originalChargeRecordId(input.context, raw.id)
-          : deterministicUuid(`${connectorIdentity.id}|${sourceId}|${sourceRecordId}|${operation}`);
+          : deterministicUuid(
+              `${connectorIdentity.id}|${input.context.tenantId}|${input.context.businessId}|${sourceId}|${sourceRecordId}|${operation}`,
+            );
       const metadata = {
         evidenceClass: "UNTRUSTED_PROVIDER_STAGING",
         stripeResource: raw.resource,

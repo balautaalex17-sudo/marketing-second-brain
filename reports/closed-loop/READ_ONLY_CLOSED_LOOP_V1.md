@@ -22,6 +22,9 @@ learning loop.
 - Exact immutable DRAFT verification before and after persistence.
 - Authoritative Context and Diagnosis are re-read immediately before DRAFT persistence; any change
   aborts the write.
+- Persistence has no non-conditional default. An injected authenticated adapter must apply the exact
+  evidence and Diagnosis pins atomically with the DRAFT insert and return the matching precondition
+  hash; a missing or mismatched receipt fails closed.
 - Immutable audit trace for Diagnosis rationale, experiment rationale, evidence used, evidence
   omitted or included-but-unused, and candidate blockers.
 - Planner review fields are pinned to the candidate and Diagnosis, gate claims are checked against
@@ -34,12 +37,12 @@ learning loop.
 
 | Check                                    | Result                           |
 | ---------------------------------------- | -------------------------------- |
-| Planner/closed-loop focused tests        | PASS, 35 tests                   |
+| Planner/closed-loop focused tests        | PASS, 36 tests                   |
 | Required stale/tampered pin classes      | PASS                             |
 | One-input replay hash cascade            | PASS                             |
 | TypeScript                               | PASS before documentation update |
 | Live customer evidence                   | NOT USED                         |
-| Ledger database persistence              | SIMULATED IN FOCUSED TEST        |
+| Ledger database persistence              | ATOMIC ADAPTER SIMULATED; PRODUCTION ADAPTER NOT IMPLEMENTED |
 | Experiment execution                     | DISABLED                         |
 | Human review                             | PENDING                          |
 
