@@ -1,4 +1,4 @@
-import { resolveRoutePlan } from "../../../lib/marketing-core/v0.3.1/hardened-control.mjs";
+import { resolveRoutePlan as resolveBaseRoutePlan } from "../../../lib/marketing-core/v0.3.1/hardened-control.mjs";
 import { estimateTokens, lexicalScore, tokenize } from "./io.mjs";
 import { originalRecordIds } from "./corpus.mjs";
 
@@ -27,6 +27,134 @@ const problemVocabulary = {
   MARKET_DEMAND: "category demand market size penetration",
   UNKNOWN: "diagnosis context evidence boundary",
 };
+
+const problemPriority = Object.keys(problemVocabulary);
+const intentPatterns = new Map([
+  [
+    "MEASUREMENT",
+    /\b(?:measurement|metrics?|tracking|instrumentation|telemetry|analytics|reporting|dashboard|schema|data quality|event definitions?|official api|api (?:record|documentation|version|accepted)|provider (?:click|event|conversion) labels?|owned (?:analytics|event|visit)|platform (?:conversion|event|doc))\b/iu,
+  ],
+  [
+    "ECONOMICS",
+    /\b(?:contribution margin|marginal profit|profit|unit economics|payback|lifetime value|ltv|refunds?|costs?|economics)\b/iu,
+  ],
+  ["RETENTION", /\b(?:retention|churn|retained|repeat customers?|renewal|cohort)\b/iu],
+  ["ACTIVATION", /\b(?:activation|time[ -]to[ -]value|first value)\b/iu],
+  [
+    "PRODUCT",
+    /\b(?:product quality|product[ -]market fit|product problem|core value|feature usage|reliability)\b/iu,
+  ],
+  [
+    "ATTRIBUTION",
+    /\b(?:attribution|incremental(?:ity|ly)?|counterfactual|reporting credit|channel credit|roas)\b/iu,
+  ],
+  ["PRICING", /\b(?:price|pricing|package|willingness[ -]to[ -]pay|surcharge)\b/iu],
+  [
+    "ONBOARDING",
+    /\b(?:onboarding|tutorial|setup flow|feature enablement|auto[ -]?enroll|trial experience|trial period|short trial)\b/iu,
+  ],
+  [
+    "SIGNUP",
+    /\b(?:sign[ -]?ups?|registration|registration forms?|account creation|signup conversion)\b/iu,
+  ],
+  [
+    "LANDING_PAGE",
+    /\b(?:landing pages?|bounce|page exit|cta|checkout|social proof|page conversion)\b/iu,
+  ],
+  ["CREATIVE", /\b(?:creative|copy|hooks?|ad formats?|message sequence|competitor ads?)\b/iu],
+  [
+    "POSITIONING",
+    /\b(?:positioning|category design|distinctiveness|mental availability|famous framework|alternatives|preferable|manual process)\b/iu,
+  ],
+  ["OFFER", /\b(?:offer|discount|risk reversal|promotion)\b/iu],
+  ["BRAND", /\b(?:brand|salience|penetration|loyalty|branded search)\b/iu],
+  [
+    "CUSTOMER_RESEARCH",
+    /\b(?:interviews?|interviewees?|surveys?|customer research|usability|support tickets?|qualitative research)\b/iu,
+  ],
+  [
+    "EXPERIMENTATION",
+    /\b(?:experiments?|split[ -]tests?|difference[ -]in[ -]differences|control (?:and|versus) treatment|randomi[sz](?:e|ed|ation)|statistical(?:ly)?|sample size|sample ratio|test design|confidence interval|holdout|significan(?:ce|t))\b/iu,
+  ],
+  ["LIFECYCLE", /\b(?:lifecycle|emails?|sms|re[ -]?engagement|deliverability)\b/iu],
+  [
+    "SCALING",
+    /\b(?:scale|scaled|scaling|double spend|shift (?:the )?budget|budget (?:increase|forecast)|marginal economics|roll[ -]?out)\b/iu,
+  ],
+  [
+    "CHANNEL",
+    /\b(?:channels?|paid search|paid social|seo|organic|creator post|media mix|traffic mix)\b/iu,
+  ],
+  [
+    "ACQUISITION",
+    /\b(?:acquisition|cac|cpa|traffic quality|new customers?|customer acquisition)\b/iu,
+  ],
+  ["MARKET_DEMAND", /\b(?:market demand|market size|category demand|demand generation)\b/iu],
+]);
+
+function classifyIntentText(value) {
+  const text = String(value ?? "").normalize("NFKC");
+  const matches = [];
+  for (const [problem, pattern] of intentPatterns) if (pattern.test(text)) matches.push(problem);
+  return matches.sort(
+    (left, right) => problemPriority.indexOf(left) - problemPriority.indexOf(right),
+  );
+}
+
+export function classifyRetrievalIntent({ question = "", businessContext = "" } = {}) {
+  const questionTypes = classifyIntentText(question);
+  const selected = questionTypes.length ? questionTypes : classifyIntentText(businessContext);
+  return selected.length ? selected : ["UNKNOWN"];
+}
+
+export function resolveRetrievalRoutePlan({ scenario, routes }) {
+  const problemTypes = classifyRetrievalIntent({
+    question: scenario.prompt.question,
+    businessContext: scenario.prompt.business_context,
+  });
+  const discoveryText = `${scenario.prompt.question}\n${scenario.prompt.business_context}`;
+  const includeDiscovery =
+    /\b(?:current|recent|emerging|trend|popular|everywhere|this (?:week|month|quarter)|newsletter|podcast)\b/iu.test(
+      discoveryText,
+    );
+  const fullPlan = resolveBaseRoutePlan({
+    query: "",
+    // Route plans keep discovery as a candidate lane. Actual Lane I evidence is
+    // still gated below unless the question explicitly asks for current/open-media context.
+    decisionContext: { problem_types: problemTypes, include_discovery: true },
+    routes,
+  });
+  const blockedProblemTypes = new Set(fullPlan.fallbacks.map(({ problem }) => problem));
+  const coveredProblemTypes = problemTypes.filter((problem) => !blockedProblemTypes.has(problem));
+  const coveredPlan = coveredProblemTypes.length
+    ? resolveBaseRoutePlan({
+        query: "",
+        decisionContext: { problem_types: coveredProblemTypes, include_discovery: true },
+        routes,
+      })
+    : fullPlan;
+  const plan = {
+    ...coveredPlan,
+    // Preserve every classification and blocker for audit, but do not let an
+    // uncovered secondary route suppress evidence for covered primary routes.
+    problem_types: fullPlan.problem_types,
+    primary_problem_type: fullPlan.primary_problem_type,
+    fallbacks: fullPlan.fallbacks,
+    classification_errors: fullPlan.classification_errors,
+  };
+  return {
+    ...plan,
+    control_version: "professional-retrieval.v5",
+    base_control_version: plan.control_version,
+    discovery_authorized: includeDiscovery,
+    blocked_problem_types: [...blockedProblemTypes],
+    intent_source: classifyIntentText(scenario.prompt.question).length
+      ? "QUESTION"
+      : problemTypes[0] === "UNKNOWN"
+        ? "UNKNOWN"
+        : "BUSINESS_CONTEXT_FALLBACK",
+  };
+}
 
 function expandQuery(query, problemTypes) {
   return [query, ...problemTypes.map((problem) => problemVocabulary[problem] ?? "")]
@@ -251,6 +379,13 @@ function compactEvidenceProfile(profile) {
 
 function formatEvidence(node, rank, score, routePlan) {
   const lanes = lanesFor(node);
+  const state = String(node.memory_state ?? "UNKNOWN").toUpperCase();
+  const allowedUse =
+    laneFor(node, routePlan) === "I"
+      ? "DISCOVERY_ONLY"
+      : state === "FACT"
+        ? "BOUNDED_EVIDENCE"
+        : "HYPOTHESIS_OR_CONTEXT_ONLY";
   return {
     kind: "evidence",
     rank,
@@ -260,6 +395,7 @@ function formatEvidence(node, rank, score, routePlan) {
     ...(lanes.length > 1 ? { lanes } : {}),
     knowledge_type: node.knowledge_type,
     memory_state: node.memory_state,
+    allowed_use: allowedUse,
     statement: node.statement || node.title,
     limitations: node.limitations ?? [],
     evidence_profile: compactEvidenceProfile(node.evidence_profile),
@@ -470,24 +606,60 @@ function isRoutingTemplate(node) {
   return node.source_kind === "PLAYBOOK" || node.source_kind === "ANTI_PLAYBOOK";
 }
 
+const ineligibleMemoryStates = new Set(["REJECTED", "STALE", "ERASED", "ARCHIVED"]);
+const permittedRightsStates = new Set([
+  "REFERENCE_ONLY",
+  "LICENSED",
+  "PUBLIC_DOMAIN",
+  "FIRST_PARTY",
+]);
+
+function retrievalEligibility(node, routePlan) {
+  if (lanesFor(node).includes("I") && routePlan.discovery_authorized !== true)
+    return "DISCOVERY_NOT_AUTHORIZED_FOR_QUERY";
+  const memoryState = String(node.memory_state ?? "UNKNOWN").toUpperCase();
+  if (ineligibleMemoryStates.has(memoryState)) return "INELIGIBLE_MEMORY_STATE";
+  const staleStatus = String(node.stale_status ?? "CURRENT_AT_FREEZE").toUpperCase();
+  if (!["CURRENT", "CURRENT_AT_FREEZE"].includes(staleStatus)) return "STALE_EVIDENCE";
+  const rightsStatus = node.evidence_profile?.rights_status ?? node.rights_status;
+  if (rightsStatus !== undefined && !permittedRightsStates.has(String(rightsStatus).toUpperCase()))
+    return "RIGHTS_NOT_ELIGIBLE";
+  if (node.rights_allowed === false) return "RIGHTS_NOT_ALLOWED_FOR_PURPOSE";
+  return null;
+}
+
 function rankRouted(documents, query, routePlan, limit) {
   const allowedLanes = new Set(Object.values(routePlan.roles).flat());
   const routedProblems = new Set(routePlan.problem_types);
-  const eligible = documents.filter((node) =>
-    lanesFor(node).some((lane) => allowedLanes.has(lane)),
-  );
+  const eligibilityAudit = [];
+  let routeNotApplicableCount = 0;
+  const eligible = documents.filter((node) => {
+    if (!lanesFor(node).some((lane) => allowedLanes.has(lane))) {
+      routeNotApplicableCount += 1;
+      return false;
+    }
+    const reason = retrievalEligibility(node, routePlan);
+    if (reason) {
+      eligibilityAudit.push({ record_id: node.node_id, reason });
+      return false;
+    }
+    return true;
+  });
   const bm25 = bm25Scores(eligible, query);
   const ranked = eligible
     .map((node, index) => {
       const lane = laneFor(node, routePlan);
-      const problemMatches = (node.problem_types ?? []).filter((problem) =>
-        routedProblems.has(problem),
+      const nodeProblems = node.problem_types ?? [];
+      const primaryProblemMatch = nodeProblems.includes(routePlan.primary_problem_type) ? 1 : 0;
+      const secondaryProblemMatches = nodeProblems.filter(
+        (problem) => problem !== routePlan.primary_problem_type && routedProblems.has(problem),
       ).length;
       const sourceBoost = isRoutingTemplate(node) ? 2 : 0;
       const score =
         bm25[index] +
         routedRelevance(query, nodeText(node)) * 2 +
-        problemMatches * 0.75 +
+        primaryProblemMatch * 2.5 +
+        secondaryProblemMatches * 0.35 +
         routeRoleBoost(routePlan, lane) * 0.25 +
         evidenceQualityBoost(node) +
         sourceBoost * lexicalScore(query.raw, `${node.title} ${node.statement}`) * 4;
@@ -507,12 +679,17 @@ function rankRouted(documents, query, routePlan, limit) {
       a.node.node_id.localeCompare(b.node.node_id),
   );
   return {
+    rankedCandidates: propagated.filter(({ node }) => !isRoutingTemplate(node)),
     evidence: selectDiversified(
       propagated.filter(({ node }) => !isRoutingTemplate(node)),
       routePlan,
       limit,
     ),
     linkSeeds: selectDiversified(supported, routePlan, limit),
+    eligibilityAudit: {
+      route_not_applicable_count: routeNotApplicableCount,
+      ineligible_records: eligibilityAudit,
+    },
   };
 }
 
@@ -593,17 +770,10 @@ function selectQualifications(corpus, selected, query, limit) {
       };
     });
   const byScore = (a, b) => b.score - a.score || a.relationship_id.localeCompare(b.relationship_id);
-  const canonicalSlots = Math.min(canonical.length, Math.ceil((limit * 2) / 3));
-  const selectedRelationships = [
-    ...canonical
-      .filter(({ score }) => score > 0)
-      .sort(byScore)
-      .slice(0, canonicalSlots),
-    ...raw
-      .filter(({ score }) => score > 0)
-      .sort(byScore)
-      .slice(0, limit - canonicalSlots),
-  ].sort(byScore);
+  const selectedRelationships = [...canonical, ...raw]
+    .filter(({ score }) => score > 0)
+    .sort(byScore)
+    .slice(0, limit);
   return selectedRelationships.map(({ score, ...relationship }, index) => ({
     kind: "qualification",
     rank: index + 1,
@@ -701,9 +871,9 @@ function selectContradictions(corpus, selected, query, limit) {
 }
 
 const contextBudgetShares = {
-  evidence: 0.6,
-  qualification: 0.15,
-  relationship: 0.1,
+  evidence: 0.65,
+  qualification: 0.12,
+  relationship: 0.08,
   contradiction: 0.15,
 };
 
@@ -763,8 +933,8 @@ export function packContextToBudget(context, targetTokens, maximumTokens) {
 
 export function retrieveForSystem({ system, scenario, corpus, config }) {
   const rawQuery = `${scenario.prompt.business_context}\n${scenario.prompt.question}`;
-  const routePlan = resolveRoutePlan({
-    query: rawQuery,
+  const routePlan = resolveRetrievalRoutePlan({
+    scenario,
     routes: corpus.routes,
   });
   const query = {
@@ -774,6 +944,8 @@ export function retrieveForSystem({ system, scenario, corpus, config }) {
   const limits = config.retrieval.diagnostic_candidate_limits;
   let selected = [];
   let context = [];
+  let eligibilityAudit = { route_not_applicable_count: 0, ineligible_records: [] };
+  let candidateEvidenceIds = [];
 
   if (system.retrieval_mode === "ISOLATED_LEXICAL_INDEX") {
     const rawSelected = rankRaw(corpus.rawDocuments, rawQuery, limits.evidence);
@@ -781,20 +953,39 @@ export function retrieveForSystem({ system, scenario, corpus, config }) {
       formatRawEvidence(document, index + 1, score),
     );
   } else if (system.retrieval_mode === "V0_3_1_ROUTED") {
-    const routed = rankRouted(corpus.routedDocuments, query, routePlan, limits.evidence);
-    selected = routed.evidence;
-    context = selected.map(({ node, score }, index) =>
-      formatEvidence(node, index + 1, score, routePlan),
-    );
-    const linkSeeds = [...routed.linkSeeds, ...selected];
-    if (system.include_qualifications)
-      context.push(...selectQualifications(corpus, routed.linkSeeds, query, limits.qualification));
-    if (system.include_relationships)
-      context.push(...selectRelationships(corpus, linkSeeds, query, limits.relationship));
-    if (system.include_contradictions)
-      context.push(...selectContradictions(corpus, linkSeeds, query, limits.contradiction));
+    const failClosed =
+      routePlan.problem_types.every((problem) =>
+        routePlan.blocked_problem_types.includes(problem),
+      ) &&
+      routePlan.fallbacks.some(({ disposition }) => /^INSUFFICIENT_EVIDENCE/iu.test(disposition));
+    if (failClosed) {
+      eligibilityAudit = {
+        route_not_applicable_count: corpus.routedDocuments.length,
+        ineligible_records: routePlan.fallbacks.map(({ problem, disposition }) => ({
+          record_id: `ROUTE:${problem}`,
+          reason: disposition,
+        })),
+      };
+    } else {
+      const routed = rankRouted(corpus.routedDocuments, query, routePlan, limits.evidence);
+      eligibilityAudit = routed.eligibilityAudit;
+      candidateEvidenceIds = routed.rankedCandidates
+        .slice(0, limits.evidence)
+        .flatMap(({ node }) => [node.node_id, ...originalRecordIds(node)]);
+      selected = routed.evidence;
+      context = selected.map(({ node, score }, index) =>
+        formatEvidence(node, index + 1, score, routePlan),
+      );
+      if (system.include_qualifications)
+        context.push(...selectQualifications(corpus, selected, query, limits.qualification));
+      if (system.include_relationships)
+        context.push(...selectRelationships(corpus, selected, query, limits.relationship));
+      if (system.include_contradictions)
+        context.push(...selectContradictions(corpus, selected, query, limits.contradiction));
+    }
   }
 
+  const prepackContext = context;
   context = packContextToBudget(
     context,
     config.retrieval.default_context_tokens,
@@ -809,6 +1000,28 @@ export function retrieveForSystem({ system, scenario, corpus, config }) {
         ? routePlan
         : { status: "NOT_APPLICABLE_TO_RETRIEVAL_ARM" },
     context,
+    eligibility_audit: eligibilityAudit,
+    retrieval_diagnostics: {
+      candidate_evidence_ids: [...new Set(candidateEvidenceIds)],
+      selected_before_budget: {
+        evidence: [
+          ...new Set(
+            prepackContext
+              .filter((entry) => entry.kind === "evidence")
+              .flatMap((entry) => [entry.record_id, ...(entry.source_record_ids ?? [])]),
+          ),
+        ],
+        qualifications: prepackContext
+          .filter((entry) => entry.kind === "qualification")
+          .map((entry) => entry.relationship_id),
+        relationships: prepackContext
+          .filter((entry) => entry.kind === "relationship")
+          .map((entry) => entry.relationship_id),
+        contradictions: prepackContext
+          .filter((entry) => entry.kind === "contradiction")
+          .map((entry) => entry.conflict_id),
+      },
+    },
     context_token_cost: inferenceContextCost(context),
     context_token_target: config.retrieval.default_context_tokens,
     context_token_hard_cap: config.retrieval.maximum_context_tokens,
@@ -836,28 +1049,12 @@ export function checkRetrievalSpecification(specification, corpus, config) {
   const routePlan = retrieval.route_plan;
   const expectedProblems = specification.expected_problem_types;
   const problemMatch = JSON.stringify(routePlan.problem_types) === JSON.stringify(expectedProblems);
-  const routeByProblem = new Map(corpus.routes.map((route) => [route.problem, route]));
-  const contractRoles = {};
-  for (const role of [
-    "primary",
-    "guardrail",
-    "supporting",
-    "case_context",
-    "frameworks",
-    "mechanics",
-    "discovery_only",
-  ])
-    contractRoles[role] = [
-      ...new Set(
-        routePlan.problem_types.flatMap((problem) => routeByProblem.get(problem)?.[role] ?? []),
-      ),
-    ];
   const roleChecks = Object.entries(specification.expected_lane_roles ?? {}).map(
     ([role, expected]) => ({
       role,
       expected,
-      observed: contractRoles[role] ?? [],
-      match: JSON.stringify(contractRoles[role] ?? []) === JSON.stringify(expected),
+      observed: routePlan.roles[role] ?? [],
+      match: JSON.stringify(routePlan.roles[role] ?? []) === JSON.stringify(expected),
     }),
   );
   const observedEvidence = retrieval.context.filter((entry) => entry.kind === "evidence");

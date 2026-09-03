@@ -399,6 +399,39 @@ function buildFailures(
     if (metric === "contradiction_recall") return "CONTRADICTION_EXPANSION_OR_CONTEXT_BUDGET";
     return "UNCLASSIFIED_RETRIEVAL_FAILURE";
   };
+  const rootCauseCategoryFor = (grade, metric, missingIds) => {
+    if (metric === "problem_classification")
+      return grade.observed_problem_types.length > grade.expected_problem_types.length
+        ? "multi-problem decomposition"
+        : "business/problem classification";
+    if (grade.system_id === "generic_model") return "route selection";
+    if (grade.system_id === "raw_rag")
+      return metric === "critical_evidence_recall" ? "ranking" : "route selection";
+    const selected = grade.retrieval_diagnostics?.selected_before_budget;
+    const beforeBudget =
+      metric === "critical_evidence_recall"
+        ? (selected?.evidence ?? [])
+        : metric === "qualification_recall"
+          ? (selected?.qualifications ?? [])
+          : metric === "relationship_recall"
+            ? (selected?.relationships ?? [])
+            : (selected?.contradictions ?? []);
+    if (missingIds.some((id) => beforeBudget.includes(id))) return "token budget";
+    if (metric === "qualification_recall") return "qualification omission";
+    if (metric === "relationship_recall") return "relationship traversal";
+    if (metric === "contradiction_recall") return "contradiction omission";
+    const candidates = grade.retrieval_diagnostics?.candidate_evidence_ids ?? [];
+    if (missingIds.some((id) => candidates.includes(id))) return "route weighting";
+    if (
+      missingIds.some((id) =>
+        (grade.eligibility_audit?.ineligible_records ?? []).some(
+          ({ record_id: recordId }) => recordId === id,
+        ),
+      )
+    )
+      return "evidence eligibility";
+    return "ranking";
+  };
   const failures = [];
   for (const [scope, grades] of [
     ["CURRENT_CORRECTED_RUBRIC", retrievalGrades],
@@ -416,6 +449,7 @@ function buildFailures(
           const defectTaxonomy = taxonomyFor(grade, metric);
           const expected = expectedIdsFor(grade, metric);
           const observed = observedIdsFor(grade, metric);
+          const missing = expected.filter((id) => !new Set(observed).has(id));
           failures.push({
             failure_id: `${scope}:${grade.system_id}:${grade.scenario_id}:${metric}`,
             stage: `DETERMINISTIC_RETRIEVAL_${scope}`,
@@ -426,9 +460,10 @@ function buildFailures(
             observed: grade[metric],
             defect_taxonomy: defectTaxonomy,
             root_cause_code: rootCauseFor(grade, metric, defectTaxonomy),
+            root_cause_category: rootCauseCategoryFor(grade, metric, missing),
             expected_ids: expected,
             observed_ids: observed,
-            missing_ids: expected.filter((id) => !new Set(observed).has(id)),
+            missing_ids: missing,
             reproduction: {
               status: "REPRODUCED_IN_DETERMINISTIC_BENCHMARK",
               diagnostic_scope: "RETRIEVAL_ONLY",
@@ -453,6 +488,13 @@ function buildFailures(
             : grade.mismatch_taxonomy.includes("overclassification")
               ? "ROUTER_OVERCLASSIFICATION"
               : "ROUTER_CLASSIFICATION",
+        root_cause_category: grade.mismatch_taxonomy.includes("ranking")
+          ? "ranking"
+          : grade.mismatch_taxonomy.includes("route")
+            ? "route selection"
+            : grade.mismatch_taxonomy.includes("overclassification")
+              ? "multi-problem decomposition"
+              : "business/problem classification",
         expected_problem_types: grade.expected_problem_types,
         observed_problem_types: grade.observed_problem_types,
         required_lane_checks: grade.required_lane_checks,
@@ -470,6 +512,7 @@ function buildFailures(
       stage: "MODEL_EXECUTION",
       defect_taxonomy: "applicability",
       root_cause_code: "NO_AUTHORIZED_PROVIDER_CONFIGURATION",
+      root_cause_category: "applicability filter",
       reproduction: {
         status: "DETERMINISTIC_NOT_EXECUTED_BY_DESIGN",
         diagnostic_scope: "MODEL_COMPARISON_GATE",

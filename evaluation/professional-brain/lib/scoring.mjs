@@ -70,6 +70,8 @@ export function scoreRetrieval({ scenario, rubric, retrieval }) {
       relationships: relationshipIds,
       contradictions: contradictionIds,
     },
+    retrieval_diagnostics: retrieval.retrieval_diagnostics,
+    eligibility_audit: retrieval.eligibility_audit,
   };
 }
 
@@ -172,6 +174,16 @@ export function aggregateRetrievalGrades(grades, systems) {
         {
           execution_status: "EXECUTED_DETERMINISTIC_RETRIEVAL_ONLY",
           scenarios: rows.length,
+          metric_denominators: {
+            problem_classification: rows.filter((row) => row.problem_classification !== null)
+              .length,
+            critical_evidence_recall: rows.filter((row) => row.critical_evidence_recall !== null)
+              .length,
+            qualification_recall: rows.filter((row) => row.qualification_recall !== null).length,
+            relationship_recall: rows.filter((row) => row.relationship_recall !== null).length,
+            contradiction_recall: rows.filter((row) => row.contradiction_recall !== null).length,
+            context_token_cost: rows.length,
+          },
           problem_classification: mean(rows.map((row) => row.problem_classification)),
           critical_evidence_recall: mean(rows.map((row) => row.critical_evidence_recall)),
           qualification_recall: mean(rows.map((row) => row.qualification_recall)),

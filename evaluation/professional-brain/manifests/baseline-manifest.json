@@ -877,7 +877,7 @@
     },
     {
       "path": "evaluation/professional-brain/run.mjs",
-      "sha256": "7b874af2575c0804924a4df8ca3e53e28debd24b5344fb3ca13ccbdbc09e045c"
+      "sha256": "c5a4eac6ec82ae4799f00c60469ce70cd38aa30f1cdb7be7fc2a8cbe3ce5c6c0"
     },
     {
       "path": "evaluation/professional-brain/lib/corpus.mjs",
@@ -893,11 +893,11 @@
     },
     {
       "path": "evaluation/professional-brain/lib/retrieval.mjs",
-      "sha256": "209c959a8811503d8bfabd12dd127874891765306731bd6c3b33cdc785f367a6"
+      "sha256": "1b120f878da0395cb163ea4f372c68653944b0592259e3d097aeaa605b87d6f1"
     },
     {
       "path": "evaluation/professional-brain/lib/scoring.mjs",
-      "sha256": "4592b113dc959da0a46bbde59b927ef2c7e86ac6c43ec39cecea94e83666407e"
+      "sha256": "3183117a62e85652df4b3b81377ed0027d1fb7e11f82ad3335cbbc837a2c2289"
     },
     {
       "path": "evaluation/professional-brain/prompts/answer-system.txt",
