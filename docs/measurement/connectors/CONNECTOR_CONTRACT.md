@@ -80,9 +80,10 @@ operation, deterministic hashes, quality signals, and an optional untrusted `m0R
   currency and flag a mismatch rather than inventing a rate.
 
 `createGovernedImportCandidate` only packages rows that passed staging security and M0 schema
-validation. It explicitly returns `canonicalWriteAuthorized: false` and points to
-`M1_GOVERNED_IMPORT`; the existing M1 owner/admin, RLS, idempotency, row-isolation, and quality
-controls remain authoritative.
+validation. Each importable row carries its staging ID and provider quality signals into the
+handoff so sampling, partial-data, cost-coverage, and non-causality blockers are not discarded.
+It explicitly returns `canonicalWriteAuthorized: false` and points to `M1_GOVERNED_IMPORT`; the
+existing M1 owner/admin, RLS, idempotency, row-isolation, and quality controls remain authoritative.
 
 ## Adding a future connector
 

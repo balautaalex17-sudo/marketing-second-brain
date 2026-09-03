@@ -1,4 +1,4 @@
-import type { OpaqueCredentialReference } from "../../contracts";
+import type { ConnectorContext, OpaqueCredentialReference } from "../../contracts";
 
 export const stripeResourceValues = [
   "charges",
@@ -19,6 +19,7 @@ export interface StripeTransportRequest {
     readonly starting_after?: string;
   };
   readonly apiVersion: string;
+  readonly providerAccountId: string;
   readonly credentialReference: OpaqueCredentialReference;
 }
 
@@ -71,6 +72,8 @@ export interface StripeSafeRecord {
 }
 
 export interface StripeReadonlyConnectorOptions {
+  readonly context: ConnectorContext;
+  readonly providerAccountId: string;
   readonly transport: StripeReadonlyTransport;
   /** A deliberately pinned Stripe-Version value, never an inferred "latest" value. */
   readonly expectedApiVersion: string;

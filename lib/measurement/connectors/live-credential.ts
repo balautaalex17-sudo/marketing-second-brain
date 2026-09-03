@@ -9,7 +9,7 @@ export interface ResolvedProviderAccessCredential {
   readonly status: "ACTIVE";
   readonly accessToken: string;
   readonly grantedScopes: readonly string[];
-  readonly expiresAt?: string;
+  readonly expiresAt: string;
   readonly providerAccountId: string;
   readonly revision: number;
   /** Optional provider-computed proof. The app secret itself never crosses this boundary. */
@@ -50,7 +50,7 @@ export async function resolveAuthorizedProviderCredential(input: {
     provider: input.provider,
     credentialReference: input.credentialReference,
   });
-  const expiresAt = credential.expiresAt ? Date.parse(credential.expiresAt) : null;
+  const expiresAt = Date.parse(credential.expiresAt);
   if (
     credential.provider !== input.provider ||
     credential.status !== "ACTIVE" ||
@@ -61,8 +61,8 @@ export async function resolveAuthorizedProviderCredential(input: {
     !providerAccountMatches(input.provider, credential.providerAccountId) ||
     !Number.isInteger(credential.revision) ||
     credential.revision < 1 ||
-    (credential.expiresAt !== undefined &&
-      (!Number.isFinite(expiresAt) || expiresAt! <= input.now().getTime())) ||
+    !Number.isFinite(expiresAt) ||
+    expiresAt <= input.now().getTime() ||
     (credential.requestProof !== undefined &&
       (credential.requestProof.length < 16 || credential.requestProof.length > 512))
   ) {

@@ -59,6 +59,7 @@ describe("sandbox OAuth callback boundary", () => {
         tenantId: "tenant-internal",
         businessId: "business-internal",
         connectionId: "connection-internal",
+        expectedProviderAccountId: "acct_1234567890",
         redirectUri: "https://app.example.test/oauth/stripe/callback",
         expiresAt: "2026-09-02T20:05:00.000Z",
         stripeIntegrationType: "EXTENSION" as const,
@@ -109,6 +110,7 @@ describe("sandbox OAuth callback boundary", () => {
           tenantId: "tenant-internal",
           businessId: "business-internal",
           connectionId: "connection-internal",
+          expectedProviderAccountId: "acct_1234567890",
           redirectUri: "https://app.example.test/oauth/stripe/callback",
           expiresAt: "2026-09-02T20:05:00.000Z",
           stripeIntegrationType: "PLATFORM",
@@ -126,6 +128,54 @@ describe("sandbox OAuth callback boundary", () => {
       }),
     ).rejects.toThrow(/Extension/u);
     expect(exchange).not.toHaveBeenCalled();
+  });
+
+  it("rejects a different provider account and an already-expired credential", async () => {
+    for (const exchangeResult of [
+      {
+        provider: "STRIPE" as const,
+        environment: "SANDBOX" as const,
+        accessToken: "sandbox_stripe_access_secret",
+        grantedScopes: ["read_only"],
+        providerAccountId: "acct_9999999999",
+      },
+      {
+        provider: "STRIPE" as const,
+        environment: "SANDBOX" as const,
+        accessToken: "sandbox_stripe_access_secret",
+        expiresAt: "2026-09-02T19:59:00.000Z",
+        grantedScopes: ["read_only"],
+        providerAccountId: "acct_1234567890",
+      },
+    ]) {
+      const store = vi.fn<OAuthCredentialWriter["store"]>();
+      const callback = createReadOnlyOAuthCallbackBoundary({
+        states: {
+          consume: async () => ({
+            provider: "STRIPE",
+            tenantId: "tenant-internal",
+            businessId: "business-internal",
+            connectionId: "connection-internal",
+            expectedProviderAccountId: "acct_1234567890",
+            redirectUri: "https://app.example.test/oauth/stripe/callback",
+            expiresAt: "2026-09-02T20:05:00.000Z",
+            stripeIntegrationType: "EXTENSION",
+          }),
+        },
+        exchanger: { exchange: async () => exchangeResult },
+        credentials: { store },
+        now,
+      });
+
+      await expect(
+        callback.complete({
+          provider: "STRIPE",
+          state: "state_12345678901234567890123456789012",
+          authorizationCode: "authorization-code-once",
+        }),
+      ).rejects.toThrow(/account|credential material/u);
+      expect(store).not.toHaveBeenCalled();
+    }
   });
 });
 
@@ -145,6 +195,27 @@ describe("resolved live credential boundary", () => {
             providerAccountId: "properties/not-a-number",
             revision: 1,
           }),
+        },
+        now,
+      }),
+    ).rejects.toThrow(/identity boundary/u);
+  });
+
+  it("requires credential expiry evidence", async () => {
+    await expect(
+      resolveAuthorizedProviderCredential({
+        provider: "GA4",
+        credentialReference,
+        resolver: {
+          resolve: async () =>
+            ({
+              provider: "GA4",
+              status: "ACTIVE",
+              accessToken: "sandbox_access_token",
+              grantedScopes: ["https://www.googleapis.com/auth/analytics.readonly"],
+              providerAccountId: "properties/123",
+              revision: 1,
+            }) as never,
         },
         now,
       }),
@@ -241,6 +312,7 @@ describe("sandbox-ready provider HTTP transports", () => {
       path: "/v1/charges",
       query: { limit: 25, starting_after: "ch_cursor" },
       apiVersion: "2026-08-27.basil",
+      providerAccountId: "acct_1234567890",
       credentialReference,
     });
     const url = new URL(String(fetchImpl.mock.calls[0]?.[0]));
@@ -251,6 +323,18 @@ describe("sandbox-ready provider HTTP transports", () => {
       "stripe-version": "2026-08-27.basil",
     });
     expect(response).toMatchObject({ status: 200, headers: { requestId: "req_safe" } });
+
+    await expect(
+      transport.list({
+        method: "GET",
+        path: "/v1/charges",
+        query: { limit: 25 },
+        apiVersion: "2026-08-27.basil",
+        providerAccountId: "acct_9999999999",
+        credentialReference,
+      }),
+    ).rejects.toMatchObject({ code: "PERMISSION_LOST", retryable: false });
+    expect(fetchImpl).toHaveBeenCalledOnce();
   });
 
   it("executes Meta reads with business binding and server-side request proof", async () => {

@@ -11,6 +11,7 @@ export interface ReadOnlyOAuthState {
   readonly tenantId: string;
   readonly businessId: string;
   readonly connectionId: string;
+  readonly expectedProviderAccountId: string;
   readonly redirectUri: string;
   readonly pkceVerifierReference?: string;
   readonly expiresAt: string;
@@ -122,6 +123,7 @@ export function createReadOnlyOAuthCallbackBoundary(input: {
       if (request.provider === "STRIPE" && state.stripeIntegrationType !== "EXTENSION") {
         throw new Error("Stripe read-only OAuth requires an approved Extension integration.");
       }
+      validateProviderAccountId(request.provider, state.expectedProviderAccountId);
 
       const exchanged = await input.exchanger.exchange({
         provider: request.provider,
@@ -136,12 +138,17 @@ export function createReadOnlyOAuthCallbackBoundary(input: {
       }
       const grantedScopes = exactScopes(request.provider, exchanged.grantedScopes);
       validateProviderAccountId(request.provider, exchanged.providerAccountId);
+      if (exchanged.providerAccountId !== state.expectedProviderAccountId) {
+        throw new Error("OAuth callback provider account does not match the selected connection.");
+      }
+      const exchangedExpiresAt = exchanged.expiresAt ? Date.parse(exchanged.expiresAt) : undefined;
       if (
         exchanged.accessToken.length < 8 ||
         exchanged.accessToken.length > 8_192 ||
         (exchanged.refreshToken !== undefined &&
           (exchanged.refreshToken.length < 8 || exchanged.refreshToken.length > 8_192)) ||
-        (exchanged.expiresAt !== undefined && !Number.isFinite(Date.parse(exchanged.expiresAt)))
+        (exchangedExpiresAt !== undefined &&
+          (!Number.isFinite(exchangedExpiresAt) || exchangedExpiresAt <= input.now().getTime()))
       ) {
         throw new Error("OAuth token exchange returned invalid credential material.");
       }

@@ -177,6 +177,54 @@ describe("read-only credential vault boundary", () => {
     expect(result.issues).toContain("CREDENTIAL_PROVIDER_MISMATCH");
   });
 
+  it("blocks missing expiry and non-monotonic refresh revisions", async () => {
+    const missingExpiry = vaultFixture({
+      provider: "GA4",
+      status: "ACTIVE",
+      grantedScopes: ["https://www.googleapis.com/auth/analytics.readonly"],
+      refreshable: false,
+      revision: 1,
+    });
+    const broker = createReadOnlyCredentialBroker({
+      vault: missingExpiry.vault,
+      now: () => new Date("2026-09-02T20:00:00.000Z"),
+    });
+    await expect(
+      broker.authorize({ provider: "GA4", credentialReference: reference }),
+    ).resolves.toMatchObject({
+      status: "BLOCKED",
+      issues: ["CREDENTIAL_EVIDENCE_INVALID"],
+    });
+
+    const staleRefresh = vaultFixture({
+      provider: "GA4",
+      status: "ACTIVE",
+      grantedScopes: ["https://www.googleapis.com/auth/analytics.readonly"],
+      expiresAt: "2026-09-02T20:03:00.000Z",
+      refreshable: true,
+      revision: 5,
+    });
+    staleRefresh.vault.refresh = async () => ({
+      provider: "GA4",
+      status: "ACTIVE",
+      grantedScopes: ["https://www.googleapis.com/auth/analytics.readonly"],
+      expiresAt: "2026-09-02T22:00:00.000Z",
+      refreshable: true,
+      revision: 5,
+    });
+    const staleBroker = createReadOnlyCredentialBroker({
+      vault: staleRefresh.vault,
+      now: () => new Date("2026-09-02T20:00:00.000Z"),
+    });
+    await expect(
+      staleBroker.authorize({ provider: "GA4", credentialReference: reference }),
+    ).resolves.toMatchObject({
+      status: "BLOCKED",
+      refreshed: false,
+      issues: ["CREDENTIAL_REFRESH_FAILED"],
+    });
+  });
+
   it("disconnects and erases idempotently without returning a credential reference", async () => {
     const fixture = vaultFixture({
       provider: "STRIPE",

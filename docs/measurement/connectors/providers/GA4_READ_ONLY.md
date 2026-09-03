@@ -35,9 +35,11 @@ an access token, refresh token, client secret, or provider credential cannot be 
 connector object.
 
 Fetch requires exactly the least-privilege `analytics.readonly` scope. Expired, revoked, missing,
-or broader write-capable scope states fail before the transport runs. The property name is validated
-as `properties/<numeric-property-id>`, but that provider identifier never becomes a trusted tenant
-or business identifier. Tenant and business scope always comes from the trusted connector context.
+malformed timestamp evidence, or broader write-capable scope states fail before the transport runs.
+Construction binds one exact tenant, business, connection ID, and opaque credential reference;
+every runtime fetch, normalization, report, checkpoint, and resume context must match it. The
+property name is validated as `properties/<numeric-property-id>`, but that provider identifier never
+becomes a trusted tenant or business identifier.
 
 Google's quickstart identifies `analytics.readonly` as the read-only scope:
 
@@ -66,7 +68,8 @@ warns that reporting data can differ across surfaces and change as processing co
 
 ## Pagination, replay, and quota
 
-The cursor contains only a version, a hash of the bounded query, and the next offset. It contains no
+The cursor contains only a version, a hash of the bounded query, and the next offset. Its schema
+version is checked before fetch and resume. It contains no
 credential or raw property ID. A checkpoint is refused for a partial page, a mismatched connector,
 tenant, business, version, query cursor, or source schema.
 

@@ -1,5 +1,6 @@
 import type {
   ConnectorAuthenticationState,
+  ConnectorContext,
   ConnectorSourceSchema,
   OpaqueCredentialReference,
 } from "../../contracts";
@@ -10,6 +11,7 @@ export const ga4ConnectorId = "google.ga4-data-api.readonly" as const;
 export const ga4ConnectorVersion = "1.0.0-candidate.1" as const;
 
 export interface Ga4ReadOnlyConnectorConfig {
+  readonly context: ConnectorContext;
   readonly property: string;
   readonly dateRange: {
     readonly startDate: string;

@@ -4,7 +4,7 @@ import {
   resolveAuthorizedProviderCredential,
   type ProviderSecretResolver,
 } from "../../live-credential";
-import type { OpaqueCredentialReference } from "../../contracts";
+import { ConnectorFetchError, type OpaqueCredentialReference } from "../../contracts";
 import type {
   StripeAuthenticationEvidence,
   StripeReadonlyTransport,
@@ -65,6 +65,13 @@ export function createStripeSandboxHttpTransport(
         resolver: options.credentials,
         now,
       });
+      if (credential.providerAccountId !== request.providerAccountId) {
+        throw new ConnectorFetchError({
+          code: "PERMISSION_LOST",
+          message: "Stripe credential is bound to a different provider account.",
+          retryable: false,
+        });
+      }
       const url = new URL(`https://api.stripe.com${request.path}`);
       url.searchParams.set("limit", String(request.query.limit));
       if (request.query.starting_after) {
@@ -77,7 +84,7 @@ export function createStripeSandboxHttpTransport(
           method: "GET",
           headers: {
             authorization: `Bearer ${credential.accessToken}`,
-            "stripe-account": credential.providerAccountId,
+            "stripe-account": request.providerAccountId,
             "stripe-version": request.apiVersion,
           },
           redirect: "error",

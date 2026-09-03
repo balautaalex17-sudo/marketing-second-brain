@@ -220,6 +220,7 @@ export class Ga4ConformanceFixture implements ConnectorConformanceFixture<Ga4Rep
   createConnector() {
     return createGa4ReadOnlyConnector(
       {
+        context: this.context,
         property: "properties/123456789",
         dateRange: { startDate: "2026-08-01", endDate: "2026-08-29" },
         maxRows: 10,

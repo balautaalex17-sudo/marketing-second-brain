@@ -70,6 +70,10 @@ export interface GovernedImportCandidate {
   readonly format: "JSON";
   readonly rows: readonly Readonly<Record<string, unknown>>[];
   readonly sourceStagingIds: readonly string[];
+  readonly qualityReviewSignals: readonly {
+    readonly sourceStagingId: string;
+    readonly signals: ConnectorStagingRecord["qualitySignals"];
+  }[];
   readonly nextBoundary: "M1_GOVERNED_IMPORT";
   readonly canonicalWriteAuthorized: false;
   readonly requiresQualityGates: true;
@@ -244,6 +248,10 @@ export function createGovernedImportCandidate(
     format: "JSON",
     rows: importable.map((record) => record.m0Row),
     sourceStagingIds: importable.map((record) => record.stagingId),
+    qualityReviewSignals: importable.map((record) => ({
+      sourceStagingId: record.stagingId,
+      signals: record.qualitySignals,
+    })),
     nextBoundary: "M1_GOVERNED_IMPORT",
     canonicalWriteAuthorized: false,
     requiresQualityGates: true,

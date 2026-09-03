@@ -15,6 +15,10 @@ refunds, disputes, and subscriptions. It never creates its own HTTP client, acce
 `credential-ref://measurement/<opaque-id>` locator, issues only modeled `GET` requests, and cannot
 write canonical Measurement records or take Stripe actions.
 
+Construction binds one exact tenant, business, connection ID, opaque credential reference, and
+Stripe account ID. Every context-bearing operation must match that connection, and the HTTP
+transport rejects a resolved credential for a different Stripe account before making a request.
+
 The cursor walks a fixed resource order and uses Stripe's `starting_after` list cursor. The caller
 chooses a page size from 1 through 100. A partial response, invalid cursor, permission loss, missing
 or changed `Stripe-Version`, invalid list shape, or unknown status fails closed. Unknown statuses are
@@ -40,6 +44,10 @@ Object changes with the same Stripe ID and a different safe payload become dedup
 they never overwrite staged evidence silently. Refunds and lost disputes are append-only lineage
 rows targeting the deterministic original charge record. Existing M0/M1 validation and owner review
 remain mandatory.
+
+Provider quality signals remain paired with their staging IDs in the governed M1 import candidate,
+so cost-coverage and non-causality blockers are not lost at the staging handoff. The candidate still
+sets `canonicalWriteAuthorized: false`.
 
 ## Fixed quality blockers
 

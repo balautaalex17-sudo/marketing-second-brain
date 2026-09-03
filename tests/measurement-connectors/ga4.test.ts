@@ -40,6 +40,7 @@ function createWith(
 ) {
   return createGa4ReadOnlyConnector(
     {
+      context: fixture.context,
       property: "properties/123456789",
       dateRange: { startDate: "2026-08-01", endDate: "2026-08-29" },
       maxRows: 10,
@@ -121,6 +122,7 @@ describe("GA4 read-only connector candidate", () => {
     expect(resumed.cursor).toEqual(page.nextCursor);
     const differentQuery = createGa4ReadOnlyConnector(
       {
+        context: fixture.context,
         property: "properties/123456789",
         dateRange: { startDate: "2026-08-02", endDate: "2026-08-29" },
       },
@@ -129,6 +131,16 @@ describe("GA4 read-only connector candidate", () => {
     await expect(differentQuery.resume(fixture.context, checkpoint)).rejects.toBeInstanceOf(
       ConnectorCheckpointRefusedError,
     );
+    await expect(
+      connector.fetchPage({
+        context: fixture.context,
+        cursor: {
+          schemaVersion: "wrong" as never,
+          value: page.nextCursor?.value ?? "ga4:v1:invalid:0",
+        },
+        pageSize: 2,
+      }),
+    ).rejects.toMatchObject({ code: "INVALID_REQUEST", retryable: false });
   });
 
   it("maps aggregate rows only to scoped, untrusted M0 staging with non-causal warnings", async () => {
@@ -209,6 +221,24 @@ describe("GA4 read-only connector candidate", () => {
         {
           status: "AUTHENTICATED",
           checkedAt: GA4_FIXTURE_NOW,
+          expiresAt: "not-a-date",
+          grantedScopes: [ga4ReadOnlyScope],
+        },
+        "PERMISSION_LOST",
+      ],
+      [
+        {
+          status: "AUTHENTICATED",
+          checkedAt: GA4_FIXTURE_NOW,
+          revokedAt: "not-a-date",
+          grantedScopes: [ga4ReadOnlyScope],
+        },
+        "PERMISSION_LOST",
+      ],
+      [
+        {
+          status: "AUTHENTICATED",
+          checkedAt: GA4_FIXTURE_NOW,
           grantedScopes: [ga4ReadOnlyScope, ga4WriteCapableScope],
         },
         "PERMISSION_LOST",
@@ -227,6 +257,35 @@ describe("GA4 read-only connector candidate", () => {
       ).rejects.toMatchObject({ code, retryable: false });
     }
     expect(requests).toHaveLength(0);
+  });
+
+  it("rejects runtime scope that differs from the configured connection", async () => {
+    const fixture = new Ga4ConformanceFixture();
+    const connector = fixture.createConnector();
+    const mismatches: ConnectorContext[] = [
+      { ...fixture.context, tenantId: "10000000-0000-4000-8000-000000000099" },
+      { ...fixture.context, businessId: "10000000-0000-4000-8000-000000000099" },
+      { ...fixture.context, connectionId: "ga4-connection-2" },
+      {
+        ...fixture.context,
+        credentialReference: {
+          kind: "OPAQUE_REFERENCE",
+          referenceId: "credential-ref://measurement/ga4-connection-2",
+        },
+      },
+    ];
+
+    for (const context of mismatches) {
+      await expect(
+        connector.fetchPage({ context, cursor: null, pageSize: 2 }),
+      ).rejects.toMatchObject({ code: "PERMISSION_LOST", retryable: false });
+    }
+    expect(fixture.requests).toHaveLength(0);
+
+    const page = await connector.fetchPage({ context: fixture.context, cursor: null, pageSize: 2 });
+    await expect(
+      connector.normalizeStagingRecords({ context: mismatches[0], page }),
+    ).rejects.toMatchObject({ code: "PERMISSION_LOST", retryable: false });
   });
 
   it("rejects inline credential material and unsafe configuration before any provider call", async () => {
@@ -398,7 +457,7 @@ describe("GA4 read-only connector candidate", () => {
       }),
     );
     await available.fetchPage({ context: fixture.context, cursor: null, pageSize: 2 });
-    await expect(available.reportRateLimitState()).resolves.toMatchObject({
+    await expect(available.reportRateLimitState(fixture.context)).resolves.toMatchObject({
       status: "AVAILABLE",
       remaining: 7,
     });
@@ -420,7 +479,7 @@ describe("GA4 read-only connector candidate", () => {
         blocked.fetchPage({ context: fixture.context, cursor: null, pageSize: 2 }),
       ).rejects.toMatchObject({ code: kind, retryable: true, retryAfterSeconds: 30 });
       expect(attempts).toBe(1);
-      await expect(blocked.reportRateLimitState()).resolves.toMatchObject({
+      await expect(blocked.reportRateLimitState(fixture.context)).resolves.toMatchObject({
         status: "LIMITED",
         remaining: 0,
         retryAfterSeconds: 30,

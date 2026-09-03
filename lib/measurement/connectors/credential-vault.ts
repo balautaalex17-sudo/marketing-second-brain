@@ -174,9 +174,15 @@ export function createReadOnlyCredentialBroker(input: {
     let refreshFailed = false;
     if (refreshDue) {
       try {
+        const previousInspection = inspection;
         inspection = await input.vault.refresh(request);
-        if (inspectionIsSafe(inspection)) refreshed = true;
-        else refreshFailed = true;
+        if (
+          inspectionIsSafe(inspection) &&
+          inspection.provider === previousInspection.provider &&
+          inspection.revision > previousInspection.revision
+        ) {
+          refreshed = true;
+        } else refreshFailed = true;
       } catch {
         refreshFailed = true;
       }
@@ -190,6 +196,9 @@ export function createReadOnlyCredentialBroker(input: {
       (inspection.expiresAt && currentExpiresAt === null) ||
       (inspection.revokedAt && revokedAt === null)
     ) {
+      issues.push("CREDENTIAL_EVIDENCE_INVALID");
+    }
+    if (inspection.status === "ACTIVE" && inspection.expiresAt === undefined) {
       issues.push("CREDENTIAL_EVIDENCE_INVALID");
     }
     if (refreshFailed) issues.push("CREDENTIAL_REFRESH_FAILED");

@@ -23,6 +23,8 @@ import {
 
 function connector(transport = new StripeSyntheticTransport()) {
   return createStripeReadonlyBillingConnector({
+    context: stripeFixtureContext,
+    providerAccountId: "acct_1234567890",
     transport,
     expectedApiVersion: stripeFixtureApiVersion,
     now: () => stripeFixtureNow,
@@ -97,6 +99,39 @@ describe("Stripe read-only billing connector candidate", () => {
       ).rejects.toMatchObject({ code: testCase.code, retryable: false });
       expect(transport.calls).toHaveLength(0);
     }
+  });
+
+  it("rejects runtime scope that differs from the configured connection", async () => {
+    const transport = new StripeSyntheticTransport();
+    const candidate = connector(transport);
+    const mismatches = [
+      { ...stripeFixtureContext, tenantId: "31000000-0000-4000-8000-000000000099" },
+      { ...stripeFixtureContext, businessId: "31000000-0000-4000-8000-000000000099" },
+      { ...stripeFixtureContext, connectionId: "stripe-fixture-connection-2" },
+      {
+        ...stripeFixtureContext,
+        credentialReference: {
+          kind: "OPAQUE_REFERENCE" as const,
+          referenceId: "credential-ref://measurement/stripe-fixture-connection-2" as const,
+        },
+      },
+    ];
+
+    for (const context of mismatches) {
+      await expect(
+        candidate.fetchPage({ context, cursor: null, pageSize: 2 }),
+      ).rejects.toMatchObject({ code: "PERMISSION_LOST", retryable: false });
+    }
+    expect(transport.calls).toHaveLength(0);
+
+    const page = await candidate.fetchPage({
+      context: stripeFixtureContext,
+      cursor: null,
+      pageSize: 2,
+    });
+    await expect(
+      candidate.normalizeStagingRecords({ context: mismatches[0], page }),
+    ).rejects.toMatchObject({ code: "PERMISSION_LOST", retryable: false });
   });
 
   it("walks six bounded list endpoints into M0-valid untrusted staging only", async () => {
@@ -182,6 +217,63 @@ describe("Stripe read-only billing connector candidate", () => {
     await expect(candidate.checkpoint(stripeFixtureContext, partial)).rejects.toBeInstanceOf(
       ConnectorCheckpointRefusedError,
     );
+  });
+
+  it("rejects stale cursor schemas, cursor cycles, and preserves typed transport failures", async () => {
+    const transport = new StripeSyntheticTransport();
+    const candidate = connector(transport);
+    await expect(
+      candidate.fetchPage({
+        context: stripeFixtureContext,
+        cursor: { schemaVersion: "wrong" as never, value: "stripe.v1:0:-" },
+        pageSize: 2,
+      }),
+    ).rejects.toMatchObject({ code: "PROVIDER_ERROR", retryable: false });
+
+    vi.spyOn(transport, "list").mockRejectedValueOnce(
+      new ConnectorFetchError({
+        code: "PERMISSION_LOST",
+        message: "Synthetic typed permission loss.",
+        retryable: false,
+      }),
+    );
+    await expect(
+      candidate.fetchPage({ context: stripeFixtureContext, cursor: null, pageSize: 2 }),
+    ).rejects.toMatchObject({ code: "PERMISSION_LOST", retryable: false });
+
+    const cyclingTransport = new StripeSyntheticTransport();
+    const cycling = connector(cyclingTransport);
+    const first = await cycling.fetchPage({
+      context: stripeFixtureContext,
+      cursor: null,
+      pageSize: 2,
+    });
+    vi.spyOn(cyclingTransport, "list").mockImplementationOnce(async (request) => ({
+      status: 200,
+      receivedAt: stripeFixtureNow,
+      headers: { stripeVersion: stripeFixtureApiVersion },
+      body: {
+        object: "list",
+        data: [
+          {
+            id: request.query.starting_after,
+            object: "charge",
+            created: 1_777_776_000,
+            status: "failed",
+            amount: 2_500,
+            currency: "eur",
+          },
+        ],
+        has_more: true,
+      },
+    }));
+    await expect(
+      cycling.fetchPage({
+        context: stripeFixtureContext,
+        cursor: first.nextCursor,
+        pageSize: 2,
+      }),
+    ).rejects.toMatchObject({ code: "PROVIDER_ERROR", retryable: false });
   });
 
   it("is deterministic under duplicate and reordered provider records", async () => {

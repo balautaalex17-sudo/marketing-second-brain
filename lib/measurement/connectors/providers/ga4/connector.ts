@@ -61,6 +61,7 @@ const quotaFieldNames = [
 ] as const;
 
 interface ValidatedGa4Config {
+  readonly context: ConnectorContext & { readonly credentialReference: OpaqueCredentialReference };
   readonly property: string;
   readonly dateRange: { readonly startDate: string; readonly endDate: string };
   readonly maxRows: number;
@@ -142,6 +143,7 @@ function validateConfig(input: unknown): ValidatedGa4Config {
     !value ||
     !hasOnlyKeys(value, [
       "property",
+      "context",
       "dateRange",
       "maxRows",
       "maxPageSize",
@@ -150,6 +152,20 @@ function validateConfig(input: unknown): ValidatedGa4Config {
     ])
   ) {
     throw new Error("GA4 connector configuration contains unsupported fields.");
+  }
+  const context = plainRecord(value.context);
+  if (
+    !context ||
+    !hasOnlyKeys(context, ["tenantId", "businessId", "connectionId", "credentialReference"]) ||
+    [context.tenantId, context.businessId, context.connectionId].some(
+      (entry) =>
+        typeof entry !== "string" ||
+        !/^[A-Za-z0-9._-]{1,128}$/.test(entry) ||
+        connectorTextRequiresRedaction(entry),
+    ) ||
+    !isStrictOpaqueCredentialReference(context.credentialReference)
+  ) {
+    throw new Error("GA4 connector requires one valid configured connection context.");
   }
   if (typeof value.property !== "string" || !/^properties\/[1-9]\d{0,19}$/.test(value.property)) {
     throw new Error("GA4 property must use the form properties/<numeric-property-id>.");
@@ -169,6 +185,12 @@ function validateConfig(input: unknown): ValidatedGa4Config {
     throw new Error(`GA4 report window exceeds the ${maxWindowDays}-day bound.`);
   }
   return Object.freeze({
+    context: Object.freeze({
+      tenantId: context.tenantId as string,
+      businessId: context.businessId as string,
+      connectionId: context.connectionId as string,
+      credentialReference: context.credentialReference,
+    }),
     property: value.property,
     dateRange: Object.freeze({ startDate: startDate.value, endDate: endDate.value }),
     maxRows: readPositiveInteger(value.maxRows, MAX_ROWS, MAX_ROWS),
@@ -423,9 +445,13 @@ function normalizeAuthentication(
     (scope): scope is string =>
       typeof scope === "string" && scope.length <= 200 && !connectorTextRequiresRedaction(scope),
   );
+  const validTemporalEvidence =
+    (!inspection.expiresAt || Number.isFinite(Date.parse(inspection.expiresAt))) &&
+    (!inspection.revokedAt || Number.isFinite(Date.parse(inspection.revokedAt)));
   const status =
     allowedStatuses.includes(inspection.status) &&
     validCheckedAt &&
+    validTemporalEvidence &&
     validScopes.length === inspection.grantedScopes.length
       ? inspection.status
       : "PERMISSION_LOST";
@@ -675,21 +701,17 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
   }
 
   private credentialReference(context: ConnectorContext): OpaqueCredentialReference {
-    if (!isStrictOpaqueCredentialReference(context.credentialReference)) {
-      throw new ConnectorFetchError({
-        code: "PERMISSION_LOST",
-        message: "GA4 requires a strict opaque Measurement credential reference.",
-        retryable: false,
-      });
-    }
+    const expected = this.config.context;
     if (
-      !context.connectionId ||
-      !/^[A-Za-z0-9._-]{1,128}$/.test(context.connectionId) ||
-      connectorTextRequiresRedaction(context.connectionId)
+      context.tenantId !== expected.tenantId ||
+      context.businessId !== expected.businessId ||
+      context.connectionId !== expected.connectionId ||
+      !isStrictOpaqueCredentialReference(context.credentialReference) ||
+      context.credentialReference.referenceId !== expected.credentialReference.referenceId
     ) {
       throw new ConnectorFetchError({
         code: "PERMISSION_LOST",
-        message: "GA4 connection identity is invalid.",
+        message: "GA4 connector trusted scope does not match the configured connection.",
         retryable: false,
       });
     }
@@ -785,16 +807,25 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
     return validated;
   }
 
-  async getInitialCursor(): Promise<null> {
+  async getInitialCursor(context: ConnectorContext): Promise<null> {
+    this.credentialReference(context);
     return null;
   }
 
-  async getWatermark(): Promise<ConnectorWatermark | undefined> {
+  async getWatermark(context: ConnectorContext): Promise<ConnectorWatermark | undefined> {
+    this.credentialReference(context);
     return this.lastWatermark;
   }
 
   async fetchPage(request: ConnectorFetchRequest): Promise<ConnectorFetchPage<Ga4ReportRecord>> {
     const credentialReference = await this.assertFetchAuthority(request.context);
+    if (request.cursor && request.cursor.schemaVersion !== "measurement.connector-cursor.v1") {
+      throw new ConnectorFetchError({
+        code: "INVALID_REQUEST",
+        message: "GA4 cursor schema version is invalid.",
+        retryable: false,
+      });
+    }
     let sourceSchema: ConnectorSourceSchema;
     try {
       sourceSchema = await this.getSourceSchema(request.context);
@@ -880,6 +911,7 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
   async normalizeStagingRecords(
     input: ConnectorNormalizationInput<Ga4ReportRecord>,
   ): Promise<ConnectorNormalizationResult> {
+    this.credentialReference(input.context);
     const records: ConnectorStagingRecord[] = [];
     const rejected: ConnectorNormalizationResult["rejected"][number][] = [];
     let previousOccurredAt: number | undefined;
@@ -1039,7 +1071,8 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
     return { status: "HEALTHY", checkedAt, issues: [] };
   }
 
-  async reportRateLimitState(): Promise<ConnectorRateLimitState> {
+  async reportRateLimitState(context: ConnectorContext): Promise<ConnectorRateLimitState> {
+    this.credentialReference(context);
     const checkedAt = this.dependencies.clock();
     if (this.lastFetchIssue === "RATE_LIMITED" || this.lastFetchIssue === "QUOTA_EXHAUSTED") {
       return {
@@ -1091,6 +1124,7 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
     context: ConnectorContext,
     page: ConnectorFetchPage<Ga4ReportRecord>,
   ): Promise<ConnectorCheckpoint> {
+    this.credentialReference(context);
     if (page.partial) {
       throw new ConnectorCheckpointRefusedError(
         "A partial GA4 page cannot advance the durable checkpoint.",
@@ -1118,6 +1152,7 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
     context: ConnectorContext,
     checkpoint: ConnectorCheckpoint,
   ): Promise<ConnectorResumeResult> {
+    this.credentialReference(context);
     if (
       checkpoint.connectorId !== this.identity.id ||
       checkpoint.connectorVersion !== this.identity.version ||
@@ -1128,6 +1163,12 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
       throw new ConnectorCheckpointRefusedError(
         "GA4 checkpoint identity, scope, version, or schema does not match.",
       );
+    }
+    if (
+      checkpoint.cursor &&
+      checkpoint.cursor.schemaVersion !== "measurement.connector-cursor.v1"
+    ) {
+      throw new ConnectorCheckpointRefusedError("GA4 checkpoint cursor schema is invalid.");
     }
     if (checkpoint.cursor) {
       try {
@@ -1144,7 +1185,8 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
     };
   }
 
-  async reconcile(): Promise<ConnectorReconciliationReport> {
+  async reconcile(context: ConnectorContext): Promise<ConnectorReconciliationReport> {
+    this.credentialReference(context);
     return {
       status: "UNAVAILABLE",
       checkedAt: this.dependencies.clock(),

@@ -142,6 +142,15 @@ describe("M0 to M1 governed handoff", () => {
         canonicalWriteAuthorized: false,
         requiresQualityGates: true,
       });
+      expect(candidate.qualityReviewSignals).toHaveLength(candidate.rows.length);
+      expect(candidate.qualityReviewSignals).toEqual(
+        normalized.records
+          .filter((record) => record.m0Row !== undefined)
+          .map((record) => ({
+            sourceStagingId: record.stagingId,
+            signals: record.qualitySignals,
+          })),
+      );
 
       const prepared = prepareMeasurementManualImport({
         tenantId: fixture.context.tenantId,

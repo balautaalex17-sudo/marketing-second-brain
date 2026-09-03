@@ -27,7 +27,11 @@ import {
   type ConnectorWatermark,
   type MeasurementConnector,
 } from "../../contracts";
-import { validateOpaqueCredentialReference } from "../../security";
+import {
+  connectorTextRequiresRedaction,
+  isStrictOpaqueCredentialReference,
+  validateOpaqueCredentialReference,
+} from "../../security";
 import { sha256StagingPayload } from "../../staging";
 import {
   stripeResourceValues,
@@ -234,6 +238,13 @@ function parseCursor(cursor: ConnectorFetchRequest["cursor"]): {
   readonly startingAfter?: string;
 } {
   if (!cursor) return { resourceIndex: 0 };
+  if (cursor.schemaVersion !== "measurement.connector-cursor.v1") {
+    throw new ConnectorFetchError({
+      code: "PROVIDER_ERROR",
+      message: "Stripe checkpoint cursor schema version is invalid.",
+      retryable: false,
+    });
+  }
   const match = /^stripe\.v1:(\d):(-|[A-Za-z0-9_]{3,128})$/.exec(cursor.value);
   if (!match) {
     throw new ConnectorFetchError({
@@ -321,12 +332,47 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
     if (!apiVersionPattern.test(options.expectedApiVersion)) {
       throw new Error("Stripe connector requires an explicitly pinned API version.");
     }
+    if (!/^acct_[A-Za-z0-9]{8,64}$/u.test(options.providerAccountId)) {
+      throw new Error("Stripe connector requires a configured provider account identity.");
+    }
+    if (
+      [options.context.tenantId, options.context.businessId, options.context.connectionId].some(
+        (entry) =>
+          typeof entry !== "string" ||
+          !/^[A-Za-z0-9._-]{1,128}$/.test(entry) ||
+          connectorTextRequiresRedaction(entry),
+      ) ||
+      !isStrictOpaqueCredentialReference(options.context.credentialReference)
+    ) {
+      throw new Error("Stripe connector requires one valid configured connection context.");
+    }
     this.options = options;
     this.expectedSchema = schemaFor(options.expectedApiVersion);
     this.observedSchema = this.expectedSchema;
   }
 
+  private assertContext(context: ConnectorContext): asserts context is ConnectorContext & {
+    readonly credentialReference: NonNullable<ConnectorContext["credentialReference"]>;
+  } {
+    const expected = this.options.context;
+    if (
+      context.tenantId !== expected.tenantId ||
+      context.businessId !== expected.businessId ||
+      context.connectionId !== expected.connectionId ||
+      !isStrictOpaqueCredentialReference(context.credentialReference) ||
+      !isStrictOpaqueCredentialReference(expected.credentialReference) ||
+      context.credentialReference.referenceId !== expected.credentialReference.referenceId
+    ) {
+      throw new ConnectorFetchError({
+        code: "PERMISSION_LOST",
+        message: "Stripe connector trusted scope does not match the configured connection.",
+        retryable: false,
+      });
+    }
+  }
+
   async getAuthenticationState(context: ConnectorContext): Promise<ConnectorAuthenticationState> {
+    this.assertContext(context);
     if (validateOpaqueCredentialReference(context.credentialReference).status !== "PASS") {
       return {
         status: "NOT_CONFIGURED",
@@ -351,18 +397,18 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
     }
   }
 
-  async getSourceSchema(_context: ConnectorContext): Promise<ConnectorSourceSchema> {
-    void _context;
+  async getSourceSchema(context: ConnectorContext): Promise<ConnectorSourceSchema> {
+    this.assertContext(context);
     return this.expectedSchema;
   }
 
-  async getInitialCursor(_context: ConnectorContext): Promise<null> {
-    void _context;
+  async getInitialCursor(context: ConnectorContext): Promise<null> {
+    this.assertContext(context);
     return null;
   }
 
-  async getWatermark(_context: ConnectorContext): Promise<ConnectorWatermark | undefined> {
-    void _context;
+  async getWatermark(context: ConnectorContext): Promise<ConnectorWatermark | undefined> {
+    this.assertContext(context);
     return this.lastWatermark;
   }
 
@@ -417,18 +463,18 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
     if (response.status === 429) {
       const retryAfter = response.headers.retryAfter ?? "";
       const parsed = /^\d{1,6}$/.test(retryAfter) ? Number(retryAfter) : undefined;
-      const retryAfterSeconds = parsed && parsed <= 86_400 ? parsed : undefined;
+      const retryAfterSeconds = parsed !== undefined && parsed <= 86_400 ? parsed : undefined;
       this.rateLimit = {
         status: "LIMITED",
         checkedAt: response.receivedAt,
         remaining: 0,
-        ...(retryAfterSeconds ? { retryAfterSeconds } : {}),
+        ...(retryAfterSeconds !== undefined ? { retryAfterSeconds } : {}),
       };
       throw new ConnectorFetchError({
         code: "RATE_LIMITED",
         message: "Stripe rate limited the read request.",
         retryable: true,
-        ...(retryAfterSeconds ? { retryAfterSeconds } : {}),
+        ...(retryAfterSeconds !== undefined ? { retryAfterSeconds } : {}),
       });
     }
     throw new ConnectorFetchError({
@@ -469,9 +515,11 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
           ...(cursor.startingAfter ? { starting_after: cursor.startingAfter } : {}),
         },
         apiVersion: this.options.expectedApiVersion,
+        providerAccountId: this.options.providerAccountId,
         credentialReference,
       });
-    } catch {
+    } catch (error) {
+      if (error instanceof ConnectorFetchError) throw error;
       this.health = {
         status: "DEGRADED",
         checkedAt: authentication.checkedAt,
@@ -566,6 +614,13 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
       : cursor.resourceIndex < stripeResourceValues.length - 1
         ? cursorFor(cursor.resourceIndex + 1)
         : null;
+    if (request.cursor && nextCursor?.value === request.cursor.value) {
+      throw new ConnectorFetchError({
+        code: "PROVIDER_ERROR",
+        message: "Stripe pagination did not advance.",
+        retryable: false,
+      });
+    }
     const hasMore = body.has_more || nextCursor !== null;
     const pageOccurredThrough = records.length
       ? timestampFromUnix(Math.max(...records.map((record) => record.created)))
@@ -601,6 +656,7 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
   async normalizeStagingRecords(
     input: ConnectorNormalizationInput<StripeSafeRecord>,
   ): Promise<ConnectorNormalizationResult> {
+    this.assertContext(input.context);
     const records: ConnectorStagingRecord[] = [];
     const rejected: { sourceRecordId?: string; code: string; message: string }[] = [];
     const ordered = [...input.page.records].sort((left, right) =>
@@ -802,18 +858,18 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
     return { status: "ACCEPTED", record };
   }
 
-  async reportHealth(_context: ConnectorContext): Promise<ConnectorHealthReport> {
-    void _context;
+  async reportHealth(context: ConnectorContext): Promise<ConnectorHealthReport> {
+    this.assertContext(context);
     return this.health;
   }
 
-  async reportRateLimitState(_context: ConnectorContext): Promise<ConnectorRateLimitState> {
-    void _context;
+  async reportRateLimitState(context: ConnectorContext): Promise<ConnectorRateLimitState> {
+    this.assertContext(context);
     return this.rateLimit;
   }
 
-  async reportSchemaDrift(_context: ConnectorContext): Promise<ConnectorSchemaDriftReport> {
-    void _context;
+  async reportSchemaDrift(context: ConnectorContext): Promise<ConnectorSchemaDriftReport> {
+    this.assertContext(context);
     if (!this.schemaObserved) {
       return {
         status: "UNKNOWN",
@@ -834,6 +890,7 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
     context: ConnectorContext,
     page: ConnectorFetchPage<StripeSafeRecord>,
   ): Promise<ConnectorCheckpoint> {
+    this.assertContext(context);
     if (page.partial) {
       throw new ConnectorCheckpointRefusedError(
         "A partial Stripe page cannot advance the checkpoint.",
@@ -861,6 +918,7 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
     context: ConnectorContext,
     checkpoint: ConnectorCheckpoint,
   ): Promise<ConnectorResumeResult> {
+    this.assertContext(context);
     if (
       checkpoint.connectorId !== this.identity.id ||
       checkpoint.connectorVersion !== this.identity.version ||
@@ -885,8 +943,8 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
     };
   }
 
-  async reconcile(_context: ConnectorContext): Promise<ConnectorReconciliationReport> {
-    void _context;
+  async reconcile(context: ConnectorContext): Promise<ConnectorReconciliationReport> {
+    this.assertContext(context);
     return {
       status: "UNAVAILABLE",
       checkedAt: this.health.checkedAt,
