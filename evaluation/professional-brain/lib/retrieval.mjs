@@ -725,13 +725,42 @@ function rawRelationshipType(document) {
 }
 
 export function overlayReferencesEligible(corpus, routePlan, { nodeIds = [], recordIds = [] }) {
-  const referenced = new Set([
-    ...nodeIds.map((nodeId) => corpus.nodeById.get(nodeId)).filter(Boolean),
-    ...recordIds.map((recordId) => corpus.nodeByOriginalRecordId.get(recordId)).filter(Boolean),
-  ]);
-  return (
-    referenced.size > 0 && [...referenced].every((node) => !retrievalEligibility(node, routePlan))
-  );
+  const requestedReferences = [
+    ...nodeIds.map((nodeId) => corpus.nodeById.get(nodeId)),
+    ...recordIds.map((recordId) => corpus.nodeByOriginalRecordId.get(recordId)),
+  ];
+  if (requestedReferences.length === 0 || requestedReferences.some((node) => !node)) return false;
+
+  const allowedLanes = new Set(Object.values(routePlan.roles ?? {}).flat());
+  const referenced = new Set(requestedReferences);
+  return [...referenced].every((node) => {
+    if (retrievalEligibility(node, routePlan)) return false;
+    if (!lanesFor(node).some((lane) => allowedLanes.has(lane))) return false;
+    if (node.benchmark_purpose_rights_allowed !== true && node.rights_allowed !== true)
+      return false;
+    if (node.applicability_match === false) return false;
+
+    if (node.strong_claim === true) {
+      const hasQualification = (corpus.relationships ?? []).some(
+        (relationship) =>
+          relationship.relationship_type === "QUALIFIES" &&
+          [relationship.from_node_id, relationship.to_node_id].includes(node.node_id),
+      );
+      if (!hasQualification) return false;
+    }
+    if (node.material_conflict === true) {
+      const hasBothConflictSides = (corpus.conflicts ?? []).some(
+        (conflict) =>
+          [conflict.node_a, conflict.node_b, conflict.record_a, conflict.record_b].some((id) =>
+            [node.node_id, ...originalRecordIds(node)].includes(id),
+          ) &&
+          corpus.nodeById.has(conflict.node_a) &&
+          corpus.nodeById.has(conflict.node_b),
+      );
+      if (!hasBothConflictSides) return false;
+    }
+    return true;
+  });
 }
 
 function rawOverlayEligible(corpus, routePlan, document, recordIds) {

@@ -127,6 +127,29 @@ describe("Meta Marketing API read-only connector", () => {
     });
   });
 
+  it("namespaces deterministic M0 record IDs by tenant and business", async () => {
+    const { connector } = createMetaReadonlyFixture();
+    const pages = await fetchAll(connector);
+    const insightPage = pages[5];
+    const first = await connector.normalizeStagingRecords({
+      context: metaReadonlyFixtureContext,
+      page: insightPage,
+    });
+    const otherContext = {
+      ...metaReadonlyFixtureContext,
+      businessId: "00000000-0000-4000-8000-000000000399",
+    };
+    const { connector: other } = createMetaReadonlyFixture(undefined, { context: otherContext });
+    const second = await other.normalizeStagingRecords({
+      context: otherContext,
+      page: insightPage,
+    });
+
+    expect(second.records.map((record) => record.m0Row?.record_id)).not.toEqual(
+      first.records.map((record) => record.m0Row?.record_id),
+    );
+  });
+
   it("is deterministic across replay and reports changed payloads as conflicts", async () => {
     const { connector } = createMetaReadonlyFixture();
     const pages = await fetchAll(connector);

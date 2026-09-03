@@ -926,10 +926,9 @@ describe("read-only closed-loop orchestration", () => {
     };
   }
 
-  it("persists only the exact immutable Ledger DRAFT from authenticated evidence pins", async () => {
+  it("retires v0 DRAFT persistence instead of falling back to a default writer", async () => {
     const base = validInput();
     const candidate = validCandidate(base.diagnosis);
-    const persisted: unknown[] = [];
     const orchestrator = createReadOnlyClosedLoopOrchestrator({
       buildDecisionContext: async () => base.decision_context,
       diagnose: async () => base.diagnosis,
@@ -937,27 +936,11 @@ describe("read-only closed-loop orchestration", () => {
         candidates: [candidate],
         assessments: [v1Assessment(candidate)],
       }),
-      persistDraft: async (experiment) => {
-        persisted.push(experiment);
-        return experiment;
-      },
     });
 
-    const result = await orchestrator.run(orchestratorInput());
-
-    expect(result.status).toBe("DRAFT_PERSISTED");
-    expect(persisted).toHaveLength(1);
-    expect(result.ledger_experiment_id).toBe(
-      (persisted[0] as { experiment_id: string }).experiment_id,
+    await expect(orchestrator.run(orchestratorInput())).rejects.toThrow(
+      /v0 DRAFT persistence is retired/u,
     );
-    expect(result.decision_evidence_bundle_hash).toBe(base.decision_context.provenance.bundle_hash);
-    expect(result.diagnosis_hash).toBe(base.diagnosis.diagnosis.diagnosis_hash);
-    expect(result.draft_only).toBe(true);
-    expect(result.action_authorized).toBe(false);
-    expect(result.spend_authorized).toBe(false);
-    expect(result.publish_authorized).toBe(false);
-    expect(result.lesson_promotion_authorized).toBe(false);
-    expect(isDeepFrozen(result)).toBe(true);
   });
 
   it("returns a block and performs no Ledger write when planner evidence diverges", async () => {
@@ -986,9 +969,18 @@ describe("read-only closed-loop orchestration", () => {
     expect(persistDraft).not.toHaveBeenCalled();
   });
 
-  it("rejects a persistence receipt whose Product pin differs from the planned draft", async () => {
+  it("does not allow an injected legacy writer to revive v0 persistence", async () => {
     const base = validInput();
     const candidate = validCandidate(base.diagnosis);
+    const persistDraft = vi.fn(async (experiment) => {
+      const definition = structuredClone(experiment) as Record<string, unknown>;
+      delete definition.state;
+      delete definition.state_history;
+      delete definition.definition_hash;
+      const contextPins = definition.context_pins as Record<string, unknown>;
+      contextPins.product_context_hash = "9".repeat(64);
+      return createExperiment(experimentDefinitionSchema.parse(definition));
+    });
     const orchestrator = createReadOnlyClosedLoopOrchestrator({
       buildDecisionContext: async () => base.decision_context,
       diagnose: async () => base.diagnosis,
@@ -996,18 +988,13 @@ describe("read-only closed-loop orchestration", () => {
         candidates: [candidate],
         assessments: [v1Assessment(candidate)],
       }),
-      persistDraft: async (experiment) => {
-        const definition = structuredClone(experiment) as Record<string, unknown>;
-        delete definition.state;
-        delete definition.state_history;
-        delete definition.definition_hash;
-        const contextPins = definition.context_pins as Record<string, unknown>;
-        contextPins.product_context_hash = "9".repeat(64);
-        return createExperiment(experimentDefinitionSchema.parse(definition));
-      },
+      persistDraft,
     });
 
-    await expect(orchestrator.run(orchestratorInput())).rejects.toThrow(/does not match/u);
+    await expect(orchestrator.run(orchestratorInput())).rejects.toThrow(
+      /v0 DRAFT persistence is retired/u,
+    );
+    expect(persistDraft).not.toHaveBeenCalled();
   });
 
   it("rejects a diagnosis from another evidence bundle before proposing or persisting", async () => {

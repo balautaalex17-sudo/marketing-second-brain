@@ -5,12 +5,10 @@ import { z } from "zod";
 import {
   deepFreeze,
   experimentDefinitionSchema,
-  isDeepFrozen,
   type DeepReadonly,
   type ExperimentRecord,
 } from "../../experiment-ledger/v0";
 import { createExperiment, verifyExperimentRecord } from "../../experiment-ledger/v0/experiment";
-import { persistExperimentLedgerExperiment } from "../../experiment-ledger/v0/persistence-service";
 import {
   createExperimentPlanV1,
   type ExperimentCandidateAssessmentV1,
@@ -53,6 +51,7 @@ export interface ReadOnlyClosedLoopDependencies {
     readonly decision_context: DecisionEvidenceBundle;
     readonly diagnosis: DecisionEvidenceGrowthDiagnosis;
   }) => ClosedLoopCandidateProposal | Promise<ClosedLoopCandidateProposal>;
+  /** @deprecated v0 persistence is retired; use the v1 atomic-precondition adapter. */
   readonly persistDraft?: (
     experiment: DeepReadonly<ExperimentRecord>,
   ) => Promise<DeepReadonly<ExperimentRecord>>;
@@ -109,7 +108,6 @@ function finalize(
 export function createReadOnlyClosedLoopOrchestrator(dependencies: ReadOnlyClosedLoopDependencies) {
   const buildContext = dependencies.buildDecisionContext ?? buildDecisionEvidenceBundle;
   const diagnose = dependencies.diagnose ?? projectDecisionEvidenceBundleForGrowthDiagnosis;
-  const persistDraft = dependencies.persistDraft ?? persistExperimentLedgerExperiment;
 
   return Object.freeze({
     async run(rawInput: unknown): Promise<DeepReadonly<ReadOnlyClosedLoopResult>> {
@@ -178,24 +176,9 @@ export function createReadOnlyClosedLoopOrchestrator(dependencies: ReadOnlyClose
         throw new Error("Closed-loop Ledger draft failed immutable contract verification.");
       }
       assertPinnedChain(bundle, diagnosis, experiment);
-      const persisted = await persistDraft(experiment);
-      if (
-        !isDeepFrozen(persisted) ||
-        !verifyExperimentRecord(persisted) ||
-        persisted.state !== "DRAFT" ||
-        persisted.experiment_id !== experiment.experiment_id ||
-        persisted.definition_hash !== experiment.definition_hash
-      ) {
-        throw new Error("Closed-loop persistence receipt does not match the immutable DRAFT.");
-      }
-
-      return finalize({
-        ...common,
-        status: "DRAFT_PERSISTED",
-        ledger_experiment_id: persisted.experiment_id,
-        ledger_definition_hash: persisted.definition_hash,
-        blocked_reason_codes: [],
-      });
+      throw new Error(
+        "Closed-loop v0 DRAFT persistence is retired; use v1 with an atomic authoritative-precondition adapter.",
+      );
     },
   });
 }

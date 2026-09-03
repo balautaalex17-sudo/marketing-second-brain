@@ -25,11 +25,13 @@ production-approved.
   DRAFT-only write. The production atomic adapter remains an external database task.
 - [x] Add bounded persistent local observability and fixed dashboard/SLO projections.
 - [x] Rerun the complete integrated repository gate after the Terra review fixes. The final run
-  passed 76/76 Vitest files, 816/816 tests, explicit Node
+  passed 76/76 Vitest files, 817/817 tests, explicit Node
   suites, documentation, formatting, lint, strict TypeScript, validators, and the 16-page production
   build.
-- [ ] Complete the reserved final Luna regression review and Terra readiness review; the first Terra
-  architecture review found no HIGH/CRITICAL defect and four fixed MEDIUM gaps.
+- [x] Complete the reserved final Luna regression review. It found no HIGH/CRITICAL defect and two
+  fixed MEDIUM gaps: unresolved/partially eligible retrieval overlays and legacy v0 default writing.
+- [ ] Complete the reserved Terra readiness review; the first Terra architecture review found no
+  HIGH/CRITICAL defect and four fixed MEDIUM gaps.
 - [ ] Apply the current migration and run pgTAP 142, RLS/runtime, generated-type, advisor, and
   two-session concurrency gates in an approved PostgreSQL environment.
 - [ ] Execute authorized live provider, human-label, customer, production telemetry, and

@@ -12,7 +12,7 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
   roles, explicit evidence eligibility, bounded relationship/qualification/contradiction selection,
   and a machine-readable stage-level failure registry. Frozen evidence and rubrics remain unchanged.
   Professional critical recall reaches 51.99%, while guardrailed critical, qualification,
-  relationship, and contradiction recall reach 35.57%, 44.92%, 56.67%, and 66.67%. These remain
+  relationship, and contradiction recall reach 35.57%, 34.76%, 36.67%, and 66.67%. These remain
   failures against the requested targets; model comparisons are unexecuted.
 - Executed all 120 controlled Product fixtures in headless Chromium 151 with external networking
   disabled. Added Unicode/tag-fragment injection normalization, contradiction classification and
@@ -31,8 +31,15 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
   secret resolution is ownership-bound, provider record UUIDs are tenant/business-scoped,
   Professional overlays inherit referenced-evidence eligibility, and closed-loop persistence now
   requires a matching atomic-precondition receipt with no non-conditional production default.
-- Passed the complete post-review gate: 76 Vitest files and 816 tests, every explicit Node suite,
+- Passed the complete post-review gate: 76 Vitest files and 817 tests, every explicit Node suite,
   documentation, formatting, lint, strict TypeScript, validators, and the 16-page production build.
+- Final Luna review reproduced no HIGH/CRITICAL defect and two MEDIUM gaps. Retrieval overlays now
+  fail closed on any unresolved reference, require route and purpose-rights eligibility, and enforce
+  explicit strong-claim/conflict links. This truthfully lowers qualification recall to 34.76% and
+  relationship recall to 36.67%. The legacy v0 loop is planning-only and cannot call a default or
+  injected writer; v1 is the sole decision-to-DRAFT contract.
+- Added tenant/business scope to Meta M0 record UUIDs, completing the same collision prevention
+  already applied to GA4 and Stripe.
 
 ## 2026-09-02
 

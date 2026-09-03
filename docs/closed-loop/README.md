@@ -2,7 +2,8 @@
 
 ## Boundary
 
-The original v0 orchestrator remains available. The v1 server-only orchestrator coordinates:
+The original v0 orchestrator remains available only for fail-closed planning compatibility; its
+DRAFT persistence path is retired. The v1 server-only orchestrator coordinates:
 
 ```text
 authenticated Decision Context

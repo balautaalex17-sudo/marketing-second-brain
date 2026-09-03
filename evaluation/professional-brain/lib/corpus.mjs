@@ -7,6 +7,12 @@ const baseData = path.join(repositoryRoot, "data", "marketing-core-v0.3-candidat
 const overlayData = path.join(repositoryRoot, "data", "marketing-core-v0.3.1-candidate");
 const rawIndexExclusion =
   /(?:evaluation|held[_-]?out|scenario|retrieval|search[_-]?quer|challenge|control|rubric|exam|release[_-]?(?:gate|decision)|rollback)/iu;
+const benchmarkPurposeRightsStates = new Set([
+  "REFERENCE_ONLY",
+  "LICENSED",
+  "PUBLIC_DOMAIN",
+  "FIRST_PARTY",
+]);
 
 const preferredIdFields = [
   "record_id",
@@ -415,6 +421,11 @@ export async function loadCorpus() {
   }
   const withFrozenSearchText = (node) => ({
     ...node,
+    benchmark_purpose_rights_allowed:
+      node.rights_allowed === true ||
+      benchmarkPurposeRightsStates.has(
+        String(node.evidence_profile?.rights_status ?? node.rights_status ?? "").toUpperCase(),
+      ),
     benchmark_search_text: originalRecordIds(node)
       .map((recordId) => rawTextByRecordId.get(recordId))
       .filter(Boolean)

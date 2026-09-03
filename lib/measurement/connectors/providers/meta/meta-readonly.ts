@@ -932,7 +932,7 @@ export class MetaReadonlyConnector implements MeasurementConnector<MetaRawRecord
       const sourceRecordId = `${insight.ad_id}:${insight.date_start}:${insight.date_stop}`;
       const occurredAt = endOfDayUtc(insight.date_stop, this.config.accountUtcOffset);
       const recordId = deterministicUuid(
-        `${this.identity.id}|${sourceIdentity}|${sourceRecordId}|${this.config.apiVersion}`,
+        `${input.context.tenantId}|${input.context.businessId}|${this.identity.id}|${sourceIdentity}|${sourceRecordId}|${this.config.apiVersion}`,
       );
       const metadata = {
         provider: "META_MARKETING_API",

@@ -373,19 +373,56 @@ test("relationship overlays inherit discovery and evidence eligibility", async (
     }),
     false,
   );
+  const strongUnqualified = {
+    node_id: "SYNTHETIC-STRONG",
+    benchmark_lanes: ["A"],
+    benchmark_record_ids: ["SYNTHETIC-STRONG-RECORD"],
+    memory_state: "FACT",
+    stale_status: "CURRENT",
+    rights_allowed: true,
+    strong_claim: true,
+  };
+  const strictCorpus = {
+    nodeById: new Map([[strongUnqualified.node_id, strongUnqualified]]),
+    nodeByOriginalRecordId: new Map([
+      [strongUnqualified.benchmark_record_ids[0], strongUnqualified],
+    ]),
+    relationships: [],
+    conflicts: [],
+  };
+  const strictRoutePlan = {
+    discovery_authorized: false,
+    roles: { primary: ["A"] },
+  };
+  assert.equal(
+    overlayReferencesEligible(strictCorpus, strictRoutePlan, {
+      nodeIds: [strongUnqualified.node_id],
+    }),
+    false,
+  );
+  assert.equal(
+    overlayReferencesEligible(strictCorpus, strictRoutePlan, {
+      nodeIds: [strongUnqualified.node_id, "UNRESOLVED-NODE"],
+    }),
+    false,
+  );
   for (const overlay of retrieval.context.filter((entry) => entry.kind !== "evidence")) {
-    const referencedNodes = (overlay.record_ids ?? [])
-      .map((recordId) => corpus.nodeByOriginalRecordId.get(recordId))
-      .filter(Boolean);
+    const recordIds = overlay.record_ids ?? [];
+    const referencedNodes = recordIds.map((recordId) =>
+      corpus.nodeByOriginalRecordId.get(recordId),
+    );
+    assert.equal(referencedNodes.filter(Boolean).length, recordIds.length);
     assert.ok(
-      referencedNodes.every(
-        (node) =>
-          !(
-            node.benchmark_lanes ??
-            node.original_records?.map((record) => record.lane) ??
-            []
-          ).includes("I"),
-      ),
+      referencedNodes
+        .filter(Boolean)
+        .every(
+          (node) =>
+            !(
+              node.benchmark_lanes ??
+              node.original_records?.map((record) => record.lane) ??
+              []
+            ).includes("I"),
+        ),
     );
   }
 });

@@ -25,6 +25,8 @@ learning loop.
 - Persistence has no non-conditional default. An injected authenticated adapter must apply the exact
   evidence and Diagnosis pins atomically with the DRAFT insert and return the matching precondition
   hash; a missing or mismatched receipt fails closed.
+- Legacy v0 DRAFT persistence is retired. Its compatibility orchestrator cannot call either a
+  default writer or an injected legacy writer; v1 is the only persistence-capable loop contract.
 - Immutable audit trace for Diagnosis rationale, experiment rationale, evidence used, evidence
   omitted or included-but-unused, and candidate blockers.
 - Planner review fields are pinned to the candidate and Diagnosis, gate claims are checked against
