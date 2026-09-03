@@ -2,6 +2,32 @@
 
 All meaningful changes to the permanent project workspace are recorded here. Dates use ISO 8601.
 
+## 2026-09-03
+
+### Read-only evidence and identity hardening
+
+- Verified remote `main` at `952495b918d425c3363db937e42a7e02fb8ef0af`, a descendant of the
+  supplied `a1b4620d` lineage, before creating the local integration candidate.
+- Hardened Professional retrieval with query-first intent decomposition, authoritative frozen route
+  roles, explicit evidence eligibility, bounded relationship/qualification/contradiction selection,
+  and a machine-readable stage-level failure registry. Frozen evidence and rubrics remain unchanged.
+  Professional critical recall reaches 51.99%, while guardrailed critical, qualification,
+  relationship, and contradiction recall reach 35.57%, 44.92%, 56.67%, and 66.67%. These remain
+  failures against the requested targets; model comparisons are unexecuted.
+- Executed all 120 controlled Product fixtures in headless Chromium 151 with external networking
+  disabled. Added Unicode/tag-fragment injection normalization, contradiction classification and
+  false-positive measurement, and evaluator/generator hashes. Controlled metrics pass, but the
+  pages and labels remain template-coupled synthetic evidence.
+- Closed provider connection/account identity gaps, refresh-replay acceptance, cursor cycles,
+  swallowed typed errors, and lost staging quality signals across the read-only GA4 and Stripe
+  paths plus the shared OAuth/credential boundary. Meta remains simulator-only; no live provider was
+  contacted.
+- Hardened Planner review semantics and closed-loop freshness. The server now rejects review claims
+  that do not match the chosen hypothesis/evidence/metrics and re-reads and re-diagnoses authoritative
+  context immediately before the only permitted immutable Ledger `DRAFT` write.
+- Preserved all authority boundaries: no deployment, spend, publication, campaign mutation,
+  result submission, global lesson promotion, credential fabrication, or customer-outcome claim.
+
 ## 2026-09-02
 
 ### Read-only production engineering cycle

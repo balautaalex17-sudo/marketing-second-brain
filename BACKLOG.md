@@ -4,31 +4,34 @@ Items are ordered within each section. Moving an item requires updating `STATE.m
 
 ## CURRENT READ-ONLY PRODUCTION CYCLE
 
-Local integration branch `integrate/read-only-production-v2-20260902` is based on remote `main`
-`96cf51eb84b2e6df8268581c81895d236e5c300a`. It is not pushed, deployed, or production-approved.
+Local integration branch `integrate/read-only-production-v3-20260903` is based on verified remote
+`main` `952495b918d425c3363db937e42a7e02fb8ef0af`. It is not pushed, deployed, or
+production-approved.
 
-- [x] Integrate Professional retrieval v4 with unchanged frozen inputs, explicit failure taxonomy,
-  and reproducible outputs. Targets remain unmet: 49.50% Professional critical, 31.09% guardrailed
-  critical, and 40.04% qualification recall.
-- [x] Add realistic Product extraction v2 with 120 template-derived controlled labels, 10 business types,
-  15 structures, 30 adversarial cases, 367 facts, and 50 dynamic checks.
-- [x] Add server-only provider credential/callback boundaries and injected GA4, Stripe, and Meta
-  sandbox HTTP transports without credentials or network execution.
+- [x] Harden Professional retrieval v4 with boundary-aware decomposition, authoritative route roles,
+  evidence eligibility, qualification/relationship/contradiction budgeting, and a machine-readable
+  miss registry without changing frozen rubrics or evidence. Targets remain unmet: 51.99%
+  Professional critical and 35.57% guardrailed critical recall; only 22/40 query probes match.
+- [x] Execute realistic Product extraction v2 over all 120 controlled fixtures in Chromium with
+  external networking disabled; retain the explicit template-coupled label limitation.
+- [x] Bind server-only provider credentials, callbacks, cursors, pages, and refreshes to exact
+  tenant/business/connection/account identity, with typed failure and quality-signal preservation.
 - [x] Add deny-all direct-write policies for all six Experiment Ledger tables and expand the source
   pgTAP plan to 142 assertions.
 - [x] Add 120-case Diagnosis v2, 130-case Planner v2, and exact selected-candidate-to-Ledger-draft
   identity verification.
-- [x] Add closed-loop v1 exact evidence-chain verification, immutable trace output, ten tamper classes,
-  and DRAFT-only observability events.
+- [x] Harden the closed loop with deep-frozen diagnosis input, fixed freshness ceilings, semantic
+  Planner review validation, and an authoritative re-read/re-diagnosis immediately before the
+  DRAFT-only write.
 - [x] Add bounded persistent local observability and fixed dashboard/SLO projections.
-- [x] Run the complete final repository gate: 76/76 Vitest files, 801/801 tests, explicit Node suites,
-  documentation, formatting, lint, strict TypeScript, validators, and the 16-page production build pass.
-- [x] Complete Luna and Terra adversarial reviews; repair the Product evidence-integrity HIGH, the
-  Planner audit-lineage MEDIUM, and the nested identity defense-in-depth finding. No unresolved HIGH
-  or CRITICAL source defect was reproduced after fixes.
+- [x] Run the complete integrated repository gate: 76/76 Vitest files, 812/812 tests, explicit Node
+  suites, documentation, formatting, lint, strict TypeScript, validators, and the 16-page production
+  build pass. Rerun after any final-review code fix.
+- [ ] Complete the reserved final Luna regression review and two Terra architecture/readiness reviews;
+  reproduce every HIGH/CRITICAL finding before changing code.
 - [ ] Apply the current migration and run pgTAP 142, RLS/runtime, generated-type, advisor, and
   two-session concurrency gates in an approved PostgreSQL environment.
-- [ ] Execute authorized live provider, human-label, customer, browser, production telemetry, and
+- [ ] Execute authorized live provider, human-label, customer, production telemetry, and
   real-outcome evaluation.
 - [ ] Create a separately authored held-out Product extraction corpus; keep its labels outside the
   fixture generator and freeze them before extractor evaluation.
@@ -39,7 +42,7 @@ Local integration branch `integrate/read-only-production-v2-20260902` is based o
 ## VERIFIED PHASE STATUS
 
 Historical phase state was verified on `main` at `eb834346d176525f21293aa03ca83c2e24ac0fef`
-on 2026-08-30. The current local cycle uses the newer `96cf51e` main baseline stated above.
+on 2026-08-30. The current local cycle uses the newer `952495b` main baseline stated above.
 
 The accepted tracks described below are integrated only on the current local integration branch.
 Remote `main` is unchanged. No push, pull request, GitHub run, tag, production deployment, or branch

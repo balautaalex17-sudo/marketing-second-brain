@@ -1,0 +1,95 @@
+# Read-only production evidence-hardening cycle
+
+**Date:** 2026-09-03
+
+**Integration branch:** `integrate/read-only-production-v3-20260903`
+
+**Verified remote main baseline:** `952495b918d425c3363db937e42a7e02fb8ef0af`
+
+**Final reviewed code commit:** PENDING_FINAL_REVIEW
+
+**Production deployment:** NO
+
+**Consequential authority:** DISABLED
+
+## Outcome
+
+This cycle closes reproduced provider-identity, credential-freshness, browser-extraction, Planner
+review, and pre-write context-race gaps. It also makes Professional retrieval routing and every
+deterministic miss more auditable. It does not meet the retrieval targets and does not add the live
+database, provider, customer, human, or production-operation evidence required for a pilot.
+
+No frozen Professional evidence or rubric was changed. No provider account was contacted. No
+campaign, spend, publication, production deployment, outcome, approval, or lesson promotion was
+created.
+
+## Evidence by track
+
+| Track | Executed evidence | Result | Boundary |
+| --- | --- | --- | --- |
+| Professional retrieval v4 | 98 scenarios, immutable and corrected rubrics, 40 inherited query probes, 1,125 machine-readable miss records | Professional critical 51.99%; guardrailed critical 35.57%; qualification 44.92%; relationship 56.67%; contradiction 66.67%; 22/40 probes | Targets fail; model answer/grader arms `NOT_EXECUTED` |
+| Product extraction realistic v2 | Chromium 151 rendered all 120 controlled pages with networking disabled | Precision, recall, injection recall, contradiction recall, hypothesis/unknown/locator/change/supersession accuracy 1.0; contradiction false-positive, unsupported-inference, and authority-leakage rates 0 | Template-derived pages and labels are coupled; no customer/open-web/generalization proof |
+| Read-only providers v3 | 84 focused simulator tests across GA4, Stripe, Meta, credentials, and callback boundaries | Exact tenant/business/connection/account binding, monotonic refresh, stale/cyclic cursor rejection, typed failure preservation, and quality-signal handoff pass | No live credential, account, request, quota, reconciliation, or revocation run |
+| Experiment Ledger | Existing source migration and 142-assertion pgTAP plan | No new database code in this cycle | Current migration, pgTAP, RLS, generated types, advisors, and multi-session concurrency `NOT_EXECUTED_ENVIRONMENT_BLOCKED` |
+| Growth Diagnostician | Existing 120 authored synthetic cases | No evidence change in this cycle | External validity, human labels, and real outcomes remain open |
+| Experiment Planner v2 | Existing 130 synthetic cases plus new semantic tamper and ranking checks | Review hypothesis/evidence/guardrails/invalidation/stopping/economic claims must match the selected candidate and authoritative evidence | Authored heuristic policy, not learned prediction; no execution authority |
+| Read-only closed loop | 35 focused Planner/loop tests on the feature branch | Missing/future Professional freshness, caller-widened freshness, review tampering, and pre-write authoritative drift fail closed | Only an immutable Ledger `DRAFT` may be written |
+| Observability | Existing bounded local JSONL backend and deterministic projections | No evidence change in this cycle | Production transport, dashboards, alert delivery, SLO owner, and on-call process remain external |
+| Human benchmark | Existing deterministic infrastructure | `PENDING_HUMAN_LABELS` | No fabricated human result or superiority claim |
+
+## Important regressions and limitations
+
+- Aggregate retrieval recall improves, but query-probe matches decrease from 25/40 to 22/40 under
+  the actual query-only route audit. This remains an engineering failure, not a cosmetic metric win.
+- The Product browser run proves that JavaScript-created DOM is exercised by the controlled harness.
+  It does not prove open-web or customer-page extraction because generator and labels remain coupled.
+- Provider implementations are sandbox-shaped but still simulator-only. Their production vault,
+  real OAuth lifecycle, quota behavior, schema drift, and reconciliation are unproved.
+- Historical nonproduction database evidence is valid only for its exact older commit/migration
+  boundary. It does not verify the current Ledger hardening migration.
+
+## Security/advisor disposition
+
+The detailed current accounting is in
+`reports/security/PRODUCTION_READINESS_2026-09-03.md`. Source inspection found no reproduced
+HIGH/CRITICAL defect in the integrated cycle before independent final review. That is not a live
+database, penetration, dependency, or production-security sign-off.
+
+## Verification state before final review
+
+| Check | Result |
+| --- | --- |
+| Retrieval branch full check | PASS: 76 Vitest files, 801 tests, explicit Node suites, typecheck, lint, docs, validators, build |
+| Product controlled browser | PASS: 120/120 pages; no external requests; no authority violations |
+| Provider focused suite | PASS: 6 files, 84 tests |
+| Planner/closed-loop focused suite | PASS: 35 tests |
+| Combined post-integration check | PASS: 76 Vitest files, 812 tests, explicit Node suites, docs, formatting, lint, strict TypeScript, validators, 16-page build |
+| Current PostgreSQL reset/migrations/pgTAP/RLS/concurrency/advisors | NOT EXECUTED |
+| Authorized model benchmark | NOT EXECUTED |
+| Live provider sandboxes | NOT EXECUTED |
+| Customer Product extraction and independent human labels | NOT EXECUTED |
+
+## External gates
+
+1. Provide an approved PostgreSQL/Supabase test runtime and pass reset, migrations, pgTAP, runtime
+   RLS/erasure, generated-type comparison, advisors, and the real multi-session Ledger harness.
+2. Approve GA4 and Stripe sandbox connections, the durable secret store, data owner, and
+   business-specific Measurement definitions; retain secret-free verification receipts.
+3. Freeze an independently authored Product corpus and run one consented customer-page extraction
+   with human review.
+4. Approve a model/grader configuration and materially improve Professional retrieval before the
+   customer pilot.
+5. Approve production telemetry transport, access/retention/deletion policy, alerts, SLO owner,
+   incident response, and remote release protection.
+
+## Readiness
+
+```yaml
+engineering_completion_percent: PENDING_FINAL_REVIEW
+read_only_production_readiness_percent: PENDING_FINAL_REVIEW
+whole_original_autonomous_vision_percent: PENDING_FINAL_REVIEW
+verdict: PENDING_FINAL_REVIEW
+ready_for_real_business_read_only_pilot: NO
+ready_for_controlled_execution: NO
+ready_for_autonomous_execution: NO
+```

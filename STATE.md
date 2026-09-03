@@ -1,25 +1,25 @@
 # Project State
 
-**Last updated:** 2026-09-02
-**Project stage:** A stronger production-oriented read-only source candidate is integrated locally. It includes Professional retrieval v4, realistic Product extraction v2, provider sandbox transports, Ledger direct-write RLS hardening, Diagnosis and Planner v2, a verified server-only DRAFT loop, and bounded local observability
-**Implementation status:** The complete local gate passes 76/76 Vitest files and 801/801 tests, all explicit Node suites, documentation, formatting, lint, strict TypeScript, validators, and the production build with 16 generated pages. The current Ledger migration has not been applied because no usable Docker/PostgreSQL runtime is available. Live providers, customer/browser evidence, human labels, current pgTAP/RLS/concurrency evidence, production telemetry, deployment, and consequential actions remain disabled or unexecuted
-**Current source of truth:** Remote `main` remains `96cf51eb84b2e6df8268581c81895d236e5c300a`. The new work exists only on local branch `integrate/read-only-production-v2-20260902`; it has not been pushed, deployed, or production-approved
+**Last updated:** 2026-09-03
+**Project stage:** A reviewed production-shaped read-only source candidate is integrated locally. This cycle hardens Professional retrieval routing and miss diagnosis, executes the 120-page controlled Product suite in Chromium, binds read-only providers to exact connection identity, and revalidates authoritative inputs immediately before the only permitted Ledger `DRAFT` write
+**Implementation status:** The integrated gate passes 76/76 Vitest files and 812/812 tests, all explicit Node suites, documentation, formatting, lint, strict TypeScript, validators, and the production build with 16 generated pages. The controlled Chromium suite renders all 120 Product fixtures. The current Ledger migration still cannot be applied because no usable Docker/PostgreSQL runtime is available. Live providers, customer pages, independent Product labels, human labels, current pgTAP/RLS/concurrency evidence, production telemetry, deployment, and consequential actions remain disabled or unexecuted
+**Current source of truth:** Remote `main` is `952495b918d425c3363db937e42a7e02fb8ef0af`, verified before work and confirmed as a descendant of `a1b4620da9b7c56a20c7b23765747c37f62b7514`. The new work exists only on local branch `integrate/read-only-production-v3-20260903`; it has not been pushed, deployed, or production-approved
 
 ## Current position
 
-The latest 2026-09-02 cycle adds safe but inadequate retrieval gains, a 120-document controlled
-Product benchmark, source-realistic provider sandbox transports, deny-all direct-write Ledger RLS,
-120-case Diagnosis v2, 130-case Planner v2, an exact identity-verified DRAFT loop, and a bounded
-persistent local observability backend. During integration, a cross-layer Planner defect was fixed:
-v2 could label one selected candidate while carrying another candidate's v1 Ledger draft.
+The 2026-09-03 cycle closes reproduced identity and freshness defects without expanding authority.
+Provider operations are now bound to exact tenant, business, connection, account, opaque credential,
+and monotonic credential revision. The closed loop deep-freezes and semantically validates its
+diagnosis and review, then re-reads authoritative context and re-diagnoses immediately before its
+only permitted write. The Product benchmark now has real controlled-browser execution, stronger
+Unicode/tag-fragment injection handling, and contradiction false-positive measurement.
 
 The orchestrator may persist only an immutable Ledger `DRAFT`; it cannot approve, execute, spend,
 publish, mutate campaigns, submit outcomes, or promote lessons. Professional critical recall is only
-49.50%, guardrailed critical recall 31.09%, and qualification recall 40.04%. No claim of live
-superiority, production readiness, or real business impact is supported. The final independent hard
-judgment is 86% engineering completion, 46% read-only production readiness, and 38% of the whole
-autonomous vision, with verdict `NEEDS_MORE_ENGINEERING`. No unresolved HIGH or CRITICAL source
-defect was reproduced after the review fixes; this is not a production-security sign-off.
+51.99%; guardrailed critical, qualification, relationship, and contradiction recall are 35.57%,
+44.92%, 56.67%, and 66.67%. Query-only probes fall to 22/40 under the stricter actual-route audit.
+No claim of live superiority, production readiness, or real business impact is supported. Final
+percentages and review verdict remain pending the last independent architecture and release reviews.
 
 The product vision, governed second-brain architecture, memory states, experiment model, technical direction, evaluation approach, privacy rules, and development sequence are documented. The required documentation workspace was verified and committed in Phase 0.
 
@@ -74,10 +74,10 @@ no live customer/provider or production claim is supported.
 - **Measurement M0/M1/M2:** M0 CONTRACT COMPLETE; M1 and M2 NONPRODUCTION STAGING VERIFIED. The final local and GitHub offline gates pass 70 Vitest files and 761 tests. M1 hosted pgTAP passes 123/123 and final-boundary M2 pgTAP passes 15/15. Live providers and production import remain unauthorized.
 - **Decision Context and Growth Diagnostician:** DECISION CONTEXT 009 NONPRODUCTION STAGING VERIFIED; concrete authenticated read-only adapters, exact financial hash handling, and its 16/16 RLS/hash suite pass. Growth remains advisory source integration without live model/customer evidence or action authority.
 - **Experiment Ledger:** PREVIOUS NONPRODUCTION STAGING VERIFIED; CURRENT HARDENING NOT APPLIED. Historical 136/136 pgTAP evidence remains valid for its exact earlier migration boundary. The new policy source denies direct writes to all six Ledger tables and expands the pgTAP plan to 142, but current migration apply, RLS runtime, generated-type comparison, advisors, and the two-session harness are `NOT_EXECUTED_ENVIRONMENT_BLOCKED`. Actions and spend remain disabled.
-- **Connector conformance:** SYNTHETIC READ-ONLY PROVIDER CANDIDATE; GA4, Stripe, and Meta now have injected sandbox HTTP transports plus a server-only credential and OAuth callback boundary. Focused provider tests pass 78/78. No credential, network, authorized account, live pagination, reconciliation, or provider claim is supported.
-- **Product extraction Track C / Track H:** CONTROLLED V2 REGRESSION BENCHMARK PASSES; 120 template-derived synthetic rendered documents cover 10 business types, 15 structures, 30 adversarial cases, 367 facts, and 50 dynamic checks. Reported positive metrics are 1.0 with zero unsupported inference and authority leakage. Pages and labels share fixture templates, so independent held-out, customer, open-web, approved-browser, and production extraction evidence remains unexecuted.
-- **Professional Brain retrieval v4:** DETERMINISTIC RETRIEVAL ONLY; 25/40 query probes match across 98 scenarios. Professional critical recall is 49.50%; guardrailed critical recall 31.09%; qualification 40.04%; relationship 56.67%; contradiction 66.67%. Model comparisons are `NOT_EXECUTED`, targets remain badly unmet, and no superiority claim is supported.
-- **Diagnosis v2, Planner v2, and read-only closed loop:** ADVISORY SOURCE CANDIDATES; 120 Diagnosis and 130 Planner synthetic cases pass. Closed-loop v1 pins Product, Measurement, Professional, Diagnosis, Planner, Ledger draft, trace, and result identities and blocks ten tamper classes before write. It has no approval, transition, execution, spend, publishing, campaign, result-submission, or lesson-promotion port.
+- **Connector conformance:** SYNTHETIC READ-ONLY PROVIDER CANDIDATE; GA4, Stripe, and Meta retain injected sandbox HTTP transports and a server-only credential/OAuth boundary. The 84-test provider suite passes. V3 adds exact connection/account binding, cursor-cycle rejection, monotonic refresh rotation, typed-error preservation, and quality-signal handoff. No credential, network, authorized account, live pagination, reconciliation, or provider claim is supported.
+- **Product extraction Track C / Track H:** CONTROLLED V2 CHROMIUM REGRESSION BENCHMARK PASSES; Chromium 151 rendered all 120 template-derived synthetic documents with external network disabled. They cover 10 business types, 15 structures, 30 adversarial cases, 367 facts, and 50 dynamic checks. Reported positive metrics are 1.0 with zero contradiction false positives, unsupported inference, and authority leakage. Pages and labels share fixture templates, so independent held-out, customer, open-web, and production extraction evidence remains unexecuted.
+- **Professional Brain retrieval v4:** DETERMINISTIC RETRIEVAL ONLY; 22/40 query probes match across 98 scenarios under the actual-route audit. Professional critical recall is 51.99%; guardrailed critical recall 35.57%; qualification 44.92%; relationship 56.67%; contradiction 66.67%. A machine-readable registry classifies every deterministic miss. Model comparisons are `NOT_EXECUTED`, targets remain badly unmet, and no superiority claim is supported.
+- **Diagnosis v2, Planner v2, and read-only closed loop:** ADVISORY SOURCE CANDIDATES; the existing 120 Diagnosis and 130 Planner synthetic cases remain the evidence base. Planner review claims must now match the selected hypothesis, evidence, metric guards, invalidation, stop conditions, observed retention, financial coverage, and Product conflicts. The loop re-reads and re-diagnoses immediately before its only DRAFT write. It has no approval, transition, execution, spend, publishing, campaign, result-submission, or lesson-promotion port.
 - **Launch, human review, evaluation, and observability:** the launch pack remains `DRAFT_OPEN_DECISIONS`; the review pack remains `OPEN_UNSIGNED` with `HOLD_NO_PRODUCTION_RELEASE`; human-assisted evaluation is `PENDING_HUMAN_LABELS`. Observability has bounded persistent local JSONL storage and deterministic dashboard/SLO projections, but no approved production telemetry backend, dashboard, alert delivery, or SLO ownership.
 
 ## First engineering milestone
@@ -99,8 +99,8 @@ No external marketing source ingestion belongs in this milestone.
 - GitHub `main` does not enforce the required offline and database checks through branch protection, although both contexts passed on pull request #2 in final run `33381353961`. GitHub reported that a saved rule would not be enforced on this private personal repository until it moves to a Team or Enterprise organization, so the user chose not to save an ineffective rule.
 - The staging advisor rerun retains 56 authenticated `SECURITY DEFINER` warnings, one no-policy informational finding, 41 unindexed foreign keys, and 80 unused indexes. These need explicit production disposition rather than silent suppression.
 - `experiment_ledger_private.mutation_authorizations` is outside the API schema and has direct privileges revoked, but RLS is disabled; a reviewed defense-in-depth migration remains open.
-- Product extraction clears a much larger controlled v2 fixture, but an approved browser runtime, live networking, customer pages, and open-web false-positive/recall behavior remain untested.
-- Professional critical and qualification recall remain far below the requested targets; v4's small gains do not establish model or real-answer quality.
+- Product extraction clears the larger controlled v2 fixture in Chromium, but its pages and labels are template-coupled; live networking, independent labels, customer pages, and open-web false-positive/recall behavior remain untested.
+- Professional critical and qualification recall remain far below the requested targets; v4's routing and audit improvements do not establish model or real-answer quality, and only 22/40 query probes match.
 - Decision Context and the earlier Ledger boundary have staging evidence, but the current Ledger policies, Growth, Planner, connectors, observability, and the closed-loop outcome path have no current live database/provider/model/customer evidence.
 - Attribution requirements are not yet specified at event level.
 - Measurement M0 does not prove database enforcement or real provider retry, drift, latency, reconciliation, and source-health behavior.

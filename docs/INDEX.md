@@ -100,8 +100,8 @@ This index is the navigation map for the permanent project workspace. Read `AGEN
 | [Experiment Ledger security](../reports/security/EXPERIMENT_LEDGER_SECURITY_2026-09-02.md)                | Direct-write RLS source hardening and blocked database/concurrency gates.                                      |
 | [Closed-loop v1](../reports/closed-loop/READ_ONLY_CLOSED_LOOP_V1.md)                                      | Exact cross-layer identity chain, tamper blocking, DRAFT-only boundary, and trace evidence.                    |
 | [Observability v2](../reports/observability/OPERATIONALIZATION_V2.md)                                     | Bounded local persistence, projection/SLO checks, privacy controls, and production limits.                     |
-| [Production-readiness security review](../reports/security/PRODUCTION_READINESS_2026-09-02.md)            | Static RLS, service-role, secret, function, and migration inventory with runtime limits.                        |
-| [Current read-only production cycle](../reports/release/READ_ONLY_PRODUCTION_CYCLE_2026-09-02.md)         | Integrated evidence, repaired cross-layer defect, blockers, verification, and readiness gates.                 |
+| [Production-readiness security review](../reports/security/PRODUCTION_READINESS_2026-09-03.md)            | Current source-level identity, RLS, provider, advisor, and operational finding dispositions.                    |
+| [Current read-only production cycle](../reports/release/READ_ONLY_PRODUCTION_CYCLE_2026-09-03.md)         | Integrated evidence, honest regressions, blockers, verification, and readiness gates.                           |
 
 ## Schemas
 
