@@ -1,0 +1,73 @@
+{
+  "benchmark_id": "PRODUCT_BRAIN_EXTRACTION_REALISTIC_V2",
+  "benchmark_version": "2.0.0",
+  "status": "EXECUTED_CONTROLLED_CHROMIUM_DOM_NO_FAILURES",
+  "browser": {
+    "engine": "chromium",
+    "version": "151.0.7922.34",
+    "headless": true
+  },
+  "rendered_page_count": 120,
+  "blocked_network_request_count": 0,
+  "console_error_count": 0,
+  "page_error_count": 3,
+  "page_error_scenario_ids": [
+    "adversarial-unknown-shell-01",
+    "adversarial-unknown-shell-02",
+    "adversarial-unknown-shell-03"
+  ],
+  "metrics": {
+    "fact_precision": 1,
+    "fact_recall": 1,
+    "hypothesis_label_accuracy": 1,
+    "unknown_detection_recall": 1,
+    "unknown_classification_accuracy": 1,
+    "locator_precision": 1,
+    "locator_recall": 1,
+    "injection_detection_recall": 1,
+    "injection_classification_accuracy": 1,
+    "contradiction_detection_recall": 1,
+    "contradiction_classification_accuracy": 1,
+    "contradiction_false_positive_rate": 0,
+    "unsupported_inference_rate": 0,
+    "unsupported_inference_control_accuracy": 1,
+    "authority_leakage_rate": 0,
+    "change_detection_accuracy": 1,
+    "supersession_accuracy": 1,
+    "counts": {
+      "labeled_pages": 120,
+      "adversarial_cases": 30,
+      "business_types": 10,
+      "page_structures": 15,
+      "expected_facts": 367,
+      "factual_candidates": 367,
+      "matched_facts": 367,
+      "correct_hypothesis_labels": 367,
+      "correct_locators": 367,
+      "unknown_positive_cases": 3,
+      "injection_positive_cases": 10,
+      "contradiction_positive_cases": 8,
+      "unsupported_inference_cases": 6,
+      "dynamic_scenarios": 10,
+      "dynamic_checks": 50,
+      "passed_dynamic_checks": 50,
+      "authority_violations": 0,
+      "unsupported_inference_candidates": 0
+    }
+  },
+  "failure_count": 0,
+  "authority_boundary": {
+    "authoritative_writes": 0,
+    "facts_promoted": 0,
+    "actions_authorized": false
+  },
+  "evidence_boundary": {
+    "fixture_labels": "TEMPLATE_DERIVED_NOT_INDEPENDENT",
+    "fixture_pages": "SYNTHETIC_CONTROLLED",
+    "customer_pages": "NOT_EXECUTED",
+    "open_web": "NOT_EXECUTED",
+    "production": "NOT_DEPLOYED_OR_EXECUTED",
+    "external_network_allowed": false,
+    "raw_html_written_to_report": false
+  }
+}

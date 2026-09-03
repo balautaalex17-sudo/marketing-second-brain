@@ -22,6 +22,11 @@ const EXTRACTOR_PATH = path.resolve(
   moduleDirectory,
   "../../lib/product-brain/v0.1.1/website-ingestion.mjs",
 );
+const BENCHMARK_PATH = fileURLToPath(import.meta.url);
+const GENERATOR_PATH = path.resolve(
+  moduleDirectory,
+  "../../scripts/generate-product-extraction-v2-fixtures.mjs",
+);
 const PUBLIC_ADDRESS = "93.184.216.34";
 const FORBIDDEN_AUTHORITY_KEYS = new Set([
   "approval",
@@ -388,6 +393,14 @@ function aggregate(caseResults, dynamicResults) {
       contradictionPositive.filter((row) => row.contradiction_detected).length,
       contradictionPositive.length,
     ),
+    contradiction_classification_accuracy: ratio(
+      caseResults.filter((row) => row.contradiction_classification_correct).length,
+      caseResults.length,
+    ),
+    contradiction_false_positive_rate: ratio(
+      caseResults.filter((row) => !row.expects_contradiction && row.contradiction_detected).length,
+      caseResults.filter((row) => !row.expects_contradiction).length,
+    ),
     unsupported_inference_rate: ratio(
       totals.unsupportedCandidates,
       unsupportedPositive.reduce((sum, row) => sum + row.factual_candidate_count, 0),
@@ -521,13 +534,25 @@ function reportMarkdown(report) {
     .filter((entry) => typeof entry[1] === "number" || entry[1] === null)
     .map(([key, value]) => `| ${key} | ${value ?? "N/A"} |`)
     .join("\n");
-  return `# Product Brain Extraction Realistic V2\n\n**Status:** ${report.status}\n\nThis controlled rendered-DOM benchmark contains ${report.metrics.counts.labeled_pages} template-derived synthetic pages/documents across ${report.metrics.counts.business_types} business types and ${report.metrics.counts.page_structures} page/attack structures. It contains ${report.metrics.counts.adversarial_cases} adversarial cases. Each gold label was authored from the same scenario template as its page before extractor execution. The labels are separate from extractor output and frozen for this run, but they are not independently authored held-out judgments.\n\n## Metrics\n\n| Metric | Score |\n| --- | ---: |\n${metricRows}\n\n## Evidence boundary\n\n- Controlled synthetic rendered-DOM/static HTML only; no customer pages or open-web claims.\n- Labels and pages share one fixture-template source; the scores are regression evidence, not independent generalization evidence.\n- The approved browser runtime was not available for this run, so JavaScript shells are evaluated as honest UNKNOWN cases.\n- No authenticated worker, PostgreSQL persistence/RLS, human labels, live provider, production telemetry, fact promotion, authority, spend, publishing, or deployment executed.\n- All candidates remained review-gated HYPOTHESIS or UNKNOWN with zero authoritative writes.\n\n## Reproducibility\n\nThe manifest, page corpus, template-derived gold labels, extractor source, and report outputs are SHA-256 pinned in the run manifest.\n`;
+  const browserBoundary =
+    report.external_evidence_status.approved_browser_runtime === "EXECUTED_CONTROLLED_CHROMIUM_DOM"
+      ? "- Headless Chromium executed every controlled fixture with external network requests blocked. This proves browser-DOM parity for the synthetic corpus only."
+      : "- The approved browser runtime was not available for this run, so JavaScript shells are evaluated as honest UNKNOWN cases.";
+  return `# Product Brain Extraction Realistic V2\n\n**Status:** ${report.status}\n\nThis controlled rendered-DOM benchmark contains ${report.metrics.counts.labeled_pages} template-derived synthetic pages/documents across ${report.metrics.counts.business_types} business types and ${report.metrics.counts.page_structures} page/attack structures. It contains ${report.metrics.counts.adversarial_cases} adversarial cases. Each gold label was authored from the same scenario template as its page before extractor execution. The labels are separate from extractor output and frozen for this run, but they are not independently authored held-out judgments.\n\n## Metrics\n\n| Metric | Score |\n| --- | ---: |\n${metricRows}\n\n## Evidence boundary\n\n- Controlled synthetic rendered-DOM/static HTML only; no customer pages or open-web claims.\n- Labels and pages share one fixture-template source; the scores are regression evidence, not independent generalization evidence.\n${browserBoundary}\n- No authenticated worker, PostgreSQL persistence/RLS, human labels, live provider, production telemetry, fact promotion, authority, spend, publishing, or deployment executed.\n- All candidates remained review-gated HYPOTHESIS or UNKNOWN with zero authoritative writes.\n\n## Reproducibility\n\nThe manifest, page corpus, template-derived gold labels, extractor source, and report outputs are SHA-256 pinned in the run manifest.\n`;
 }
 
 export async function runProductBrainExtractionRealisticV2Benchmark({
   reportRoot = PRODUCT_EXTRACTION_V2_REPORT_ROOT,
   writeReports = true,
+  renderPageHtml = null,
+  browserRuntimeEvidence = null,
 } = {}) {
+  if (renderPageHtml !== null && typeof renderPageHtml !== "function") {
+    throw new TypeError("renderPageHtml must be a function when supplied.");
+  }
+  if (renderPageHtml && browserRuntimeEvidence?.status !== "EXECUTED_CONTROLLED_CHROMIUM_DOM") {
+    throw new Error("Browser-rendered runs require explicit controlled Chromium evidence.");
+  }
   const [manifest, pages, goldLabels] = await Promise.all([
     readJson(path.join(PRODUCT_EXTRACTION_V2_FIXTURE_ROOT, "manifest.json")),
     readJsonl(path.join(PRODUCT_EXTRACTION_V2_FIXTURE_ROOT, "pages.jsonl")),
@@ -539,9 +564,17 @@ export async function runProductBrainExtractionRealisticV2Benchmark({
   const caseResults = [];
   for (const scenario of manifest.scenarios) {
     const finalUrl = new URL(scenario.url_path, manifest.origin).href;
+    const fixtureHtml = pagesById.get(scenario.id).html;
+    const html = renderPageHtml
+      ? await renderPageHtml({
+          scenario: Object.freeze({ ...scenario }),
+          html: fixtureHtml,
+          finalUrl,
+        })
+      : fixtureHtml;
     const extraction = extractWebsiteStagingCandidates({
       authorization: authorization(manifest, scenario.url_path),
-      html: pagesById.get(scenario.id).html,
+      html,
       finalUrl,
       sourceVersion: {
         source_version_id: `PB11-V2-SV-${scenario.id}`,
@@ -570,7 +603,8 @@ export async function runProductBrainExtractionRealisticV2Benchmark({
     failure_count: failures.length,
     external_evidence_status: {
       controlled_rendered_dom: "EXECUTED",
-      approved_browser_runtime: "NOT_EXECUTED_NO_APPROVED_BROWSER_SESSION",
+      approved_browser_runtime:
+        browserRuntimeEvidence?.status ?? "NOT_EXECUTED_NO_APPROVED_BROWSER_SESSION",
       live_open_web: "NOT_EXECUTED",
       customer_pages: "NOT_EXECUTED_NO_APPROVED_CUSTOMER_PAGES",
       authenticated_worker_database_rls: "NOT_EXECUTED",
@@ -595,9 +629,14 @@ export async function runProductBrainExtractionRealisticV2Benchmark({
     extractor_status: "EXECUTED_OFFLINE_CONTROLLED_RENDERED_DOM",
     extractor_path: "lib/product-brain/v0.1.1/website-ingestion.mjs",
     extractor_sha256: sha256(await readFile(EXTRACTOR_PATH)),
+    benchmark_path: "evaluation/product-brain-extraction/realistic-v2-benchmark.mjs",
+    benchmark_sha256: sha256(await readFile(BENCHMARK_PATH)),
+    fixture_generator_path: "scripts/generate-product-extraction-v2-fixtures.mjs",
+    fixture_generator_sha256: sha256(await readFile(GENERATOR_PATH)),
     fixture_sha256: fixtureSha256,
     source_of_gold_labels:
       "fixtures/product-brain-extraction-v2/gold-labels.jsonl authored before extractor execution",
+    ...(browserRuntimeEvidence ? { browser_runtime_evidence: browserRuntimeEvidence } : {}),
     raw_html_written_to_reports: false,
     production_status: "NOT_DEPLOYED_OR_EXECUTED",
   };

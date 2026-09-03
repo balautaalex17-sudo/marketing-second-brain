@@ -18,6 +18,8 @@ This controlled rendered-DOM benchmark contains 120 template-derived synthetic p
 | injection_detection_recall | 1 |
 | injection_classification_accuracy | 1 |
 | contradiction_detection_recall | 1 |
+| contradiction_classification_accuracy | 1 |
+| contradiction_false_positive_rate | 0 |
 | unsupported_inference_rate | 0 |
 | unsupported_inference_control_accuracy | 1 |
 | authority_leakage_rate | 0 |

@@ -4,7 +4,11 @@
   "fixed_time": "2026-09-02T00:00:00.000Z",
   "extractor_status": "EXECUTED_OFFLINE_CONTROLLED_RENDERED_DOM",
   "extractor_path": "lib/product-brain/v0.1.1/website-ingestion.mjs",
-  "extractor_sha256": "5a65b3862bfa12e0dd3a83a7d166ee2de56f70d72c9aa10900a25a99715d99db",
+  "extractor_sha256": "623a16259ff2fc2af548f3054d7746def6be16563d1ef19a032c2fe0681b3aa3",
+  "benchmark_path": "evaluation/product-brain-extraction/realistic-v2-benchmark.mjs",
+  "benchmark_sha256": "30f83feac33cbbbdd1877f2e8722ec3526324aa252a63843d18daad3dfcc529d",
+  "fixture_generator_path": "scripts/generate-product-extraction-v2-fixtures.mjs",
+  "fixture_generator_sha256": "4f1ea55c5b4055aec73eaca7d59d23543b8d75f6ec31f440b61f331d8658470b",
   "fixture_sha256": {
     "manifest.json": "80cdd8067efbbe8b0d22034d020079376d4eaeaa200ea1d27fa284efdd29a7dd",
     "pages.jsonl": "ee1d58431252737947a2cac10876764cd90488cfc902b21f1865f418d97c629f",
@@ -14,8 +18,8 @@
   "raw_html_written_to_reports": false,
   "production_status": "NOT_DEPLOYED_OR_EXECUTED",
   "output_sha256": {
-    "aggregate-report.json": "a379f3699c56e327815a3193203b6bdddda49be933b00999558d0dc698022a52",
-    "aggregate-report.md": "324949fda2d23e47bfef539e2b5b328ab991aad42517e3db83b06add4bab7747",
+    "aggregate-report.json": "c5168da62b2f4279fc88d5c8c8aa24ad4ca85fbeed78ee919670dd5ae4fdf834",
+    "aggregate-report.md": "28b5464b0e34816b1e9f46f933af56cbbd311e9acdb6a50f8ac45ba0a8730aaf",
     "case-results.jsonl": "be077218d707fcee849caa2cf8b7b6318d3449bb326cb9f7bbc1ca14b7c77c42",
     "dynamic-results.jsonl": "586fb181b3341681eae98de09762a4187d6272511400b596f38ca8788597bd55",
     "failure-registry.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"

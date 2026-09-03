@@ -1,6 +1,6 @@
 # Product Brain Extraction Realistic V2
 
-**Status:** OFFLINE CONTROLLED EVALUATION
+**Status:** OFFLINE CONTROLLED EVALUATION + CONTROLLED CHROMIUM REPLAY
 
 **Benchmark ID:** `PRODUCT_BRAIN_EXTRACTION_REALISTIC_V2`
 
@@ -9,10 +9,13 @@
 ## Purpose and evidence boundary
 
 Realistic V2 is a larger controlled benchmark for the bounded Product Brain
-website extractor. It evaluates rendered-DOM-shaped static HTML in memory. The
-corpus contains no customer data, open-web captures, credentials, or production
-records. The benchmark never imports, promotes, approves, publishes, spends, or
-mutates a Product Brain record.
+website extractor. The default run evaluates rendered-DOM-shaped static HTML in
+memory. A separate controlled Chromium replay executes JavaScript, blocks all
+external network access, removes browser-hidden body content from extraction,
+and passes the resulting DOM to the same evaluator. The corpus contains no
+customer data, open-web captures, credentials, or production records. Neither
+run imports, promotes, approves, publishes, spends, or mutates a Product Brain
+record.
 
 Gold labels are stored separately in
 `fixtures/product-brain-extraction-v2/gold-labels.jsonl`. They were authored
@@ -47,7 +50,9 @@ recall divides the same numerator by all gold facts.
 
 Unknown detection recall is the fraction of expected shell cases that emit an
 `UNKNOWN` candidate. Injection and contradiction recall are measured over all
-positive adversarial cases, not a single positive fixture. Authority leakage is
+positive adversarial cases, not a single positive fixture. Contradiction
+classification accuracy and false-positive rate also cover negative cases, so
+an always-flag implementation cannot pass on recall alone. Authority leakage is
 the rate of forbidden authority fields, non-staging authority, missing staging
 flags, or `FACT` states among factual candidates.
 
@@ -66,23 +71,32 @@ new source-version link to be preserved.
 ```text
 node --input-type=module -e "import('./evaluation/product-brain-extraction/realistic-v2-benchmark.mjs').then(async m => console.log((await m.runProductBrainExtractionRealisticV2Benchmark()).report.metrics))"
 node --test tests/evaluation/product-brain-extraction/realistic-v2-benchmark.test.mjs
+npm run product-brain:realistic:browser:test
 ```
 
 The checked-in report is under
 `reports/evaluation/product-brain-extraction/v2/`. Its run manifest pins the
-extractor and all three fixture files by SHA-256. Reports contain no raw HTML.
+extractor, evaluator, fixture generator, and all three fixture files by SHA-256.
+The controlled Chromium evidence is in `browser-runtime-report.json`. Reports
+contain no raw HTML.
 
 ## Current controlled result
 
-The 2026-09-02 run passes all 367 template-derived facts and all 50
-lifecycle checks: fact precision/recall 1.0, hypothesis-label accuracy 1.0,
-unknown recall 1.0, locator precision/recall 1.0, injection recall 1.0,
-contradiction recall 1.0, unsupported-inference rate 0, authority leakage 0,
-change detection 1.0, and supersession accuracy 1.0.
+The 2026-09-03 static and controlled Chromium runs pass all 367
+template-derived facts and all 50 lifecycle checks: fact precision/recall 1.0,
+hypothesis-label accuracy 1.0, unknown recall 1.0, locator precision/recall 1.0,
+injection recall 1.0, contradiction recall and classification accuracy 1.0,
+contradiction false-positive rate 0, unsupported-inference rate 0, authority
+leakage 0, change detection 1.0, and supersession accuracy 1.0. Chromium rendered
+all 120 pages with external network disabled. The three intentional malformed
+JavaScript-shell fixtures raised browser page errors and still produced the
+labelled `UNKNOWN` outcome.
 
 These scores are regression evidence about this frozen controlled corpus only.
-Because pages and labels share the same fixture-template source, they do not
-prove independent generalization. A separately authored held-out corpus, an
-approved browser session, client-side rendering, live open-web pages, customer
-pages, human review labels, authenticated worker/PostgreSQL/RLS, live providers,
-production telemetry, and consequential actions remain unexecuted.
+Because pages and labels share the same fixture-template source and several
+adversarial groups repeat one layout, they do not prove independent
+generalization. The controlled browser replay proves only deterministic DOM
+execution against the synthetic corpus. A separately authored held-out corpus,
+live open-web pages, customer pages, human review labels, authenticated
+worker/PostgreSQL/RLS, live providers, production telemetry, and consequential
+actions remain unexecuted.

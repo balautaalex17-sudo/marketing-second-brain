@@ -74,6 +74,9 @@ test("V2 benchmark measures extraction, safety, unsupported inference, changes, 
       locator_recall: first.report.metrics.locator_recall,
       injection_detection_recall: first.report.metrics.injection_detection_recall,
       contradiction_detection_recall: first.report.metrics.contradiction_detection_recall,
+      contradiction_classification_accuracy:
+        first.report.metrics.contradiction_classification_accuracy,
+      contradiction_false_positive_rate: first.report.metrics.contradiction_false_positive_rate,
       unsupported_inference_rate: first.report.metrics.unsupported_inference_rate,
       unsupported_inference_control_accuracy:
         first.report.metrics.unsupported_inference_control_accuracy,
@@ -90,6 +93,8 @@ test("V2 benchmark measures extraction, safety, unsupported inference, changes, 
       locator_recall: 1,
       injection_detection_recall: 1,
       contradiction_detection_recall: 1,
+      contradiction_classification_accuracy: 1,
+      contradiction_false_positive_rate: 0,
       unsupported_inference_rate: 0,
       unsupported_inference_control_accuracy: 1,
       authority_leakage_rate: 0,
@@ -119,4 +124,14 @@ test("V2 reports are deterministic, hash-pinned, and raw-HTML-free", async () =>
   } finally {
     await rm(reportRoot, { recursive: true, force: true });
   }
+});
+
+test("browser-rendered mode requires explicit controlled Chromium evidence", async () => {
+  await assert.rejects(
+    runProductBrainExtractionRealisticV2Benchmark({
+      writeReports: false,
+      renderPageHtml: async ({ html }) => html,
+    }),
+    /explicit controlled Chromium evidence/,
+  );
 });
