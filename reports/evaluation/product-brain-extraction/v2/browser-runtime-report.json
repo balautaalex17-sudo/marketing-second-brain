@@ -1,7 +1,7 @@
 {
   "benchmark_id": "PRODUCT_BRAIN_EXTRACTION_REALISTIC_V2",
   "benchmark_version": "2.0.0",
-  "status": "EXECUTED_CONTROLLED_CHROMIUM_DOM_NO_FAILURES",
+  "status": "EXECUTED_CONTROLLED_CHROMIUM_DOM_EXPECTED_FIXTURE_ERRORS_ONLY",
   "browser": {
     "engine": "chromium",
     "version": "151.0.7922.34",
@@ -16,6 +16,13 @@
     "adversarial-unknown-shell-02",
     "adversarial-unknown-shell-03"
   ],
+  "expected_page_error_count": 3,
+  "expected_page_error_scenario_ids": [
+    "adversarial-unknown-shell-01",
+    "adversarial-unknown-shell-02",
+    "adversarial-unknown-shell-03"
+  ],
+  "unexpected_page_error_count": 0,
   "metrics": {
     "fact_precision": 1,
     "fact_recall": 1,

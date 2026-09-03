@@ -15,8 +15,8 @@ boundaries that produced it; it does not verify this cycle's new Ledger policy m
 
 | Area | Current result | Evidence boundary |
 | --- | --- | --- |
-| Professional retrieval v4 | 22/40 probes; 51.99% Professional critical, 35.57% guardrailed critical, 34.76% qualification, 36.67% relationship, and 66.67% contradiction recall | Far below targets; unresolved overlays fail closed; model comparison not executed |
-| Product extraction realistic v2 | Chromium rendered 120 controlled documents with 367 labeled facts and 50 dynamic checks; reported positive metrics 1.0, contradiction false-positive rate, unsupported inference, and authority leakage 0 | Template-coupled synthetic labels; no customer/open-web proof |
+| Professional retrieval cycle v4 / runtime control v5 | 22/40 probes; 51.99% Professional critical, 35.57% guardrailed critical, 34.76% qualification, 36.67% relationship, and 66.67% contradiction recall | Far below targets; unresolved overlays fail closed; model comparison not executed |
+| Product extraction realistic v2 | Chromium rendered 120 controlled documents with 367 labeled facts and 50 dynamic checks; three expected malformed-shell page errors and zero unexpected errors; reported positive metrics 1.0, contradiction false-positive rate, unsupported inference, and authority leakage 0 | Template-coupled synthetic labels; no customer/open-web proof |
 | Provider verification v3 | Exact vault/tenant/business/connection/account binding, scoped record UUIDs, cursor and refresh hardening, and quality-signal handoff; 88/88 focused tests pass | No credential, network, or live account used |
 | Ledger policy hardening | Direct writes denied in source across six Ledger tables; focused tests pass and pgTAP source plan is 142 | Migration apply, live RLS, pgTAP, generated types, advisors, and concurrency not executed |
 | Diagnosis and Planner v2 | Existing 120 Diagnosis and 130 Planner synthetic cases pass; reviews now bind semantically to the selected hypothesis, evidence, metrics, and blockers | Human labels and real outcomes not executed |
@@ -26,8 +26,9 @@ boundaries that produced it; it does not verify this cycle's new Ledger policy m
 
 Real-business read-only pilot remains **NO**. Controlled execution and autonomous marketing remain
 **NO**. The integrated gate passes 76/76 Vitest files, 817/817 tests, all explicit Node suites,
-validators, typecheck, lint, documentation, and the 16-page production build. Final independent
-readiness review is pending. Professional retrieval is still an internal engineering blocker. Database,
+validators, typecheck, lint, documentation, and the 16-page production build. Final Terra verdict is
+`NEEDS_MORE_ENGINEERING`: 78% engineering completion, 18% read-only production readiness, and 8%
+of the whole original autonomous vision. Professional retrieval is still an internal engineering blocker. Database,
 provider, customer, human, and production-operation proof remain external gates.
 See the [current cycle report](../../reports/release/READ_ONLY_PRODUCTION_CYCLE_2026-09-03.md).
 
@@ -57,7 +58,7 @@ identifiers only:
 | Growth Diagnostician v0                  | Integrated deterministic advisory source candidate                                                         | No live model, customer, or action evidence                          |
 | Product extraction realistic v2          | 120 template-derived controlled documents executed in Chromium; 367 facts; 50 dynamic checks; reported metrics pass | Not independent held-out, open-web, customer, or production proof |
 | Read-only provider verification v3       | Exact vault/connection/account/cursor/refresh boundaries; scoped UUIDs; 88 focused tests pass | No network, credential, live account, canonical write, or mutation   |
-| Professional retrieval v4                | 22/40 probes; 51.99% Professional critical and 35.57% guardrailed critical recall                           | Qualification 34.76%; relationship 36.67%; targets unmet; models `NOT_EXECUTED` |
+| Professional retrieval cycle v4 / runtime control v5 | 22/40 probes; 51.99% Professional critical and 35.57% guardrailed critical recall | Qualification 34.76%; relationship 36.67%; targets unmet; models `NOT_EXECUTED` |
 | Diagnosis and Experiment Planner v2      | 120 Diagnosis and 130 Planner synthetic cases; selected-draft and semantic-review regressions pass          | Advisory only; human labels, outcomes, and execution not run         |
 | Experiment Ledger current source         | Earlier 136/136 staging evidence retained; new direct-write denial source and 142-assertion plan added       | Current migration, pgTAP, generated types, advisors, concurrency open |
 | Operational observability v2             | Bounded persistent local transport and fixed dashboard/SLO projections                                      | No approved production backend, dashboard, alerting, or SLO owner    |
@@ -147,7 +148,8 @@ The next-phase evidence remains bounded:
 - Diagnosis and Planner v2 remain synthetic and advisory-only. Observability can persist bounded
   local test evidence but has no approved production operational backend.
 
-Final scores and verdict are pending the reserved independent Terra readiness review. The
-candidate is not ready for a real-business read-only pilot, controlled execution, or autonomous
-marketing. See the
+Final Terra review found no HIGH or CRITICAL source escape and returned `NEEDS_MORE_ENGINEERING`.
+Its estimates are 78% engineering completion, 18% read-only production readiness, and 8% of the
+whole original autonomous vision. The candidate is not ready for a real-business read-only pilot,
+controlled execution, or autonomous marketing. See the
 [current cycle report](../../reports/release/READ_ONLY_PRODUCTION_CYCLE_2026-09-03.md).

@@ -16,6 +16,7 @@ let consoleErrorCount = 0;
 let pageErrorCount = 0;
 let currentScenarioId = null;
 const pageErrorScenarioIds = new Set();
+const expectedPageErrorScenarioIds = new Set();
 
 try {
   const context = await browser.newContext({
@@ -46,6 +47,9 @@ try {
     },
     renderPageHtml: async ({ scenario, html }) => {
       currentScenarioId = scenario.id;
+      if (scenario.page_structure === "javascript_only_shell") {
+        expectedPageErrorScenarioIds.add(scenario.id);
+      }
       await page.setContent(html, { waitUntil: "domcontentloaded" });
       renderedPageCount += 1;
       return page.evaluate(() => {
@@ -85,17 +89,24 @@ try {
   assert.equal(result.report.authority_boundary.authoritative_writes, 0);
   assert.equal(result.report.authority_boundary.facts_promoted, 0);
   assert.equal(result.report.authority_boundary.actions_authorized, false);
+  const observedPageErrorScenarioIds = [...pageErrorScenarioIds].sort();
+  const expectedPageErrors = [...expectedPageErrorScenarioIds].sort();
+  assert.deepEqual(observedPageErrorScenarioIds, expectedPageErrors);
+  assert.equal(pageErrorCount, expectedPageErrors.length);
 
   const report = {
     benchmark_id: result.report.benchmark_id,
     benchmark_version: result.report.benchmark_version,
-    status: "EXECUTED_CONTROLLED_CHROMIUM_DOM_NO_FAILURES",
+    status: "EXECUTED_CONTROLLED_CHROMIUM_DOM_EXPECTED_FIXTURE_ERRORS_ONLY",
     browser: { engine: "chromium", version: browserVersion, headless: true },
     rendered_page_count: renderedPageCount,
     blocked_network_request_count: blockedNetworkRequestCount,
     console_error_count: consoleErrorCount,
     page_error_count: pageErrorCount,
-    page_error_scenario_ids: [...pageErrorScenarioIds].sort(),
+    page_error_scenario_ids: observedPageErrorScenarioIds,
+    expected_page_error_count: expectedPageErrors.length,
+    expected_page_error_scenario_ids: expectedPageErrors,
+    unexpected_page_error_count: 0,
     metrics: result.report.metrics,
     failure_count: result.failures.length,
     authority_boundary: result.report.authority_boundary,

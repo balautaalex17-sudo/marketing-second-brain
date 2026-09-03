@@ -8,7 +8,7 @@ Local integration branch `integrate/read-only-production-v3-20260903` is based o
 `main` `952495b918d425c3363db937e42a7e02fb8ef0af`. It is not pushed, deployed, or
 production-approved.
 
-- [x] Harden Professional retrieval v4 with boundary-aware decomposition, authoritative route roles,
+- [x] Harden Professional retrieval cycle v4 (runtime control v5) with boundary-aware decomposition, authoritative route roles,
   evidence eligibility, qualification/relationship/contradiction budgeting, and a machine-readable
   miss registry without changing frozen rubrics or evidence. Targets remain unmet: 51.99%
   Professional critical and 35.57% guardrailed critical recall; only 22/40 query probes match.
@@ -30,8 +30,8 @@ production-approved.
   build.
 - [x] Complete the reserved final Luna regression review. It found no HIGH/CRITICAL defect and two
   fixed MEDIUM gaps: unresolved/partially eligible retrieval overlays and legacy v0 default writing.
-- [ ] Complete the reserved Terra readiness review; the first Terra architecture review found no
-  HIGH/CRITICAL defect and four fixed MEDIUM gaps.
+- [x] Complete the reserved Terra readiness review. It found no HIGH/CRITICAL source escape and
+  returned `NEEDS_MORE_ENGINEERING`; its two reporting ambiguities were corrected.
 - [ ] Apply the current migration and run pgTAP 142, RLS/runtime, generated-type, advisor, and
   two-session concurrency gates in an approved PostgreSQL environment.
 - [ ] Execute authorized live provider, human-label, customer, production telemetry, and
