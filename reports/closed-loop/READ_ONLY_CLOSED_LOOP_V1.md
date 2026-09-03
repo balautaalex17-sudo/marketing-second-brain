@@ -1,6 +1,6 @@
 # Read-only closed loop v1 verification
 
-Date: 2026-09-02
+Date: 2026-09-03
 
 ## Verdict
 
@@ -13,13 +13,19 @@ learning loop.
 - Authoritative server-side Decision Context input only; client-supplied bundles are rejected by the
   strict input contract.
 - Full Decision Context hash and Diagnosis integrity verification.
+- Server-owned 48-hour Context and 96-hour Professional freshness ceilings; missing or future-dated
+  Professional freshness evidence fails closed.
 - Exact tenant, business, Product, Measurement, metric-version, quality-assessment, Professional,
   route, and Diagnosis pin comparison.
 - Planner v2 selection fix so the selected candidate, selected v1 plan, and Ledger draft cannot
   silently diverge after a v2-only gate excludes the v1 favorite.
 - Exact immutable DRAFT verification before and after persistence.
+- Authoritative Context and Diagnosis are re-read immediately before DRAFT persistence; any change
+  aborts the write.
 - Immutable audit trace for Diagnosis rationale, experiment rationale, evidence used, evidence
-  omitted, and candidate blockers.
+  omitted or included-but-unused, and candidate blockers.
+- Planner review fields are pinned to the candidate and Diagnosis, gate claims are checked against
+  Context evidence, and ordinal cost now contributes to ranking.
 - Best-effort privacy-safe operational reporting for created, blocked, and persistence-failed drafts.
 - Explicit pending human review and fixed false values for action, spend, publish, campaign,
   execution, and lesson-promotion authority.
@@ -28,7 +34,7 @@ learning loop.
 
 | Check                                    | Result                           |
 | ---------------------------------------- | -------------------------------- |
-| Closed-loop and Planner v2 focused tests | PASS, 9 tests                    |
+| Planner/closed-loop focused tests        | PASS, 35 tests                   |
 | Required stale/tampered pin classes      | PASS                             |
 | One-input replay hash cascade            | PASS                             |
 | TypeScript                               | PASS before documentation update |

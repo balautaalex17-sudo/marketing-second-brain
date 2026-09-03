@@ -553,6 +553,22 @@ describe("Experiment Planner v0", () => {
     expect(reasonCodes(plan)).toContain("KNOWLEDGE_STALE");
   });
 
+  it("fails closed when Professional freshness evidence is missing or future-dated", () => {
+    const current = sealBundle();
+    const { retrieved_at: omitted, ...withoutFreshness } = professionalPrior();
+    expect(omitted).toBeTruthy();
+    for (const prior of [
+      withoutFreshness,
+      professionalPrior({ retrieved_at: "2099-01-01T00:00:00Z" }),
+    ]) {
+      const bundle = sealBundle({
+        professional: { ...current.professional, priors: [prior] },
+      });
+      const plan = createExperimentPlan(validInput({ bundle }));
+      expect(reasonCodes(plan)).toContain("KNOWLEDGE_STALE");
+    }
+  });
+
   it("blocks candidates whose selected evidence has an unresolved contradiction", () => {
     const current = sealBundle();
     const bundle = sealBundle({

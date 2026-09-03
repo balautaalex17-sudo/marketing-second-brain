@@ -1,9 +1,11 @@
-import { sha256Canonical } from "../../lib/decision-context/v0/canonical";
+import { deepFreeze, sha256Canonical } from "../../lib/decision-context/v0/canonical";
 import {
   DECISION_EVIDENCE_BUNDLE_VERSION,
   type DecisionEvidenceBundle,
   type EvidenceRecord,
   type MeasurementDefinitionVersion,
+  type MeasurementFinancialCoverage,
+  type MeasurementMetricEvidence,
   type MeasurementQualityAssessmentRow,
 } from "../../lib/decision-context/v0/contract";
 import {
@@ -25,6 +27,7 @@ const tenantId = "11111111-1111-4111-8111-111111111111";
 const businessId = "22222222-2222-4222-8222-222222222222";
 const snapshotId = "33333333-3333-4333-8333-333333333333";
 const qualityId = "44444444-4444-4444-8444-444444444444";
+const financialCoverageId = "88888888-8888-4888-8888-888888888888";
 const observedAt = "2026-08-31T10:00:00Z";
 const activationDefinition: MeasurementDefinitionVersion = {
   record_kind: "METRIC_DEFINITION",
@@ -67,6 +70,38 @@ const qualityAssessment: MeasurementQualityAssessmentRow = {
   created_by: "77777777-7777-4777-8777-777777777777",
   created_at: observedAt,
 };
+const retentionMetric: MeasurementMetricEvidence = {
+  metric_definition_id: retentionDefinition.id,
+  metric_key: retentionDefinition.key,
+  kind: "RETENTION",
+  definition_version: retentionDefinition.version,
+  definition_hash: retentionDefinition.hash,
+  value_status: "OBSERVED_AGGREGATE",
+  observed_value: 0.31,
+  observation_record_ids: ["RETENTION-OBSERVATION-1"],
+  observations: [
+    {
+      record_id: "RETENTION-OBSERVATION-1",
+      record_type: "BEHAVIORAL_EVENT",
+      occurred_at: "2026-08-30T10:00:00Z",
+      event_name: "retained_customer",
+      source_provider: "CONTROLLED_FIXTURE",
+      source_identity: "planner-v2-benchmark",
+    },
+  ],
+};
+const financialCoverage: MeasurementFinancialCoverage = {
+  id: financialCoverageId,
+  metric_definition_id: null,
+  metric_definition_version: null,
+  reporting_currency: "EUR",
+  status: "COMPLETE",
+  included_cost_categories: ["EXPERIMENT_CAP"],
+  missing_cost_categories: [],
+  component_statuses: { experiment_cap: "AVAILABLE" },
+  evaluated_at: observedAt,
+  created_at: observedAt,
+};
 const productFact: EvidenceRecord = {
   record_id: "PRODUCT-FACT-1",
   state: "FACT",
@@ -104,10 +139,10 @@ function makeBundle(): DecisionEvidenceBundle {
         revision: 1,
         effective_at: observedAt,
       },
-      metrics: [],
+      metrics: [retentionMetric],
       definition_versions: [activationDefinition, retentionDefinition],
       source_watermarks: [],
-      financial_coverage: [],
+      financial_coverage: [financialCoverage],
       attribution_claims: [],
       quality_assessments: [qualityAssessment],
       allowed_uses: ["EXPERIMENT_ANALYSIS", "GROWTH_DIAGNOSIS"],
@@ -124,7 +159,12 @@ function makeBundle(): DecisionEvidenceBundle {
       contradictions: [],
     },
     provenance: {
-      included_record_ids: ["PRODUCT-FACT-1", "PROFESSIONAL-PRIOR-1"],
+      included_record_ids: [
+        "PRODUCT-FACT-1",
+        "PROFESSIONAL-PRIOR-1",
+        "RETENTION-OBSERVATION-1",
+        financialCoverageId,
+      ],
       omission_audit: [],
       constructed_at: "2026-08-31T12:00:00Z",
       bundle_hash: "0".repeat(64),
@@ -141,10 +181,10 @@ function makeBundle(): DecisionEvidenceBundle {
     omission_audit: base.provenance.omission_audit,
     constructed_at: base.provenance.constructed_at,
   };
-  return {
+  return deepFreeze({
     ...base,
     provenance: { ...base.provenance, bundle_hash: sha256Canonical({ ...base, provenance }) },
-  };
+  });
 }
 
 function makeDiagnosis(bundle: DecisionEvidenceBundle): DecisionEvidenceGrowthDiagnosis {
@@ -173,7 +213,7 @@ function makeDiagnosis(bundle: DecisionEvidenceBundle): DecisionEvidenceGrowthDi
     ...diagnosisWithoutHash,
     diagnosis_hash: sha256Canonical(diagnosisWithoutHash),
   };
-  return {
+  return deepFreeze({
     service_version: GROWTH_DIAGNOSIS_DECISION_EVIDENCE_SERVICE_VERSION,
     adapter_version: GROWTH_DIAGNOSIS_DECISION_EVIDENCE_ADAPTER_VERSION,
     diagnostic_projection_hash: projectionHash,
@@ -198,7 +238,7 @@ function makeDiagnosis(bundle: DecisionEvidenceBundle): DecisionEvidenceGrowthDi
       definition_versions: bundle.measurement.definition_versions,
       quality_assessments: bundle.measurement.quality_assessments,
       source_watermark_ids: [],
-      financial_coverage_ids: [],
+      financial_coverage_ids: bundle.measurement.financial_coverage.map((record) => record.id),
       attribution_claim_ids: [],
       allowed_uses: bundle.measurement.allowed_uses,
       blocked_uses: bundle.measurement.blocked_uses,
@@ -215,14 +255,14 @@ function makeDiagnosis(bundle: DecisionEvidenceBundle): DecisionEvidenceGrowthDi
     advisory_only: true,
     read_only: true,
     actions_enabled: false,
-  };
+  });
 }
 
 function makeCandidate(
   id: string,
   overrides: Partial<GovernedExperimentBlueprint> = {},
 ): GovernedExperimentBlueprint {
-  return {
+  return deepFreeze({
     candidate_id: id,
     title: `Bounded activation comparison ${id}`,
     recommended_experiment_type: "ACTIVATION_TEST",
@@ -391,7 +431,7 @@ function makeCandidate(
     estimated_effort: "LOW",
     required_approvals: ["HUMAN_EXPERIMENT_REVIEW", "EXECUTION_AUTHORITY_REVIEW"],
     ...overrides,
-  };
+  });
 }
 
 function makeReview(
@@ -401,8 +441,7 @@ function makeReview(
   return {
     candidate_id: candidate.candidate_id,
     falsifiable_hypothesis: {
-      statement:
-        "If the optional question is deferred, three-day activation rises for eligible signups.",
+      statement: candidate.hypothesis.statement,
       positive_interpretation: "Activation improves without guardrail harm.",
       null_interpretation: "No useful activation difference is observed.",
       negative_interpretation: "Activation declines or downstream retention is harmed.",
@@ -433,8 +472,11 @@ function makeReview(
     },
     sample_and_duration: { minimum_sample_size: 200, minimum_runtime_hours: 168 },
     invalidation_and_stopping: {
-      invalidation_conditions: ["Tracking definition changes or assignment cannot reconcile."],
-      stopping_conditions: ["Stop on retention harm or tracking failure."],
+      invalidation_conditions: [
+        candidate.hypothesis.falsification_condition,
+        ...candidate.failure_criteria.map((criterion) => criterion.statement),
+      ],
+      stopping_conditions: candidate.stop_conditions.map((condition) => condition.description),
     },
     prerequisites: ["Approved metric definitions", "Human experiment review"],
     prohibited_actions: ["EXECUTE_MARKETING_ACTION", "SCALE_ACQUISITION", "PUBLISH_CAMPAIGN"],

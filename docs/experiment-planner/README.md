@@ -22,12 +22,19 @@ The strict planner-owned input contains:
 - the reconciled `DecisionEvidenceGrowthDiagnosis`;
 - zero to fifty strict governed candidate blueprints;
 - an explicit planning timestamp;
-- explicit maximum ages for Decision Context and governed Professional knowledge.
+- explicit maximum ages for Decision Context and governed Professional knowledge. The read-only
+  closed-loop entry point fixes these at server-owned ceilings.
 
 Each blueprint must already declare a falsifiable hypothesis, primary metric, guardrails, variants,
 audience, assignment, exposure bounds, minimum runtime and sample, budget caps, stop conditions,
 failure criteria, rollback criteria, analysis plan, knowledge support, and required human reviews.
 The planner does not fill any missing field with model output or a global default.
+
+Professional evidence without a valid freshness timestamp, including future-dated evidence, fails
+closed. Planner v2 additionally requires its review hypothesis, diagnosed bottleneck, evidence IDs,
+metric keys, invalidation rules, and stopping rules to match the authoritative candidate and
+Diagnosis. `PASS`, `MATURE`, `COMPLETE`, and `ALIGNED` review labels are accepted only when the
+Decision Evidence bundle supports them.
 
 Free-form hypothesis or intervention synthesis is intentionally out of scope. V0 performs
 evidence-bound instantiation: it validates and ranks supplied blueprints, copies exact authority
@@ -53,6 +60,9 @@ verify Decision Context hash and disabled capabilities
 
 Blueprint candidate IDs are used only for stable ordering. They never resolve a substantive tie.
 Reordering blueprint input produces the same selected plan and hash.
+
+Planner v2 ranks ordinal information, commercial value, confidence, and cost bands. Lower cost is a
+bounded preference, not a learned outcome prediction or fake monetary precision.
 
 ## Ledger boundary
 

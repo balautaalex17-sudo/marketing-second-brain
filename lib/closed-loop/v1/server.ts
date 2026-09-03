@@ -30,6 +30,8 @@ import { verifyGrowthDiagnosis } from "../../growth-diagnostician/v0";
 import {
   projectDecisionEvidenceBundleForGrowthDiagnosis,
   verifyDecisionEvidenceBundleForDiagnosis,
+  GROWTH_DIAGNOSIS_DECISION_EVIDENCE_ADAPTER_VERSION,
+  GROWTH_DIAGNOSIS_DECISION_EVIDENCE_SERVICE_VERSION,
   type DecisionEvidenceGrowthDiagnosis,
 } from "../../growth-diagnostician/v0/integration";
 import {
@@ -42,13 +44,21 @@ import {
 } from "../../observability";
 
 export const READ_ONLY_CLOSED_LOOP_V1_SCHEMA_VERSION = "read-only-closed-loop.v1.0" as const;
+export const READ_ONLY_CLOSED_LOOP_FRESHNESS_POLICY = Object.freeze({
+  maximum_context_age_hours: 48,
+  maximum_knowledge_age_hours: 96,
+});
 
 const closedLoopInputSchema = z.strictObject({
   decision_context_input: decisionEvidenceInputSchema,
   planned_at: z.iso.datetime(),
   freshness_policy: z.strictObject({
-    maximum_context_age_hours: z.number().int().positive(),
-    maximum_knowledge_age_hours: z.number().int().positive(),
+    maximum_context_age_hours: z.literal(
+      READ_ONLY_CLOSED_LOOP_FRESHNESS_POLICY.maximum_context_age_hours,
+    ),
+    maximum_knowledge_age_hours: z.literal(
+      READ_ONLY_CLOSED_LOOP_FRESHNESS_POLICY.maximum_knowledge_age_hours,
+    ),
   }),
 });
 
@@ -145,6 +155,9 @@ function assertDiagnosisPins(
     throw new Error("Closed-loop Decision Context hash verification failed.");
   }
   if (
+    !isDeepFrozen(diagnosis) ||
+    diagnosis.service_version !== GROWTH_DIAGNOSIS_DECISION_EVIDENCE_SERVICE_VERSION ||
+    diagnosis.adapter_version !== GROWTH_DIAGNOSIS_DECISION_EVIDENCE_ADAPTER_VERSION ||
     !verifyGrowthDiagnosis(diagnosis.diagnosis) ||
     diagnosis.diagnostic_projection_hash !== diagnosis.diagnosis.bundle_hash ||
     diagnosis.advisory_only !== true ||
@@ -242,6 +255,22 @@ function auditTrace(
   diagnosis: DecisionEvidenceGrowthDiagnosis,
   plan: ReturnType<typeof createExperimentPlanV2>,
 ): DeepReadonly<ClosedLoopAuditTraceV1> {
+  const evidenceUsed = new Set([
+    ...diagnosis.diagnosis.supporting_evidence_ids,
+    ...diagnosis.diagnosis.counterevidence_ids,
+    ...(plan.selected_review?.basis_record_ids ?? []),
+    ...(plan.selected_review?.diagnosis.supporting_evidence_ids ?? []),
+    ...(plan.selected_review?.diagnosis.counterevidence_ids ?? []),
+  ]);
+  const evidenceOmitted = [
+    ...bundle.provenance.omission_audit,
+    ...bundle.provenance.included_record_ids
+      .filter((recordId) => !evidenceUsed.has(recordId))
+      .map((recordId) => ({
+        record_id: recordId,
+        reason: "NOT_SELECTED_BY_DIAGNOSIS_OR_EXPERIMENT",
+      })),
+  ];
   const body: Omit<ClosedLoopAuditTraceV1, "trace_hash"> = {
     decision_context: {
       bundle_hash: bundle.provenance.bundle_hash,
@@ -263,8 +292,10 @@ function auditTrace(
       rule_trace: diagnosis.rule_trace,
     },
     why_this_experiment: plan.selected_review,
-    evidence_used: bundle.provenance.included_record_ids,
-    evidence_omitted: bundle.provenance.omission_audit,
+    evidence_used: [...evidenceUsed]
+      .filter((recordId) => bundle.provenance.included_record_ids.includes(recordId))
+      .sort(),
+    evidence_omitted: evidenceOmitted,
     blockers_applied: plan.ranked_candidates.map((candidate) => ({
       candidate_id: candidate.candidate_id,
       status: candidate.status,
@@ -386,6 +417,15 @@ export function createReadOnlyClosedLoopV1Orchestrator(
       }
       assertLedgerPins(bundle, diagnosis, plan.selected_review, experiment);
       try {
+        const currentBundle = await buildContext(input.decision_context_input);
+        if (!sameCanonical(currentBundle, bundle)) {
+          throw new Error("Closed-loop evidence changed before Ledger DRAFT persistence.");
+        }
+        const currentDiagnosis = await diagnose(currentBundle);
+        assertDiagnosisPins(currentBundle, currentDiagnosis);
+        if (!sameCanonical(currentDiagnosis, diagnosis)) {
+          throw new Error("Closed-loop diagnosis changed before Ledger DRAFT persistence.");
+        }
         const persisted = await persistDraft(experiment);
         if (
           !isDeepFrozen(persisted) ||

@@ -84,6 +84,59 @@ describe("decision evaluation v2", () => {
     expect(verifyExperimentPlanV2(plan)).toBe(true);
   });
 
+  it("rejects reviews that rewrite the candidate or authoritative diagnosis", () => {
+    const base = makePlannerV2Input(1_001);
+    const cases = [
+      {
+        review: {
+          ...base.reviews[0],
+          falsifiable_hypothesis: {
+            ...base.reviews[0].falsifiable_hypothesis,
+            statement: "A different hypothesis that was never proposed.",
+          },
+        },
+        code: "V2_HYPOTHESIS_PIN_MISMATCH",
+      },
+      {
+        review: {
+          ...base.reviews[0],
+          diagnosis: { ...base.reviews[0].diagnosis, primary_bottleneck: "PRICING" },
+        },
+        code: "V2_DIAGNOSIS_BOTTLENECK_MISMATCH",
+      },
+      {
+        review: {
+          ...base.reviews[0],
+          diagnosis: { ...base.reviews[0].diagnosis, supporting_evidence_ids: [] },
+        },
+        code: "V2_DIAGNOSIS_EVIDENCE_PIN_MISMATCH",
+      },
+    ];
+
+    for (const testCase of cases) {
+      const plan = createExperimentPlanV2({ ...base, reviews: [testCase.review] });
+      expect(plan.status).toBe("BLOCKED");
+      expect(plan.ranked_candidates[0].blocked_reason_codes).toContain(testCase.code);
+    }
+  });
+
+  it("uses the declared ordinal cost band in candidate ranking", () => {
+    const expensive = makeCandidate("candidate:v2:expensive");
+    const efficient = makeCandidate("candidate:v2:efficient");
+    const base = makePlannerV2Input(1_002, { candidates: [expensive, efficient] });
+    const reviews = base.reviews.map((review) => ({
+      ...review,
+      value_bands: {
+        ...review.value_bands,
+        cost: review.candidate_id === expensive.candidate_id ? "VERY_HIGH" : "LOW",
+      },
+    }));
+    const plan = createExperimentPlanV2({ ...base, reviews });
+
+    expect(plan.status).toBe("DRAFT_READY_FOR_REVIEW");
+    expect(plan.selected_candidate_id).toBe(efficient.candidate_id);
+  });
+
   it("keeps human and human-plus-system scores pending on the five-mode harness", async () => {
     const report = await runDecisionSystemV2Evaluation();
     expect(report.scenarios).toBeGreaterThanOrEqual(50);

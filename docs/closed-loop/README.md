@@ -12,8 +12,10 @@ authenticated Decision Context
 ```
 
 It accepts a narrow Decision Context request, not a caller-supplied evidence bundle. Both
-`EXPERIMENT_ANALYSIS` and `GROWTH_DIAGNOSIS` eligibility checks are mandatory. Before persistence it
-rechecks the Decision Context's own hash, tenant/business scope, Product snapshot and context,
+`EXPERIMENT_ANALYSIS` and `GROWTH_DIAGNOSIS` eligibility checks are mandatory. The server owns the
+48-hour Context and 96-hour Professional freshness ceilings; a request cannot widen them. Before
+persistence it re-reads authoritative Context and Diagnosis, then rechecks the Context's own hash,
+tenant/business scope, Product snapshot and context,
 Measurement snapshot, metric-definition versions, quality assessments, Professional release, route,
 and Diagnosis identities. Planner v2 also verifies that its selected review, selected Planner v1
 artifact, and Ledger draft all describe the same candidate.
@@ -29,12 +31,14 @@ Every v1 result contains an immutable audit trace with:
 - exact upstream artifact identities;
 - Diagnosis status, bottleneck, supporting/counter evidence, unknowns, and rule trace;
 - the selected v2 experiment review and uncertainty;
-- included and omitted evidence;
+- evidence actually used by Diagnosis or the selected experiment, plus both source omissions and
+  included-but-unused evidence;
 - per-candidate eligibility and blocker codes;
 - a SHA-256 trace hash linked into the final result hash.
 
 Focused tests cover exact DRAFT persistence, all required stale/tampered identity classes, invalid
-Decision Context hashes, blocked proposals, observability, and replay behavior. The replay test
+Decision Context hashes, freshness-policy widening, a pre-persistence Context race, blocked
+proposals, observability, and replay behavior. The replay test
 changes one Product context hash and proves that the Decision Context, Diagnosis, Planner, Ledger,
 audit-trace, and result hashes all change downstream.
 

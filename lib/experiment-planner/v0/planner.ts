@@ -205,7 +205,11 @@ function knowledgeIsStale(
     "updated_at",
     "created_at",
   ]);
-  return freshness !== null && plannedAt - freshness > maximumAgeHours * 3_600_000;
+  return (
+    freshness === null ||
+    freshness > plannedAt ||
+    plannedAt - freshness > maximumAgeHours * 3_600_000
+  );
 }
 
 function blockedReason(

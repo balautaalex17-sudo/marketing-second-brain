@@ -4,7 +4,7 @@ vi.mock("server-only", () => ({}));
 
 import { makePlannerV2Input } from "../../evaluation/experiment-planner-v2/scenario-inputs";
 import { createReadOnlyClosedLoopV1Orchestrator } from "../../lib/closed-loop/v1";
-import { sha256Canonical } from "../../lib/decision-context/v0/canonical";
+import { deepFreeze, sha256Canonical } from "../../lib/decision-context/v0/canonical";
 import type { DecisionEvidenceBundle } from "../../lib/decision-context/v0/contract";
 import { isDeepFrozen } from "../../lib/experiment-ledger/v0";
 import type { DecisionEvidenceGrowthDiagnosis } from "../../lib/growth-diagnostician/v0/integration";
@@ -61,8 +61,11 @@ describe("read-only closed-loop v1", () => {
       "PRODUCT-FACT-1",
     );
     expect(result.audit_trace.why_this_experiment?.candidate_id).toBe(result.selected_candidate_id);
-    expect(result.audit_trace.evidence_used).toEqual(
-      fixture.planner_input.decision_context.provenance.included_record_ids,
+    expect(result.audit_trace.evidence_used).toEqual(["PRODUCT-FACT-1", "PROFESSIONAL-PRIOR-1"]);
+    expect(result.audit_trace.evidence_omitted).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ reason: "NOT_SELECTED_BY_DIAGNOSIS_OR_EXPERIMENT" }),
+      ]),
     );
     expect(result.human_review.status).toBe("PENDING_HUMAN_REVIEW");
     expect(result.human_review.draft_transition_authorized).toBe(false);
@@ -241,6 +244,69 @@ describe("read-only closed-loop v1", () => {
     );
   });
 
+  it("rejects caller attempts to widen the server-owned freshness policy", async () => {
+    const fixture = makePlannerV2Input(25);
+    const buildDecisionContext = vi.fn();
+    const orchestrator = createReadOnlyClosedLoopV1Orchestrator({
+      buildDecisionContext,
+      proposeCandidates: vi.fn(),
+      persistDraft: vi.fn(),
+    });
+    const input = orchestratorInput(fixture.planner_input.decision_context);
+
+    await expect(
+      orchestrator.run({
+        ...input,
+        freshness_policy: {
+          maximum_context_age_hours: 1_000_000,
+          maximum_knowledge_age_hours: 1_000_000,
+        },
+      }),
+    ).rejects.toThrow();
+    expect(buildDecisionContext).not.toHaveBeenCalled();
+  });
+
+  it("re-reads authoritative evidence and refuses a changed context before persistence", async () => {
+    const fixture = makePlannerV2Input(26);
+    const firstBundle = fixture.planner_input.decision_context;
+    const changedWithoutProvenance = {
+      ...firstBundle,
+      product: { ...firstBundle.product, product_context_hash: "6".repeat(64) },
+      provenance: {
+        included_record_ids: firstBundle.provenance.included_record_ids,
+        omission_audit: firstBundle.provenance.omission_audit,
+        constructed_at: firstBundle.provenance.constructed_at,
+      },
+    };
+    const changedBundle: DecisionEvidenceBundle = {
+      ...changedWithoutProvenance,
+      provenance: {
+        ...changedWithoutProvenance.provenance,
+        bundle_hash: sha256Canonical(changedWithoutProvenance),
+      },
+    };
+    const buildDecisionContext = vi
+      .fn()
+      .mockResolvedValueOnce(firstBundle)
+      .mockResolvedValueOnce(changedBundle);
+    const persistDraft = vi.fn();
+    const orchestrator = createReadOnlyClosedLoopV1Orchestrator({
+      buildDecisionContext,
+      diagnose: async () => fixture.planner_input.diagnosis,
+      proposeCandidates: async () => ({
+        candidates: fixture.planner_input.candidates,
+        reviews: fixture.reviews,
+      }),
+      persistDraft,
+    });
+
+    await expect(orchestrator.run(orchestratorInput(firstBundle))).rejects.toThrow(
+      /evidence changed before Ledger DRAFT persistence/u,
+    );
+    expect(buildDecisionContext).toHaveBeenCalledTimes(2);
+    expect(persistDraft).not.toHaveBeenCalled();
+  });
+
   it("changes every downstream identity when one upstream Product context hash changes", async () => {
     const first = makePlannerV2Input(24);
     const firstBundle = first.planner_input.decision_context;
@@ -283,7 +349,7 @@ describe("read-only closed-loop v1", () => {
       prohibited_actions: firstDiagnosis.diagnosis.prohibited_actions,
       stop_conditions: firstDiagnosis.diagnosis.stop_conditions,
     };
-    const changedDiagnosis: DecisionEvidenceGrowthDiagnosis = {
+    const changedDiagnosis: DecisionEvidenceGrowthDiagnosis = deepFreeze({
       ...firstDiagnosis,
       diagnostic_projection_hash: changedProjectionHash,
       evidence_pins: {
@@ -295,7 +361,7 @@ describe("read-only closed-loop v1", () => {
         ...changedDiagnosisWithoutHash,
         diagnosis_hash: sha256Canonical(changedDiagnosisWithoutHash),
       },
-    };
+    });
     const changedCandidates = first.planner_input.candidates.map((candidate) => ({
       ...candidate,
       hypothesis: {

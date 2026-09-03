@@ -26,6 +26,62 @@ function uniqueSorted(values: readonly string[]): string[] {
   return [...new Set(values)].sort((left, right) => left.localeCompare(right));
 }
 
+function everyIncluded(expected: readonly string[], actual: readonly string[]): boolean {
+  const present = new Set(actual);
+  return expected.every((value) => present.has(value));
+}
+
+function eligibilityIsAllowed(value: unknown): boolean {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "status" in value &&
+    (value as { readonly status?: unknown }).status === "ALLOWED"
+  );
+}
+
+function reviewGateIssues(
+  input: ExperimentPlannerV2Input,
+  review: PlannerV2CandidateReview,
+): string[] {
+  const bundle = input.planner_input.decision_context;
+  const issues: string[] = [];
+  const qualitySupported =
+    bundle.measurement.quality_assessments.length > 0 &&
+    bundle.measurement.quality_assessments.every(
+      (assessment) =>
+        assessment.status === "PASS" &&
+        assessment.comparability === "COMPARABLE" &&
+        eligibilityIsAllowed(assessment.use_eligibility.EXPERIMENT_ANALYSIS),
+    ) &&
+    bundle.measurement.allowed_uses.includes("EXPERIMENT_ANALYSIS") &&
+    !bundle.measurement.blocked_uses.includes("EXPERIMENT_ANALYSIS");
+  if (review.quality_gate === "PASS" && !qualitySupported)
+    issues.push("V2_QUALITY_GATE_UNSUPPORTED_BY_CONTEXT");
+
+  const retentionSupported = bundle.measurement.metrics.some(
+    (metric) =>
+      review.metrics.guardrail_metric_keys.includes(metric.metric_key) &&
+      /retention|renewal|churn/iu.test(metric.metric_key) &&
+      metric.value_status === "OBSERVED_AGGREGATE" &&
+      metric.observed_value !== null,
+  );
+  if (review.retention_evidence === "MATURE" && !retentionSupported)
+    issues.push("V2_RETENTION_GATE_UNSUPPORTED_BY_CONTEXT");
+
+  const economicsSupported = bundle.measurement.financial_coverage.some(
+    (coverage) => coverage.status === "COMPLETE" && coverage.missing_cost_categories.length === 0,
+  );
+  if (review.economics_evidence === "COMPLETE" && !economicsSupported)
+    issues.push("V2_ECONOMICS_GATE_UNSUPPORTED_BY_CONTEXT");
+
+  const productAlignmentSupported =
+    bundle.product.verified_facts.length > 0 && bundle.product.conflicts.length === 0;
+  if (review.product_fact_resolution === "ALIGNED" && !productAlignmentSupported)
+    issues.push("V2_PRODUCT_GATE_UNSUPPORTED_BY_CONTEXT");
+  return issues;
+}
+
 function toV1Assessment(review: PlannerV2CandidateReview) {
   return {
     candidate_id: review.candidate_id,
@@ -46,6 +102,25 @@ function reviewIssues(input: ExperimentPlannerV2Input, review: PlannerV2Candidat
   );
   if (!candidate) return ["UNKNOWN_CANDIDATE"];
   const issues: string[] = [];
+  if (review.falsifiable_hypothesis.statement !== candidate.hypothesis.statement) {
+    issues.push("V2_HYPOTHESIS_PIN_MISMATCH");
+  }
+  if (
+    review.diagnosis.primary_bottleneck !==
+    input.planner_input.diagnosis.diagnosis.primary_bottleneck
+  ) {
+    issues.push("V2_DIAGNOSIS_BOTTLENECK_MISMATCH");
+  }
+  if (
+    sha256Canonical(uniqueSorted(review.diagnosis.supporting_evidence_ids)) !==
+      sha256Canonical(
+        uniqueSorted(input.planner_input.diagnosis.diagnosis.supporting_evidence_ids),
+      ) ||
+    sha256Canonical(uniqueSorted(review.diagnosis.counterevidence_ids)) !==
+      sha256Canonical(uniqueSorted(input.planner_input.diagnosis.diagnosis.counterevidence_ids))
+  ) {
+    issues.push("V2_DIAGNOSIS_EVIDENCE_PIN_MISMATCH");
+  }
   if (
     review.estimated_cost_minor !== candidate.budget.total_cap_minor ||
     review.currency !== candidate.budget.currency
@@ -63,7 +138,9 @@ function reviewIssues(input: ExperimentPlannerV2Input, review: PlannerV2Candidat
   );
   if (
     sha256Canonical(review.metrics.guardrail_metric_definition_versions) !==
-    sha256Canonical(guardrailVersions)
+      sha256Canonical(guardrailVersions) ||
+    sha256Canonical(uniqueSorted(review.metrics.guardrail_metric_keys)) !==
+      sha256Canonical(uniqueSorted(Object.keys(guardrailVersions)))
   ) {
     issues.push("V2_GUARDRAIL_METRIC_PIN_MISMATCH");
   }
@@ -110,6 +187,24 @@ function reviewIssues(input: ExperimentPlannerV2Input, review: PlannerV2Candidat
   if (review.invalidation_and_stopping.stopping_conditions.length === 0) {
     issues.push("V2_STOPPING_RULE_MISSING");
   }
+  const requiredInvalidation = [
+    candidate.hypothesis.falsification_condition,
+    ...candidate.failure_criteria.map((criterion) => criterion.statement),
+  ];
+  if (
+    !everyIncluded(requiredInvalidation, review.invalidation_and_stopping.invalidation_conditions)
+  ) {
+    issues.push("V2_INVALIDATION_RULE_MISMATCH");
+  }
+  if (
+    !everyIncluded(
+      candidate.stop_conditions.map((condition) => condition.description),
+      review.invalidation_and_stopping.stopping_conditions,
+    )
+  ) {
+    issues.push("V2_STOPPING_RULE_MISMATCH");
+  }
+  issues.push(...reviewGateIssues(input, review));
   return issues;
 }
 
@@ -159,7 +254,8 @@ export function createExperimentPlanV2(rawInput: unknown): DeepReadonly<Experime
       const rankingScore = eligible
         ? ordinalScore[review.value_bands.information] * 4 +
           ordinalScore[review.value_bands.commercial] * 3 +
-          ordinalScore[review.value_bands.confidence] * 2
+          ordinalScore[review.value_bands.confidence] * 2 +
+          (100 - ordinalScore[review.value_bands.cost])
         : null;
       return {
         ...review,
