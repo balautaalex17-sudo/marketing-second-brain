@@ -33,6 +33,7 @@ import {
   validateOpaqueCredentialReference,
 } from "../../security";
 import { sha256StagingPayload } from "../../staging";
+import { ConnectorTrustedPageRegistry } from "../../trusted-page";
 import {
   stripeResourceValues,
   type StripeReadonlyConnectorOptions,
@@ -327,6 +328,7 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
     status: "UNKNOWN",
     checkedAt: "1970-01-01T00:00:00.000Z",
   };
+  private readonly trustedPages = new ConnectorTrustedPageRegistry<StripeSafeRecord>();
 
   constructor(options: StripeReadonlyConnectorOptions) {
     if (!apiVersionPattern.test(options.expectedApiVersion)) {
@@ -406,6 +408,7 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
 
   async getInitialCursor(context: ConnectorContext): Promise<null> {
     this.assertContext(context);
+    this.trustedPages.reset();
     return null;
   }
 
@@ -634,6 +637,7 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
         ? this.lastWatermark.occurredThrough
         : pageOccurredThrough;
     const watermark: ConnectorWatermark = {
+      provider: "STRIPE",
       sourceIdentity: sourceIdentity(request.context),
       occurredThrough,
       receivedThrough: response.receivedAt,
@@ -644,7 +648,7 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
     this.schemaObserved = true;
     this.health = { status: "HEALTHY", checkedAt: response.receivedAt, issues: [] };
     this.rateLimit = { status: "AVAILABLE", checkedAt: response.receivedAt };
-    return {
+    return this.trustedPages.trust({
       responseId: `stripe-response:${sha256(`${response.headers.requestId ?? "none"}|${resource}|${response.receivedAt}`)}`,
       records,
       nextCursor,
@@ -653,13 +657,14 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
       fetchedAt: response.receivedAt,
       sourceSchema: this.expectedSchema,
       watermark,
-    };
+    });
   }
 
   async normalizeStagingRecords(
     input: ConnectorNormalizationInput<StripeSafeRecord>,
   ): Promise<ConnectorNormalizationResult> {
     this.assertContext(input.context);
+    this.trustedPages.assertTrusted(input.page);
     const records: ConnectorStagingRecord[] = [];
     const rejected: { sourceRecordId?: string; code: string; message: string }[] = [];
     const ordered = [...input.page.records].sort((left, right) =>
@@ -904,6 +909,13 @@ export class StripeReadonlyBillingConnector implements MeasurementConnector<Stri
     if (this.driftIssues.length || page.sourceSchema.version !== this.expectedSchema.version) {
       throw new ConnectorCheckpointRefusedError(
         "Stripe schema drift blocks checkpoint advancement.",
+      );
+    }
+    try {
+      this.trustedPages.assertTrusted(page);
+    } catch {
+      throw new ConnectorCheckpointRefusedError(
+        "A Stripe checkpoint requires a transport-bound page from this connector run.",
       );
     }
     return {

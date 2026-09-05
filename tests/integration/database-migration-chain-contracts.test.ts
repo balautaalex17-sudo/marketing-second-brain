@@ -32,7 +32,10 @@ describe("database migration-chain contracts", () => {
   });
 
   it("tests each historical Product boundary before the final source schema suites", async () => {
-    const workflow = await source(".github/workflows/ci.yml");
+    const workflowSource = await source(".github/workflows/ci.yml");
+    const packageJson = JSON.parse(await source("package.json"));
+    expect(workflowSource).toContain("npm run db:test");
+    const workflow = workflowSource.replace("npm run db:test", packageJson.scripts["db:test"]);
     const candidate5Reset = workflow.indexOf("db reset --version 20260828211632");
     const candidate5Materializer = workflow.indexOf(
       "materialize-product-brain-candidate-5-pgtap.mjs",
@@ -54,6 +57,8 @@ describe("database migration-chain contracts", () => {
       "009_decision_context_exact_measurement_hashes.test.sql",
     );
     const experimentLedgerTest = workflow.indexOf("010_experiment_ledger_persistence.test.sql");
+    const paidAdsCanaryTest = workflow.indexOf("011_paid_ads_canary_persistence.test.sql");
+    const paidAdsCanaryLifecycleTest = workflow.indexOf("012_paid_ads_canary_lifecycle.test.sql");
 
     expect(candidate5Reset).toBeGreaterThan(-1);
     expect(candidate5Materializer).toBeGreaterThan(candidate5Reset);
@@ -66,5 +71,7 @@ describe("database migration-chain contracts", () => {
     expect(advisorTest).toBeGreaterThan(measurementM2Test);
     expect(decisionContextTest).toBeGreaterThan(advisorTest);
     expect(experimentLedgerTest).toBeGreaterThan(decisionContextTest);
+    expect(paidAdsCanaryTest).toBeGreaterThan(experimentLedgerTest);
+    expect(paidAdsCanaryLifecycleTest).toBeGreaterThan(paidAdsCanaryTest);
   });
 });

@@ -4,6 +4,30 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 
 ## 2026-09-03
 
+### Source integration authorized 2026-09-05
+
+- User requested the complete paid-canary engineering candidate be committed and pushed to main.
+- Consequential runtime remains disabled; source publication does not change the NO_GO verdict.
+
+### Paid Ads Canary readiness, continued 2026-09-05
+
+- Preserved frozen historical pgTAP bytes and added current-schema compatibility copies;
+  the current suite passes 14 files / 796 assertions and is wired into boundary-aware CI.
+- Regenerated deterministic Professional run identity after the database script change,
+  without changing frozen labels or corpus. Terra accepts fake-provider sandbox architecture.
+- Added an incomplete local-only disposable-database concurrency harness. Schema restoration
+  was permission-denied before races; cleanup succeeded, no permissions were broadened,
+  and concurrency is explicitly not counted as passing.
+
+- Added a separate, disabled-by-default bounded Meta canary path with exact package approval,
+  atomic spend reservations, persisted operations, provider readbacks, and exact-campaign stops.
+- Added atomic Ledger DRAFT persistence and exercised the local database boundary.
+- Reproduced and fixed invalid billing sentinels, account-time-zone spend undercoverage,
+  post-activation creative drift, partial Insights totals, and Measurement-load failure containment.
+- Reverified remote main at `630b1f0ffba7c5ffdc27f33f27138e6e0a131740` on 2026-09-05.
+- Recorded remaining production composition and external evidence gates in the canary report.
+  No live provider account was contacted and no approval, campaign, deployment, or spend occurred.
+
 ### Read-only evidence and identity hardening
 
 - Verified remote `main` at `952495b918d425c3363db937e42a7e02fb8ef0af`, a descendant of the

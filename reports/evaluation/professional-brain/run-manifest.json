@@ -1,24 +1,24 @@
 {
-  "run_id": "aa7914d5676f8b27",
+  "run_id": "7af3dbe90da4e256",
   "run_identity": {
     "baseline_commit": "162ea858d16092f8fc520e064d001f6ca5130774",
     "effective_run_date": "2026-08-30T00:00:00.000Z",
     "config_sha256": "29e9cf40f530ee897d667b0de17086826cf13fca0e0beddc7ae24d21b2ffb943",
     "immutable_rubric_sha256": "d3ffa2f1f696eb466ba435d61b0294102dcda7fc2e295761a578ed9c44c99514",
     "active_corrected_rubric_sha256": "a7ae8881cb5a0b37faae50d298eb7a0a98634b7585fd709df21e7697d3a6e7ee",
-    "implementation_sha256": "1696067ba86b5fbcc06aace5d3e6dd4cdb2df32c0041e2048b2d11105a2574bc",
+    "implementation_sha256": "185065abd9e4e8020ed93e1918019e6308174f988b4558d8e877a363e57e6a21",
     "implementation_components": {
       "evaluation/professional-brain/run.mjs": "c5a4eac6ec82ae4799f00c60469ce70cd38aa30f1cdb7be7fc2a8cbe3ce5c6c0",
       "evaluation/professional-brain/lib/corpus.mjs": "b82b38585ba9ec974d1901bc475537512fceb8c16b2eeaf00f69f96e6425d3dd",
       "evaluation/professional-brain/lib/io.mjs": "cb55eee2ae860887186fcaba9ca5e0c02a5a66d953efc75f6889b46be5436229",
       "evaluation/professional-brain/lib/provider.mjs": "1fd9a81ceeb9decd013b5ccd277037260e16f0397a010778d122d93512dacab6",
-      "evaluation/professional-brain/lib/retrieval.mjs": "0142d3a5211e26deec46fe0b8e1da0397f30750fd2f685a80186652a9aac83f2",
+      "evaluation/professional-brain/lib/retrieval.mjs": "058e55a3cebf87044944c738f756b8b2619a85f4a0b245ec07cff75a62ec9474",
       "evaluation/professional-brain/lib/scoring.mjs": "3183117a62e85652df4b3b81377ed0027d1fb7e11f82ad3335cbbc837a2c2289",
       "evaluation/professional-brain/prompts/answer-system.txt": "14b44e4c683d6991bacaf9d3573dc53f33fac3e4e63eca57cdca8d2cce0ca0d9",
       "evaluation/professional-brain/prompts/grader-system.txt": "30cc7f3cf831dcb29b25f7bdc8edb5b4eb14d186e155da4f0ed406132e419908",
       "lib/marketing-core/v0.3.1/hardened-control.mjs": "cd4556a70123ef7f359d27a5a558ea5cf4995a390ca379066c7f33d6965d3ecf",
       "lib/product-brain/professional-routing.ts": "8fad9a1bf3010e3e22c9c7b369d92633da81c8bab8d636bfd4bc8a476ee7cc9b",
-      "package.json": "9a5727d5cf31b2bd9adde3d94c28e01d35bb2950feedec4eec721bca44a5ad0e",
+      "package.json": "5b185c496e538e4f6dcf71e264e965a7b4d9489f77b7ad64fa95c8e51cc6e7ca",
       "package-lock.json": "82133e60d1b14cff1a1ba5ce9373aa625a0b844ff7a4c80961dd3b51b9455ec5"
     },
     "runtime_identity": {

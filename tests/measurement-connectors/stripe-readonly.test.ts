@@ -11,7 +11,6 @@ import {
   ConnectorFetchError,
   type ConnectorCursor,
   type ConnectorStagingRecord,
-  type StripeSafeRecord,
 } from "@/lib/measurement/connectors";
 import {
   stripeFixtureApiVersion,
@@ -209,7 +208,15 @@ describe("Stripe read-only billing connector candidate", () => {
       expectedApiVersion: stripeFixtureApiVersion,
       now: () => stripeFixtureNow,
     });
-    const second = await otherConnector.normalizeStagingRecords({ context: otherContext, page });
+    const otherPage = await otherConnector.fetchPage({
+      context: otherContext,
+      cursor: null,
+      pageSize: 2,
+    });
+    const second = await otherConnector.normalizeStagingRecords({
+      context: otherContext,
+      page: otherPage,
+    });
 
     expect(second.records.map((record) => record.m0Row?.record_id)).not.toEqual(
       first.records.map((record) => record.m0Row?.record_id),
@@ -302,7 +309,7 @@ describe("Stripe read-only billing connector candidate", () => {
     ).rejects.toMatchObject({ code: "PROVIDER_ERROR", retryable: false });
   });
 
-  it("is deterministic under duplicate and reordered provider records", async () => {
+  it("is deterministic under replay and rejects a copied or changed provider page", async () => {
     const candidate = connector();
     const page = await candidate.fetchPage({
       context: stripeFixtureContext,
@@ -313,24 +320,26 @@ describe("Stripe read-only billing connector candidate", () => {
       context: stripeFixtureContext,
       page,
     });
-    const reversed = await candidate.normalizeStagingRecords({
+    const replay = await candidate.normalizeStagingRecords({
       context: stripeFixtureContext,
-      page: { ...page, records: [...page.records].reverse() },
+      page,
     });
-    expect(JSON.stringify(forward)).toBe(JSON.stringify(reversed));
+    expect(JSON.stringify(forward)).toBe(JSON.stringify(replay));
+    await expect(
+      candidate.normalizeStagingRecords({
+        context: stripeFixtureContext,
+        page: { ...page, records: [...page.records].reverse() },
+      }),
+    ).rejects.toMatchObject({ code: "PROVIDER_ERROR" });
     const deduplicated = await candidate.deduplicate([forward.records[0], forward.records[0]]);
     expect(deduplicated.unique).toHaveLength(1);
     expect(deduplicated.duplicates).toHaveLength(1);
 
     const changed = {
-      ...page.records[0],
-      status: "pending",
-    } satisfies StripeSafeRecord;
-    const changedPage = await candidate.normalizeStagingRecords({
-      context: stripeFixtureContext,
-      page: { ...page, records: [changed] },
-    });
-    const conflict = await candidate.deduplicate(changedPage.records, deduplicated.state);
+      ...forward.records[0],
+      payloadHash: "0".repeat(64),
+    } satisfies ConnectorStagingRecord;
+    const conflict = await candidate.deduplicate([changed], deduplicated.state);
     expect(conflict.conflicts).toHaveLength(1);
   });
 

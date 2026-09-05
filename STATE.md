@@ -1,5 +1,45 @@
 # Project State
 
+## Current paid-canary cycle, 2026-09-05
+
+Remote `main` was reverified at `630b1f0ffba7c5ffdc27f33f27138e6e0a131740`.
+The user authorized committing this candidate and pushing it to `main` on 2026-09-05.
+This commit records the engineering work from `feat/paid-ads-canary-readiness`.
+There is no deployment, provider authorization, or spend. Real-money readiness remains `NO_GO`.
+Earlier uncommitted-work statements below describe pre-integration verification snapshots.
+
+The candidate now includes atomic Ledger DRAFT persistence and a separate bounded Meta
+canary package, human approval, spend reservation, provider action adapter, monitoring,
+and exact-campaign stop path. The consequential runtime defaults to disabled.
+Regression fixes cover account-local spend dates, live creative drift, invalid funding
+sentinels, incomplete spend pagination, and Measurement-source failure containment.
+
+Local database reset and final-boundary pgTAP were exercised during this cycle.
+Production Measurement health derivation, worker/stop dispatch, secret-vault composition,
+alert delivery, current hosted database/concurrency proof, and authorized business/provider
+evidence remain open. These are required before real money can be approved.
+Professional critical recall is 78.73%; guardrailed critical recall is 65.30%, with
+25/40 query probes matching. Corrected operational recalls meet the requested numerical
+minima; immutable-rubric qualification remains 52.24%, with human judgment still unverified.
+
+Latest local current-schema pgTAP passes 14 files / 796 assertions, preserving original
+historical Product fixtures in place and testing compatibility copies separately. Local
+lint has zero errors and retained warnings. Terra architecture review accepts fake-provider
+sandbox rehearsal only. The new concurrency harness stopped before races on a schema-restore
+permission denial (`log_min_messages`); its disposable database was removed. All requested
+multi-session races remain unverified. No privilege elevation was attempted.
+
+The uninterrupted full `npm run check` now passes, including 87 Vitest files / 945 tests,
+all explicit Node suites, benchmarks, and production build. Final Terra verdict:
+`NEEDS_MORE_ENGINEERING`, with conservative estimates 68% engineering, 15% read-only
+production, 2% paid-canary readiness, and 5% autonomous vision. These are not release approvals.
+
+See [the canary readiness report](reports/release/PAID_ADS_CANARY_READINESS_2026-09-03.md)
+for verification boundaries and remaining work. The records below are historical snapshots;
+their old branch, runtime availability, test counts, and readiness estimates are superseded.
+
+## Historical read-only cycle, 2026-09-03
+
 **Last updated:** 2026-09-03
 **Project stage:** A reviewed production-shaped read-only source candidate is integrated locally. This cycle hardens Professional retrieval routing and miss diagnosis, executes the 120-page controlled Product suite in Chromium, binds read-only providers to exact connection identity, and revalidates authoritative inputs immediately before the only permitted Ledger `DRAFT` write
 **Implementation status:** The final post-Luna integrated gate passes 76/76 Vitest files and 817/817 tests, all explicit Node suites, documentation, formatting, lint, strict TypeScript, validators, and the production build with 16 generated pages. Terra architecture review reproduced no HIGH/CRITICAL defect and four fixed MEDIUM gaps. The final Luna review reproduced no HIGH/CRITICAL defect and two additional fixed MEDIUM gaps. Final Terra review found no HIGH/CRITICAL source escape, returned `NEEDS_MORE_ENGINEERING`, and identified two reporting ambiguities that were corrected. The current Ledger migration still cannot be applied because no usable Docker/PostgreSQL runtime is available. Live providers, customer pages, independent Product labels, human labels, current pgTAP/RLS/concurrency evidence, production telemetry, deployment, and consequential actions remain disabled or unexecuted

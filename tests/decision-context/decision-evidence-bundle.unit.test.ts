@@ -53,6 +53,57 @@ describe("decision evidence bundle quality and precedence", () => {
     );
   });
 
+  it("does not let per-use flags override an overall failed quality assessment", () => {
+    const current = makeMeasurement();
+    const measurement = {
+      ...current,
+      quality_assessment: {
+        ...current.quality_assessment,
+        status: "FAIL" as const,
+        use_eligibility: {
+          EXPERIMENT_ANALYSIS: "ELIGIBLE",
+          GROWTH_DIAGNOSIS: "ELIGIBLE",
+        },
+      },
+    };
+
+    const decision = determineRequestedUseEligibility(
+      ["EXPERIMENT_ANALYSIS", "GROWTH_DIAGNOSIS"],
+      measurement,
+    );
+
+    expect(decision.allowed).toEqual([]);
+    expect(decision.reasons).toContainEqual({
+      use: "GROWTH_DIAGNOSIS",
+      code: "MEASUREMENT_QUALITY_FAIL",
+      source: "MEASUREMENT_M1",
+    });
+  });
+
+  it("blocks consequential comparison when the snapshot is not comparable", () => {
+    const current = makeMeasurement();
+    const measurement = {
+      ...current,
+      quality_assessment: {
+        ...current.quality_assessment,
+        comparability: "NOT_COMPARABLE" as const,
+        use_eligibility: {
+          EXPERIMENT_ANALYSIS: "ELIGIBLE",
+          GROWTH_DIAGNOSIS: "ELIGIBLE",
+          PERIOD_COMPARISON: "ELIGIBLE",
+        },
+      },
+    };
+
+    const decision = determineRequestedUseEligibility(
+      ["EXPERIMENT_ANALYSIS", "GROWTH_DIAGNOSIS", "PERIOD_COMPARISON"],
+      measurement,
+    );
+
+    expect(decision.allowed).toEqual([]);
+    expect(decision.reasons.map((reason) => reason.code)).toContain("MEASUREMENT_NOT_COMPARABLE");
+  });
+
   it("blocks incomplete economics while preserving eligible revenue", async () => {
     const bundle = await createDecisionEvidenceBuilder(
       makePorts({

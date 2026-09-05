@@ -30,6 +30,7 @@ import {
 } from "../../contracts";
 import { connectorTextRequiresRedaction, isStrictOpaqueCredentialReference } from "../../security";
 import { sha256StagingPayload } from "../../staging";
+import { ConnectorTrustedPageRegistry } from "../../trusted-page";
 
 const resourceValues = ["ACCOUNT", "CAMPAIGNS", "AD_SETS", "ADS", "INSIGHTS"] as const;
 export type MetaReadonlyResource = (typeof resourceValues)[number];
@@ -533,6 +534,7 @@ export class MetaReadonlyConnector implements MeasurementConnector<MetaRawRecord
   private expectedInsightCount?: number;
   private observedInsightCount = 0;
   private reconciliationComplete = false;
+  private readonly trustedPages = new ConnectorTrustedPageRegistry<MetaRawRecord>();
 
   constructor(private readonly config: MetaReadonlyConnectorConfig) {
     validateConfig(config);
@@ -679,6 +681,7 @@ export class MetaReadonlyConnector implements MeasurementConnector<MetaRawRecord
       });
     }
     if (resource === "ACCOUNT" && parsedCursor.page === 0) {
+      this.trustedPages.reset();
       this.expectedInsightCount = undefined;
       this.observedInsightCount = 0;
       this.reconciliationComplete = false;
@@ -811,6 +814,7 @@ export class MetaReadonlyConnector implements MeasurementConnector<MetaRawRecord
         if (!after && !envelope.partial) {
           this.reconciliationComplete = true;
           this.watermark = {
+            provider: "META",
             sourceIdentity: `meta:ad-account:${this.config.adAccountId}`,
             occurredThrough: endOfDayUtc(this.config.window.until, this.config.accountUtcOffset),
             receivedThrough: envelope.observedAt,
@@ -830,7 +834,7 @@ export class MetaReadonlyConnector implements MeasurementConnector<MetaRawRecord
           }
         : { status: "UNKNOWN", checkedAt: envelope.observedAt };
       this.lastIssue = undefined;
-      return {
+      return this.trustedPages.trust({
         responseId: envelope.requestId,
         records,
         nextCursor,
@@ -841,7 +845,7 @@ export class MetaReadonlyConnector implements MeasurementConnector<MetaRawRecord
         ...(resource === "INSIGHTS" && !after && !envelope.partial && this.watermark
           ? { watermark: this.watermark }
           : {}),
-      };
+      });
     } catch (error) {
       if (error instanceof MetaReadonlyTransportError) {
         const mapped = mappedFetchError(error);
@@ -867,6 +871,7 @@ export class MetaReadonlyConnector implements MeasurementConnector<MetaRawRecord
     input: ConnectorNormalizationInput<MetaRawRecord>,
   ): Promise<ConnectorNormalizationResult> {
     this.assertContext(input.context);
+    this.trustedPages.assertTrusted(input.page);
     if (
       input.page.sourceSchema.version !== this.expectedSchema.version ||
       input.page.sourceSchema.fingerprint !== this.expectedSchema.fingerprint
@@ -1119,6 +1124,13 @@ export class MetaReadonlyConnector implements MeasurementConnector<MetaRawRecord
     ) {
       throw new ConnectorCheckpointRefusedError(
         "Meta checkpoint requires a complete page on the pinned source schema.",
+      );
+    }
+    try {
+      this.trustedPages.assertTrusted(page);
+    } catch {
+      throw new ConnectorCheckpointRefusedError(
+        "Meta checkpoint requires a transport-bound page from this connector run.",
       );
     }
     return {

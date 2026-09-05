@@ -1,36 +1,51 @@
 # Current Release State
 
-**Verified:** 2026-09-03
-**Remote `main` baseline:** `952495b918d425c3363db937e42a7e02fb8ef0af`
-**Latest local candidate:** `integrate/read-only-production-v3-20260903`
+**Remote main reverified:** 2026-09-05
+**Remote `main` baseline:** `630b1f0ffba7c5ffdc27f33f27138e6e0a131740`
+**Latest local candidate:** `feat/paid-ads-canary-readiness`
 **Production deployment:** No
 **Consequential actions:** Disabled
 
-The newest read-only engineering cycle exists only on the local integration branch. It has not been
-pushed, merged, tagged, or deployed. Remote `main` retains the preceding engineering candidate.
-Historical staging and CI evidence below remains evidence only for the exact commits and migration
-boundaries that produced it; it does not verify this cycle's new Ledger policy migration.
+The user authorized source integration into `main` on 2026-09-05. This commit records the Paid Ads
+Canary engineering candidate, based on the read-only baseline
+`630b1f0ffba7c5ffdc27f33f27138e6e0a131740`. Deployment and spend remain unauthorized.
+Historical staging and CI evidence below remains
+evidence only for the exact commits and migration boundaries that produced it.
 
 ## Latest local candidate
 
+Latest continuation: current-schema local PostgreSQL passes 14 files / 796 assertions;
+historical Product fixtures remain byte-for-byte unchanged with separate compatibility copies.
+Local lint now has zero errors after retirement of the unreachable legacy worker RPC, with
+warnings retained. Local security advisors reported no ERROR/WARN findings; this is not hosted
+acceptance. Terra architecture accepts fake-provider sandbox rehearsal only. The disposable
+concurrency harness hit a schema-restore permission restriction before racing, cleaned up,
+and did not elevate privileges. All seven multi-session races remain unverified. See the
+latest dated subsection of the linked report for evidence superseding historical rows below.
+
 | Area | Current result | Evidence boundary |
 | --- | --- | --- |
-| Professional retrieval cycle v4 / runtime control v5 | 22/40 probes; 51.99% Professional critical, 35.57% guardrailed critical, 34.76% qualification, 36.67% relationship, and 66.67% contradiction recall | Far below targets; unresolved overlays fail closed; model comparison not executed |
+| Paid Ads Canary v0.1 | Meta-only package, exact human approval, atomic spend reservation, paused provisioning, activation-last ordering, five-minute monitoring contract, heartbeat stop, and exact-campaign rollback are implemented | Runtime defaults off; no account, credential, network call, campaign, approval, or spend used; production composition absent |
+| Canary database | Clean local reset; pgTAP 011/012 pass 145 tests, compatible final-boundary 007-012 pass 352 tests, and locally generated types match; direct writes denied, operations leased/idempotent, stop retries idempotent, and Measurement descendants checked | Local lint retains one pre-existing Product Brain error plus warnings; approved remote database, runtime RLS, advisors, and real concurrency remain unverified |
+| Canary provider | Narrow Meta action adapter binds credential revision, business/account identity, canonical operations, immutable payloads, and exact receipts; unknown writes require reconciliation | Simulator/source evidence only; no production vault resolver or authorized Meta rehearsal |
+| Canary operations | Server-only boundary accepts identifiers and defaults false | No authoritative numeric Measurement health builder, durable five-minute worker, production stop dispatcher, or verified alert transport |
+| Professional retrieval cycle v4 / runtime control v5 | 25/40 probes; 78.73% Professional critical; guardrailed critical 65.30%, corrected-rubric qualification 71.14%, relationship 70.00%, contradiction 91.67%; immutable-rubric qualification 52.24% | Targets remain unmet; unresolved overlays fail closed; model comparison not executed |
 | Product extraction realistic v2 | Chromium rendered 120 controlled documents with 367 labeled facts and 50 dynamic checks; three expected malformed-shell page errors and zero unexpected errors; reported positive metrics 1.0, contradiction false-positive rate, unsupported inference, and authority leakage 0 | Template-coupled synthetic labels; no customer/open-web proof |
 | Provider verification v3 | Exact vault/tenant/business/connection/account binding, scoped record UUIDs, cursor and refresh hardening, and quality-signal handoff; 88/88 focused tests pass | No credential, network, or live account used |
 | Ledger policy hardening | Direct writes denied in source across six Ledger tables; focused tests pass and pgTAP source plan is 142 | Migration apply, live RLS, pgTAP, generated types, advisors, and concurrency not executed |
 | Diagnosis and Planner v2 | Existing 120 Diagnosis and 130 Planner synthetic cases pass; reviews now bind semantically to the selected hypothesis, evidence, metrics, and blockers | Human labels and real outcomes not executed |
-| Closed-loop v1 | Exact identity chain, fixed freshness ceilings, and required atomic evidence/diagnosis precondition receipt | Production atomic persistence adapter not implemented; no action authority exists |
+| Closed-loop v1 | Exact identity chain, fixed freshness ceilings, atomic Ledger DRAFT adapter and database evidence/diagnosis preconditions | Local proof only; production deployment and concurrency remain open |
 | Observability v2 | Bounded persistent local transport and fixed dashboard/SLO projections pass focused tests | Not an approved production telemetry service or operational process |
-| Security | Static cycle-diff review found no HIGH or CRITICAL source defect | Not a live database, external, or production security sign-off |
+| Security | Final Terra review confirmed all five fixes and found no independently reproducible remaining HIGH/CRITICAL source escape in reviewed files | NO_GO; no production security sign-off; CI does not satisfy lint/advisor gates |
 
-Real-business read-only pilot remains **NO**. Controlled execution and autonomous marketing remain
-**NO**. The integrated gate passes 76/76 Vitest files, 817/817 tests, all explicit Node suites,
-validators, typecheck, lint, documentation, and the 16-page production build. Final Terra verdict is
-`NEEDS_MORE_ENGINEERING`: 78% engineering completion, 18% read-only production readiness, and 8%
-of the whole original autonomous vision. Professional retrieval is still an internal engineering blocker. Database,
-provider, customer, human, and production-operation proof remain external gates.
-See the [current cycle report](../../reports/release/READ_ONLY_PRODUCTION_CYCLE_2026-09-03.md).
+Real-business paid-canary readiness remains **NO**. Controlled execution and autonomous marketing
+remain **NO**. The 2026-09-05 focused canary suite passes 10 files and 115 tests, plus strict
+TypeScript. Application tests pass 87 files/945 tests and the build passes with 16 generated pages.
+Final Terra review returns NO_GO. Professional retrieval, production runtime
+composition, provider authorization, live database proof, independent Product labels, human
+approval, real outcomes, telemetry ownership, and release protection remain blockers.
+See the [Paid Ads Canary report](../../reports/release/PAID_ADS_CANARY_READINESS_2026-09-03.md) and
+[operator runbook](../paid-ads-canary/README.md).
 
 ## Historical remote integration
 
@@ -58,7 +73,7 @@ identifiers only:
 | Growth Diagnostician v0                  | Integrated deterministic advisory source candidate                                                         | No live model, customer, or action evidence                          |
 | Product extraction realistic v2          | 120 template-derived controlled documents executed in Chromium; 367 facts; 50 dynamic checks; reported metrics pass | Not independent held-out, open-web, customer, or production proof |
 | Read-only provider verification v3       | Exact vault/connection/account/cursor/refresh boundaries; scoped UUIDs; 88 focused tests pass | No network, credential, live account, canonical write, or mutation   |
-| Professional retrieval cycle v4 / runtime control v5 | 22/40 probes; 51.99% Professional critical and 35.57% guardrailed critical recall | Qualification 34.76%; relationship 36.67%; targets unmet; models `NOT_EXECUTED` |
+| Professional retrieval cycle v4 / runtime control v5 | 25/40 probes; 78.73% Professional critical and 65.30% guardrailed critical recall | Corrected-rubric qualification 71.14%; relationship 70.00%; contradiction 91.67%; immutable-rubric qualification 52.24%; targets unmet; models `NOT_EXECUTED` |
 | Diagnosis and Experiment Planner v2      | 120 Diagnosis and 130 Planner synthetic cases; selected-draft and semantic-review regressions pass          | Advisory only; human labels, outcomes, and execution not run         |
 | Experiment Ledger current source         | Earlier 136/136 staging evidence retained; new direct-write denial source and 142-assertion plan added       | Current migration, pgTAP, generated types, advisors, concurrency open |
 | Operational observability v2             | Bounded persistent local transport and fixed dashboard/SLO projections                                      | No approved production backend, dashboard, alerting, or SLO owner    |
@@ -142,9 +157,10 @@ The next-phase evidence remains bounded:
 - M2, advisor remediation, Decision Context 009, and the earlier Ledger boundary are applied only to
   authorized nonproduction staging. Their historical 179 assertions pass. This cycle's Ledger policy
   migration, 142-assertion pgTAP plan, generated types, advisors, and concurrency remain unexecuted.
-- Professional retrieval improves some aggregate recalls but regresses query-probe matches to 22/40
-  under stricter actual-route reporting. It remains far below all requested targets; model comparison
-  remains `NOT_EXECUTED`.
+- Professional retrieval improves to 25/40 query probes, 78.73% Professional critical recall, and
+  65.30% guardrailed critical recall. Corrected-rubric qualification, relationship, and contradiction
+  recall are 71.14%, 70.00%, and 91.67%; immutable-rubric qualification is 52.24%. Requested targets
+  remain unmet and model comparison remains `NOT_EXECUTED`.
 - Diagnosis and Planner v2 remain synthetic and advisory-only. Observability can persist bounded
   local test evidence but has no approved production operational backend.
 

@@ -407,11 +407,11 @@ test("relationship overlays inherit discovery and evidence eligibility", async (
     false,
   );
   for (const overlay of retrieval.context.filter((entry) => entry.kind !== "evidence")) {
-    const recordIds = overlay.record_ids ?? [];
-    const referencedNodes = recordIds.map((recordId) =>
+    const endpointRecordIds = overlay.record_ids ?? [];
+    const referencedNodes = endpointRecordIds.map((recordId) =>
       corpus.nodeByOriginalRecordId.get(recordId),
     );
-    assert.equal(referencedNodes.filter(Boolean).length, recordIds.length);
+    assert.equal(referencedNodes.filter(Boolean).length, endpointRecordIds.length);
     assert.ok(
       referencedNodes
         .filter(Boolean)
@@ -424,7 +424,15 @@ test("relationship overlays inherit discovery and evidence eligibility", async (
             ).includes("I"),
         ),
     );
+    assert.equal("provenance_record_ids" in overlay, false);
   }
+  const preservedNonEndpointProvenance = retrieval.retrieval_diagnostics.overlay_provenance.some(
+    (overlay) =>
+      overlay.provenance_record_ids.some(
+        (recordId) => !corpus.nodeByOriginalRecordId.has(recordId),
+      ),
+  );
+  assert.equal(preservedNonEndpointProvenance, true);
 });
 
 test("context packing respects the production-aligned hard budget", () => {
@@ -474,7 +482,7 @@ test("all existing retrieval specifications run against the actual query-only ro
   }
   assert.equal(grades.length, 40);
   assert.ok(grades.filter((grade) => grade.deterministic_match).length >= 20);
-  assert.equal(grades.filter((grade) => grade.mismatch_taxonomy.includes("ranking")).length, 13);
+  assert.equal(grades.filter((grade) => grade.mismatch_taxonomy.includes("ranking")).length, 12);
   assert.ok(grades.filter((grade) => grade.problem_classification_match).length >= 30);
   assert.ok(
     grades.every((grade) => grade.diagnostic_scope === "QUERY_ONLY_CLASSIFIER_AND_RETRIEVAL_PROBE"),

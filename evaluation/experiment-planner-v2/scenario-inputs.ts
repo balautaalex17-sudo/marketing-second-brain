@@ -167,6 +167,13 @@ function makeBundle(): DecisionEvidenceBundle {
       ],
       omission_audit: [],
       constructed_at: "2026-08-31T12:00:00Z",
+      authority_revision: {
+        tenant_id: tenantId,
+        business_id: businessId,
+        product_revision: "1",
+        professional_revision: "1",
+        observed_at: "2026-08-31T12:00:00Z",
+      },
       bundle_hash: "0".repeat(64),
     },
     precedence_policy: "VERIFIED_FIRST_PARTY_THEN_HYPOTHESIS_THEN_PROFESSIONAL_PRIOR",
@@ -180,6 +187,7 @@ function makeBundle(): DecisionEvidenceBundle {
     included_record_ids: base.provenance.included_record_ids,
     omission_audit: base.provenance.omission_audit,
     constructed_at: base.provenance.constructed_at,
+    authority_revision: base.provenance.authority_revision,
   };
   return deepFreeze({
     ...base,

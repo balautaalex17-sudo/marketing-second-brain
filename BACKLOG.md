@@ -2,7 +2,23 @@
 
 Items are ordered within each section. Moving an item requires updating `STATE.md` when it changes the project’s actual stage or milestone.
 
-## CURRENT READ-ONLY PRODUCTION CYCLE
+## CURRENT PAID-ADS CANARY READINESS CYCLE
+
+Branch: `feat/paid-ads-canary-readiness`; verified remote main: `630b1f0ffba7c5ffdc27f33f27138e6e0a131740`.
+
+- [x] Implement bounded package, approval, atomic reservation, paused creation, activation-last,
+  exact monitor and stop contracts, with runtime disabled by default.
+- [x] Reproduce and fix live creative drift, account-local spend coverage, invalid billing
+  sentinels, partial Insights totals, and failure to stop on a Measurement-source exception.
+- [x] Exercise local reset, current-boundary pgTAP, generated types, and focused source tests.
+- [ ] Derive authoritative numeric Measurement health from persisted first-party observations.
+- [ ] Compose the durable monitor worker, heartbeat enforcement, stop and alert dispatchers.
+- [ ] Integrate an approved production secret vault and verify delivery, recovery, and on-call drills.
+- [ ] Verify current hosted database security and concurrency, and release protection.
+- [ ] Obtain independent Product/Professional labels and consented business evidence.
+- [ ] Complete explicitly authorized Meta rehearsals before requesting approval for any spend.
+
+## HISTORICAL READ-ONLY PRODUCTION CYCLE
 
 Local integration branch `integrate/read-only-production-v3-20260903` is based on verified remote
 `main` `952495b918d425c3363db937e42a7e02fb8ef0af`. It is not pushed, deployed, or

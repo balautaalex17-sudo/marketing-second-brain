@@ -280,6 +280,7 @@ describe("read-only closed-loop v1", () => {
         included_record_ids: firstBundle.provenance.included_record_ids,
         omission_audit: firstBundle.provenance.omission_audit,
         constructed_at: firstBundle.provenance.constructed_at,
+        authority_revision: firstBundle.provenance.authority_revision,
       },
     };
     const changedBundle: DecisionEvidenceBundle = {
@@ -340,6 +341,7 @@ describe("read-only closed-loop v1", () => {
       included_record_ids: firstBundle.provenance.included_record_ids,
       omission_audit: firstBundle.provenance.omission_audit,
       constructed_at: firstBundle.provenance.constructed_at,
+      authority_revision: firstBundle.provenance.authority_revision,
     };
     const changedBundleWithoutHash = {
       ...firstBundle,

@@ -100,6 +100,8 @@ const metricKindsByUse: Readonly<Partial<Record<RequestedUse, readonly string[]>
 };
 
 const MAX_OBSERVATIONS_PER_METRIC = 16;
+const countMetricKinds = new Set(["ACTIVATION", "QUALIFIED_LEAD", "PURCHASE"]);
+const unsupportedAggregateEventNames = new Set(["GA4_DAILY_EVENT_AGGREGATE"]);
 
 function readFailure(message: string, error: ReadError | null): never {
   throw new DecisionEvidenceAuthorityError(
@@ -425,6 +427,9 @@ function observations(
       record_type: "BEHAVIORAL_EVENT",
       occurred_at: String(row.occurred_at),
       event_name: String(row.event_name),
+      duplicate_status: String(row.duplicate_status ?? "UNIQUE"),
+      lineage_kind: String(row.lineage_kind ?? "ORIGINAL"),
+      lineage_target_id: nullableString(row.lineage_target_id),
       source_provider: String(row.source_provider),
       source_identity: String(row.source_identity),
     }),
@@ -452,6 +457,9 @@ function observations(
         amount_minor: exactAmount,
         currency: String(row.currency),
         cost_category: nullableString(row.cost_category),
+        duplicate_status: String(row.duplicate_status ?? "UNIQUE"),
+        lineage_kind: String(row.lineage_kind ?? "ORIGINAL"),
+        lineage_target_id: nullableString(row.lineage_target_id),
         source_provider: String(row.source_provider),
         source_identity: String(row.source_identity),
       };
@@ -483,11 +491,46 @@ function observedAggregate(
   definition: MeasurementDefinitionVersion,
   matched: readonly MeasurementObservation[],
 ): Readonly<{ status: MeasurementMetricEvidence["value_status"]; value: unknown | null }> {
-  if (["ACTIVATION", "QUALIFIED_LEAD", "PURCHASE"].includes(definition.kind ?? "")) {
-    return { status: "OBSERVED_AGGREGATE", value: { count: matched.length } };
+  const matchedIds = new Set(matched.map((observation) => observation.record_id));
+  const replacedTargets = new Set(
+    matched
+      .filter((observation) =>
+        ["CORRECTION", "SUPERSESSION"].includes(observation.lineage_kind ?? ""),
+      )
+      .map((observation) => observation.lineage_target_id)
+      .filter((value): value is string => value !== null && value !== undefined),
+  );
+  const lineageAdjusted = matched.filter(
+    (observation) => !replacedTargets.has(observation.record_id),
+  );
+  for (const observation of lineageAdjusted) {
+    if (
+      observation.lineage_kind !== undefined &&
+      observation.lineage_kind !== "ORIGINAL" &&
+      (!observation.lineage_target_id || !matchedIds.has(observation.lineage_target_id))
+    ) {
+      throw new DecisionEvidenceAuthorityError(
+        "MEASUREMENT_LINEAGE_UNRESOLVED",
+        `Metric ${definition.key} contains a correction or reversal without its pinned target.`,
+      );
+    }
+  }
+  if (countMetricKinds.has(definition.kind ?? "")) {
+    const count = lineageAdjusted.reduce(
+      (total, observation) =>
+        ["REVERSAL", "REFUND"].includes(observation.lineage_kind ?? "") ? total - 1 : total + 1,
+      0,
+    );
+    if (count < 0) {
+      throw new DecisionEvidenceAuthorityError(
+        "MEASUREMENT_LINEAGE_INVALID",
+        `Metric ${definition.key} resolved to a negative count.`,
+      );
+    }
+    return { status: "OBSERVED_AGGREGATE", value: { count } };
   }
   if (["REVENUE", "COST"].includes(definition.kind ?? "")) {
-    const entries = matched.filter(
+    const entries = lineageAdjusted.filter(
       (observation) =>
         observation.record_type === "FINANCIAL_ENTRY" &&
         observation.amount_minor !== undefined &&
@@ -497,7 +540,8 @@ function observedAggregate(
     if (entries.length > 0 && currencies.size === 1) {
       const amount = entries.reduce((total, entry) => {
         const value = BigInt(entry.amount_minor ?? "0");
-        return ["REFUND", "CREDIT", "CHARGEBACK"].includes(entry.entry_kind ?? "")
+        return ["REFUND", "CREDIT", "CHARGEBACK"].includes(entry.entry_kind ?? "") ||
+          ["REVERSAL", "REFUND"].includes(entry.lineage_kind ?? "")
           ? total - value
           : total + value;
       }, 0n);
@@ -511,6 +555,55 @@ function observedAggregate(
     status: matched.length > 0 ? "OBSERVATIONS_ONLY" : "NOT_MATERIALIZED_IN_M1",
     value: null,
   };
+}
+
+function observationsForMetric(
+  definition: MeasurementDefinitionVersion,
+  allObservations: readonly MeasurementObservation[],
+): readonly MeasurementObservation[] {
+  const eventNames = definition.event_names ?? [];
+  const financialKinds = definition.financial_entry_kinds ?? [];
+  if (countMetricKinds.has(definition.kind ?? "")) {
+    const selectsOneEvent = eventNames.length === 1 && financialKinds.length === 0;
+    const selectsOneFinancialKind = eventNames.length === 0 && financialKinds.length === 1;
+    if (!selectsOneEvent && !selectsOneFinancialKind) {
+      throw new DecisionEvidenceAuthorityError(
+        "MEASUREMENT_COUNT_GRAIN_UNSAFE",
+        `Count metric ${definition.key} must select exactly one event name or one financial entry kind.`,
+      );
+    }
+    if (eventNames.some((eventName) => unsupportedAggregateEventNames.has(eventName))) {
+      throw new DecisionEvidenceAuthorityError(
+        "MEASUREMENT_AGGREGATE_GRAIN_UNSUPPORTED",
+        `Count metric ${definition.key} cannot count provider aggregate rows as individual events.`,
+      );
+    }
+  }
+
+  const eventNameSet = new Set(eventNames);
+  const financialKindSet = new Set(financialKinds);
+  const matched = allObservations.filter(
+    (observation) =>
+      ["UNIQUE", "CANONICAL"].includes(observation.duplicate_status ?? "UNIQUE") &&
+      ((observation.event_name !== undefined && eventNameSet.has(observation.event_name)) ||
+        (observation.entry_kind !== undefined && financialKindSet.has(observation.entry_kind))),
+  );
+
+  if (countMetricKinds.has(definition.kind ?? "")) {
+    const sourceGrains = new Set(
+      matched.map(
+        (observation) =>
+          `${observation.record_type}|${observation.source_provider}|${observation.source_identity}`,
+      ),
+    );
+    if (sourceGrains.size > 1) {
+      throw new DecisionEvidenceAuthorityError(
+        "MEASUREMENT_COUNT_SOURCE_AMBIGUOUS",
+        `Count metric ${definition.key} matched more than one authoritative source grain.`,
+      );
+    }
+  }
+  return matched;
 }
 
 function metricEvidence(
@@ -530,13 +623,7 @@ function metricEvidence(
       omitted.push({ record_id: definition.id, reason: "MEASUREMENT_METRIC_NOT_REQUESTED" });
       continue;
     }
-    const eventNames = new Set(definition.event_names ?? []);
-    const financialKinds = new Set(definition.financial_entry_kinds ?? []);
-    const matched = allObservations.filter(
-      (observation) =>
-        (observation.event_name !== undefined && eventNames.has(observation.event_name)) ||
-        (observation.entry_kind !== undefined && financialKinds.has(observation.entry_kind)),
-    );
+    const matched = observationsForMetric(definition, allObservations);
     const compact = matched.slice(0, MAX_OBSERVATIONS_PER_METRIC);
     for (const observation of matched.slice(MAX_OBSERVATIONS_PER_METRIC)) {
       omitted.push({

@@ -2,6 +2,17 @@
 
 Accepted project decisions are append-only. If a decision changes, add a new entry that names the superseded decision and update `STATE.md`.
 
+## Decision: 2026-09-05, bounded paid-canary candidate
+
+The user's paid-canary mission authorizes a separate, disabled-by-default consequential source
+path with exact human approval and fixed spend governors. This supersedes the earlier source-only
+restriction on implementing action ports, but does not authorize provider access, publication,
+deployment, or spend. Existing advisory/DRAFT-only callers retain their restricted capabilities.
+Reproduced regression failures support account-local spend coverage, repeated live creative hash
+checks, explicit nonzero funding IDs, rejection of partial spend pages, and immediate exact-run
+stop requests when Measurement cannot be loaded. Production health derivation and operational
+composition remain required. See the paid-canary readiness report for the evidence boundary.
+
 ## Decision — 2026-08-20
 
 **Context:** The project needed a durable source of truth before application implementation.  
@@ -164,6 +175,18 @@ Accepted project decisions are append-only. If a decision changes, add a new ent
 **Rationale:** Retrieval quality is an internal engineering gap, while database, provider, ownership, privacy, and operational proof are separate external gates. Neither kind can substitute for the other.
 **Consequences:** The candidate can be reviewed as stronger source code but cannot be presented as production-ready, pilot-ready, or outcome-proven. Consequential authority remains absent.
 **Revisit when:** Frozen and blinded retrieval improves materially, the exact current database boundary passes, live read-only providers and production telemetry are verified, and human/customer gates are approved.
+
+## Decision — 2026-09-05
+
+**Context:** Current-schema Product regression fixtures need newer APIs, while historical
+release materializers hash-pin the earlier fixture bytes.
+**Decision:** Preserve historical files and migration-boundary tests unchanged; put explicit
+current-schema copies in `tests/database-current` and include them in the current DB command.
+**Alternatives considered:** Rewrite frozen fixtures or omit Product regression at the current boundary.
+**Rationale:** Historical integrity and current compatibility are distinct properties requiring both checks.
+**Evidence:** Current local PostgreSQL suite passes 14 files / 796 assertions.
+**Consequences:** CI tests both boundaries; no frozen benchmark labels or evidence are relaxed.
+**Revisit when:** A future migration changes another historical API.
 
 ## Decision — YYYY-MM-DD
 

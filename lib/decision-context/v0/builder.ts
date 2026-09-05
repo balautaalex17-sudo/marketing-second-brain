@@ -338,6 +338,7 @@ export function createDecisionEvidenceBuilder(ports: DecisionEvidencePorts): Rea
           included_record_ids: includedIds,
           omission_audit: omissions,
           constructed_at: constructedAt,
+          authority_revision: null,
         },
         precedence_policy: "VERIFIED_FIRST_PARTY_THEN_HYPOTHESIS_THEN_PROFESSIONAL_PRIOR" as const,
         token_policy: "MANDATORY_BLOCKERS_FIRST_OPTIONAL_OMITTED_FIRST" as const,

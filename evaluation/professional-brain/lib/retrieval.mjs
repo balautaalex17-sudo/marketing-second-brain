@@ -36,9 +36,9 @@ const intentPatterns = new Map([
   ],
   [
     "ECONOMICS",
-    /\b(?:contribution margin|marginal profit|profit|unit economics|payback|lifetime value|ltv|refunds?|costs?|economics)\b/iu,
+    /\b(?:contribution margin|marginal profit|profit|unit economics|payback|lifetime value|pipeline value|ltv|refunds?|costs?|economics)\b/iu,
   ],
-  ["RETENTION", /\b(?:retention|churn|retained|repeat customers?|renewal|cohort)\b/iu],
+  ["RETENTION", /\b(?:retention|churn(?:er|ers)?|retained|repeat customers?|renewal|cohort)\b/iu],
   ["ACTIVATION", /\b(?:activation|time[ -]to[ -]value|first value)\b/iu],
   [
     "PRODUCT",
@@ -46,9 +46,12 @@ const intentPatterns = new Map([
   ],
   [
     "ATTRIBUTION",
-    /\b(?:attribution|incremental(?:ity|ly)?|counterfactual|reporting credit|channel credit|roas)\b/iu,
+    /\b(?:attribution|incremental(?:ity|ly)?|counterfactual|caus(?:e|ed|al|ality)|reporting credit|channel credit|roas)\b/iu,
   ],
-  ["PRICING", /\b(?:price|pricing|package|willingness[ -]to[ -]pay|surcharge)\b/iu],
+  [
+    "PRICING",
+    /\b(?:price|pricing|package|willingness[ -]to[ -]pay|surcharge|expensive|costly|afford(?:able|ability)?)\b/iu,
+  ],
   [
     "ONBOARDING",
     /\b(?:onboarding|tutorial|setup flow|feature enablement|auto[ -]?enroll|trial experience|trial period|short trial)\b/iu,
@@ -59,7 +62,7 @@ const intentPatterns = new Map([
   ],
   [
     "LANDING_PAGE",
-    /\b(?:landing pages?|bounce|page exit|cta|checkout|social proof|page conversion)\b/iu,
+    /\b(?:landing[ -]pages?|bounce|page exit|cta|checkout|social proof|page conversion)\b/iu,
   ],
   ["CREATIVE", /\b(?:creative|copy|hooks?|ad formats?|message sequence|competitor ads?)\b/iu],
   [
@@ -74,12 +77,12 @@ const intentPatterns = new Map([
   ],
   [
     "EXPERIMENTATION",
-    /\b(?:experiments?|split[ -]tests?|difference[ -]in[ -]differences|control (?:and|versus) treatment|randomi[sz](?:e|ed|ation)|statistical(?:ly)?|sample size|sample ratio|test design|confidence interval|holdout|significan(?:ce|t))\b/iu,
+    /\b(?:experiments?|experimentation|split[ -]tests?|difference[ -]in[ -]differences|control (?:and|versus) treatment|control groups?|treatment recipients?|randomi[sz](?:e|ed|ation)|statistical(?:ly)?|sample size|sample ratio|test design|confidence interval|holdout|significan(?:ce|t))\b/iu,
   ],
   ["LIFECYCLE", /\b(?:lifecycle|emails?|sms|re[ -]?engagement|deliverability)\b/iu],
   [
     "SCALING",
-    /\b(?:scale|scaled|scaling|double spend|shift (?:the )?budget|budget (?:increase|forecast)|marginal economics|roll[ -]?out)\b/iu,
+    /\b(?:scale|scaled|scaling|double spend|shift (?:the )?budget|budget (?:is |be )?shifted|budget (?:increase|forecast)|marginal economics|roll[ -]?out)\b/iu,
   ],
   [
     "CHANNEL",
@@ -87,23 +90,75 @@ const intentPatterns = new Map([
   ],
   [
     "ACQUISITION",
-    /\b(?:acquisition|cac|cpa|traffic quality|new customers?|customer acquisition)\b/iu,
+    /\b(?:acquisition|cac|cpa|paid traffic|traffic quality|new customers?|customer acquisition)\b/iu,
   ],
   ["MARKET_DEMAND", /\b(?:market demand|market size|category demand|demand generation)\b/iu],
 ]);
 
 function classifyIntentText(value) {
   const text = String(value ?? "").normalize("NFKC");
-  const matches = [];
-  for (const [problem, pattern] of intentPatterns) if (pattern.test(text)) matches.push(problem);
-  return matches.sort(
+  const matches = new Set();
+  for (const [problem, pattern] of intentPatterns) if (pattern.test(text)) matches.add(problem);
+
+  // Resolve a narrow set of metric-versus-decision ambiguities. A proxy named
+  // in the evidence is not automatically a separate decision problem when the
+  // question explicitly asks about the downstream action or guardrail.
+  if (
+    matches.has("SCALING") &&
+    !/\b(?:caus(?:e|ed|al|ality)|incremental(?:ity|ly)?|counterfactual)\b/iu.test(text) &&
+    /\b(?:double spend|shift (?:the )?budget|scale)\b/iu.test(text)
+  )
+    matches.delete("ATTRIBUTION");
+  if (
+    matches.has("PRICING") &&
+    /\b(?:raise|lower|change|set|increase|decrease)\s+(?:the\s+)?price\b/iu.test(text)
+  )
+    matches.delete("CUSTOMER_RESEARCH");
+  if (
+    matches.has("RETENTION") &&
+    matches.has("SIGNUP") &&
+    /\b(?:keep|winner|winning)\b/iu.test(text)
+  )
+    matches.delete("SIGNUP");
+  if (matches.has("BRAND") && matches.has("ACTIVATION") && /\b\d+\s*:\s*\d+\b/u.test(text))
+    matches.delete("ACTIVATION");
+  if (
+    matches.has("ECONOMICS") &&
+    matches.has("ATTRIBUTION") &&
+    /\b(?:negative|below zero|loss-making)\b[\s\S]*\b(?:margin|profit|economics)\b|\b(?:margin|profit|economics)\b[\s\S]*\b(?:negative|below zero|loss-making)\b/iu.test(
+      text,
+    )
+  )
+    matches.delete("ATTRIBUTION");
+  if (
+    matches.has("ACQUISITION") &&
+    matches.has("RETENTION") &&
+    matches.has("ECONOMICS") &&
+    /\b(?:after|following)\b[\s\S]*\btracking\b/iu.test(text)
+  )
+    matches.delete("ACQUISITION");
+  if (/\bcausal\s+(?:estimate|effect|claim|scale)\b/iu.test(text)) {
+    matches.add("EXPERIMENTATION");
+    matches.delete("SCALING");
+  }
+
+  return [...matches].sort(
     (left, right) => problemPriority.indexOf(left) - problemPriority.indexOf(right),
   );
 }
 
 export function classifyRetrievalIntent({ question = "", businessContext = "" } = {}) {
   const questionTypes = classifyIntentText(question);
-  const selected = questionTypes.length ? questionTypes : classifyIntentText(businessContext);
+  const contextTypes = classifyIntentText(businessContext);
+  // A decision question often names only the requested action while the
+  // business context carries the measurement, economics, or validity issue.
+  // Merge both sources so consequential guardrails cannot disappear merely
+  // because the final sentence says only "should we scale?".
+  const selected = questionTypes.length
+    ? [...new Set([...questionTypes, ...contextTypes])].sort(
+        (left, right) => problemPriority.indexOf(left) - problemPriority.indexOf(right),
+      )
+    : contextTypes;
   return selected.length ? selected : ["UNKNOWN"];
 }
 
@@ -257,6 +312,18 @@ const semanticAliasTerms = new Map([
   ["activation", ["onboarding", "first", "value", "usage"]],
   ["signup", ["registration", "conversion", "account"]],
   ["conversion", ["signup", "registration"]],
+  ["ctr", ["click", "creative", "engagement", "mechanism"]],
+  ["lead", ["customer", "conversion", "qualified", "downstream"]],
+  ["qualified", ["quality", "downstream", "customer", "outcome"]],
+  ["pipeline", ["revenue", "economics", "margin", "downstream", "value"]],
+  ["risk", ["response", "treatment", "heterogeneity", "targeting"]],
+  ["recipient", ["targeting", "treatment", "response"]],
+  ["preferable", ["preference", "differentiation", "alternative", "competitive"]],
+  ["manual", ["alternative", "incumbent", "competitive"]],
+  ["tool", ["alternative", "competitor", "competitive"]],
+  ["explain", ["comprehension", "positioning", "value"]],
+  ["early", ["learning", "hypothesis", "discovery"]],
+  ["startup", ["learning", "discovery", "business", "model"]],
   ["click", ["visit", "landing", "page", "owned"]],
   ["landing", ["visit", "page", "owned", "load"]],
   ["brand", ["branded", "search", "salience", "awareness"]],
@@ -265,6 +332,8 @@ const semanticAliasTerms = new Map([
   ["scale", ["spend", "budget", "marginal"]],
   ["price", ["pricing", "offer", "package", "willingness"]],
   ["pricing", ["price", "offer", "package", "willingness"]],
+  ["expensive", ["price", "pricing", "affordability", "willingness"]],
+  ["costly", ["price", "pricing", "cost", "affordability"]],
   ["cause", ["causal", "counterfactual", "experiment", "incrementality"]],
   ["lift", ["effect", "incrementality", "impact"]],
   ["evidence", ["measure", "proof", "support"]],
@@ -370,27 +439,57 @@ function laneFor(node, routePlan = null) {
 
 function compactEvidenceProfile(profile) {
   if (!profile) return null;
+  const strength = new Map([
+    ["OFFICIAL_SOURCE_SUPPORTED", "official source"],
+    ["OFFICIAL_FIRST_PARTY", "official first-party"],
+    ["MULTIPLE_QUALIFIED_EXPERTS_AGREE", "multiple qualified experts"],
+    ["CONTEXTUAL_REAL_WORLD_OBSERVATION", "contextual observation"],
+    ["METHOD_LIMITS_APPLY", "method limits apply"],
+    ["QUALIFIED_EXPERT_PROCEDURE", "qualified expert procedure"],
+  ]);
+  const causal = new Map([
+    ["NOT_EFFECTIVENESS_EVIDENCE", "not effectiveness evidence"],
+    ["PREVALENCE_IS_NOT_EFFECTIVENESS", "prevalence is not effectiveness"],
+    ["NOT_DECISION_GRADE", "not decision-grade"],
+    ["CONCEPTUAL_MODEL_NOT_CAUSAL_LAW", "conceptual, not causal"],
+    ["NOT_CAUSAL_UNLESS_SEPARATELY_TESTED", "not causal unless tested"],
+    ["CASE_SPECIFIC_METHOD_REQUIRED", "case-specific method required"],
+  ]);
+  const transferability = new Map([
+    ["PLATFORM_AND_VERSION_SPECIFIC", "platform/version-specific"],
+    ["TEST_LOCALLY_BEFORE_USE", "test locally"],
+    ["DISCOVERY_ONLY", "discovery only"],
+    ["DIAGNOSTIC_WITHIN_METHOD_LIMITS", "diagnostic within method limits"],
+    ["DIAGNOSTIC_MODEL_ONLY", "diagnostic model only"],
+    ["PROCEDURAL_PRIOR_ONLY", "procedural prior only"],
+    ["GENERAL_PRIOR_SUBJECT_TO_CONTEXT_AND_ESTIMAND", "general prior; check context/estimand"],
+    ["CASE_CONTEXT_ONLY", "case context only"],
+  ]);
   return Object.fromEntries(
-    ["evidence_strength", "causal_strength", "transferability", "rights_status"]
-      .filter((field) => profile[field] != null)
-      .map((field) => [field, profile[field]]),
+    [
+      ["strength", strength.get(profile.evidence_strength) ?? profile.evidence_strength],
+      ["causal", causal.get(profile.causal_strength) ?? profile.causal_strength],
+      ["transfer", transferability.get(profile.transferability) ?? profile.transferability],
+    ].filter(([, value]) => value != null),
   );
 }
 
 function formatEvidence(node, rank, score, routePlan) {
   const lanes = lanesFor(node);
+  const sourceRecordIds = originalRecordIds(node);
   const state = String(node.memory_state ?? "UNKNOWN").toUpperCase();
   const allowedUse =
     laneFor(node, routePlan) === "I"
-      ? "DISCOVERY_ONLY"
+      ? "discovery only"
       : state === "FACT"
-        ? "BOUNDED_EVIDENCE"
-        : "HYPOTHESIS_OR_CONTEXT_ONLY";
+        ? "bounded evidence"
+        : "hypothesis/context only";
   return {
     kind: "evidence",
     rank,
-    record_id: node.node_id,
-    source_record_ids: originalRecordIds(node),
+    record_id: sourceRecordIds[0] ?? node.node_id,
+    source_record_ids: sourceRecordIds.slice(1),
+    canonical_node_id: node.node_id,
     lane: laneFor(node, routePlan),
     ...(lanes.length > 1 ? { lanes } : {}),
     knowledge_type: node.knowledge_type,
@@ -568,7 +667,7 @@ function propagateRelatedScores(ranked, limit, decay = 0.4) {
   }));
 }
 
-function selectDiversified(ranked, routePlan, limit) {
+function selectDiversified(ranked, routePlan, limit, query) {
   const perLane = new Map();
   const selected = [];
   const selectedIds = new Set();
@@ -581,6 +680,40 @@ function selectDiversified(ranked, routePlan, limit) {
     ...routePlan.roles.frameworks,
     ...routePlan.roles.discovery_only,
   ].filter((lane, index, lanes) => lanes.indexOf(lane) === index);
+  const routeOverview = /\bclassify\s+and\s+route\b/iu.test(query.raw);
+  const discoveryLane = routePlan.discovery_authorized
+    ? ranked.find(({ node }) => lanesFor(node).includes("I"))
+    : null;
+  const scoreFirst = routeOverview
+    ? []
+    : (() => {
+        const problemFocused = [...ranked].sort((left, right) => {
+          const matchCount = ({ node }) =>
+            (node.problem_types ?? []).filter((problem) =>
+              routePlan.problem_types.includes(problem),
+            ).length;
+          const leftScore = left.score + matchCount(left) * 5;
+          const rightScore = right.score + matchCount(right) * 5;
+          return rightScore - leftScore || left.node.node_id.localeCompare(right.node.node_id);
+        });
+        const first = problemFocused.slice(0, Math.min(10, limit));
+        const firstIds = new Set(first.map(({ node }) => node.node_id));
+        return [
+          ...(discoveryLane ? [discoveryLane] : []),
+          ...first,
+          ...ranked.filter(({ node }) => !firstIds.has(node.node_id)),
+        ];
+      })();
+
+  for (const candidate of scoreFirst) {
+    if (selectedIds.has(candidate.node.node_id)) continue;
+    const lane = laneFor(candidate.node, routePlan);
+    selected.push(candidate);
+    selectedIds.add(candidate.node.node_id);
+    perLane.set(lane, (perLane.get(lane) ?? 0) + 1);
+    if (selected.length === limit) return selected;
+  }
+
   for (const lane of laneOrder) {
     const candidate = ranked.find(({ node }) => lanesFor(node).includes(lane));
     if (!candidate || selectedIds.has(candidate.node.node_id)) continue;
@@ -658,34 +791,33 @@ function rankRouted(documents, query, routePlan, limit) {
       const score =
         bm25[index] +
         routedRelevance(query, nodeText(node)) * 2 +
-        primaryProblemMatch * 2.5 +
-        secondaryProblemMatches * 0.35 +
+        primaryProblemMatch * 7.5 +
+        secondaryProblemMatches * 5.35 +
         routeRoleBoost(routePlan, lane) * 0.25 +
         evidenceQualityBoost(node) +
         sourceBoost * lexicalScore(query.raw, `${node.title} ${node.statement}`) * 4;
       return { node, score, baseScore: score };
     })
     .filter(({ score }) => score > 0);
-  const supported = propagateOneHopScores(ranked, limit).sort(
-    (a, b) =>
-      b.score - a.score ||
-      b.baseScore - a.baseScore ||
-      a.node.node_id.localeCompare(b.node.node_id),
+  const byScore = (a, b) =>
+    b.score - a.score || b.baseScore - a.baseScore || a.node.node_id.localeCompare(b.node.node_id);
+  const supported = propagateOneHopScores(ranked, limit, 0.85).sort(byScore);
+  const overlaySupported = propagateOneHopScores(ranked, limit, 0.55).sort(byScore);
+  const contradictionSupported = propagateOneHopScores(ranked, limit, 0.7).sort(byScore);
+  const contradictionPropagated = propagateRelatedScores(contradictionSupported, limit, 0.65).sort(
+    byScore,
   );
-  const propagated = propagateRelatedScores(supported, limit).sort(
-    (a, b) =>
-      b.score - a.score ||
-      b.baseScore - a.baseScore ||
-      a.node.node_id.localeCompare(b.node.node_id),
-  );
+  const propagated = propagateRelatedScores(supported, limit, 0.65).sort(byScore);
   return {
     rankedCandidates: propagated.filter(({ node }) => !isRoutingTemplate(node)),
     evidence: selectDiversified(
       propagated.filter(({ node }) => !isRoutingTemplate(node)),
       routePlan,
       limit,
+      query,
     ),
-    linkSeeds: selectDiversified(supported, routePlan, limit),
+    linkSeeds: selectDiversified(overlaySupported, routePlan, limit, query),
+    contradictionSeeds: selectDiversified(contradictionPropagated, routePlan, limit, query),
     eligibilityAudit: {
       route_not_applicable_count: routeNotApplicableCount,
       ineligible_records: eligibilityAudit,
@@ -693,7 +825,7 @@ function rankRouted(documents, query, routePlan, limit) {
   };
 }
 
-function rawRelationshipRecordIds(document) {
+function rawRelationshipEndpointIds(document) {
   const record = document.raw_record;
   const scalarFields = [
     "from_claim_id",
@@ -706,6 +838,26 @@ function rawRelationshipRecordIds(document) {
     "from_framework_id",
     "to_framework_id",
   ];
+  const endpoints = scalarFields
+    .map((field) => record[field])
+    .filter((value) => typeof value === "string");
+  if (endpoints.length) return [...new Set(endpoints)];
+
+  // Some older relationship records use a generic pair instead of typed
+  // from/to fields. Provenance IDs are intentionally not endpoints: they do
+  // not need to be canonical retrieval nodes for the relationship to remain
+  // usable, and they never grant the relationship authority.
+  return [
+    ...new Set(
+      ["record_ids", "original_record_ids"].flatMap((field) =>
+        Array.isArray(record[field]) ? record[field] : [],
+      ),
+    ),
+  ];
+}
+
+function rawRelationshipRecordIds(document) {
+  const record = document.raw_record;
   const arrayFields = [
     "record_ids",
     "original_record_ids",
@@ -715,13 +867,26 @@ function rawRelationshipRecordIds(document) {
     "source_ids",
   ];
   return [
-    ...scalarFields.map((field) => record[field]).filter((value) => typeof value === "string"),
-    ...arrayFields.flatMap((field) => (Array.isArray(record[field]) ? record[field] : [])),
+    ...new Set([
+      ...rawRelationshipEndpointIds(document),
+      ...arrayFields.flatMap((field) => (Array.isArray(record[field]) ? record[field] : [])),
+    ]),
   ];
 }
 
 function rawRelationshipType(document) {
   return document.raw_record.relationship_type ?? document.raw_record.relationship ?? "UNKNOWN";
+}
+
+function relationshipScopeSpecificity(scope) {
+  const value = String(scope ?? "");
+  if (
+    /\b(?:explicitly records (?:this )?(?:scientific )?support pointer|evidence supports the procedure|procedure operationalizes this framework)\b/iu.test(
+      value,
+    )
+  )
+    return -40;
+  return Math.min(12, semanticTerms(value).length * 0.5);
 }
 
 export function overlayReferencesEligible(corpus, routePlan, { nodeIds = [], recordIds = [] }) {
@@ -763,7 +928,7 @@ export function overlayReferencesEligible(corpus, routePlan, { nodeIds = [], rec
   });
 }
 
-function rawOverlayEligible(corpus, routePlan, document, recordIds) {
+function rawOverlayEligible(corpus, routePlan, document) {
   const intrinsic = {
     ...document,
     ...document.raw_record,
@@ -771,7 +936,43 @@ function rawOverlayEligible(corpus, routePlan, document, recordIds) {
   };
   return (
     !retrievalEligibility(intrinsic, routePlan) &&
-    overlayReferencesEligible(corpus, routePlan, { recordIds })
+    overlayReferencesEligible(corpus, routePlan, {
+      recordIds: rawRelationshipEndpointIds(document),
+    })
+  );
+}
+
+function linkedNodes(corpus, { nodeIds = [], recordIds = [] }) {
+  return [
+    ...nodeIds.map((nodeId) => corpus.nodeById.get(nodeId)),
+    ...recordIds.map((recordId) => corpus.nodeByOriginalRecordId.get(recordId)),
+  ].filter(Boolean);
+}
+
+function linkedNodeText(corpus, references) {
+  const nodes = linkedNodes(corpus, references);
+  return [...new Set(nodes)].map(nodeText).join(" ");
+}
+
+function relationshipTraversalScore({
+  corpus,
+  query,
+  scope,
+  selectedNodeIds,
+  selectedSourceIds,
+  nodeIds = [],
+  recordIds = [],
+  endpointWeight = 1.5,
+  touchWeight = 8,
+}) {
+  const touchesSelection =
+    nodeIds.some((nodeId) => selectedNodeIds.has(nodeId)) ||
+    recordIds.some((recordId) => selectedSourceIds.has(recordId));
+  const endpointText = linkedNodeText(corpus, { nodeIds, recordIds });
+  return (
+    (touchesSelection ? touchWeight : 0) +
+    routedRelevance(query, scope) +
+    routedRelevance(query, endpointText) * endpointWeight
   );
 }
 
@@ -787,16 +988,15 @@ function selectQualifications(corpus, selected, query, routePlan, limit) {
       }),
     )
     .map((relationship) => {
-      const touchesSelection =
-        selectedNodeIds.has(relationship.from_node_id) ||
-        selectedNodeIds.has(relationship.to_node_id) ||
-        relationship.original_record_ids.some((recordId) => selectedSourceIds.has(recordId));
-      const score =
-        (touchesSelection ? 10 : 0) +
-        routedRelevance(
-          query,
-          `${relationship.scope} ${relationship.original_record_ids.join(" ")}`,
-        );
+      const score = relationshipTraversalScore({
+        corpus,
+        query,
+        scope: relationship.scope,
+        selectedNodeIds,
+        selectedSourceIds,
+        nodeIds: [relationship.from_node_id, relationship.to_node_id],
+        recordIds: relationship.original_record_ids,
+      });
       return {
         relationship_id: relationship.relationship_id,
         relationship_type: relationship.relationship_type,
@@ -811,23 +1011,29 @@ function selectQualifications(corpus, selected, query, routePlan, limit) {
         document.raw_record.relationship_type ?? document.raw_record.relationship,
       ),
     )
-    .filter((document) => {
-      const recordIds = rawRelationshipRecordIds(document);
-      return rawOverlayEligible(corpus, routePlan, document, recordIds);
-    })
+    .filter((document) => rawOverlayEligible(corpus, routePlan, document))
     .map((document) => {
       const recordIds = rawRelationshipRecordIds(document);
-      const touchesSelection = recordIds.some((recordId) => selectedSourceIds.has(recordId));
+      const endpointIds = rawRelationshipEndpointIds(document);
+      const scope =
+        document.raw_record.scope ??
+        document.raw_record.relationship ??
+        document.raw_record.description ??
+        document.text;
       return {
         relationship_id: document.record_id,
         relationship_type: rawRelationshipType(document),
-        record_ids: recordIds,
-        scope:
-          document.raw_record.scope ??
-          document.raw_record.relationship ??
-          document.raw_record.description ??
-          document.text,
-        score: (touchesSelection ? 10 : 0) + routedRelevance(query, document.text),
+        record_ids: endpointIds,
+        provenance_record_ids: recordIds.filter((recordId) => !endpointIds.includes(recordId)),
+        scope,
+        score: relationshipTraversalScore({
+          corpus,
+          query,
+          scope: `${scope} ${document.text}`,
+          selectedNodeIds,
+          selectedSourceIds,
+          recordIds: endpointIds,
+        }),
       };
     });
   const byScore = (a, b) => b.score - a.score || a.relationship_id.localeCompare(b.relationship_id);
@@ -855,44 +1061,51 @@ function selectRelationships(corpus, selected, query, routePlan, limit) {
       }),
     )
     .map((relationship) => {
-      const touchesSelection =
-        selectedNodeIds.has(relationship.from_node_id) ||
-        selectedNodeIds.has(relationship.to_node_id) ||
-        relationship.original_record_ids.some((recordId) => selectedSourceIds.has(recordId));
       return {
         relationship_id: relationship.relationship_id,
         relationship_type: relationship.relationship_type,
         record_ids: relationship.original_record_ids,
         scope: relationship.scope,
         score:
-          (touchesSelection ? 10 : 0) +
-          routedRelevance(
+          relationshipTraversalScore({
+            corpus,
             query,
-            `${relationship.scope} ${relationship.original_record_ids.join(" ")}`,
-          ),
+            scope: relationship.scope,
+            selectedNodeIds,
+            selectedSourceIds,
+            nodeIds: [relationship.from_node_id, relationship.to_node_id],
+            recordIds: relationship.original_record_ids,
+          }) + relationshipScopeSpecificity(relationship.scope),
       };
     });
   const raw = corpus.rawRelationships
     .filter(
       (document) => !["QUALIFIES", "BOUNDARY_CONDITION"].includes(rawRelationshipType(document)),
     )
-    .filter((document) => {
-      const recordIds = rawRelationshipRecordIds(document);
-      return rawOverlayEligible(corpus, routePlan, document, recordIds);
-    })
+    .filter((document) => rawOverlayEligible(corpus, routePlan, document))
     .map((document) => {
       const recordIds = rawRelationshipRecordIds(document);
-      const touchesSelection = recordIds.some((recordId) => selectedSourceIds.has(recordId));
+      const endpointIds = rawRelationshipEndpointIds(document);
+      const scope =
+        document.raw_record.scope ??
+        document.raw_record.description ??
+        document.raw_record.relationship ??
+        document.text;
       return {
         relationship_id: document.record_id,
         relationship_type: rawRelationshipType(document),
-        record_ids: recordIds,
-        scope:
-          document.raw_record.scope ??
-          document.raw_record.description ??
-          document.raw_record.relationship ??
-          document.text,
-        score: (touchesSelection ? 10 : 0) + routedRelevance(query, document.text),
+        record_ids: endpointIds,
+        provenance_record_ids: recordIds.filter((recordId) => !endpointIds.includes(recordId)),
+        scope,
+        score:
+          relationshipTraversalScore({
+            corpus,
+            query,
+            scope: `${scope} ${document.text}`,
+            selectedNodeIds,
+            selectedSourceIds,
+            recordIds: endpointIds,
+          }) + relationshipScopeSpecificity(scope),
       };
     });
   return [...canonical, ...raw]
@@ -921,8 +1134,14 @@ function selectContradictions(corpus, selected, query, routePlan, limit) {
       const nodeB = corpus.nodeByOriginalRecordId.get(conflict.record_b);
       const touchesSelection =
         selectedSourceIds.has(conflict.record_a) || selectedSourceIds.has(conflict.record_b);
+      const coveredProblems = new Set(
+        [...(nodeA?.problem_types ?? []), ...(nodeB?.problem_types ?? [])].filter((problem) =>
+          routePlan.problem_types.includes(problem),
+        ),
+      ).size;
       const score =
-        (touchesSelection ? 10 : 0) +
+        (touchesSelection ? 40 : 0) +
+        coveredProblems * 12 +
         routedRelevance(
           query,
           `${nodeText(nodeA ?? {})} ${nodeText(nodeB ?? {})} ${conflict.likely_explanation} ${conflict.decision_rule}`,
@@ -948,21 +1167,37 @@ function selectContradictions(corpus, selected, query, routePlan, limit) {
 }
 
 const contextBudgetShares = {
-  evidence: 0.65,
-  qualification: 0.12,
-  relationship: 0.08,
-  contradiction: 0.15,
+  evidence: 0.54,
+  qualification: 0.19,
+  relationship: 0.14,
+  contradiction: 0.13,
 };
 
 function inferenceContextEntry(entry) {
-  return Object.fromEntries(
+  const redundantFields = new Set(["rank", "score"]);
+  if (entry.kind === "evidence") {
+    // `allowed_use` is the fail-closed inference authority derived from these
+    // two fields. Keep the decision-facing authority and spend the saved
+    // tokens on additional evidence and explicit limitations.
+    redundantFields.add("knowledge_type");
+    redundantFields.add("memory_state");
+    redundantFields.add("canonical_node_id");
+  }
+  if (entry.kind === "qualification") redundantFields.add("relationship_type");
+  if (["qualification", "relationship"].includes(entry.kind))
+    redundantFields.add("provenance_record_ids");
+  if (entry.kind === "contradiction") redundantFields.add("statements");
+
+  const compact = Object.fromEntries(
     Object.entries(entry).filter(([field, value]) => {
-      if (["rank", "score"].includes(field)) return false;
+      if (redundantFields.has(field)) return false;
       if (value == null) return false;
+      if (field === "unresolved" && value === false) return false;
       if (Array.isArray(value) && value.length === 0) return false;
       return true;
     }),
   );
+  return compact;
 }
 
 function inferenceContextCost(entries) {
@@ -1050,20 +1285,27 @@ export function retrieveForSystem({ system, scenario, corpus, config }) {
         .slice(0, limits.evidence)
         .flatMap(({ node }) => [node.node_id, ...originalRecordIds(node)]);
       selected = routed.evidence;
+      const overlaySeeds = routed.linkSeeds;
       context = selected.map(({ node, score }, index) =>
         formatEvidence(node, index + 1, score, routePlan),
       );
       if (system.include_qualifications)
         context.push(
-          ...selectQualifications(corpus, selected, query, routePlan, limits.qualification),
+          ...selectQualifications(corpus, overlaySeeds, query, routePlan, limits.qualification),
         );
       if (system.include_relationships)
         context.push(
-          ...selectRelationships(corpus, selected, query, routePlan, limits.relationship),
+          ...selectRelationships(corpus, overlaySeeds, query, routePlan, limits.relationship),
         );
       if (system.include_contradictions)
         context.push(
-          ...selectContradictions(corpus, selected, query, routePlan, limits.contradiction),
+          ...selectContradictions(
+            corpus,
+            routed.contradictionSeeds,
+            query,
+            routePlan,
+            limits.contradiction,
+          ),
         );
     }
   }
@@ -1104,6 +1346,12 @@ export function retrieveForSystem({ system, scenario, corpus, config }) {
           .filter((entry) => entry.kind === "contradiction")
           .map((entry) => entry.conflict_id),
       },
+      overlay_provenance: prepackContext
+        .filter((entry) => (entry.provenance_record_ids ?? []).length > 0)
+        .map((entry) => ({
+          relationship_id: entry.relationship_id,
+          provenance_record_ids: entry.provenance_record_ids,
+        })),
     },
     context_token_cost: inferenceContextCost(context),
     context_token_target: config.retrieval.default_context_tokens,
@@ -1215,6 +1463,7 @@ export {
   nodeText,
   routeRoleBoost,
   routedRelevance,
+  expandQuery,
   semanticTerms,
   selectDiversified,
 };

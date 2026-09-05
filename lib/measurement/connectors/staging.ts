@@ -5,9 +5,16 @@ import { canonicalJson } from "../snapshot";
 import type {
   ConnectorContext,
   ConnectorStagingRecord,
+  MeasurementConnector,
   OpaqueCredentialReference,
 } from "./contracts";
-import { connectorTextRequiresRedaction, isStrictOpaqueCredentialReference } from "./security";
+import {
+  assessConnectorOperationalState,
+  connectorTextRequiresRedaction,
+  isStrictOpaqueCredentialReference,
+  type ConnectorOperationalAssessment,
+  type ConnectorScopePolicy,
+} from "./security";
 
 const secretKeyFragments = [
   "accesstoken",
@@ -77,7 +84,34 @@ export interface GovernedImportCandidate {
   readonly nextBoundary: "M1_GOVERNED_IMPORT";
   readonly canonicalWriteAuthorized: false;
   readonly requiresQualityGates: true;
+  readonly operationalVerification:
+    | Readonly<{ mode: "SYNTHETIC_LOCAL" }>
+    | Readonly<{
+        mode: "PROVIDER_REPORTS";
+        assessment: ConnectorOperationalAssessment;
+      }>;
 }
+
+const providerScopePolicies: Readonly<Record<string, ConnectorScopePolicy>> = Object.freeze({
+  "google.ga4-data-api.readonly": Object.freeze({
+    requiredScopes: Object.freeze(["https://www.googleapis.com/auth/analytics.readonly"]),
+    allowedScopes: Object.freeze(["https://www.googleapis.com/auth/analytics.readonly"]),
+    forbiddenScopes: Object.freeze(["https://www.googleapis.com/auth/analytics"]),
+    requireExpiry: true,
+  }),
+  "stripe.readonly-billing": Object.freeze({
+    requiredScopes: Object.freeze(["read_only"]),
+    allowedScopes: Object.freeze(["read_only"]),
+    forbiddenScopes: Object.freeze(["read_write"]),
+    requireExpiry: false,
+  }),
+  "meta.marketing-api-readonly": Object.freeze({
+    requiredScopes: Object.freeze(["ads_read"]),
+    allowedScopes: Object.freeze(["ads_read"]),
+    forbiddenScopes: Object.freeze(["ads_management"]),
+    requireExpiry: true,
+  }),
+});
 
 function normalizeKey(key: string): string {
   return key.toLowerCase().replaceAll(/[^a-z0-9]/g, "");
@@ -222,10 +256,35 @@ export function validateStagingForM0(
   };
 }
 
-export function createGovernedImportCandidate(
+function withConnectorQualityEvidence(
+  record: ConnectorStagingRecord & { m0Row: Readonly<Record<string, unknown>> },
+  operationalVerification: GovernedImportCandidate["operationalVerification"],
+): Readonly<Record<string, unknown>> {
+  const rawMetadata = record.m0Row.metadata_json;
+  const metadata =
+    typeof rawMetadata === "string"
+      ? (JSON.parse(rawMetadata) as Readonly<Record<string, unknown>>)
+      : rawMetadata && typeof rawMetadata === "object" && !Array.isArray(rawMetadata)
+        ? (rawMetadata as Readonly<Record<string, unknown>>)
+        : {};
+  return {
+    ...record.m0Row,
+    metadata_json: canonicalJson({
+      ...metadata,
+      connectorQualityEvidence: {
+        stagingId: record.stagingId,
+        signals: record.qualitySignals,
+        operationalVerification,
+      },
+    }),
+  };
+}
+
+function buildGovernedImportCandidate(
   records: readonly ConnectorStagingRecord[],
   context: ConnectorContext,
-  sensitiveValues: readonly string[] = [],
+  sensitiveValues: readonly string[],
+  operationalVerification: GovernedImportCandidate["operationalVerification"],
 ): GovernedImportCandidate {
   const security = validateStagingSecurity(records, context, sensitiveValues);
   if (security.status === "FAIL") {
@@ -246,7 +305,7 @@ export function createGovernedImportCandidate(
     tenantId: context.tenantId,
     businessId: context.businessId,
     format: "JSON",
-    rows: importable.map((record) => record.m0Row),
+    rows: importable.map((record) => withConnectorQualityEvidence(record, operationalVerification)),
     sourceStagingIds: importable.map((record) => record.stagingId),
     qualityReviewSignals: importable.map((record) => ({
       sourceStagingId: record.stagingId,
@@ -255,5 +314,79 @@ export function createGovernedImportCandidate(
     nextBoundary: "M1_GOVERNED_IMPORT",
     canonicalWriteAuthorized: false,
     requiresQualityGates: true,
+    operationalVerification,
   };
+}
+
+/**
+ * This synchronous boundary is intentionally limited to deterministic local
+ * conformance fixtures. Real providers must be checked through the async
+ * operational boundary below so callers cannot skip health and reconciliation.
+ */
+export function createGovernedImportCandidate(
+  records: readonly ConnectorStagingRecord[],
+  context: ConnectorContext,
+  sensitiveValues: readonly string[] = [],
+): GovernedImportCandidate {
+  if (
+    records.length === 0 ||
+    records.some((record) => !record.connector.id.startsWith("synthetic."))
+  ) {
+    throw new Error(
+      "Real-provider staging requires createOperationallyVerifiedGovernedImportCandidate.",
+    );
+  }
+  return buildGovernedImportCandidate(records, context, sensitiveValues, {
+    mode: "SYNTHETIC_LOCAL",
+  });
+}
+
+export async function createOperationallyVerifiedGovernedImportCandidate<TRawRecord>(input: {
+  readonly connector: MeasurementConnector<TRawRecord>;
+  readonly records: readonly ConnectorStagingRecord[];
+  readonly context: ConnectorContext;
+  readonly evaluatedAt: string;
+  readonly sensitiveValues?: readonly string[];
+}): Promise<GovernedImportCandidate> {
+  const policy = providerScopePolicies[input.connector.identity.id];
+  if (!policy) {
+    throw new Error(
+      `Connector ${input.connector.identity.id} is not allowlisted for governed import.`,
+    );
+  }
+  if (
+    input.records.length === 0 ||
+    input.records.some(
+      (record) =>
+        record.connector.id !== input.connector.identity.id ||
+        record.connector.version !== input.connector.identity.version,
+    )
+  ) {
+    throw new Error("Staging records do not match the operationally verified connector.");
+  }
+
+  const [authentication, health, schemaDrift, reconciliation] = await Promise.all([
+    input.connector.getAuthenticationState(input.context),
+    input.connector.reportHealth(input.context),
+    input.connector.reportSchemaDrift(input.context),
+    input.connector.reconcile(input.context),
+  ]);
+  const assessment = assessConnectorOperationalState({
+    context: input.context,
+    authentication,
+    scopePolicy: policy,
+    health,
+    schemaDrift,
+    reconciliation,
+    evaluatedAt: input.evaluatedAt,
+  });
+  if (!assessment.governedImportAllowed) {
+    throw new Error(
+      `Governed import blocked by connector state: ${assessment.issueCodes.join(",") || "UNKNOWN"}.`,
+    );
+  }
+  return buildGovernedImportCandidate(input.records, input.context, input.sensitiveValues ?? [], {
+    mode: "PROVIDER_REPORTS",
+    assessment,
+  });
 }

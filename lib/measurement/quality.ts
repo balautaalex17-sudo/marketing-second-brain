@@ -376,15 +376,37 @@ function inspectWatermarks(
   previousWatermarks: readonly SourceWatermark[],
   issues: QualityIssue[],
 ): void {
+  const sourceKey = (provider: string, sourceIdentity: string) =>
+    JSON.stringify([provider, sourceIdentity]);
+  const currentGroups = new Map<string, SourceWatermark[]>();
+  for (const watermark of bundle.sourceWatermarks) {
+    const key = sourceKey(watermark.provider, watermark.sourceIdentity);
+    currentGroups.set(key, [...(currentGroups.get(key) ?? []), watermark]);
+  }
+  for (const watermarks of currentGroups.values()) {
+    if (watermarks.length > 1) {
+      pushIssue(issues, {
+        code: "SOURCE_WATERMARK_CONFLICT",
+        severity: "ERROR",
+        message: "A provider/source pair must have exactly one current watermark.",
+        affectedUses: temporalUses,
+        recordIds: [],
+      });
+    }
+  }
   const currentBySource = new Map(
-    bundle.sourceWatermarks.map((watermark) => [watermark.sourceIdentity, watermark]),
+    [...currentGroups].map(([key, watermarks]) => [
+      key,
+      watermarks.length === 1 ? watermarks[0] : undefined,
+    ]),
   );
-  const sourceIdentities = new Set([
-    ...bundle.events.map((record) => record.source.sourceIdentity),
-    ...bundle.financialEntries.map((record) => record.source.sourceIdentity),
-  ]);
-  for (const sourceIdentity of sourceIdentities) {
-    const watermark = currentBySource.get(sourceIdentity);
+  const sourceKeys = new Set(
+    [...bundle.events, ...bundle.financialEntries].map((record) =>
+      sourceKey(record.source.provider, record.source.sourceIdentity),
+    ),
+  );
+  for (const key of sourceKeys) {
+    const watermark = currentBySource.get(key);
     if (!watermark || watermark.status !== "COMPLETE") {
       pushIssue(issues, {
         code: "SOURCE_WATERMARK_INCOMPLETE",
@@ -397,10 +419,15 @@ function inspectWatermarks(
   }
 
   const previousBySource = new Map(
-    previousWatermarks.map((watermark) => [watermark.sourceIdentity, watermark]),
+    previousWatermarks.map((watermark) => [
+      sourceKey(watermark.provider, watermark.sourceIdentity),
+      watermark,
+    ]),
   );
   for (const record of [...bundle.events, ...bundle.financialEntries]) {
-    const previous = previousBySource.get(record.source.sourceIdentity);
+    const previous = previousBySource.get(
+      sourceKey(record.source.provider, record.source.sourceIdentity),
+    );
     if (
       previous &&
       Date.parse(record.occurredAt) <= Date.parse(previous.occurredThrough) &&

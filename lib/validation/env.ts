@@ -10,6 +10,10 @@ const optionalNonEmptyUrl = z.preprocess(
   (value) => (value === "" ? undefined : value),
   z.string().url().optional(),
 );
+const disabledByDefaultFlag = z
+  .enum(["true", "false"])
+  .default("false")
+  .transform((value) => value === "true");
 
 export const publicEnvSchema = z.object({
   NEXT_PUBLIC_APP_URL: optionalUrl,
@@ -21,6 +25,7 @@ export const serverEnvSchema = publicEnvSchema.extend({
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
   INNGEST_EVENT_KEY: optionalNonEmptyString,
   INNGEST_SIGNING_KEY: optionalNonEmptyString,
+  PAID_ADS_CANARY_RUNTIME_ENABLED: disabledByDefaultFlag,
   LOG_LEVEL: logLevelSchema.optional(),
   SENTRY_DSN: optionalNonEmptyUrl,
 });

@@ -215,6 +215,9 @@ export interface MeasurementObservation {
   readonly amount_minor?: string;
   readonly currency?: string;
   readonly cost_category?: string | null;
+  readonly duplicate_status?: string;
+  readonly lineage_kind?: string;
+  readonly lineage_target_id?: string | null;
   readonly source_provider: string;
   readonly source_identity: string;
 }
@@ -338,6 +341,13 @@ export interface DecisionEvidenceBundle {
     included_record_ids: readonly string[];
     omission_audit: readonly Readonly<{ record_id: string; reason: string }>[];
     constructed_at: string;
+    authority_revision: Readonly<{
+      tenant_id: string;
+      business_id: string;
+      product_revision: string;
+      professional_revision: string;
+      observed_at: string;
+    }> | null;
     bundle_hash: string;
   }>;
   readonly precedence_policy: "VERIFIED_FIRST_PARTY_THEN_HYPOTHESIS_THEN_PROFESSIONAL_PRIOR";

@@ -30,6 +30,7 @@ import {
 } from "../../contracts";
 import { connectorTextRequiresRedaction, isStrictOpaqueCredentialReference } from "../../security";
 import { sha256StagingPayload } from "../../staging";
+import { ConnectorTrustedPageRegistry } from "../../trusted-page";
 import {
   Ga4TransportError,
   ga4ConnectorId,
@@ -683,6 +684,7 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
   private lastWatermark?: ConnectorWatermark;
   private lastFetchIssue?: ConnectorFetchError["code"];
   private lastRetryAfterSeconds?: number;
+  private readonly trustedPages = new ConnectorTrustedPageRegistry<Ga4ReportRecord>();
 
   constructor(config: Ga4ReadOnlyConnectorConfig, dependencies: Ga4ReadOnlyConnectorDependencies) {
     this.config = validateConfig(config);
@@ -814,6 +816,7 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
 
   async getInitialCursor(context: ConnectorContext): Promise<null> {
     this.credentialReference(context);
+    this.trustedPages.reset();
     return null;
   }
 
@@ -895,6 +898,7 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
       parsed.caveats.schemaRestricted ||
       parsed.caveats.truncatedByConnectorRowLimit;
     const watermark: ConnectorWatermark = {
+      provider: "GA4",
       sourceIdentity: `ga4-property:${sha256(this.config.property).slice(0, 24)}`,
       occurredThrough: `${this.config.dateRange.endDate}T23:59:59.999Z`,
       receivedThrough: fetchedAt,
@@ -902,7 +906,7 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
       status: partial ? "PARTIAL" : "COMPLETE",
     };
     this.lastWatermark = watermark;
-    return {
+    return this.trustedPages.trust({
       responseId: `ga4:${sha256(canonicalJson({ request: providerRequest, rowCount: parsed.rowCount, records: parsed.records })).slice(0, 32)}`,
       records: parsed.records,
       nextCursor: hasMore ? cursorFor(this.config, nextOffset) : null,
@@ -911,13 +915,14 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
       fetchedAt,
       sourceSchema,
       watermark,
-    };
+    });
   }
 
   async normalizeStagingRecords(
     input: ConnectorNormalizationInput<Ga4ReportRecord>,
   ): Promise<ConnectorNormalizationResult> {
     this.credentialReference(input.context);
+    this.trustedPages.assertTrusted(input.page);
     const records: ConnectorStagingRecord[] = [];
     const rejected: ConnectorNormalizationResult["rejected"][number][] = [];
     let previousOccurredAt: number | undefined;
@@ -1139,6 +1144,13 @@ export class Ga4ReadOnlyConnector implements MeasurementConnector<Ga4ReportRecor
     if (page.sourceSchema.fingerprint !== ga4ExpectedSourceSchema().fingerprint) {
       throw new ConnectorCheckpointRefusedError(
         "A GA4 page with schema drift cannot advance the durable checkpoint.",
+      );
+    }
+    try {
+      this.trustedPages.assertTrusted(page);
+    } catch {
+      throw new ConnectorCheckpointRefusedError(
+        "A GA4 checkpoint requires a transport-bound page from this connector run.",
       );
     }
     return {

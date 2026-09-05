@@ -23,7 +23,7 @@ import {
   type DecisionEvidenceBundle,
   type DecisionEvidenceInput,
 } from "../../decision-context/v0/contract";
-import { sha256Canonical } from "../../decision-context/v0/canonical";
+import { sha256Canonical, sha256PostgresJsonb } from "../../decision-context/v0/canonical";
 import { buildDecisionEvidenceBundle } from "../../decision-context/v0/server";
 import { verifyGrowthDiagnosis } from "../../growth-diagnostician/v0";
 import {
@@ -72,6 +72,8 @@ export interface ClosedLoopDraftPreconditionV1 {
   readonly business_id: string;
   readonly decision_evidence_bundle_hash: string;
   readonly diagnosis_hash: string;
+  readonly planner_proposal_hash: string;
+  readonly ledger_definition_hash: string;
   readonly product_context_hash: string;
   readonly product_memory_snapshot_hash: string;
   readonly measurement_snapshot_id: string;
@@ -79,6 +81,10 @@ export interface ClosedLoopDraftPreconditionV1 {
   readonly professional_release_id: string;
   readonly professional_release_hash: string;
   readonly route_plan_hash: string;
+  readonly product_source_revision: string;
+  readonly professional_source_revision: string;
+  readonly metric_definition_versions: Readonly<Record<string, number>>;
+  readonly quality_assessment_ids: readonly string[];
   readonly precondition_hash: string;
 }
 
@@ -338,6 +344,8 @@ function finalize(
 function draftPrecondition(
   bundle: DecisionEvidenceBundle,
   diagnosis: DecisionEvidenceGrowthDiagnosis,
+  plannerProposalHash: string,
+  experiment: DeepReadonly<ExperimentRecord>,
 ): DeepReadonly<ClosedLoopDraftPreconditionV1> {
   const requiredPin = (value: string | null, label: string): string => {
     if (!value) throw new Error(`Closed-loop ${label} is required for atomic DRAFT persistence.`);
@@ -349,6 +357,8 @@ function draftPrecondition(
     business_id: bundle.business_id,
     decision_evidence_bundle_hash: bundle.provenance.bundle_hash,
     diagnosis_hash: diagnosis.diagnosis.diagnosis_hash,
+    planner_proposal_hash: plannerProposalHash,
+    ledger_definition_hash: experiment.definition_hash,
     product_context_hash: bundle.product.product_context_hash,
     product_memory_snapshot_hash: bundle.product.product_memory_snapshot_hash,
     measurement_snapshot_id: requiredPin(bundle.measurement.snapshot_id, "Measurement snapshot ID"),
@@ -362,8 +372,20 @@ function draftPrecondition(
       "Professional release hash",
     ),
     route_plan_hash: requiredPin(bundle.professional.route_plan_hash, "route plan hash"),
+    product_source_revision: requiredPin(
+      bundle.provenance.authority_revision?.product_revision ?? null,
+      "Product source revision",
+    ),
+    professional_source_revision: requiredPin(
+      bundle.provenance.authority_revision?.professional_revision ?? null,
+      "Professional source revision",
+    ),
+    metric_definition_versions: {
+      ...experiment.context_pins.metric_definition_versions,
+    },
+    quality_assessment_ids: [...experiment.context_pins.quality_assessment_ids].sort(),
   };
-  return deepFreeze({ ...body, precondition_hash: sha256Canonical(body) });
+  return deepFreeze({ ...body, precondition_hash: sha256PostgresJsonb(body) });
 }
 
 export function createReadOnlyClosedLoopV1Orchestrator(
@@ -486,7 +508,12 @@ export function createReadOnlyClosedLoopV1Orchestrator(
             "Closed-loop DRAFT persistence requires an atomic authoritative-precondition adapter.",
           );
         }
-        const precondition = draftPrecondition(currentBundle, currentDiagnosis);
+        const precondition = draftPrecondition(
+          currentBundle,
+          currentDiagnosis,
+          plan.plan_hash,
+          experiment,
+        );
         const receipt = await persistDraft({ experiment, precondition });
         const persisted = receipt.experiment;
         if (

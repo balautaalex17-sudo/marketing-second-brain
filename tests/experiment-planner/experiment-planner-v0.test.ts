@@ -154,6 +154,7 @@ function sealBundle(overrides: Partial<DecisionEvidenceBundle> = {}): DecisionEv
       included_record_ids: ["PRODUCT-FACT-1", "PROFESSIONAL-PRIOR-1"],
       omission_audit: [],
       constructed_at: "2026-08-31T12:00:00Z",
+      authority_revision: null,
       bundle_hash: "0".repeat(64),
     },
     precedence_policy: "VERIFIED_FIRST_PARTY_THEN_HYPOTHESIS_THEN_PROFESSIONAL_PRIOR",
@@ -168,6 +169,7 @@ function sealBundle(overrides: Partial<DecisionEvidenceBundle> = {}): DecisionEv
     included_record_ids: base.provenance.included_record_ids,
     omission_audit: base.provenance.omission_audit,
     constructed_at: base.provenance.constructed_at,
+    authority_revision: base.provenance.authority_revision,
   };
   return {
     ...base,

@@ -23,6 +23,10 @@ const costDependentUses: readonly RequestedUse[] = [
   "GROWTH_DIAGNOSIS",
 ];
 const identityUses: readonly RequestedUse[] = ["LTV_ANALYSIS", "RETENTION_ANALYSIS"];
+const consequentialDecisionUses: readonly RequestedUse[] = [
+  "EXPERIMENT_ANALYSIS",
+  "GROWTH_DIAGNOSIS",
+];
 const requestedUseSet = new Set<string>(requestedUseValues);
 
 export interface UseEligibilityDecision {
@@ -117,6 +121,23 @@ export function determineRequestedUseEligibility(
         status === "UNASSESSED" ? "USE_NOT_ASSESSED" : `MEASUREMENT_USE_${status}`,
         status === "UNASSESSED" ? "BRIDGE_POLICY" : "MEASUREMENT_M1",
       );
+    }
+  }
+
+  // Per-use ELIGIBLE flags cannot override the assessment's overall quality
+  // or comparability verdict for a consequential diagnosis/experiment.
+  if (loaded.quality_assessment.status === "FAIL") {
+    for (const use of consequentialDecisionUses) {
+      add(use, "MEASUREMENT_QUALITY_FAIL", "MEASUREMENT_M1");
+    }
+  } else if (loaded.quality_assessment.status === "PARTIAL") {
+    for (const use of consequentialDecisionUses) {
+      add(use, "MEASUREMENT_QUALITY_PARTIAL", "MEASUREMENT_M1");
+    }
+  }
+  if (loaded.quality_assessment.comparability !== "COMPARABLE") {
+    for (const use of [...consequentialDecisionUses, "PERIOD_COMPARISON"] as const) {
+      add(use, "MEASUREMENT_NOT_COMPARABLE", "MEASUREMENT_M1");
     }
   }
 

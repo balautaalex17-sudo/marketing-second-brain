@@ -7,10 +7,30 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: "14.5"
+  graphql_public: {
+    Tables: {
+      [_ in never]: never
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      graphql: {
+        Args: {
+          extensions?: Json
+          operationName?: string
+          query?: string
+          variables?: Json
+        }
+        Returns: Json
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
   }
   public: {
     Tables: {
@@ -2695,6 +2715,9 @@ export type Database = {
           input_hash: string
           issues: Json
           policy_version: string
+          refund_lineage_complete: boolean | null
+          refund_observation_horizon_days: number | null
+          refund_observed_through: string | null
           status: Database["public"]["Enums"]["measurement_quality_status"]
           tenant_id: string
           use_eligibility: Json
@@ -2711,6 +2734,9 @@ export type Database = {
           input_hash: string
           issues?: Json
           policy_version: string
+          refund_lineage_complete?: boolean | null
+          refund_observation_horizon_days?: number | null
+          refund_observed_through?: string | null
           status: Database["public"]["Enums"]["measurement_quality_status"]
           tenant_id: string
           use_eligibility: Json
@@ -2727,6 +2753,9 @@ export type Database = {
           input_hash?: string
           issues?: Json
           policy_version?: string
+          refund_lineage_complete?: boolean | null
+          refund_observation_horizon_days?: number | null
+          refund_observed_through?: string | null
           status?: Database["public"]["Enums"]["measurement_quality_status"]
           tenant_id?: string
           use_eligibility?: Json
@@ -3191,6 +3220,687 @@ export type Database = {
           to_state?: Database["public"]["Enums"]["memory_state"]
         }
         Relationships: []
+      }
+      paid_ads_canaries: {
+        Row: {
+          account_binding_hash: string
+          account_currency: string
+          account_timezone: string
+          business_id: string
+          canary_token: string
+          capability_evidence_hash: string
+          created_at: string
+          credential_revision: number
+          currency_minor_unit: number
+          daily_cap_minor: number
+          diagnosis_hash: string
+          ends_at: string
+          hard_stop_minor: number
+          id: string
+          last_state_evidence_hash: string | null
+          ledger_experiment_id: string
+          measurement_fresh_until: string
+          measurement_snapshot_hash: string
+          measurement_snapshot_id: string
+          meta_ad_account_id: string
+          meta_business_id: string
+          package: Json
+          package_hash: string
+          planner_proposal_hash: string
+          proposed_at: string
+          proposed_by: string
+          provider_connection_id: string
+          quality_assessment_ids: string[]
+          starts_at: string
+          state: Database["public"]["Enums"]["paid_ads_canary_state"]
+          stop_reason_codes: string[]
+          stopped_at: string | null
+          tenant_id: string
+          total_cap_minor: number
+          updated_at: string
+        }
+        Insert: {
+          account_binding_hash: string
+          account_currency: string
+          account_timezone: string
+          business_id: string
+          canary_token: string
+          capability_evidence_hash: string
+          created_at?: string
+          credential_revision: number
+          currency_minor_unit: number
+          daily_cap_minor: number
+          diagnosis_hash: string
+          ends_at: string
+          hard_stop_minor: number
+          id: string
+          last_state_evidence_hash?: string | null
+          ledger_experiment_id: string
+          measurement_fresh_until: string
+          measurement_snapshot_hash: string
+          measurement_snapshot_id: string
+          meta_ad_account_id: string
+          meta_business_id: string
+          package: Json
+          package_hash: string
+          planner_proposal_hash: string
+          proposed_at: string
+          proposed_by: string
+          provider_connection_id: string
+          quality_assessment_ids: string[]
+          starts_at: string
+          state?: Database["public"]["Enums"]["paid_ads_canary_state"]
+          stop_reason_codes?: string[]
+          stopped_at?: string | null
+          tenant_id: string
+          total_cap_minor: number
+          updated_at?: string
+        }
+        Update: {
+          account_binding_hash?: string
+          account_currency?: string
+          account_timezone?: string
+          business_id?: string
+          canary_token?: string
+          capability_evidence_hash?: string
+          created_at?: string
+          credential_revision?: number
+          currency_minor_unit?: number
+          daily_cap_minor?: number
+          diagnosis_hash?: string
+          ends_at?: string
+          hard_stop_minor?: number
+          id?: string
+          last_state_evidence_hash?: string | null
+          ledger_experiment_id?: string
+          measurement_fresh_until?: string
+          measurement_snapshot_hash?: string
+          measurement_snapshot_id?: string
+          meta_ad_account_id?: string
+          meta_business_id?: string
+          package?: Json
+          package_hash?: string
+          planner_proposal_hash?: string
+          proposed_at?: string
+          proposed_by?: string
+          provider_connection_id?: string
+          quality_assessment_ids?: string[]
+          starts_at?: string
+          state?: Database["public"]["Enums"]["paid_ads_canary_state"]
+          stop_reason_codes?: string[]
+          stopped_at?: string | null
+          tenant_id?: string
+          total_cap_minor?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paid_ads_canaries_business_id_tenant_id_fkey"
+            columns: ["business_id", "tenant_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id", "tenant_id"]
+          },
+          {
+            foreignKeyName: "paid_ads_canaries_ledger_experiment_id_tenant_id_business__fkey"
+            columns: ["ledger_experiment_id", "tenant_id", "business_id"]
+            isOneToOne: false
+            referencedRelation: "experiment_ledger_experiments"
+            referencedColumns: ["id", "tenant_id", "business_id"]
+          },
+          {
+            foreignKeyName: "paid_ads_canaries_measurement_snapshot_id_tenant_id_busine_fkey"
+            columns: ["measurement_snapshot_id", "tenant_id", "business_id"]
+            isOneToOne: false
+            referencedRelation: "measurement_snapshots"
+            referencedColumns: ["id", "tenant_id", "business_id"]
+          },
+        ]
+      }
+      paid_ads_canary_approvals: {
+        Row: {
+          account_binding_hash: string
+          approval_hash: string
+          approved_at: string
+          approved_by: string
+          approved_role: Database["public"]["Enums"]["tenant_role"]
+          business_id: string
+          canary_id: string
+          consequential_hash: string
+          created_at: string
+          creative_ids: Json
+          daily_budget_minor: number
+          ends_at: string
+          expected_package_hash: string
+          expires_at: string
+          id: string
+          idempotency_key: string
+          ledger_experiment_id: string
+          provider_account_id: string
+          provider_business_id: string
+          provider_connection_id: string
+          reason: string
+          revocation_reason: string | null
+          revoked_at: string | null
+          revoked_by: string | null
+          starts_at: string
+          state: Database["public"]["Enums"]["paid_ads_canary_approval_state"]
+          stop_policy_hash: string
+          tenant_id: string
+          total_budget_minor: number
+          typed_confirmation: string
+        }
+        Insert: {
+          account_binding_hash: string
+          approval_hash: string
+          approved_at: string
+          approved_by: string
+          approved_role: Database["public"]["Enums"]["tenant_role"]
+          business_id: string
+          canary_id: string
+          consequential_hash: string
+          created_at?: string
+          creative_ids: Json
+          daily_budget_minor: number
+          ends_at: string
+          expected_package_hash: string
+          expires_at: string
+          id: string
+          idempotency_key: string
+          ledger_experiment_id: string
+          provider_account_id: string
+          provider_business_id: string
+          provider_connection_id: string
+          reason: string
+          revocation_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          starts_at: string
+          state?: Database["public"]["Enums"]["paid_ads_canary_approval_state"]
+          stop_policy_hash: string
+          tenant_id: string
+          total_budget_minor: number
+          typed_confirmation: string
+        }
+        Update: {
+          account_binding_hash?: string
+          approval_hash?: string
+          approved_at?: string
+          approved_by?: string
+          approved_role?: Database["public"]["Enums"]["tenant_role"]
+          business_id?: string
+          canary_id?: string
+          consequential_hash?: string
+          created_at?: string
+          creative_ids?: Json
+          daily_budget_minor?: number
+          ends_at?: string
+          expected_package_hash?: string
+          expires_at?: string
+          id?: string
+          idempotency_key?: string
+          ledger_experiment_id?: string
+          provider_account_id?: string
+          provider_business_id?: string
+          provider_connection_id?: string
+          reason?: string
+          revocation_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          starts_at?: string
+          state?: Database["public"]["Enums"]["paid_ads_canary_approval_state"]
+          stop_policy_hash?: string
+          tenant_id?: string
+          total_budget_minor?: number
+          typed_confirmation?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paid_ads_canary_approvals_canary_id_tenant_id_business_id_fkey"
+            columns: ["canary_id", "tenant_id", "business_id"]
+            isOneToOne: false
+            referencedRelation: "paid_ads_canaries"
+            referencedColumns: ["id", "tenant_id", "business_id"]
+          },
+        ]
+      }
+      paid_ads_canary_creative_reviews: {
+        Row: {
+          ad_name: string
+          business_id: string
+          created_at: string
+          creative_review_hash: string
+          creative_review_id: string
+          destination_url: string
+          idempotency_key: string
+          policy_review_id: string
+          provider_creative_hash: string
+          provider_creative_id: string
+          reason: string
+          review_expires_at: string
+          reviewed_at: string
+          reviewed_by: string
+          reviewed_role: Database["public"]["Enums"]["tenant_role"]
+          revocation_reason: string | null
+          revoked_at: string | null
+          revoked_by: string | null
+          rights_review_id: string
+          state: Database["public"]["Enums"]["paid_ads_canary_approval_state"]
+          tenant_id: string
+          variant_id: string
+        }
+        Insert: {
+          ad_name: string
+          business_id: string
+          created_at?: string
+          creative_review_hash: string
+          creative_review_id: string
+          destination_url: string
+          idempotency_key: string
+          policy_review_id: string
+          provider_creative_hash: string
+          provider_creative_id: string
+          reason: string
+          review_expires_at: string
+          reviewed_at: string
+          reviewed_by: string
+          reviewed_role: Database["public"]["Enums"]["tenant_role"]
+          revocation_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          rights_review_id: string
+          state?: Database["public"]["Enums"]["paid_ads_canary_approval_state"]
+          tenant_id: string
+          variant_id: string
+        }
+        Update: {
+          ad_name?: string
+          business_id?: string
+          created_at?: string
+          creative_review_hash?: string
+          creative_review_id?: string
+          destination_url?: string
+          idempotency_key?: string
+          policy_review_id?: string
+          provider_creative_hash?: string
+          provider_creative_id?: string
+          reason?: string
+          review_expires_at?: string
+          reviewed_at?: string
+          reviewed_by?: string
+          reviewed_role?: Database["public"]["Enums"]["tenant_role"]
+          revocation_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          rights_review_id?: string
+          state?: Database["public"]["Enums"]["paid_ads_canary_approval_state"]
+          tenant_id?: string
+          variant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paid_ads_canary_creative_reviews_business_id_tenant_id_fkey"
+            columns: ["business_id", "tenant_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id", "tenant_id"]
+          },
+        ]
+      }
+      paid_ads_canary_events: {
+        Row: {
+          business_id: string
+          canary_id: string | null
+          event_type: string
+          id: string
+          occurred_at: string
+          payload: Json
+          run_id: string | null
+          tenant_id: string
+        }
+        Insert: {
+          business_id: string
+          canary_id?: string | null
+          event_type: string
+          id?: string
+          occurred_at?: string
+          payload: Json
+          run_id?: string | null
+          tenant_id: string
+        }
+        Update: {
+          business_id?: string
+          canary_id?: string | null
+          event_type?: string
+          id?: string
+          occurred_at?: string
+          payload?: Json
+          run_id?: string | null
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paid_ads_canary_events_business_id_tenant_id_fkey"
+            columns: ["business_id", "tenant_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id", "tenant_id"]
+          },
+          {
+            foreignKeyName: "paid_ads_canary_events_canary_id_tenant_id_business_id_fkey"
+            columns: ["canary_id", "tenant_id", "business_id"]
+            isOneToOne: false
+            referencedRelation: "paid_ads_canaries"
+            referencedColumns: ["id", "tenant_id", "business_id"]
+          },
+          {
+            foreignKeyName: "paid_ads_canary_events_run_id_tenant_id_business_id_fkey"
+            columns: ["run_id", "tenant_id", "business_id"]
+            isOneToOne: false
+            referencedRelation: "paid_ads_canary_runs"
+            referencedColumns: ["id", "tenant_id", "business_id"]
+          },
+        ]
+      }
+      paid_ads_canary_governors: {
+        Row: {
+          account_binding_hash: string
+          account_currency: string
+          business_daily_ceiling_minor: number
+          business_id: string
+          campaign_ceiling_minor: number
+          configured_by: string
+          created_at: string
+          daily_ceiling_minor: number
+          execution_enabled: boolean
+          experiment_total_ceiling_minor: number
+          kill_switch_enabled: boolean
+          max_active_canary_campaigns: number
+          max_campaign_duration_hours: number
+          meta_ad_account_id: string
+          policy_version: string
+          tenant_id: string
+          updated_at: string
+          updated_by: string
+        }
+        Insert: {
+          account_binding_hash: string
+          account_currency: string
+          business_daily_ceiling_minor: number
+          business_id: string
+          campaign_ceiling_minor: number
+          configured_by: string
+          created_at?: string
+          daily_ceiling_minor: number
+          execution_enabled?: boolean
+          experiment_total_ceiling_minor: number
+          kill_switch_enabled?: boolean
+          max_active_canary_campaigns?: number
+          max_campaign_duration_hours?: number
+          meta_ad_account_id: string
+          policy_version: string
+          tenant_id: string
+          updated_at?: string
+          updated_by: string
+        }
+        Update: {
+          account_binding_hash?: string
+          account_currency?: string
+          business_daily_ceiling_minor?: number
+          business_id?: string
+          campaign_ceiling_minor?: number
+          configured_by?: string
+          created_at?: string
+          daily_ceiling_minor?: number
+          execution_enabled?: boolean
+          experiment_total_ceiling_minor?: number
+          kill_switch_enabled?: boolean
+          max_active_canary_campaigns?: number
+          max_campaign_duration_hours?: number
+          meta_ad_account_id?: string
+          policy_version?: string
+          tenant_id?: string
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paid_ads_canary_governors_business_id_tenant_id_fkey"
+            columns: ["business_id", "tenant_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id", "tenant_id"]
+          },
+        ]
+      }
+      paid_ads_canary_monitoring_snapshots: {
+        Row: {
+          approval_valid: boolean
+          attribution_is_incrementality: boolean
+          business_id: string
+          campaign_payload_hash: string
+          canary_id: string
+          created_at: string
+          guardrail_healthy: boolean
+          id: string
+          measurement_health_hash: string
+          measurement_healthy: boolean
+          measurement_snapshot_hash: string
+          measurement_snapshot_id: string
+          observed_at: string
+          provider_data_fresh: boolean
+          provider_identity_matches: boolean
+          receipt_hash: string
+          run_id: string
+          spend_minor: number
+          stop_reason_codes: string[]
+          tenant_id: string
+          tracking_definition_unchanged: boolean
+        }
+        Insert: {
+          approval_valid: boolean
+          attribution_is_incrementality?: boolean
+          business_id: string
+          campaign_payload_hash: string
+          canary_id: string
+          created_at?: string
+          guardrail_healthy: boolean
+          id: string
+          measurement_health_hash: string
+          measurement_healthy: boolean
+          measurement_snapshot_hash: string
+          measurement_snapshot_id: string
+          observed_at: string
+          provider_data_fresh: boolean
+          provider_identity_matches: boolean
+          receipt_hash: string
+          run_id: string
+          spend_minor: number
+          stop_reason_codes?: string[]
+          tenant_id: string
+          tracking_definition_unchanged: boolean
+        }
+        Update: {
+          approval_valid?: boolean
+          attribution_is_incrementality?: boolean
+          business_id?: string
+          campaign_payload_hash?: string
+          canary_id?: string
+          created_at?: string
+          guardrail_healthy?: boolean
+          id?: string
+          measurement_health_hash?: string
+          measurement_healthy?: boolean
+          measurement_snapshot_hash?: string
+          measurement_snapshot_id?: string
+          observed_at?: string
+          provider_data_fresh?: boolean
+          provider_identity_matches?: boolean
+          receipt_hash?: string
+          run_id?: string
+          spend_minor?: number
+          stop_reason_codes?: string[]
+          tenant_id?: string
+          tracking_definition_unchanged?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paid_ads_canary_monitoring_sn_canary_id_tenant_id_business_fkey"
+            columns: ["canary_id", "tenant_id", "business_id"]
+            isOneToOne: false
+            referencedRelation: "paid_ads_canaries"
+            referencedColumns: ["id", "tenant_id", "business_id"]
+          },
+          {
+            foreignKeyName: "paid_ads_canary_monitoring_sn_measurement_snapshot_id_tena_fkey"
+            columns: ["measurement_snapshot_id", "tenant_id", "business_id"]
+            isOneToOne: false
+            referencedRelation: "measurement_snapshots"
+            referencedColumns: ["id", "tenant_id", "business_id"]
+          },
+          {
+            foreignKeyName: "paid_ads_canary_monitoring_sn_run_id_tenant_id_business_id_fkey"
+            columns: ["run_id", "tenant_id", "business_id"]
+            isOneToOne: false
+            referencedRelation: "paid_ads_canary_runs"
+            referencedColumns: ["id", "tenant_id", "business_id"]
+          },
+        ]
+      }
+      paid_ads_canary_runs: {
+        Row: {
+          approval_hash: string
+          approval_id: string
+          business_id: string
+          canary_id: string
+          id: string
+          last_monitor_observed_at: string | null
+          last_spend_minor: number
+          monitoring_started_at: string | null
+          package_hash: string
+          prepared_at: string
+          provider_ad_ids: Json
+          provider_ad_set_id: string | null
+          provider_campaign_id: string | null
+          spend_authority_id: string
+          spend_policy_version: string
+          tenant_id: string
+          updated_at: string
+        }
+        Insert: {
+          approval_hash: string
+          approval_id: string
+          business_id: string
+          canary_id: string
+          id: string
+          last_monitor_observed_at?: string | null
+          last_spend_minor?: number
+          monitoring_started_at?: string | null
+          package_hash: string
+          prepared_at?: string
+          provider_ad_ids?: Json
+          provider_ad_set_id?: string | null
+          provider_campaign_id?: string | null
+          spend_authority_id?: string
+          spend_policy_version: string
+          tenant_id: string
+          updated_at?: string
+        }
+        Update: {
+          approval_hash?: string
+          approval_id?: string
+          business_id?: string
+          canary_id?: string
+          id?: string
+          last_monitor_observed_at?: string | null
+          last_spend_minor?: number
+          monitoring_started_at?: string | null
+          package_hash?: string
+          prepared_at?: string
+          provider_ad_ids?: Json
+          provider_ad_set_id?: string | null
+          provider_campaign_id?: string | null
+          spend_authority_id?: string
+          spend_policy_version?: string
+          tenant_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paid_ads_canary_runs_approval_id_canary_id_tenant_id_busin_fkey"
+            columns: ["approval_id", "canary_id", "tenant_id", "business_id"]
+            isOneToOne: false
+            referencedRelation: "paid_ads_canary_approvals"
+            referencedColumns: ["id", "canary_id", "tenant_id", "business_id"]
+          },
+          {
+            foreignKeyName: "paid_ads_canary_runs_canary_id_tenant_id_business_id_fkey"
+            columns: ["canary_id", "tenant_id", "business_id"]
+            isOneToOne: false
+            referencedRelation: "paid_ads_canaries"
+            referencedColumns: ["id", "tenant_id", "business_id"]
+          },
+        ]
+      }
+      paid_ads_canary_spend_reservations: {
+        Row: {
+          business_id: string
+          canary_id: string
+          created_at: string
+          id: string
+          ledger_experiment_id: string
+          local_day: string
+          meta_ad_account_id: string
+          released_at: string | null
+          reserved_minor: number
+          run_id: string
+          state: Database["public"]["Enums"]["paid_ads_canary_reservation_state"]
+          tenant_id: string
+        }
+        Insert: {
+          business_id: string
+          canary_id: string
+          created_at?: string
+          id?: string
+          ledger_experiment_id: string
+          local_day: string
+          meta_ad_account_id: string
+          released_at?: string | null
+          reserved_minor: number
+          run_id: string
+          state?: Database["public"]["Enums"]["paid_ads_canary_reservation_state"]
+          tenant_id: string
+        }
+        Update: {
+          business_id?: string
+          canary_id?: string
+          created_at?: string
+          id?: string
+          ledger_experiment_id?: string
+          local_day?: string
+          meta_ad_account_id?: string
+          released_at?: string | null
+          reserved_minor?: number
+          run_id?: string
+          state?: Database["public"]["Enums"]["paid_ads_canary_reservation_state"]
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paid_ads_canary_spend_reserva_canary_id_tenant_id_business_fkey"
+            columns: ["canary_id", "tenant_id", "business_id"]
+            isOneToOne: false
+            referencedRelation: "paid_ads_canaries"
+            referencedColumns: ["id", "tenant_id", "business_id"]
+          },
+          {
+            foreignKeyName: "paid_ads_canary_spend_reserva_run_id_tenant_id_business_id_fkey"
+            columns: ["run_id", "tenant_id", "business_id"]
+            isOneToOne: false
+            referencedRelation: "paid_ads_canary_runs"
+            referencedColumns: ["id", "tenant_id", "business_id"]
+          },
+        ]
       }
       playbook_steps: {
         Row: {
@@ -3738,6 +4448,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      ack_paid_ads_canary_outbox: {
+        Args: { p_event_id: string; p_outbox_id: string }
+        Returns: string
+      }
       add_business_member: {
         Args: {
           p_business_id: string
@@ -3757,6 +4471,45 @@ export type Database = {
       approve_measurement_metric_definition: {
         Args: { p_definition_id: string }
         Returns: string
+      }
+      approve_paid_ads_canary: {
+        Args: {
+          p_approval_id: string
+          p_canary_id: string
+          p_confirmation: string
+          p_expected_package_hash: string
+          p_expires_at: string
+          p_idempotency_key: string
+          p_reason: string
+          p_request_id: string
+        }
+        Returns: Json
+      }
+      assert_paid_ads_canary_activation_ready: {
+        Args: {
+          p_expected_approval_id: string
+          p_expected_package_hash: string
+          p_run_id: string
+        }
+        Returns: boolean
+      }
+      assert_paid_ads_canary_operation_execution_authorized: {
+        Args: {
+          p_authority: Database["public"]["Enums"]["paid_ads_canary_operation_authority"]
+          p_checked_at: string
+          p_expected_account_binding_hash: string
+          p_expected_approval_id: string
+          p_expected_kind: Database["public"]["Enums"]["paid_ads_canary_operation_kind"]
+          p_expected_operation_key: string
+          p_expected_package_hash: string
+          p_lease_token: string
+          p_operation_id: string
+          p_request_hash: string
+          p_run_id: string
+          p_spend_authority_id: string
+          p_spend_policy_version: string
+        }
+        Returns: boolean
       }
       can_edit_own_memory_draft: {
         Args: {
@@ -3857,18 +4610,6 @@ export type Database = {
         }
         Returns: string
       }
-      checkpoint_product_brain_website_page: {
-        Args: {
-          p_candidates: Json
-          p_content_hash: string
-          p_fetched_at: string
-          p_ingestion_run_id: string
-          p_metadata?: Json
-          p_page_kind: string
-          p_source_url: string
-        }
-        Returns: Json
-      }
       checkpoint_product_brain_website_page_v2: {
         Args: {
           p_candidates: Json
@@ -3883,6 +4624,27 @@ export type Database = {
         }
         Returns: Json
       }
+      claim_paid_ads_canary_operation: {
+        Args: {
+          p_authority: Database["public"]["Enums"]["paid_ads_canary_operation_authority"]
+          p_checked_at: string
+          p_expected_account_binding_hash: string
+          p_expected_approval_id: string
+          p_expected_package_hash: string
+          p_kind: Database["public"]["Enums"]["paid_ads_canary_operation_kind"]
+          p_operation_key: string
+          p_request_hash: string
+          p_request_material: Json
+          p_run_id: string
+          p_spend_authority_id: string
+          p_spend_policy_version: string
+        }
+        Returns: Json
+      }
+      claim_paid_ads_canary_outbox: {
+        Args: { p_limit?: number }
+        Returns: Json
+      }
       claim_product_brain_website_ingestion_run: {
         Args: { p_ingestion_run_id: string }
         Returns: Json
@@ -3895,6 +4657,42 @@ export type Database = {
         Args: { p_import_run_id: string }
         Returns: Json
       }
+      complete_paid_ads_canary_operation: {
+        Args: {
+          p_lease_token: string
+          p_operation_id: string
+          p_receipt: Json
+          p_request_hash: string
+          p_run_id: string
+        }
+        Returns: string
+      }
+      configure_paid_ads_canary_governor: {
+        Args: {
+          p_account_binding_hash: string
+          p_account_currency: string
+          p_business_daily_ceiling_minor: number
+          p_business_id: string
+          p_campaign_ceiling_minor: number
+          p_confirmation: string
+          p_daily_ceiling_minor: number
+          p_experiment_total_ceiling_minor: number
+          p_max_campaign_duration_hours: number
+          p_meta_ad_account_id: string
+          p_policy_version: string
+          p_request_id: string
+        }
+        Returns: Json
+      }
+      confirm_paid_ads_canary_stopped: {
+        Args: {
+          p_campaign_id: string
+          p_pause_receipt_hash: string
+          p_run_id: string
+          p_verification_receipt_hash: string
+        }
+        Returns: Database["public"]["Enums"]["paid_ads_canary_state"]
+      }
       confirm_product_fact_from_evidence: {
         Args: {
           p_evidence_id: string
@@ -3903,6 +4701,15 @@ export type Database = {
           p_subject_entity_id?: string
         }
         Returns: string
+      }
+      create_authoritative_experiment_ledger_draft: {
+        Args: {
+          p_authority_id: string
+          p_definition: Json
+          p_definition_hash: string
+          p_precondition_hash: string
+        }
+        Returns: Json
       }
       create_experiment_ledger_experiment: {
         Args: { p_definition: Json; p_definition_hash: string }
@@ -4010,6 +4817,14 @@ export type Database = {
         }
         Returns: string
       }
+      create_paid_ads_canary_draft: {
+        Args: {
+          p_expected_package_hash: string
+          p_package: Json
+          p_request_id: string
+        }
+        Returns: string
+      }
       create_product_brain_website_ingestion_run: {
         Args: {
           p_business_id: string
@@ -4028,6 +4843,10 @@ export type Database = {
       }
       erase_product_brain_business: {
         Args: { p_business_id: string; p_confirmation: string }
+        Returns: Json
+      }
+      evaluate_paid_ads_canary_heartbeat: {
+        Args: { p_check_id: string; p_run_id: string }
         Returns: Json
       }
       experiment_ledger_analysis_is_safe: {
@@ -4097,6 +4916,21 @@ export type Database = {
       export_product_brain_business: {
         Args: { p_business_id: string }
         Returns: Json
+      }
+      fail_paid_ads_canary_operation: {
+        Args: {
+          p_error_code: string
+          p_lease_token: string
+          p_operation_id: string
+          p_outcome: string
+          p_request_hash: string
+          p_run_id: string
+        }
+        Returns: string
+      }
+      fail_paid_ads_canary_outbox: {
+        Args: { p_error_code: string; p_event_id: string; p_outbox_id: string }
+        Returns: string
       }
       finish_product_brain_ingestion: {
         Args: {
@@ -4168,6 +5002,15 @@ export type Database = {
           record_kind: Database["public"]["Enums"]["measurement_snapshot_record_kind"]
         }[]
       }
+      load_paid_ads_canary_run: { Args: { p_run_id: string }; Returns: Json }
+      load_paid_ads_canary_spend_context: {
+        Args: {
+          p_expected_approval_id: string
+          p_expected_package_hash: string
+          p_run_id: string
+        }
+        Returns: Json
+      }
       load_product_brain_context_v2: {
         Args: {
           p_business_id: string
@@ -4185,6 +5028,22 @@ export type Database = {
       load_product_website_versions: {
         Args: { p_business_id: string }
         Returns: Json
+      }
+      mark_paid_ads_canary_reconciliation_required: {
+        Args: {
+          p_operation_id: string
+          p_reason_code: string
+          p_run_id: string
+        }
+        Returns: Database["public"]["Enums"]["paid_ads_canary_state"]
+      }
+      mark_paid_ads_canary_stop_unverified: {
+        Args: {
+          p_evidence_hash: string
+          p_reason_code: string
+          p_run_id: string
+        }
+        Returns: Database["public"]["Enums"]["paid_ads_canary_state"]
       }
       measurement_business_erasure_authorized: {
         Args: { p_business_id: string }
@@ -4224,6 +5083,15 @@ export type Database = {
         }
         Returns: Json
       }
+      prepare_paid_ads_canary_run: {
+        Args: {
+          p_approval_id: string
+          p_canary_id: string
+          p_request_id: string
+          p_run_id: string
+        }
+        Returns: Json
+      }
       product_json_has_forbidden_keys: {
         Args: { p_forbidden_keys: string[]; p_value: Json }
         Returns: boolean
@@ -4242,6 +5110,10 @@ export type Database = {
         }
         Returns: string
       }
+      read_decision_source_revisions: {
+        Args: { p_business_id: string }
+        Returns: Json
+      }
       record_experiment_ledger_result_and_analysis: {
         Args: {
           p_analysis: Json
@@ -4250,6 +5122,15 @@ export type Database = {
           p_lesson_candidate_hash?: string
           p_result: Json
           p_result_hash: string
+        }
+        Returns: Json
+      }
+      record_paid_ads_canary_monitoring_snapshot: {
+        Args: {
+          p_measurement_health: Json
+          p_monitor_id: string
+          p_receipt: Json
+          p_run_id: string
         }
         Returns: Json
       }
@@ -4287,6 +5168,33 @@ export type Database = {
         }
         Returns: string
       }
+      register_closed_loop_decision_authority: {
+        Args: {
+          p_actor_user_id: string
+          p_precondition: Json
+          p_precondition_hash: string
+        }
+        Returns: Json
+      }
+      register_paid_ads_canary_creative_review: {
+        Args: {
+          p_ad_name: string
+          p_business_id: string
+          p_confirmation: string
+          p_creative_review_id: string
+          p_destination_url: string
+          p_idempotency_key: string
+          p_policy_review_id: string
+          p_provider_creative_hash: string
+          p_provider_creative_id: string
+          p_reason: string
+          p_request_id: string
+          p_review_expires_at: string
+          p_rights_review_id: string
+          p_variant_id: string
+        }
+        Returns: Json
+      }
       register_product_brain_route_plan: {
         Args: {
           p_actor_user_id: string
@@ -4303,6 +5211,33 @@ export type Database = {
         Args: { p_business_id: string; p_user_id: string }
         Returns: string
       }
+      request_paid_ads_canary_approval: {
+        Args: {
+          p_canary_id: string
+          p_expected_package_hash: string
+          p_request_id: string
+        }
+        Returns: string
+      }
+      request_paid_ads_canary_stop: {
+        Args: {
+          p_reason_codes: string[]
+          p_request_id: string
+          p_run_id: string
+        }
+        Returns: Database["public"]["Enums"]["paid_ads_canary_state"]
+      }
+      reserve_paid_ads_canary_spend_authority: {
+        Args: {
+          p_checked_at: string
+          p_expected_account_id: string
+          p_expected_approval_id: string
+          p_expected_package_hash: string
+          p_expected_policy_version: string
+          p_run_id: string
+        }
+        Returns: Json
+      }
       resolve_product_claim_authority: {
         Args: { p_claim_category: string; p_evidence_id: string }
         Returns: {
@@ -4318,6 +5253,25 @@ export type Database = {
         }
         Returns: string
       }
+      revoke_paid_ads_canary_approval: {
+        Args: {
+          p_approval_id: string
+          p_expected_approval_hash: string
+          p_reason: string
+          p_request_id: string
+        }
+        Returns: Json
+      }
+      revoke_paid_ads_canary_creative_review: {
+        Args: {
+          p_confirmation: string
+          p_creative_review_id: string
+          p_expected_review_hash: string
+          p_reason: string
+          p_request_id: string
+        }
+        Returns: Json
+      }
       set_business_directive: {
         Args: {
           p_business_id: string
@@ -4327,6 +5281,16 @@ export type Database = {
           p_value?: Json
         }
         Returns: string
+      }
+      set_paid_ads_canary_kill_switch: {
+        Args: {
+          p_business_id: string
+          p_confirmation: string
+          p_kill_switch_enabled: boolean
+          p_reason: string
+          p_request_id: string
+        }
+        Returns: Json
       }
       stage_measurement_records: {
         Args: { p_import_run_id: string; p_records: Json }
@@ -4436,6 +5400,16 @@ export type Database = {
           transition_reason: string
         }
         Returns: string
+      }
+      transition_paid_ads_canary_run: {
+        Args: {
+          p_evidence_hash: string
+          p_expected_from_state: Database["public"]["Enums"]["paid_ads_canary_state"]
+          p_reason_code: string
+          p_run_id: string
+          p_to_state: Database["public"]["Enums"]["paid_ads_canary_state"]
+        }
+        Returns: Database["public"]["Enums"]["paid_ads_canary_state"]
       }
       validate_measurement_import: {
         Args: { p_import_run_id: string }
@@ -4632,6 +5606,47 @@ export type Database = {
         | "CAUSAL"
         | "TEMPORAL"
         | "PREFERENCE"
+      paid_ads_canary_approval_state: "APPROVED" | "REVOKED"
+      paid_ads_canary_operation_authority:
+        | "READ_ONLY"
+        | "GOVERNED_MUTATION"
+        | "EMERGENCY_STOP"
+      paid_ads_canary_operation_kind:
+        | "PREFLIGHT_EXACT_SCOPE"
+        | "VALIDATE_AD_SET"
+        | "CREATE_PAUSED_CAMPAIGN"
+        | "CREATE_PAUSED_AD_SET"
+        | "CREATE_PAUSED_AD"
+        | "VERIFY_PAUSED_TREE"
+        | "READ_EXACT_TREE"
+        | "ACTIVATE_AD"
+        | "ACTIVATE_AD_SET"
+        | "ACTIVATE_CAMPAIGN"
+        | "READ_STATUS_AND_SPEND"
+        | "PAUSE_CAMPAIGN"
+        | "VERIFY_CAMPAIGN_PAUSED"
+      paid_ads_canary_operation_state:
+        | "CLAIMED"
+        | "SUCCEEDED"
+        | "FAILED_SAFE"
+        | "RECONCILIATION_REQUIRED"
+      paid_ads_canary_reservation_state: "RESERVED" | "RELEASED"
+      paid_ads_canary_state:
+        | "DRAFT"
+        | "APPROVAL_PENDING"
+        | "APPROVED"
+        | "PREFLIGHTED"
+        | "PROVISIONING_PAUSED"
+        | "READY_TO_ACTIVATE"
+        | "ACTIVATING"
+        | "RUNNING"
+        | "STOP_REQUESTED"
+        | "STOP_UNVERIFIED"
+        | "STOPPED_VERIFIED"
+        | "RECONCILIATION_REQUIRED"
+        | "BLOCKED"
+        | "EXPIRED"
+        | "CANCELLED"
       product_claim_authority: "UNTRUSTED" | "USER_CONFIRMED" | "VERIFIED"
       product_directive_type:
         | "OBJECTIVE"
@@ -4813,6 +5828,9 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
   public: {
     Enums: {
       business_entity_type: [
@@ -5024,6 +6042,51 @@ export const Constants = {
         "CAUSAL",
         "TEMPORAL",
         "PREFERENCE",
+      ],
+      paid_ads_canary_approval_state: ["APPROVED", "REVOKED"],
+      paid_ads_canary_operation_authority: [
+        "READ_ONLY",
+        "GOVERNED_MUTATION",
+        "EMERGENCY_STOP",
+      ],
+      paid_ads_canary_operation_kind: [
+        "PREFLIGHT_EXACT_SCOPE",
+        "VALIDATE_AD_SET",
+        "CREATE_PAUSED_CAMPAIGN",
+        "CREATE_PAUSED_AD_SET",
+        "CREATE_PAUSED_AD",
+        "VERIFY_PAUSED_TREE",
+        "READ_EXACT_TREE",
+        "ACTIVATE_AD",
+        "ACTIVATE_AD_SET",
+        "ACTIVATE_CAMPAIGN",
+        "READ_STATUS_AND_SPEND",
+        "PAUSE_CAMPAIGN",
+        "VERIFY_CAMPAIGN_PAUSED",
+      ],
+      paid_ads_canary_operation_state: [
+        "CLAIMED",
+        "SUCCEEDED",
+        "FAILED_SAFE",
+        "RECONCILIATION_REQUIRED",
+      ],
+      paid_ads_canary_reservation_state: ["RESERVED", "RELEASED"],
+      paid_ads_canary_state: [
+        "DRAFT",
+        "APPROVAL_PENDING",
+        "APPROVED",
+        "PREFLIGHTED",
+        "PROVISIONING_PAUSED",
+        "READY_TO_ACTIVATE",
+        "ACTIVATING",
+        "RUNNING",
+        "STOP_REQUESTED",
+        "STOP_UNVERIFIED",
+        "STOPPED_VERIFIED",
+        "RECONCILIATION_REQUIRED",
+        "BLOCKED",
+        "EXPIRED",
+        "CANCELLED",
       ],
       product_claim_authority: ["UNTRUSTED", "USER_CONFIRMED", "VERIFIED"],
       product_directive_type: [

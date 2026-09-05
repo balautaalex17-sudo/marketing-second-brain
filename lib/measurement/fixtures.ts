@@ -209,6 +209,7 @@ export const validMeasurementBundleFixture: MeasurementBundle = measurementBundl
   ],
   sourceWatermarks: [
     {
+      provider: "MANUAL_FIXTURE",
       sourceIdentity,
       occurredThrough: "2026-08-28T23:59:59.000Z",
       receivedThrough: "2026-08-29T00:05:00.000Z",
@@ -230,6 +231,7 @@ export const validMeasurementBundleFixture: MeasurementBundle = measurementBundl
 });
 
 export const previousWatermarkFixture: SourceWatermark = {
+  provider: "MANUAL_FIXTURE",
   sourceIdentity,
   occurredThrough: "2026-08-28T23:59:59.000Z",
   receivedThrough: "2026-08-29T00:05:00.000Z",

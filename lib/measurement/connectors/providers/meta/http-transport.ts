@@ -7,6 +7,7 @@ import {
 import type { ConnectorContext, OpaqueCredentialReference } from "../../contracts";
 import {
   MetaReadonlyTransportError,
+  metaReadonlySourceSchema,
   type MetaReadonlyTransport,
   type MetaReadonlyTransportRequest,
 } from "./meta-readonly";
@@ -16,6 +17,56 @@ export interface MetaSandboxHttpTransportOptions {
   readonly fetch?: typeof fetch;
   readonly now?: () => Date;
   readonly timeoutMs?: number;
+}
+
+const maximumResponseBytes = 1024 * 1024;
+const providerRequestIdPattern = /^[A-Za-z0-9._:-]{1,128}$/u;
+
+function plainObject(value: unknown): Record<string, unknown> | null {
+  return value !== null && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null;
+}
+
+function normalizedProviderEnvelope(input: {
+  readonly request: MetaReadonlyTransportRequest;
+  readonly response: Response;
+  readonly value: unknown;
+  readonly observedAt: string;
+}): unknown {
+  const body = plainObject(input.value);
+  const requestId =
+    input.response.headers.get("x-fb-request-id") ?? input.response.headers.get("x-fb-trace-id");
+  if (!body || !requestId || !providerRequestIdPattern.test(requestId)) {
+    throw new MetaReadonlyTransportError("SCHEMA_INVALID");
+  }
+  const data = input.request.resource === "ACCOUNT" ? [body] : body.data;
+  if (!Array.isArray(data)) throw new MetaReadonlyTransportError("SCHEMA_INVALID");
+
+  const paging = plainObject(body.paging);
+  const cursors = paging ? plainObject(paging.cursors) : null;
+  const after = cursors?.after;
+  if (after !== undefined && (typeof after !== "string" || after.length > 256)) {
+    throw new MetaReadonlyTransportError("SCHEMA_INVALID");
+  }
+  const summary = plainObject(body.summary);
+  const totalCount = summary?.total_count;
+  if (
+    totalCount !== undefined &&
+    (typeof totalCount !== "number" || !Number.isSafeInteger(totalCount) || totalCount < 0)
+  ) {
+    throw new MetaReadonlyTransportError("SCHEMA_INVALID");
+  }
+
+  return {
+    apiVersion: input.request.apiVersion,
+    schemaFingerprint: metaReadonlySourceSchema(input.request.apiVersion).fingerprint,
+    requestId,
+    observedAt: input.observedAt,
+    data,
+    ...(after === undefined ? {} : { paging: { cursors: { after } } }),
+    ...(totalCount === undefined ? {} : { summary: { total_count: totalCount } }),
+  };
 }
 
 function resourcePath(request: MetaReadonlyTransportRequest): string {
@@ -71,6 +122,7 @@ export function createMetaSandboxHttpTransport(
           credentialReference: context.credentialReference,
           context,
           providerAccountId: request.metaBusinessId,
+          requiredResourceAccountId: request.adAccountId,
           resolver: options.credentials,
           now,
         });
@@ -103,8 +155,21 @@ export function createMetaSandboxHttpTransport(
           signal: controller.signal,
         });
         if (!response.ok) throw typedFailure(response);
+        const contentLength = response.headers.get("content-length");
+        if (contentLength && Number(contentLength) > maximumResponseBytes) {
+          throw new MetaReadonlyTransportError("SCHEMA_INVALID");
+        }
         try {
-          return (await response.json()) as unknown;
+          const raw = await response.text();
+          if (raw.length > maximumResponseBytes) {
+            throw new MetaReadonlyTransportError("SCHEMA_INVALID");
+          }
+          return normalizedProviderEnvelope({
+            request,
+            response,
+            value: JSON.parse(raw) as unknown,
+            observedAt: now().toISOString(),
+          });
         } catch {
           throw new MetaReadonlyTransportError("SCHEMA_INVALID");
         }

@@ -21,6 +21,7 @@ import {
   createMetaSandboxHttpTransport,
 } from "@/lib/measurement/connectors/providers/meta";
 import { createStripeSandboxHttpTransport } from "@/lib/measurement/connectors/providers/stripe";
+import { createMetaReadonlyFixture } from "@/fixtures/measurement-connectors";
 
 const credentialReference: OpaqueCredentialReference = {
   kind: "OPAQUE_REFERENCE",
@@ -50,6 +51,7 @@ function resolver(options: { readonly requestProof?: string } = {}): ProviderSec
         grantedScopes: readOnlyProviderRequiredScopes[provider],
         expiresAt: "2026-09-02T21:00:00.000Z",
         providerAccountId: providerAccountId(provider),
+        ...(provider === "META" ? { authorizedResourceAccountIds: ["11223344"] } : {}),
         tenantId,
         businessId,
         connectionId,
@@ -397,14 +399,17 @@ describe("sandbox-ready provider HTTP transports", () => {
   it("executes Meta reads with business binding and server-side request proof", async () => {
     const fetchImpl = vi.fn<typeof fetch>(
       async () =>
-        new Response(JSON.stringify({ data: [], paging: { cursors: {} } }), { status: 200 }),
+        new Response(JSON.stringify({ data: [], paging: { cursors: {} } }), {
+          status: 200,
+          headers: { "x-fb-request-id": "req_meta_safe" },
+        }),
     );
     const transport = createMetaSandboxHttpTransport({
       credentials: resolver({ requestProof: "request_proof_1234567890" }),
       fetch: fetchImpl as typeof fetch,
       now,
     });
-    await transport.executeRead(
+    const providerEnvelope = await transport.executeRead(
       {
         method: "GET",
         apiVersion: "v25.0",
@@ -430,6 +435,33 @@ describe("sandbox-ready provider HTTP transports", () => {
     expect((fetchImpl.mock.calls[0]?.[1] as RequestInit).headers).toMatchObject({
       authorization: "Bearer sandbox_access_token_META",
     });
+    expect(providerEnvelope).toMatchObject({
+      apiVersion: "v25.0",
+      requestId: "req_meta_safe",
+      observedAt: "2026-09-02T20:00:00.000Z",
+      data: [],
+    });
+
+    await expect(
+      transport.executeRead(
+        {
+          method: "GET",
+          apiVersion: "v25.0",
+          resource: "ACCOUNT",
+          adAccountId: "55667788",
+          metaBusinessId: "99887766",
+          fields: ["account_id"],
+          limit: 10,
+        },
+        {
+          tenantId: "tenant-internal",
+          businessId: "business-internal",
+          connectionId: "connection-internal",
+          credentialReference,
+        },
+      ),
+    ).rejects.toBeInstanceOf(MetaReadonlyTransportError);
+    expect(fetchImpl).toHaveBeenCalledOnce();
 
     await expect(
       transport.executeRead(
@@ -450,5 +482,46 @@ describe("sandbox-ready provider HTTP transports", () => {
         },
       ),
     ).rejects.toBeInstanceOf(MetaReadonlyTransportError);
+  });
+
+  it("feeds a raw Meta Graph account response through the production transport into the connector", async () => {
+    const fetchImpl = vi.fn<typeof fetch>(
+      async () =>
+        new Response(
+          JSON.stringify({
+            account_id: "11223344",
+            business: { id: "99887766" },
+            currency: "EUR",
+            timezone_name: "Europe/Bucharest",
+          }),
+          { status: 200, headers: { "x-fb-request-id": "req_meta_account" } },
+        ),
+    );
+    const transport = createMetaSandboxHttpTransport({
+      credentials: resolver(),
+      fetch: fetchImpl as typeof fetch,
+      now,
+    });
+    const { connector, config } = createMetaReadonlyFixture(transport, {
+      adAccountId: "11223344",
+      metaBusinessId: "99887766",
+      now: () => now().toISOString(),
+    });
+
+    const page = await connector.fetchPage({
+      context: config.context,
+      cursor: await connector.getInitialCursor(config.context),
+      pageSize: 25,
+    });
+
+    expect(page.records).toEqual([
+      {
+        account_id: "11223344",
+        business: { id: "99887766" },
+        currency: "EUR",
+        timezone_name: "Europe/Bucharest",
+      },
+    ]);
+    expect(page.responseId).toBe("req_meta_account");
   });
 });

@@ -29,6 +29,29 @@ describe("runtime environment parsing", () => {
     ).toBeUndefined();
   });
 
+  it("keeps paid-ad execution disabled unless the exact true literal is configured", () => {
+    expect(
+      parseServerEnv({
+        ...publicEnvironment,
+        SUPABASE_SERVICE_ROLE_KEY: "server-only-local-key",
+      }).PAID_ADS_CANARY_RUNTIME_ENABLED,
+    ).toBe(false);
+    expect(
+      parseServerEnv({
+        ...publicEnvironment,
+        SUPABASE_SERVICE_ROLE_KEY: "server-only-local-key",
+        PAID_ADS_CANARY_RUNTIME_ENABLED: "true",
+      }).PAID_ADS_CANARY_RUNTIME_ENABLED,
+    ).toBe(true);
+    expect(() =>
+      parseServerEnv({
+        ...publicEnvironment,
+        SUPABASE_SERVICE_ROLE_KEY: "server-only-local-key",
+        PAID_ADS_CANARY_RUNTIME_ENABLED: "1",
+      }),
+    ).toThrow(AppConfigurationError);
+  });
+
   it("fails only when a configured integration is used", () => {
     expect(() => parsePublicEnv({ NEXT_PUBLIC_APP_URL: "not-a-url" })).toThrow(
       AppConfigurationError,

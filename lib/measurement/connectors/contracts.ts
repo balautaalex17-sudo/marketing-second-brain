@@ -92,6 +92,7 @@ export interface ConnectorCursor {
 }
 
 export interface ConnectorWatermark {
+  readonly provider: string;
   readonly sourceIdentity: string;
   readonly occurredThrough: string;
   readonly receivedThrough: string;

@@ -62,7 +62,7 @@
     "db:start": "supabase start",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
-    "db:test": "supabase test db",
+    "db:test": "supabase test db supabase/tests/001_tenancy_rls.test.sql supabase/tests/002_memory_foundation_rls.test.sql supabase/tests/003_marketing_core_phase3.test.sql tests/database-current/004_product_brain_persistence_rls.test.sql tests/database-current/005_product_brain_candidate_5_hardening.test.sql tests/database-current/006_product_brain_candidate_6_hardening.test.sql supabase/tests/006_measurement_m1_persistence.test.sql supabase/tests/007_measurement_m2_manual_import_ui.test.sql supabase/tests/007_product_brain_export_and_erasure.test.sql supabase/tests/008_supabase_advisor_remediation.test.sql supabase/tests/009_decision_context_exact_measurement_hashes.test.sql supabase/tests/010_experiment_ledger_persistence.test.sql supabase/tests/011_paid_ads_canary_persistence.test.sql supabase/tests/012_paid_ads_canary_lifecycle.test.sql",
     "inngest:dev": "inngest dev"
   },
   "dependencies": {

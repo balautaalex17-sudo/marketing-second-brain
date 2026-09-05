@@ -8,6 +8,7 @@ import {
   Ga4TransportError,
   connectorConformanceCaseValues,
   createGa4ReadOnlyConnector,
+  createOperationallyVerifiedGovernedImportCandidate,
   ga4ExpectedSourceSchema,
   ga4ReadOnlyScope,
   ga4WriteCapableScope,
@@ -181,16 +182,26 @@ describe("GA4 read-only connector candidate", () => {
         /canonical.?write|action.?enabled|causal.?effect|attribution.?claim/,
       );
     }
+    await expect(
+      createOperationallyVerifiedGovernedImportCandidate({
+        connector,
+        records: normalized.records,
+        context: fixture.context,
+        evaluatedAt: GA4_FIXTURE_NOW,
+        sensitiveValues: fixture.sensitiveValues,
+      }),
+    ).rejects.toThrow("RECONCILIATION_UNAVAILABLE");
   });
 
   it("namespaces deterministic M0 record IDs by tenant and business", async () => {
     const fixture = new Ga4ConformanceFixture();
-    const page = await fixture
-      .createConnector()
-      .fetchPage({ context: fixture.context, cursor: null, pageSize: 2 });
-    const first = await fixture
-      .createConnector()
-      .normalizeStagingRecords({ context: fixture.context, page });
+    const firstConnector = fixture.createConnector();
+    const page = await firstConnector.fetchPage({
+      context: fixture.context,
+      cursor: null,
+      pageSize: 2,
+    });
+    const first = await firstConnector.normalizeStagingRecords({ context: fixture.context, page });
     const otherContext = { ...fixture.context, businessId: "other-business" };
     const other = createGa4ReadOnlyConnector(
       {
@@ -203,7 +214,11 @@ describe("GA4 read-only connector candidate", () => {
       },
       fixture.dependencies(),
     );
-    const second = await other.normalizeStagingRecords({ context: otherContext, page });
+    const otherPage = await other.fetchPage({ context: otherContext, cursor: null, pageSize: 2 });
+    const second = await other.normalizeStagingRecords({
+      context: otherContext,
+      page: otherPage,
+    });
 
     expect(second.records.map((record) => record.m0Row?.record_id)).not.toEqual(
       first.records.map((record) => record.m0Row?.record_id),

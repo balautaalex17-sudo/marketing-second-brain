@@ -153,8 +153,10 @@ export function createMeasurementSnapshot(
       "version",
     ),
     attributionClaims: sortedReferences(input.bundle.attributionClaims, "claimId"),
-    sourceWatermarks: [...input.bundle.sourceWatermarks].sort((left, right) =>
-      left.sourceIdentity.localeCompare(right.sourceIdentity),
+    sourceWatermarks: [...input.bundle.sourceWatermarks].sort(
+      (left, right) =>
+        left.provider.localeCompare(right.provider) ||
+        left.sourceIdentity.localeCompare(right.sourceIdentity),
     ),
     financialCoverage: [...input.bundle.financialCoverage].sort((left, right) =>
       left.definitionId.localeCompare(right.definitionId),

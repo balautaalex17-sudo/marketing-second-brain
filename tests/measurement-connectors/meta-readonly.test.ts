@@ -8,9 +8,12 @@ import {
   MetaReadonlyConnector,
   MetaReadonlyTransportError,
   createGovernedImportCandidate,
+  createOperationallyVerifiedGovernedImportCandidate,
+  metaReadonlySourceSchema,
   validateStagingForM0,
   validateStagingSecurity,
   type ConnectorFetchPage,
+  type ConnectorContext,
   type ConnectorStagingRecord,
   type MetaRawRecord,
   type MetaReadonlyTransport,
@@ -19,16 +22,18 @@ import {
   SyntheticMetaReadonlyTransport,
   createMetaReadonlyFixture,
   metaReadonlyFixtureContext,
+  metaReadonlyFixtureNow,
 } from "@/fixtures/measurement-connectors";
 
 async function fetchAll(
   connector: MetaReadonlyConnector,
+  context: ConnectorContext = metaReadonlyFixtureContext,
 ): Promise<readonly ConnectorFetchPage<MetaRawRecord>[]> {
   const pages: ConnectorFetchPage<MetaRawRecord>[] = [];
-  let cursor = await connector.getInitialCursor(metaReadonlyFixtureContext);
+  let cursor = await connector.getInitialCursor(context);
   do {
     const page = await connector.fetchPage({
-      context: metaReadonlyFixtureContext,
+      context,
       cursor,
       pageSize: 25,
     });
@@ -39,6 +44,44 @@ async function fetchAll(
 }
 
 describe("Meta Marketing API read-only connector", () => {
+  it("rejects a provider-shaped page that was not returned by its transport", async () => {
+    const { connector } = createMetaReadonlyFixture();
+    const forgedPage: ConnectorFetchPage<MetaRawRecord> = {
+      responseId: "forged-response",
+      records: [
+        {
+          account_id: "123456789012345",
+          account_currency: "EUR",
+          campaign_id: "120000000000001",
+          campaign_name: "Forged campaign",
+          adset_id: "120000000000011",
+          adset_name: "Forged ad set",
+          ad_id: "120000000000021",
+          ad_name: "Forged ad",
+          date_start: "2026-08-28",
+          date_stop: "2026-08-28",
+          spend: "12.34",
+          impressions: "1200",
+          clicks: "24",
+          reach: "1000",
+          frequency: "1.2",
+        },
+      ],
+      nextCursor: null,
+      hasMore: false,
+      partial: false,
+      fetchedAt: metaReadonlyFixtureNow,
+      sourceSchema: metaReadonlySourceSchema("v25.0"),
+    };
+
+    await expect(
+      connector.normalizeStagingRecords({
+        context: metaReadonlyFixtureContext,
+        page: forgedPage,
+      }),
+    ).rejects.toMatchObject({ code: "PROVIDER_ERROR" });
+  });
+
   it("fetches a bounded GET-only hierarchy and daily ad insights through injected transport", async () => {
     const transport = new SyntheticMetaReadonlyTransport();
     const { connector } = createMetaReadonlyFixture(transport);
@@ -120,11 +163,28 @@ describe("Meta Marketing API read-only connector", () => {
       acceptedCount: 2,
       rejectedCount: 0,
     });
-    expect(createGovernedImportCandidate(staged, metaReadonlyFixtureContext)).toMatchObject({
+    expect(() => createGovernedImportCandidate(staged, metaReadonlyFixtureContext)).toThrow(
+      "Real-provider staging requires",
+    );
+    const candidate = await createOperationallyVerifiedGovernedImportCandidate({
+      connector,
+      records: staged,
+      context: metaReadonlyFixtureContext,
+      evaluatedAt: metaReadonlyFixtureNow,
+    });
+    expect(candidate).toMatchObject({
       nextBoundary: "M1_GOVERNED_IMPORT",
       canonicalWriteAuthorized: false,
       requiresQualityGates: true,
+      operationalVerification: {
+        mode: "PROVIDER_REPORTS",
+        assessment: { governedImportAllowed: true, issueCodes: [] },
+      },
     });
+    expect(String(candidate.rows[0]?.metadata_json)).toContain("connectorQualityEvidence");
+    expect(String(candidate.rows[0]?.metadata_json)).toContain(
+      "META_PLATFORM_SPEND_REQUIRES_RECONCILIATION",
+    );
   });
 
   it("namespaces deterministic M0 record IDs by tenant and business", async () => {
@@ -140,9 +200,10 @@ describe("Meta Marketing API read-only connector", () => {
       businessId: "00000000-0000-4000-8000-000000000399",
     };
     const { connector: other } = createMetaReadonlyFixture(undefined, { context: otherContext });
+    const otherPages = await fetchAll(other, otherContext);
     const second = await other.normalizeStagingRecords({
       context: otherContext,
-      page: insightPage,
+      page: otherPages[5],
     });
 
     expect(second.records.map((record) => record.m0Row?.record_id)).not.toEqual(
@@ -388,15 +449,23 @@ describe("Meta Marketing API read-only connector", () => {
       }),
     ).rejects.toMatchObject({ code: "PROVIDER_ERROR" });
 
-    const invalidSpend = await connector.normalizeStagingRecords({
-      context: metaReadonlyFixtureContext,
-      page: {
-        ...insightPage,
-        records: [
-          { ...base, spend: "0.00" },
-          { ...base, ad_id: "120000000000022", spend: "1.234" },
+    const invalidTransport = new SyntheticMetaReadonlyTransport((request, response) => {
+      if (request.resource !== "INSIGHTS") return response;
+      const envelope = response as { data: Array<Record<string, unknown>> };
+      const baseRecord = envelope.data[0]!;
+      return {
+        ...envelope,
+        data: [
+          { ...baseRecord, spend: "0.00" },
+          { ...baseRecord, ad_id: "120000000000022", spend: "1.234" },
         ],
-      },
+      };
+    });
+    const invalidConnector = createMetaReadonlyFixture(invalidTransport).connector;
+    const invalidPages = await fetchAll(invalidConnector);
+    const invalidSpend = await invalidConnector.normalizeStagingRecords({
+      context: metaReadonlyFixtureContext,
+      page: invalidPages[5],
     });
     expect(invalidSpend.records).toEqual([]);
     expect(invalidSpend.rejected.map((rejection) => rejection.code)).toEqual([

@@ -17,6 +17,7 @@ import {
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 import { createDecisionEvidenceBuilder } from "./builder";
+import { deepFreeze, sha256Canonical } from "./canonical";
 import {
   DecisionEvidenceAuthorityError,
   type DecisionEvidenceBundle,
@@ -40,6 +41,16 @@ const businessScopeSchema = z.object({
   tenant_id: z.string().uuid(),
 });
 
+const authorityRevisionSchema = z.strictObject({
+  tenant_id: z.uuid(),
+  business_id: z.uuid(),
+  product_revision: z.string().regex(/^[1-9]\d*$/u),
+  professional_revision: z.string().regex(/^[1-9]\d*$/u),
+  observed_at: z.iso.datetime(),
+});
+
+export type DecisionAuthorityRevision = z.infer<typeof authorityRevisionSchema>;
+
 export type DecisionContextSupabaseClient = MeasurementReadClient &
   DecisionContextReadClient &
   DecisionContextHashRpcClient;
@@ -55,9 +66,31 @@ async function authenticatedReadClient(): Promise<DecisionContextSupabaseClient>
   };
 }
 
+async function readAuthenticatedAuthorityRevision(
+  businessId: string,
+): Promise<DecisionAuthorityRevision> {
+  const client = await createSupabaseServerClient();
+  const result = await (
+    client as unknown as {
+      rpc(
+        name: "read_decision_source_revisions",
+        args: { p_business_id: string },
+      ): PromiseLike<{ data: unknown; error: { message: string } | null }>;
+    }
+  ).rpc("read_decision_source_revisions", { p_business_id: businessId });
+  if (result.error) {
+    throw new DecisionEvidenceAuthorityError(
+      "DECISION_REVISION_READ_FAILED",
+      `Decision source revisions could not be read: ${result.error.message}`,
+    );
+  }
+  return authorityRevisionSchema.parse(result.data);
+}
+
 export interface DecisionEvidenceServerDependencies {
   /** Request-scoped authenticated transport override for deterministic adapter tests. */
   readonly readClientFactory?: () => Promise<DecisionContextSupabaseClient>;
+  readonly readAuthorityRevision?: (businessId: string) => Promise<DecisionAuthorityRevision>;
   readonly clock?: () => string;
   readonly clockMs?: () => number;
   readonly operationalReporter?: OperationalReporter;
@@ -76,6 +109,9 @@ export function createDecisionEvidenceServer(
   const readClientFactory = dependencies.readClientFactory ?? authenticatedReadClient;
   const reporter = asBestEffortOperationalReporter(dependencies.operationalReporter);
   const clockMs = dependencies.clockMs ?? Date.now;
+  const readAuthorityRevision =
+    dependencies.readAuthorityRevision ??
+    (dependencies.readClientFactory ? null : readAuthenticatedAuthorityRevision);
   const builder = createDecisionEvidenceBuilder({
     resolveAuthenticatedActor: async () => {
       const user = await requireUser();
@@ -145,7 +181,47 @@ export function createDecisionEvidenceServer(
       }));
 
       try {
-        const bundle = await builder.build(input);
+        const beforeRevision = readAuthorityRevision
+          ? await readAuthorityRevision(input.businessId)
+          : null;
+        const builtBundle = await builder.build(input);
+        const afterRevision = readAuthorityRevision
+          ? await readAuthorityRevision(input.businessId)
+          : null;
+        if (
+          beforeRevision &&
+          afterRevision &&
+          (beforeRevision.tenant_id !== afterRevision.tenant_id ||
+            beforeRevision.business_id !== afterRevision.business_id ||
+            beforeRevision.product_revision !== afterRevision.product_revision ||
+            beforeRevision.professional_revision !== afterRevision.professional_revision)
+        ) {
+          throw new DecisionEvidenceAuthorityError(
+            "DECISION_SOURCES_CHANGED_DURING_READ",
+            "Product or Professional evidence changed while Decision Context was being built.",
+          );
+        }
+        const bundle = afterRevision
+          ? (() => {
+              const provenanceWithoutHash = Object.fromEntries(
+                Object.entries(builtBundle.provenance).filter(([key]) => key !== "bundle_hash"),
+              ) as Omit<DecisionEvidenceBundle["provenance"], "bundle_hash">;
+              const body = {
+                ...builtBundle,
+                provenance: {
+                  ...provenanceWithoutHash,
+                  authority_revision: afterRevision,
+                },
+              };
+              return deepFreeze({
+                ...body,
+                provenance: {
+                  ...body.provenance,
+                  bundle_hash: sha256Canonical(body),
+                },
+              }) as DecisionEvidenceBundle;
+            })()
+          : builtBundle;
         const artifactHashes = [
           bundle.product.product_context_hash,
           bundle.product.product_memory_snapshot_hash,

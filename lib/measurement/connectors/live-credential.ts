@@ -11,6 +11,8 @@ export interface ResolvedProviderAccessCredential {
   readonly grantedScopes: readonly string[];
   readonly expiresAt: string;
   readonly providerAccountId: string;
+  /** Server-derived resource accounts this credential may access. */
+  readonly authorizedResourceAccountIds?: readonly string[];
   readonly tenantId: string;
   readonly businessId: string;
   readonly connectionId: string;
@@ -27,6 +29,7 @@ export interface ProviderSecretResolver {
     readonly businessId: string;
     readonly connectionId: string;
     readonly providerAccountId: string;
+    readonly requiredResourceAccountId?: string;
   }): Promise<ResolvedProviderAccessCredential>;
 }
 
@@ -44,11 +47,25 @@ function exactScopes(provider: ReadOnlyProvider, values: readonly string[]): boo
   );
 }
 
+function authorizedResourceAccountsAreSafe(
+  provider: ReadOnlyProvider,
+  values: readonly string[] | undefined,
+): values is readonly string[] {
+  return (
+    Array.isArray(values) &&
+    values.length > 0 &&
+    values.length <= 100 &&
+    new Set(values).size === values.length &&
+    values.every((value) => providerAccountMatches(provider, value))
+  );
+}
+
 export async function resolveAuthorizedProviderCredential(input: {
   readonly provider: ReadOnlyProvider;
   readonly credentialReference: OpaqueCredentialReference;
   readonly context: ConnectorContext;
   readonly providerAccountId: string;
+  readonly requiredResourceAccountId?: string;
   readonly resolver: ProviderSecretResolver;
   readonly now: () => Date;
 }): Promise<ResolvedProviderAccessCredential> {
@@ -62,6 +79,9 @@ export async function resolveAuthorizedProviderCredential(input: {
     businessId: input.context.businessId,
     connectionId: input.context.connectionId,
     providerAccountId: input.providerAccountId,
+    ...(input.requiredResourceAccountId
+      ? { requiredResourceAccountId: input.requiredResourceAccountId }
+      : {}),
   });
   const expiresAt = Date.parse(credential.expiresAt);
   if (
@@ -70,6 +90,13 @@ export async function resolveAuthorizedProviderCredential(input: {
     credential.businessId !== input.context.businessId ||
     credential.connectionId !== input.context.connectionId ||
     credential.providerAccountId !== input.providerAccountId ||
+    (input.requiredResourceAccountId !== undefined &&
+      (!providerAccountMatches(input.provider, input.requiredResourceAccountId) ||
+        !authorizedResourceAccountsAreSafe(
+          input.provider,
+          credential.authorizedResourceAccountIds,
+        ) ||
+        !credential.authorizedResourceAccountIds.includes(input.requiredResourceAccountId))) ||
     credential.status !== "ACTIVE" ||
     typeof credential.accessToken !== "string" ||
     credential.accessToken.length < 8 ||

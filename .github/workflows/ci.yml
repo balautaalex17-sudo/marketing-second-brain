@@ -61,13 +61,9 @@ jobs:
             supabase/tests/generated/006_product_brain_candidate_6_hardening.test.sql \
             supabase/tests/007_product_brain_export_and_erasure.test.sql \
             supabase/tests/006_measurement_m1_persistence.test.sql
-      - name: Test the final committed source boundary through Experiment Ledger
+      - name: Test the final committed source boundary through paid-ads canary
         run: |
           npm run db:reset
-          npx supabase test db \
-            supabase/tests/007_measurement_m2_manual_import_ui.test.sql \
-            supabase/tests/008_supabase_advisor_remediation.test.sql \
-            supabase/tests/009_decision_context_exact_measurement_hashes.test.sql \
-            supabase/tests/010_experiment_ledger_persistence.test.sql
+          npm run db:test
       - if: always()
         run: npm run db:stop

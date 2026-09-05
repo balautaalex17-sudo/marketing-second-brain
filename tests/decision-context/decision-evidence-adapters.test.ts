@@ -17,6 +17,7 @@ import {
   createSupabaseMeasurementExactRecordHashReader,
   type DecisionContextHashRpcClient,
 } from "../../lib/decision-context/v0/supabase-hash-reader";
+import { createMeasurementSnapshotRepository } from "../../lib/decision-context/v0/measurement-repository";
 import {
   createDecisionEvidenceServer,
   type DecisionContextSupabaseClient,
@@ -114,6 +115,206 @@ function fakeClient(database: Readonly<Record<string, readonly Row[]>>, operatio
       return new FakeQuery(table, database, operations);
     },
   } satisfies DecisionContextReadClient;
+}
+
+function activationMeasurementRepository(input: {
+  readonly eventNames: readonly string[];
+  readonly financialEntryKinds?: readonly string[];
+  readonly events: readonly Readonly<{
+    id: string;
+    sourceProvider: string;
+    sourceIdentity: string;
+    duplicateStatus?: string;
+    lineageKind?: string;
+    lineageTargetId?: string | null;
+  }>[];
+}) {
+  const measurement = makeMeasurement();
+  const eventReferences = input.events.map((event, index) => ({
+    id: event.id,
+    hash: String(index + 1).repeat(64),
+  }));
+  const snapshot = {
+    ...measurement.snapshot,
+    behavioral_events: eventReferences,
+    financial_entries: [],
+  };
+  const templateObservation = measurement.snapshot_records.find(
+    (record) => record.record_kind === "FINANCIAL_ENTRY",
+  );
+  if (!templateObservation) throw new Error("Missing Measurement observation fixture.");
+  const snapshotRecords = [
+    ...measurement.snapshot_records.filter((record) => record.record_kind !== "FINANCIAL_ENTRY"),
+    ...eventReferences.map((reference, index) => ({
+      ...templateObservation,
+      id: `10000000-0000-4000-8000-${String(300 + index).padStart(12, "0")}`,
+      record_kind: "BEHAVIORAL_EVENT" as const,
+      record_id: reference.id,
+      record_hash: reference.hash,
+      record_order: index + 1,
+    })),
+  ];
+  const database = {
+    measurement_snapshots: [snapshot],
+    measurement_snapshot_records: snapshotRecords,
+    measurement_quality_assessments: [measurement.quality_assessment],
+    measurement_events: input.events.map((event) => ({
+      id: event.id,
+      tenant_id: tenantId,
+      business_id: businessId,
+      occurred_at: "2026-08-29T01:00:00+00:00",
+      event_name: input.eventNames[0],
+      source_provider: event.sourceProvider,
+      source_identity: event.sourceIdentity,
+      duplicate_status: event.duplicateStatus ?? "UNIQUE",
+      lineage_kind: event.lineageKind ?? "ORIGINAL",
+      lineage_target_id: event.lineageTargetId ?? null,
+    })),
+    measurement_metric_definitions: [
+      {
+        id: metricDefinitionId,
+        tenant_id: tenantId,
+        business_id: businessId,
+        version: 1,
+        metric_key: "activation",
+        kind: "ACTIVATION",
+        status: "APPROVED",
+        effective_from: "2026-08-01T00:00:00+00:00",
+        effective_until: null,
+        event_names: input.eventNames,
+        financial_entry_kinds: input.financialEntryKinds ?? [],
+        included_cost_categories: [],
+        reporting_currency: null,
+        cohort_window: null,
+      },
+    ],
+    measurement_source_watermarks: measurement.source_watermarks.map((row) => ({
+      ...row,
+      tenant_id: tenantId,
+      business_id: businessId,
+    })),
+    measurement_financial_coverage: measurement.financial_coverage.map((row) => ({
+      ...row,
+      tenant_id: tenantId,
+      business_id: businessId,
+    })),
+  };
+  const manifestByKey = new Map(
+    snapshotRecords.map((record) => [`${record.record_kind}|${record.record_id}`, record]),
+  );
+  return createMeasurementSnapshotRepository(fakeClient(database, []), {
+    async loadExactRecordHashes({ records }) {
+      return records.map((record) => {
+        const manifest = manifestByKey.get(`${record.recordKind}|${record.recordId}`);
+        if (!manifest) throw new Error("Missing exact record fixture.");
+        return {
+          record_kind: record.recordKind,
+          record_id: record.recordId,
+          record_hash: manifest.record_hash,
+          amount_minor: null,
+        };
+      });
+    },
+  });
+}
+
+function financialMeasurementRepository(
+  entries: readonly Readonly<{
+    id: string;
+    amountMinor: string;
+    lineageKind?: string;
+    lineageTargetId?: string | null;
+  }>[],
+) {
+  const measurement = makeMeasurement();
+  const references = entries.map((entry, index) => ({
+    id: entry.id,
+    hash: String(index + 4).repeat(64),
+  }));
+  const snapshot = { ...measurement.snapshot, financial_entries: references };
+  const template = measurement.snapshot_records.find(
+    (record) => record.record_kind === "FINANCIAL_ENTRY",
+  );
+  if (!template) throw new Error("Missing financial fixture record.");
+  const snapshotRecords = [
+    ...measurement.snapshot_records.filter((record) => record.record_kind !== "FINANCIAL_ENTRY"),
+    ...references.map((reference, index) => ({
+      ...template,
+      id: `10000000-0000-4000-8000-${String(400 + index).padStart(12, "0")}`,
+      record_id: reference.id,
+      record_hash: reference.hash,
+      record_order: index + 1,
+    })),
+  ];
+  const database = {
+    measurement_snapshots: [snapshot],
+    measurement_snapshot_records: snapshotRecords,
+    measurement_quality_assessments: [measurement.quality_assessment],
+    measurement_financial_entries: entries.map((entry) => ({
+      id: entry.id,
+      tenant_id: tenantId,
+      business_id: businessId,
+      occurred_at: "2026-08-29T01:00:00+00:00",
+      entry_kind: "REVENUE",
+      amount_minor: entry.amountMinor,
+      currency: "EUR",
+      cost_category: null,
+      source_provider: "STRIPE",
+      source_identity: "account-1",
+      duplicate_status: "UNIQUE",
+      lineage_kind: entry.lineageKind ?? "ORIGINAL",
+      lineage_target_id: entry.lineageTargetId ?? null,
+    })),
+    measurement_metric_definitions: [
+      {
+        id: metricDefinitionId,
+        tenant_id: tenantId,
+        business_id: businessId,
+        version: 1,
+        metric_key: "revenue",
+        kind: "REVENUE",
+        status: "APPROVED",
+        effective_from: "2026-08-01T00:00:00+00:00",
+        effective_until: null,
+        event_names: [],
+        financial_entry_kinds: ["REVENUE"],
+        included_cost_categories: [],
+        reporting_currency: "EUR",
+        cohort_window: null,
+      },
+    ],
+    measurement_source_watermarks: measurement.source_watermarks.map((row) => ({
+      ...row,
+      tenant_id: tenantId,
+      business_id: businessId,
+    })),
+    measurement_financial_coverage: measurement.financial_coverage.map((row) => ({
+      ...row,
+      tenant_id: tenantId,
+      business_id: businessId,
+    })),
+  };
+  const manifestByKey = new Map(
+    snapshotRecords.map((record) => [`${record.record_kind}|${record.record_id}`, record]),
+  );
+  const amountById = new Map(entries.map((entry) => [entry.id, entry.amountMinor]));
+  return createMeasurementSnapshotRepository(fakeClient(database, []), {
+    async loadExactRecordHashes({ records }) {
+      return records.map((record) => {
+        const manifest = manifestByKey.get(`${record.recordKind}|${record.recordId}`);
+        if (!manifest) throw new Error("Missing exact record fixture.");
+        return {
+          record_kind: record.recordKind,
+          record_id: record.recordId,
+          record_hash: manifest.record_hash,
+          amount_minor:
+            record.recordKind === "FINANCIAL_ENTRY"
+              ? (amountById.get(record.recordId) ?? null)
+              : null,
+        };
+      });
+    },
+  });
 }
 
 function productDatabase(overrides: Readonly<Record<string, readonly Row[]>> = {}) {
@@ -324,6 +525,124 @@ function productDatabaseWithContradiction(
 }
 
 describe("concrete Decision Context adapters", () => {
+  it("rejects mixed and provider-aggregate count grains instead of inflating conversions", async () => {
+    const event = {
+      id: "10000000-0000-4000-8000-000000000313",
+      sourceProvider: "MANUAL",
+      sourceIdentity: "events",
+    };
+    for (const repository of [
+      activationMeasurementRepository({
+        eventNames: ["activation"],
+        financialEntryKinds: ["REVENUE"],
+        events: [event],
+      }),
+      activationMeasurementRepository({
+        eventNames: ["GA4_DAILY_EVENT_AGGREGATE"],
+        events: [event],
+      }),
+    ]) {
+      await expect(
+        repository.loadExactSnapshot({
+          snapshotId: makeMeasurement().snapshot.id,
+          businessId,
+          tenantId,
+          requestedUses: ["EXPERIMENT_ANALYSIS"],
+        }),
+      ).rejects.toMatchObject({
+        code: expect.stringMatching(
+          /^MEASUREMENT_(?:COUNT_GRAIN_UNSAFE|AGGREGATE_GRAIN_UNSUPPORTED)$/u,
+        ),
+      });
+    }
+  });
+
+  it("rejects a count metric that matches more than one provider source grain", async () => {
+    const repository = activationMeasurementRepository({
+      eventNames: ["activation"],
+      events: [
+        {
+          id: "10000000-0000-4000-8000-000000000313",
+          sourceProvider: "MANUAL",
+          sourceIdentity: "events-a",
+        },
+        {
+          id: "10000000-0000-4000-8000-000000000314",
+          sourceProvider: "MANUAL",
+          sourceIdentity: "events-b",
+        },
+      ],
+    });
+    await expect(
+      repository.loadExactSnapshot({
+        snapshotId: makeMeasurement().snapshot.id,
+        businessId,
+        tenantId,
+        requestedUses: ["EXPERIMENT_ANALYSIS"],
+      }),
+    ).rejects.toMatchObject({ code: "MEASUREMENT_COUNT_SOURCE_AMBIGUOUS" });
+  });
+
+  it("does not inflate a conversion count with duplicates or reversals", async () => {
+    const originalId = "10000000-0000-4000-8000-000000000315";
+    const reversalId = "10000000-0000-4000-8000-000000000316";
+    const duplicateId = "10000000-0000-4000-8000-000000000317";
+    const repository = activationMeasurementRepository({
+      eventNames: ["activation"],
+      events: [
+        { id: originalId, sourceProvider: "GA4", sourceIdentity: "property-1" },
+        {
+          id: reversalId,
+          sourceProvider: "GA4",
+          sourceIdentity: "property-1",
+          lineageKind: "REVERSAL",
+          lineageTargetId: originalId,
+        },
+        {
+          id: duplicateId,
+          sourceProvider: "GA4",
+          sourceIdentity: "property-1",
+          duplicateStatus: "DUPLICATE",
+        },
+      ],
+    });
+
+    const loaded = await repository.loadExactSnapshot({
+      snapshotId: makeMeasurement().snapshot.id,
+      businessId,
+      tenantId,
+      requestedUses: ["EXPERIMENT_ANALYSIS"],
+    });
+    if (!loaded) throw new Error("Expected a pinned Measurement snapshot.");
+
+    expect(loaded.metrics[0]?.observed_value).toEqual({ count: 0 });
+    expect(loaded.metrics[0]?.observation_record_ids).toEqual([originalId, reversalId]);
+  });
+
+  it("subtracts a linked financial reversal instead of recording new revenue", async () => {
+    const originalId = "10000000-0000-4000-8000-000000000318";
+    const reversalId = "10000000-0000-4000-8000-000000000319";
+    const repository = financialMeasurementRepository([
+      { id: originalId, amountMinor: "100" },
+      {
+        id: reversalId,
+        amountMinor: "100",
+        lineageKind: "REVERSAL",
+        lineageTargetId: originalId,
+      },
+    ]);
+
+    const loaded = await repository.loadExactSnapshot({
+      snapshotId: makeMeasurement().snapshot.id,
+      businessId,
+      tenantId,
+      requestedUses: ["REVENUE_ANALYSIS"],
+    });
+    if (!loaded) throw new Error("Expected a pinned Measurement snapshot.");
+
+    expect(loaded.metrics[0]?.observed_value).toEqual({ amount_minor: "0", currency: "EUR" });
+  });
+
   it("loads Product and Professional evidence through authenticated selects only", async () => {
     const operations: string[] = [];
     const fixture = productDatabase();
@@ -708,8 +1027,16 @@ describe("concrete Decision Context adapters", () => {
     };
 
     const report = vi.fn().mockResolvedValue(null);
+    let revisionReads = 0;
     const bundle = await createDecisionEvidenceServer({
       readClientFactory: async () => client,
+      readAuthorityRevision: async () => ({
+        tenant_id: tenantId,
+        business_id: businessId,
+        product_revision: "7",
+        professional_revision: "11",
+        observed_at: `2026-08-30T12:00:0${revisionReads++}.000Z`,
+      }),
       clock: () => "2026-08-30T12:00:00.000Z",
       clockMs: () => 100,
       operationalReporter: { report },
@@ -732,6 +1059,11 @@ describe("concrete Decision Context adapters", () => {
     expect(bundle.professional.evidence_hash).toBe(product.contractHash);
     expect(bundle.read_only).toBe(true);
     expect(bundle.actions_enabled).toBe(false);
+    expect(bundle.provenance.authority_revision).toMatchObject({
+      product_revision: "7",
+      professional_revision: "11",
+    });
+    expect(revisionReads).toBe(2);
     expect(operations).toContain("rpc:load_measurement_snapshot_record_hashes");
     expect(operations.every((operation) => /^(?:select|order|range|rpc):/u.test(operation))).toBe(
       true,

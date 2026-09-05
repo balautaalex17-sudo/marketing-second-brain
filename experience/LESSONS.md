@@ -1,5 +1,14 @@
 # Lessons
 
+## Engineering observation: 2026-09-05
+
+Monitoring must validate the live values behind stable provider IDs and prove that spend responses
+are complete. A synthetic active tree with unchanged creative IDs previously hid destination drift;
+an Insights page with `paging.next` previously produced a false total. Regression tests reproduced
+both before implementation changes. Measurement-read failure must also enter the stop path, not
+merely reject a monitor job. These are local source-test observations, not business outcomes or
+promoted marketing lessons.
+
 ## Lesson — 2026-08-20
 
 **Context:** The Phase 1 application must compile before a local Supabase project is configured.

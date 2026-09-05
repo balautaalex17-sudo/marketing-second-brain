@@ -66,6 +66,7 @@ This index is the navigation map for the permanent project workspace. Read `AGEN
 | [measurement/launch-pack/README.md](measurement/launch-pack/README.md)                                   | First-launch definitions and quality pack, currently `DRAFT_OPEN_DECISIONS`.                                              |
 | [observability/README.md](observability/README.md)                                                       | Source-only privacy-safe operational event, projection, and SLO contract.                                                 |
 | [reviews/README.md](reviews/README.md)                                                                   | Human review assignments, evidence pins, and unsigned approval forms.                                                     |
+| [paid-ads-canary/README.md](paid-ads-canary/README.md)                                                   | Meta-only canary authority boundary, release gates, launch procedure, and hard-stop runbook.                               |
 | [release/CURRENT_RELEASE_STATE.md](release/CURRENT_RELEASE_STATE.md)                                     | Current candidate identities, CI boundaries, evidence scope, and production blockers.                                     |
 | [26_PRODUCT_BRAIN_EXPORT_AND_ERASURE.md](26_PRODUCT_BRAIN_EXPORT_AND_ERASURE.md)                         | Owner/admin Product Brain export, owner-only erasure, audit minimization, retention, and verification.                    |
 | [LANE_A_MEASUREMENT_DICTIONARY.md](LANE_A_MEASUREMENT_DICTIONARY.md)                                     | Candidate A0 canonical events, transports, attribution, and privacy boundaries.                                           |
@@ -102,6 +103,7 @@ This index is the navigation map for the permanent project workspace. Read `AGEN
 | [Observability v2](../reports/observability/OPERATIONALIZATION_V2.md)                                     | Bounded local persistence, projection/SLO checks, privacy controls, and production limits.                     |
 | [Production-readiness security review](../reports/security/PRODUCTION_READINESS_2026-09-03.md)            | Current source-level identity, RLS, provider, advisor, and operational finding dispositions.                    |
 | [Current read-only production cycle](../reports/release/READ_ONLY_PRODUCTION_CYCLE_2026-09-03.md)         | Integrated evidence, honest regressions, blockers, verification, and readiness gates.                           |
+| [Paid Ads Canary readiness](../reports/release/PAID_ADS_CANARY_READINESS_2026-09-03.md)                   | Meta canary implementation evidence, reproduced findings, remaining blockers, and current NO-GO decision.       |
 
 ## Schemas
 

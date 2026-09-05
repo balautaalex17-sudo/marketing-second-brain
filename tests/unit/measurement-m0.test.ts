@@ -12,6 +12,7 @@ import {
   manualCsvAdapter,
   manualJsonAdapter,
   measurementBundleSchema,
+  metricDefinitionSchema,
   metricDriftFixture,
   partialMarginFixture,
   previousWatermarkFixture,
@@ -34,6 +35,51 @@ describe("Measurement M0 contracts", () => {
     expect(assessment.comparability).toBe("COMPARABLE");
     expect(assessment.issues).toEqual([]);
     expect(assessment.useEligibility.every((entry) => entry.status === "ELIGIBLE")).toBe(true);
+  });
+
+  it("binds each watermark to provider plus source identity and rejects duplicate claims", () => {
+    const wrongProvider = structuredClone(validMeasurementBundleFixture);
+    wrongProvider.sourceWatermarks[0] = {
+      ...wrongProvider.sourceWatermarks[0],
+      provider: "META",
+    };
+    const wrongProviderAssessment = assessMeasurementQuality(
+      measurementBundleSchema.parse(wrongProvider),
+      assessmentOptions,
+    );
+    expect(wrongProviderAssessment.issues.map((issue) => issue.code)).toContain(
+      "SOURCE_WATERMARK_INCOMPLETE",
+    );
+
+    const duplicate = structuredClone(validMeasurementBundleFixture);
+    duplicate.sourceWatermarks.push({ ...duplicate.sourceWatermarks[0] });
+    const duplicateAssessment = assessMeasurementQuality(
+      measurementBundleSchema.parse(duplicate),
+      assessmentOptions,
+    );
+    expect(duplicateAssessment.issues.map((issue) => issue.code)).toContain(
+      "SOURCE_WATERMARK_CONFLICT",
+    );
+  });
+
+  it("requires count metrics to choose one source grain", () => {
+    const activation = validMeasurementBundleFixture.metricDefinitions.find(
+      (definition) => definition.kind === "ACTIVATION",
+    );
+    expect(activation).toBeDefined();
+    expect(() =>
+      metricDefinitionSchema.parse({
+        ...activation,
+        eventNames: ["activation", "qualified_activation"],
+      }),
+    ).toThrow("exactly one event name or exactly one financial entry kind");
+    expect(() =>
+      metricDefinitionSchema.parse({
+        ...activation,
+        eventNames: ["activation"],
+        financialEntryKinds: ["REVENUE"],
+      }),
+    ).toThrow("exactly one event name or exactly one financial entry kind");
   });
 
   it("keeps contribution margin derived instead of accepting it as a behavioral event", () => {

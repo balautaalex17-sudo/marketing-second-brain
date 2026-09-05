@@ -143,6 +143,7 @@ export class SyntheticProviderFixture implements ConnectorConformanceFixture<Syn
 
   watermark(): ConnectorWatermark {
     return {
+      provider: this.descriptor.id,
       sourceIdentity: this.descriptor.sourceIdentity,
       occurredThrough: "2026-08-29T23:59:59.000Z",
       receivedThrough: "2026-08-30T00:05:00.000Z",

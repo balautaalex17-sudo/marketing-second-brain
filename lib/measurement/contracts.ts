@@ -222,6 +222,20 @@ export const metricDefinitionSchema = z
         path: ["eventNames"],
       });
     }
+    if (
+      ["ACTIVATION", "QUALIFIED_LEAD", "PURCHASE"].includes(value.kind) &&
+      !(
+        (value.eventNames.length === 1 && value.financialEntryKinds.length === 0) ||
+        (value.eventNames.length === 0 && value.financialEntryKinds.length === 1)
+      )
+    ) {
+      context.addIssue({
+        code: "custom",
+        message:
+          "A count metric must select exactly one event name or exactly one financial entry kind.",
+        path: ["eventNames"],
+      });
+    }
     if (value.kind === "RETENTION" && !value.cohortWindow) {
       context.addIssue({
         code: "custom",
@@ -261,6 +275,7 @@ export const attributionClaimSchema = z.object({
 });
 
 export const sourceWatermarkSchema = z.object({
+  provider: stableIdSchema,
   sourceIdentity: stableIdSchema,
   occurredThrough: utcTimestampSchema,
   receivedThrough: utcTimestampSchema,
