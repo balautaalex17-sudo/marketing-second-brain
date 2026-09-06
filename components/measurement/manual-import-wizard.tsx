@@ -74,18 +74,18 @@ export function ManualImportWizard({
     mappingKind === "BEHAVIORAL_EVENT" && approvedEventDefinitions.length === 0;
 
   return (
-    <section aria-labelledby="manual-import-title" className="card measurement-panel stack">
+    <section aria-labelledby="manual-import-title" className="op-panel op-flow">
       <div>
-        <p className="eyebrow">Manual import</p>
+        <p className="op-meta">Manual import · integrated</p>
         <h2 id="manual-import-title">Map and validate a bounded file</h2>
-        <p className="muted">
+        <p className="op-meta">
           JSON and CSV only. Maximum {MEASUREMENT_M2_MAX_FILE_BYTES.toLocaleString()} bytes and{" "}
           {MEASUREMENT_M2_MAX_ROWS.toLocaleString()} rows. The database validates accepted rows
           again before commit.
         </p>
       </div>
 
-      <ol className="measurement-steps" aria-label="Import steps">
+      <ol className="op-task-list" aria-label="Import steps">
         <li>Choose file</li>
         <li>Choose record type</li>
         <li>Preview columns</li>
@@ -94,10 +94,10 @@ export function ManualImportWizard({
         <li>Review and commit</li>
       </ol>
 
-      <form action={validateMeasurementImportAction} className="stack">
+      <form action={validateMeasurementImportAction} className="op-form">
         <input name="businessId" type="hidden" value={businessId} />
-        <div className="two-column">
-          <label className="field">
+        <div className="op-content-grid">
+          <label className="op-field">
             File format
             <select
               name="format"
@@ -113,7 +113,7 @@ export function ManualImportWizard({
               <option value="CSV">CSV with header</option>
             </select>
           </label>
-          <label className="field">
+          <label className="op-field">
             Select file
             <input
               accept={format === "JSON" ? ".json,application/json" : ".csv,text/csv"}
@@ -123,13 +123,13 @@ export function ManualImportWizard({
               required
               type="file"
             />
-            <span className="field-help" id="file-limits">
+            <span className="op-meta" id="file-limits">
               The server checks size before reading the file.
             </span>
           </label>
         </div>
 
-        <fieldset className="choice-group">
+        <fieldset className="op-panel">
           <legend>Canonical record type</legend>
           <label>
             <input
@@ -154,24 +154,27 @@ export function ManualImportWizard({
         </fieldset>
 
         {previewError ? (
-          <p className="notice error-notice" role="alert">
+          <p className="op-alert op-alert-danger" role="alert">
             {previewError}
           </p>
         ) : null}
 
         {inspection ? (
-          <section className="stack" aria-labelledby="column-preview-title">
+          <section className="op-section" aria-labelledby="column-preview-title">
             <div className="row spread">
               <div>
                 <h3 id="column-preview-title">Column preview</h3>
-                <p className="muted">
+                <p className="op-meta">
                   {inspection.rowCount.toLocaleString()} rows · {inspection.columns.length} columns
                 </p>
               </div>
-              <span className="status-chip status-ready">Parsed</span>
+              <span className="op-badge op-badge-success">
+                <span aria-hidden="true" className="op-status-dot" />
+                Parsed
+              </span>
             </div>
-            <div className="table-scroll" tabIndex={0}>
-              <table className="measurement-table">
+            <div className="op-table-scroll" tabIndex={0}>
+              <table className="op-table">
                 <thead>
                   <tr>
                     {inspection.columns.map((column) => (
@@ -192,21 +195,21 @@ export function ManualImportWizard({
                 </tbody>
               </table>
             </div>
-            <p className="field-help">
+            <p className="op-meta">
               Formula-like text such as =SUM(A1:A2) remains plain text and is never executed.
             </p>
           </section>
         ) : null}
 
         {inspection ? (
-          <section className="stack" aria-labelledby="field-mapping-title">
+          <section className="op-section" aria-labelledby="field-mapping-title">
             <div>
               <h3 id="field-mapping-title">Field mapping</h3>
-              <p className="muted">Required fields must point to one parsed source column.</p>
+              <p className="op-meta">Required fields must point to one parsed source column.</p>
             </div>
             <div className="mapping-grid">
               {fields.map((field) => (
-                <label className="field mapping-field" key={field.key}>
+                <label className="op-field" key={field.key}>
                   <span>
                     {field.label} {field.required ? <strong aria-label="required">*</strong> : null}
                   </span>
@@ -228,28 +231,28 @@ export function ManualImportWizard({
                       </option>
                     ))}
                   </select>
-                  <span className="field-help">{field.help}</span>
+                  <span className="op-meta">{field.help}</span>
                 </label>
               ))}
             </div>
           </section>
         ) : null}
 
-        <div className="two-column">
-          <label className="field">
+        <div className="op-content-grid">
+          <label className="op-field">
             Source provider
             <input defaultValue="MANUAL" maxLength={120} name="sourceProvider" required />
-            <span className="field-help">A label only. No provider connection is created.</span>
+            <span className="op-meta">A label only. No provider connection is created.</span>
           </label>
-          <label className="field">
+          <label className="op-field">
             Source identity
             <input defaultValue="manual-upload" maxLength={200} name="sourceIdentity" required />
-            <span className="field-help">Stable name for this export source.</span>
+            <span className="op-meta">Stable name for this export source.</span>
           </label>
         </div>
 
         {mappingKind === "BEHAVIORAL_EVENT" ? (
-          <label className="field">
+          <label className="op-field">
             Approved event definition
             <select disabled={eventDefinitionMissing} name="eventDefinitionId" required>
               <option value="">Choose an approved definition</option>
@@ -260,25 +263,30 @@ export function ManualImportWizard({
               ))}
             </select>
             {eventDefinitionMissing ? (
-              <span className="error">No approved event definition is available.</span>
+              <span className="op-alert op-alert-danger">
+                No approved event definition is available.
+              </span>
             ) : null}
           </label>
         ) : null}
 
-        <label className="field">
-          Import retry key (optional)
-          <input maxLength={200} name="importIdempotencyKey" />
-          <span className="field-help">
-            Leave blank to derive a stable key from the mapped input and approved definition. A
-            custom key can label a planned replay.
-          </span>
-        </label>
+        <details className="op-details">
+          <summary>Advanced import controls</summary>
+          <label className="op-field">
+            Import retry key (optional)
+            <input maxLength={200} name="importIdempotencyKey" />
+            <span className="op-meta">
+              Leave blank to derive a stable key from the mapped input and approved definition. A
+              custom key can label a planned replay.
+            </span>
+          </label>
+        </details>
 
-        <SubmitButton className="button" pendingLabel="Validating rows…">
+        <SubmitButton className="op-button" pendingLabel="Validating rows…">
           Validate rows
         </SubmitButton>
         {missingRequiredMapping && inspection ? (
-          <p className="field-help">Map every required field before validation.</p>
+          <p className="op-meta">Map every required field before validation.</p>
         ) : null}
       </form>
     </section>

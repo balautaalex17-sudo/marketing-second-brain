@@ -24,10 +24,10 @@ function RowTable({
   readonly emptyMessage: string;
   readonly rows: MeasurementImportView["acceptedRows"];
 }) {
-  if (rows.length === 0) return <p className="muted">{emptyMessage}</p>;
+  if (rows.length === 0) return <p className="op-meta">{emptyMessage}</p>;
   return (
-    <div className="table-scroll" tabIndex={0}>
-      <table className="measurement-table">
+    <div className="op-table-scroll" tabIndex={0}>
+      <table className="op-table">
         <thead>
           <tr>
             <th scope="col">Row</th>
@@ -65,21 +65,23 @@ function RowTable({
 export function ImportReview({ businessId, importView, role }: ImportReviewProps) {
   const manager = role === "owner" || role === "admin";
   return (
-    <section aria-labelledby="import-review-title" className="card measurement-panel stack">
+    <section aria-labelledby="import-review-title" className="op-panel op-flow">
       <div className="row spread">
         <div>
-          <p className="eyebrow">Review</p>
+          <p className="op-meta">Review · staged evidence</p>
           <h2 id="import-review-title">Import {importView.id.slice(0, 8)}</h2>
-          <p className="muted">
+          <p className="op-meta">
             {importView.format} · created {new Date(importView.createdAt).toLocaleString()}
           </p>
         </div>
-        <span className={`status-chip status-${importView.status.toLowerCase()}`}>
+        <span
+          className={`op-badge op-badge-${importView.status === "COMMITTED" ? "success" : importView.status === "FAILED" ? "danger" : "warning"}`}
+        >
           {importView.status}
         </span>
       </div>
 
-      <div className="measurement-stats" aria-label="Import row counts">
+      <div className="op-metrics" aria-label="Import row counts">
         <div>
           <strong>{importView.rowCount}</strong>
           <span>Total rows</span>
@@ -98,33 +100,33 @@ export function ImportReview({ businessId, importView, role }: ImportReviewProps
         </div>
       </div>
 
-      <section className="stack compact-stack" aria-labelledby="accepted-rows-title">
+      <section className="op-section" aria-labelledby="accepted-rows-title">
         <h3 id="accepted-rows-title">Accepted rows</h3>
         <RowTable emptyMessage="No rows passed validation." rows={importView.acceptedRows} />
       </section>
-      <section className="stack compact-stack" aria-labelledby="rejected-rows-title">
+      <section className="op-section" aria-labelledby="rejected-rows-title">
         <h3 id="rejected-rows-title">Rejected rows</h3>
         <RowTable emptyMessage="No rejected rows." rows={importView.rejectedRows} />
       </section>
 
       {importView.status === "READY" ? (
         manager ? (
-          <form action={commitMeasurementImportAction} className="commit-box stack">
+          <form action={commitMeasurementImportAction} className="op-panel op-form">
             <input name="businessId" type="hidden" value={businessId} />
             <input name="importId" type="hidden" value={importView.id} />
             <div>
               <h3>Explicit canonical commit</h3>
-              <p className="muted">
+              <p className="op-meta">
                 This commits only rows that passed both adapter and database validation. Rejected
                 rows stay in staging for review.
               </p>
             </div>
-            <SubmitButton pendingLabel="Committing accepted rows…">
+            <SubmitButton className="op-button" pendingLabel="Committing accepted rows…">
               Commit {importView.acceptedCount} accepted rows
             </SubmitButton>
           </form>
         ) : (
-          <p className="notice">
+          <p className="op-alert op-alert-warning">
             Validation is complete. A business owner or admin must review and commit the accepted
             rows.
           </p>
@@ -132,12 +134,12 @@ export function ImportReview({ businessId, importView, role }: ImportReviewProps
       ) : null}
 
       {importView.status === "COMMITTED" && manager ? (
-        <form action={createMeasurementQualityAction} className="commit-box stack">
+        <form action={createMeasurementQualityAction} className="op-panel op-form">
           <input name="businessId" type="hidden" value={businessId} />
           <input name="importId" type="hidden" value={importView.id} />
           <div>
             <h3>Quality assessment</h3>
-            <p className="muted">
+            <p className="op-meta">
               Quality is evaluated per downstream use. Missing definitions or costs remain visible
               blockers instead of becoming zeros.
             </p>

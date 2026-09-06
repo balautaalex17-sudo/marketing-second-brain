@@ -1,0 +1,249 @@
+{
+  "checks": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "font": "Operator, Arial, sans-serif",
+      "metricSize": "43px",
+      "metrics": {
+        "x": 24,
+        "y": 192,
+        "width": 1392,
+        "height": 250.75,
+        "top": 192,
+        "right": 1416,
+        "bottom": 442.75,
+        "left": 24
+      },
+      "charts": [
+        {
+          "x": 24,
+          "y": 452.75,
+          "width": 686,
+          "height": 341.5,
+          "top": 452.75,
+          "right": 710,
+          "bottom": 794.25,
+          "left": 24
+        },
+        {
+          "x": 720,
+          "y": 452.75,
+          "width": 343,
+          "height": 341.5,
+          "top": 452.75,
+          "right": 1063,
+          "bottom": 794.25,
+          "left": 720
+        },
+        {
+          "x": 1073,
+          "y": 452.75,
+          "width": 343,
+          "height": 341.5,
+          "top": 452.75,
+          "right": 1416,
+          "bottom": 794.25,
+          "left": 1073
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "font": "Operator, Arial, sans-serif",
+      "metricSize": "43px",
+      "metrics": {
+        "x": 25,
+        "y": 192,
+        "width": 974,
+        "height": 250.75,
+        "top": 192,
+        "right": 999,
+        "bottom": 442.75,
+        "left": 25
+      },
+      "charts": [
+        {
+          "x": 25,
+          "y": 452.75,
+          "width": 974,
+          "height": 317,
+          "top": 452.75,
+          "right": 999,
+          "bottom": 769.75,
+          "left": 25
+        },
+        {
+          "x": 25,
+          "y": 779.75,
+          "width": 482,
+          "height": 341.5,
+          "top": 779.75,
+          "right": 507,
+          "bottom": 1121.25,
+          "left": 25
+        },
+        {
+          "x": 517,
+          "y": 779.75,
+          "width": 482,
+          "height": 341.5,
+          "top": 779.75,
+          "right": 999,
+          "bottom": 1121.25,
+          "left": 517
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "font": "Operator, Arial, sans-serif",
+      "metricSize": "34px",
+      "metrics": {
+        "x": 25,
+        "y": 236.5,
+        "width": 718,
+        "height": 237.5,
+        "top": 236.5,
+        "right": 743,
+        "bottom": 474,
+        "left": 25
+      },
+      "charts": [
+        {
+          "x": 25,
+          "y": 484,
+          "width": 718,
+          "height": 317,
+          "top": 484,
+          "right": 743,
+          "bottom": 801,
+          "left": 25
+        },
+        {
+          "x": 25,
+          "y": 811,
+          "width": 354,
+          "height": 341.5,
+          "top": 811,
+          "right": 379,
+          "bottom": 1152.5,
+          "left": 25
+        },
+        {
+          "x": 389,
+          "y": 811,
+          "width": 354,
+          "height": 341.5,
+          "top": 811,
+          "right": 743,
+          "bottom": 1152.5,
+          "left": 389
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "font": "Operator, Arial, sans-serif",
+      "metricSize": "32px",
+      "metrics": {
+        "x": 16,
+        "y": 242,
+        "width": 358,
+        "height": 402,
+        "top": 242,
+        "right": 374,
+        "bottom": 644,
+        "left": 16
+      },
+      "charts": [
+        {
+          "x": 16,
+          "y": 654,
+          "width": 358,
+          "height": 309,
+          "top": 654,
+          "right": 374,
+          "bottom": 963,
+          "left": 16
+        },
+        {
+          "x": 16,
+          "y": 973,
+          "width": 358,
+          "height": 339,
+          "top": 973,
+          "right": 374,
+          "bottom": 1312,
+          "left": 16
+        },
+        {
+          "x": 16,
+          "y": 1322,
+          "width": 358,
+          "height": 345.5,
+          "top": 1322,
+          "right": 374,
+          "bottom": 1667.5,
+          "left": 16
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "font": "Operator, Arial, sans-serif",
+      "metricSize": "32px",
+      "metrics": {
+        "x": 16,
+        "y": 254,
+        "width": 288,
+        "height": 402,
+        "top": 254,
+        "right": 304,
+        "bottom": 656,
+        "left": 16
+      },
+      "charts": [
+        {
+          "x": 16,
+          "y": 666,
+          "width": 288,
+          "height": 321.78125,
+          "top": 666,
+          "right": 304,
+          "bottom": 987.78125,
+          "left": 16
+        },
+        {
+          "x": 16,
+          "y": 997.78125,
+          "width": 288,
+          "height": 339,
+          "top": 997.78125,
+          "right": 304,
+          "bottom": 1336.78125,
+          "left": 16
+        },
+        {
+          "x": 16,
+          "y": 1346.78125,
+          "width": 288,
+          "height": 345.5,
+          "top": 1346.78125,
+          "right": 304,
+          "bottom": 1692.28125,
+          "left": 16
+        }
+      ]
+    },
+    {
+      "behavior": "Metric values, campaign disclosure, traffic toggle, sorting, channel filtering/reset, dialogs, focus return, expand/restore, period info, search and mobile navigation",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

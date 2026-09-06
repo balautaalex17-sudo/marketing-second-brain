@@ -221,6 +221,19 @@ promoted marketing lessons.
 **Applicability:** Extraction, retrieval, model, recommendation, and classification benchmarks generated from paired templates.
 **Next action:** Keep independently authored held-out labels outside the fixture generator and freeze them before evaluation.
 
+## Observation - 2026-09-06: Actual images improve design calibration
+
+Inspecting Signalry/Nexus dashboard images supplied concrete surface, separator, and navigation choices that titles and descriptions did not provide. Astra accepted the resulting screenshot direction; this is design judgment, not measured user impact. See docs/operator-ui/REFERENCE_REDESIGN.md.
+
+## Observation - 2026-09-06: Generic restraint can miss an explicit visual target
+
+The user rejected a pale dashboard despite its technically working controls. A named reference needs visible compositional agreement: navigation, panel proportions, strong contrast, and recognizable assets. The supplied folder image made the preferred visual language concrete. The current revision implements that direction, but no measured usability claim or user acceptance is inferred.
+
+Browser checks also found that visually hidden absolute table labels could contribute to root overflow unless anchored in their scroll container. A separate keyboard check initially ran before the evidence panel hydrated; waiting for actual panel focus verifies the intended keyboard behavior.
+
+**Evidence:** docs/operator-ui/REFERENCE_REDESIGN.md; reports/operator-ui/direct-reference-verification.json.
+**Confidence:** Local observation.
+
 ## Lesson — YYYY-MM-DD
 
 **Context:**  

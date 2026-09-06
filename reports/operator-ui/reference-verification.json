@@ -1,0 +1,113 @@
+{
+  "checkedAt": "2026-09-05T21:05:08.754Z",
+  "base": "http://localhost:3102/demo/fieldwork",
+  "passed": true,
+  "failure": null,
+  "checks": [
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "route": "/brief",
+      "status": 200
+    },
+    {
+      "route": "/reviews",
+      "status": 200
+    },
+    {
+      "route": "/measurement",
+      "status": 200
+    },
+    {
+      "route": "/experiments",
+      "status": 200
+    },
+    {
+      "route": "/diagnosis",
+      "status": 200
+    },
+    {
+      "route": "/activity",
+      "status": 200
+    },
+    {
+      "route": "/settings",
+      "status": 200
+    },
+    {
+      "route": "/canary",
+      "status": 200
+    },
+    {
+      "route": "?scenario=empty",
+      "status": 200
+    },
+    {
+      "route": "?scenario=stale",
+      "status": 200
+    },
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "behavior": "evidence open, Escape close, focus return",
+      "passed": true
+    },
+    {
+      "route": "/activity",
+      "status": 200
+    },
+    {
+      "behavior": "activity filter",
+      "passed": true
+    },
+    {
+      "route": "/measurement",
+      "status": 200
+    },
+    {
+      "behavior": "demo data preview",
+      "passed": true
+    },
+    {
+      "route": "/experiments",
+      "status": 200
+    },
+    {
+      "behavior": "demo experiment draft survives reload",
+      "passed": true
+    },
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "route": "/brief",
+      "status": 200
+    },
+    {
+      "route": "/measurement",
+      "status": 200
+    },
+    {
+      "route": "/experiments",
+      "status": 200
+    },
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "behavior": "390/768/1440 responsive layouts, mobile menu, reduced motion",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

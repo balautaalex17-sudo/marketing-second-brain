@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": [
+    "Collapsed directory/health/journey; five-channel summary and journey switch",
+    "All five arrows use native blurred modals, preserve page geometry/state, trap focus, close on Escape and return focus; nested detail/directory/target dialogs work",
+    "Backdrop click closes the enlarged chart",
+    "Five responsive widths, inline and enlarged traffic/journey views without page overflow"
+  ],
+  "errors": []
+}

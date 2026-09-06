@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": [
+    "Five reference headline values preserved",
+    "30 covered channels and sources across all five categories",
+    "Channel search, empty-state recovery, source details, keyboard focus return",
+    "Searchable KPI library, missing-value requirements, saved watchlist, filtered metric CSV",
+    "All 72 metric definitions, six categories, watch-only filter and removal",
+    "SVG journey stage drill-down and data-health context",
+    "Campaign search, saved pins, pin-only view, recovery and visible-row CSV export",
+    "Positive target validation, persisted edits and reference restoration",
+    "Corrupt browser preferences recover to safe demo defaults",
+    "No document overflow at 1440, 1024, 768, 390 or 320px, with library open and closed",
+    "Unavailable browser storage reports save failure without claiming success"
+  ],
+  "errors": [],
+  "consoleErrors": []
+}

@@ -1,0 +1,203 @@
+{
+  "checkedAt": "2026-09-06T08:46:27.051Z",
+  "origin": "http://127.0.0.1:3102",
+  "passed": true,
+  "failure": null,
+  "checks": [
+    {
+      "route": "/",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/brief",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/reviews",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/measurement",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/experiments",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/diagnosis",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/activity",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/settings",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/canary",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/brief",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/reviews",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/measurement",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/experiments",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/diagnosis",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/activity",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/settings",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/canary",
+      "width": 768,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/brief",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/reviews",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/measurement",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/experiments",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/diagnosis",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/activity",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/settings",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "route": "/canary",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "behavior": "Empty and stale overview states",
+      "passed": true
+    },
+    {
+      "behavior": "Evidence panel, Escape, focus return, expandable review",
+      "passed": true
+    },
+    {
+      "behavior": "Workspace search, navigation, keyboard shortcut",
+      "passed": true
+    },
+    {
+      "behavior": "Activity filter",
+      "passed": true
+    },
+    {
+      "behavior": "Sample review, commit persistence, failed import cannot commit",
+      "passed": true
+    },
+    {
+      "behavior": "Study selection, material edit invalidation, restore, save, duplicate prevention, persistence",
+      "passed": true
+    },
+    {
+      "behavior": "Available diagnosis and simulated stop remains pending",
+      "passed": true
+    },
+    {
+      "behavior": "Mobile navigation, Escape, link closes menu, reduced motion",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

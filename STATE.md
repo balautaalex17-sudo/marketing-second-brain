@@ -1,5 +1,35 @@
 # Project State
 
+Source publication authorized (2026-09-06): the user requested pushing the completed Operator Desk work to `main`. This publication includes the dashboard, supporting pages, assets, and verification evidence. The broader pre-push lint check identified and corrected two supporting-page render/try-block issues; the production build and expanded lint checks pass. Prior statements that no push was requested describe earlier snapshots.
+
+Latest Overview layout (2026-09-06): consolidated channel Spend/Performance views with a searchable 30-source directory; moved Customer journey into the funnel switch; collapsed data health into a status line and laid out the watchlist horizontally. All five expansion arrows now enlarge the same mounted statistic over a blurred, inert page, with keyboard focus cycling and return. The funnel uses blue/lavender bars with neutral tracks to match surrounding charts. Build, lint, full continuation regression, and five-width modal checks pass. See [Overview evidence](docs/operator-ui/OVERVIEW_CONTINUATION.md).
+
+Latest goal design (2026-09-06): detailed SVG traced from the user's fingerprint reference, now with clearly separated rounded regions using the exact cyan, blue, and lavender of the charts above. Narrow edge blends supersede the earlier diffuse slate/rose colors. Selectable statuses preserve the 42/34/24 sample mix and provide access to the target editor. Goals remain left and Campaign Insights right. See [Overview evidence](docs/operator-ui/OVERVIEW_CONTINUATION.md) for verification.
+
+Latest visual adjustment: the KPI strip is neutral black/white/gray; chart and folder colors remain. Scoped CSS change, production build and desktop/phone capture checks pass (2026-09-06).
+
+Latest visual correction (2026-09-06): restored the goal folders at the user's request, using teal, soft blue, and muted coral. This supersedes the goal-status-track treatment below. Build and visual review pass; see [Overview evidence](docs/operator-ui/OVERVIEW_CONTINUATION.md).
+
+## Remaining Overview panels adapted, 2026-09-06
+
+The four panels highlighted by the user now match the teal direction: rounded traffic paths, named slim spending bars, simplified campaign notes, and status tracks replacing folder goals. Original sample values and controls remain. Build, lint, reference-control checks, and continuation checks pass across five widths. See [Overview evidence](docs/operator-ui/OVERVIEW_CONTINUATION.md).
+
+## Teal Overview refinement, 2026-09-06
+
+The user authorized a narrow visual refinement: three primary KPIs plus two supporting cost metrics, horizontal teal funnel steps, and subtle palette changes across the Overview. Blue/lavender charts remain; coral is reserved for problem states. No sample values or control behavior changed. Production build, targeted lint, five-width reference controls, and desktop/phone hierarchy checks pass. See [Overview evidence](docs/operator-ui/OVERVIEW_CONTINUATION.md).
+
+## Overview continuation, 2026-09-06
+
+The user clarified that the Overview should be continued in its current style. Added 30 covered channels/sources, 72 metric definitions, saved watchlists and campaign pins, filtered CSV exports, target editing, data-health details, and a custom SVG journey diagram. Generic action cards and placeholder icon tiles were removed following feedback. The original reference metrics and layout remain. Missing measurements are explicit; coverage does not imply a live connection. Production build, targeted lint, five-width browser checks, and 35 existing workflow checks pass. See [Overview continuation evidence](docs/operator-ui/OVERVIEW_CONTINUATION.md). Business-page work is deferred while the Overview is reviewed.
+
+## Signalry dashboard content match, 2026-09-06
+
+The user explicitly requested copying the reference's exact metrics and content. The default local demo now shows the five Signalry metrics, funnel, traffic, channel spending, campaigns, and goal cards. Shared shell styling uses a cool canvas, white active navigation and locally hosted Manrope. Authenticated calculations and existing demo scenario behavior remain intact. Production build, targeted lint, five-width dashboard checks, and 35 existing workflow checks pass. See [Signalry match evidence](docs/operator-ui/SIGNALRY_MATCH.md). No deployment or source publication occurred. Earlier visual directions below are historical.
+
+## Operator visual redesign, 2026-09-06
+
+The user rejected the first pale sidebar design. The current local revision uses inspected Outcrowd Signalry/BrandBook compositions, the user's layered-folder reference, stronger contrast, and six original SVG assets. All nine demo pages have a documented reference. The advisor was stopped and no UI/UX skills were used in this revision. Production build, TypeScript, targeted lint, and 35 browser checks pass; this is not authenticated release qualification. See [reference redesign evidence](docs/operator-ui/REFERENCE_REDESIGN.md). Earlier operator work remains uncommitted; no deployment, campaign action, commit, or push occurred. Higgsfield photos generated before the SVG-only instruction were excluded from the final assets.
+
 ## Current paid-canary cycle, 2026-09-05
 
 Remote `main` was reverified at `630b1f0ffba7c5ffdc27f33f27138e6e0a131740`.
@@ -195,3 +225,9 @@ No external marketing source ingestion belongs in this milestone.
 ## Next review trigger
 
 Update this file when pull-request CI or branch protection changes, the Ledger concurrency/RLS follow-up resolves, a launch definition or human gate is signed, a live connector/model/customer milestone is approved, local database parity passes, Lane J gains real first-party experiments, or a major architecture assumption is replaced by evidence.
+
+Latest 2026-09-06 spending-panel update: cyan Meta, blue Google, green TikTok, purple LinkedIn, orange Email, with pale tracks. Build and visual review pass.
+
+Latest KPI adjustment, 2026-09-06: percentage badges are red/green; numbers and surfaces remain black/white. Build passes.
+
+Latest KPI refinement, 2026-09-06: decorative dashes removed; labels now sit higher. Build passes.

@@ -15,6 +15,7 @@ test-results/
 .env
 .env.local
 .env.*.local
+.operator-ui/
 supabase/.temp/
 supabase/.branches/
 supabase/tests/generated/

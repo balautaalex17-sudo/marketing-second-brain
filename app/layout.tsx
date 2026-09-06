@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 
 import "./globals.css";
+import "./operator.css";
+import "./marketing-overview.css";
+import "./overview-tools.css";
 
 export const metadata: Metadata = {
-  title: "Marketing Second Brain",
-  description: "Secure multi-tenant growth-platform foundation.",
+  title: { default: "Operator Desk · Marketing Second Brain", template: "%s · Operator Desk" },
+  description: "Business evidence, decisions and reviewable experiments.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

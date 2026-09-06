@@ -2,6 +2,39 @@
 
 All meaningful changes to the permanent project workspace are recorded here. Dates use ISO 8601.
 
+## 2026-09-06
+
+- User authorized pushing the completed Operator Desk work to main. Pre-push lint also separated authenticated Diagnosis/Experiments rendering from their data-loading try blocks, preserving existing load-error states.
+
+- Tightened the Overview by merging channel spend/performance and moving the searchable 30-source directory into a dialog, combining funnel/journey views, and collapsing data health. Retained all 72 metric definitions and existing saved controls. Expansion arrows now open larger versions of the same statistic over a blurred page, preserving state and scroll position. Full continuation and five-width modal browser checks pass; build and lint pass.
+- Matched the funnel to the surrounding blue/lavender charts with cool-gray tracks and neutral percentage labels, following the user's screenshot correction. Values and lengths remain unchanged.
+
+- Clarified the fingerprint's rounded color boundaries and matched its palette to the exact cyan, blue, and lavender in the charts above, following two successive user corrections. Preserved reference detail, sample percentages, status controls, and target editing.
+
+- Replaced the synthetic goal fingerprint with a detailed vector trace of the user's reference. Rounded overlapping slate, lavender, and dusty-rose washes replace straight color bands. Status buttons highlight a color region and expose the sample percentage, target editor, and reset. Goals remain left and campaigns right. Build and targeted lint pass.
+
+- Implemented the user-selected contour fingerprint SVG with exactly 100 colored strokes, a readable status legend, and goals left/campaigns right. Preserved target editing. Build, lint, and focused five-width browser checks pass.
+
+- Neutralized the KPI strip to black/white/gray following the user's screenshot request. Build and desktop/phone checks pass.
+
+- Restored layered goal folders after user correction; matched their colors to teal, soft blue, and muted coral. Build passes and the preview was visually reviewed.
+
+- Adapted the four remaining highlighted Overview panels: rounded traffic paths, slim labeled channel bars, simplified campaign details, and goal-status tracks replacing folders. Retained sample values and controls. Build, lint, and both five-width browser suites pass.
+
+- Reworked the Overview KPI strip into primary/supporting rows and changed the funnel to horizontal teal steps. Applied a scoped teal signature accent, retained blue/lavender charts, and softened coral problem states. Sample data and existing interactions remain. Build, lint, and five-width browser checks pass.
+
+- Continued the existing Overview with 30 covered channels/sources, a 72-metric library, browser-saved watchlists/pins/targets, filtered CSV downloads, data-health details, and a custom SVG customer journey. Preserved reference content, removed generic action cards after user feedback, and kept missing measurements explicit. Production build, targeted lint, responsive interaction checks, and 35 existing workflow checks pass. See `docs/operator-ui/OVERVIEW_CONTINUATION.md`.
+
+- Implemented the user's revised request to copy Signalry's exact visible metrics and content into the default demo: five metrics, funnel, traffic, spending, campaign table, and goals. Added functional series toggles, campaign filtering/sorting, disclosure and insight controls.
+- Matched the shared shell and demo panels with cool-gray/white tokens, segmented navigation, local Manrope fonts, compact spacing and responsive reflow. Preserved the authenticated Overview and business services. See `docs/operator-ui/SIGNALRY_MATCH.md` for verification and screenshot evidence.
+
+- Superseded the initial design after user feedback: Outcrowd-inspired horizontal shell, live layered-folder metrics, dark/yellow chart panels, and six original SVG assets. No photos in the final app.
+- Rebuilt demo profile/settings, task board, data review, activity, review inbox, diagnosis, and creative previews with a documented reference for every page. Added workspace search and fixed browser storage synchronization.
+- Current validation: production build, TypeScript, targeted lint, and 35 browser checks pass at desktop/tablet/phone sizes. No deployment or source-control publication.
+
+- Refined Operator Desk from actual Dribbble/Pinterest design references: white shell, cool canvas, unified metrics, prominent next decision, compact context panels, and responsive phone metrics.
+- Connected missing demo Business, Data, Reviews, Activity, Settings, and Canary pages; corrected existing type imports, diagnosis arguments, and demo Experiments Suspense boundary. Production build passes. See docs/operator-ui/REFERENCE_REDESIGN.md for evidence and remaining integration boundaries.
+
 ## 2026-09-03
 
 ### Source integration authorized 2026-09-05
@@ -411,3 +444,9 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 
 - Documentation foundation complete.
 - Phase 1 passed 21/21 hosted database/RLS assertions, and Phase 2 passed 57/57 hosted memory, provenance, transition, role, and isolation assertions.
+
+2026-09-06 visual follow-up: matched Spend by Channel to the user's channel-specific color reference; build and visual review pass.
+
+2026-09-06: Restored red/green KPI change badges on the neutral strip. Build passes.
+
+2026-09-06: Removed decorative dashes above the primary KPI labels. Build passes.

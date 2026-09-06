@@ -188,6 +188,30 @@ current-schema copies in `tests/database-current` and include them in the curren
 **Consequences:** CI tests both boundaries; no frozen benchmark labels or evidence are relaxed.
 **Revisit when:** A future migration changes another historical API.
 
+## Decision - 2026-09-06: Operator reference emulation
+
+**Context:** The user requested close visual emulation of outstanding comparable apps, with Astra xhigh advising.
+**Decision:** Use inspected Signalry surface hierarchy and Nexus navigation, informed by the Pinterest task-dashboard context column. Retain teal, system typography, source evidence, missing values, and execution boundaries.
+**Alternatives rejected:** Decorative/fabricated charts and a new design dependency.
+**Evidence:** docs/operator-ui/REFERENCE_REDESIGN.md; reference-final screenshots; Astra screenshot critique; successful production build.
+**Revisit when:** User feedback or authenticated workflow testing shows a concrete navigation/density issue.
+
+## Decision - 2026-09-06: Outcrowd and SVG direction supersedes the first pass
+
+**Context:** The user said the first result felt bland and insufficiently similar to its references, selected Outcrowd, supplied layered folder cards, then explicitly requested SVG assets instead of photos.
+**Decision:** Use Signalry's horizontal dashboard composition, BrandBook's contrasting dark/yellow panels, and the supplied folder silhouette with live metrics. Author six SVG assets for product, research, profile, and folders. Stop the advisor and omit UI/UX skills as requested.
+**Evidence:** docs/operator-ui/REFERENCE_REDESIGN.md; direct production screenshots; 35 browser checks; successful build and targeted static checks.
+**Consequences:** The prior sidebar/teal/system-font visual acceptance is superseded. Higgsfield photographs generated before the SVG-only instruction are excluded. Product values and source boundaries remain intact.
+**Revisit when:** The user gives visual feedback or a real authenticated workflow exposes a layout limitation.
+
+## Decision - 2026-09-06: Copy the Signalry sample content after explicit clarification
+
+**Context:** The accepted brief originally retained Operator Desk's data. The user then explicitly selected “Copy Signalry’s exact metrics and content.”
+**Decision:** Show the requested reference dataset on the default demo page while preserving authenticated business calculations, routes, source evidence, and existing demo scenarios. Keep the synthetic-demo notice. Copy visible numbers verbatim; treat unlabeled plot shapes as visual approximations and omit cropped-out goal values.
+**Alternatives rejected:** Continue using the three business metrics after the user's correction; substitute screenshot values into real business measurements; invent unseen chart data.
+**Evidence:** User clarification; supplied image; `docs/operator-ui/SIGNALRY_MATCH.md`; passing build, five viewport checks, and 35 workflow checks.
+**Next action:** Review the local production preview against the supplied image.
+
 ## Decision — YYYY-MM-DD
 
 **Context:**  
@@ -196,3 +220,45 @@ current-schema copies in `tests/database-current` and include them in the curren
 **Rationale:**  
 **Consequences:**  
 **Revisit when:**
+
+## Decision: 2026-09-06, continue the reference Overview
+
+The user clarified that this work should extend the existing Overview rather than redesign it, then requested custom SVG visuals and rejected generic icons and stock action-card patterns. Preserve the five reference metrics and chart layout; add a covered-channel directory, expandable metric definitions, a saved watchlist, local campaign/target controls, and an SVG journey with explicit sample/missing-data states. Channel coverage is a knowledge-library statement, never evidence of account connection. Separate reference scopes do not establish attribution or derived rates. A generic three-action card row and pastel initial tiles were removed. Final production browser checks, the build, targeted lint, and the existing 35-check workflow suite pass. See `docs/operator-ui/OVERVIEW_CONTINUATION.md`. Review the Overview before resuming the earlier Business-page request.
+
+## Decision: 2026-09-06, scoped teal Overview identity
+
+The user approved only a KPI-strip rework, a slightly different teal funnel, and subtle palette changes elsewhere. This supersedes the exact-copy composition for those two elements: three primary metrics and two supporting cost metrics; horizontal tapered teal stages. Values, percentages, functional controls, and other pages remain. Teal becomes the Overview accent while blue/lavender charts and restrained coral problem states remain. Verification: production build, targeted lint, five-width reference controls, desktop/phone visual checks. See `docs/operator-ui/OVERVIEW_CONTINUATION.md`.
+
+## Decision: 2026-09-06, adapt highlighted Overview panels
+
+The user explicitly selected the traffic, spending, campaign, and goal panels for adaptation to the teal visual identity. Preserve samples and interactions; round illustrative traffic corners, name channels with slim relative bars, simplify campaign disclosure, and replace folder goals with labeled percentage tracks. Remove the copied unitless spending axis instead of implying exact spend. Build, targeted lint, and both browser suites pass at five widths. See `docs/operator-ui/OVERVIEW_CONTINUATION.md`.
+
+## Decision: 2026-09-06, preserve folder goals
+
+The user explicitly wants the layered folder shapes retained, with only the palette adapted. This supersedes the preceding goal-track replacement. Restored teal, soft-blue, and muted-coral folders with readable dark labels and unchanged percentages. Build passes; preview visually reviewed. See `docs/operator-ui/OVERVIEW_CONTINUATION.md`.
+
+## Decision: 2026-09-06, neutral KPI strip
+
+User requested black and white specifically for the highlighted KPI strip. Neutralize its accents, ROAS value, badges, borders, and supporting-row background while retaining the chosen chart and folder colors. Only `app/marketing-overview.css` changed. Build and desktop/phone capture checks pass.
+
+## Decision: 2026-09-06, channel-specific spending colors
+
+The user's new spending-panel reference authorizes distinct cyan, blue, green, purple, and orange channel bars, superseding the earlier uniform lavender/teal spending treatment only. Keep other panels and data unchanged. Production build passes and preview was visually inspected.
+
+2026-09-06: User requested red/green on the KPI percentage badges. This supersedes monochrome badges only, preserving black/white KPI values and surfaces. CSS-only change; build passes.
+
+2026-09-06: Remove decorative KPI dashes at user request. Labels and values provide sufficient hierarchy; retain separators and colored change badges. CSS-only change; build passes.
+
+## Decision: 2026-09-06, contour fingerprint selected
+
+The user rejected a basic ring, requested more creative options, and selected option 5: a contour fingerprint. This supersedes the prior folder direction and the interrupted ring sketch. Use 100 deterministic contour strokes with 42 teal, 34 blue, and 24 coral, plus explicit labels. Only stroke count represents percentage; geometry is decorative. Place goals left and campaigns right, preserving mobile reading order and target controls. Build, lint, count/order checks, five viewport widths, and target dialog pass. See `docs/operator-ui/OVERVIEW_CONTINUATION.md`.
+
+## Decision: 2026-09-06, detailed reference fingerprint and rounded colors
+
+The user requested the actual irregular fingerprint shape from their supplied image, followed by rounded color regions and three quieter colors that suit the background. Trace the reference into a static SVG mask and apply overlapping radial washes in slate, lavender, and dusty rose. This supersedes synthetic contour counts and the intermediate horizontal teal/blue/coral bands. Preserve the fine ridge detail, selectable 42/34/24 status labels, target editor, and goals-left composition. Color placement is decorative rather than a count of individual goal records; the percentage labels and selected share bar provide the quantitative reading. Build and targeted lint pass. See `docs/operator-ui/OVERVIEW_CONTINUATION.md` for final browser evidence.
+
+2026-09-06 refinement: the user found the rounded washes insufficiently separated and then asked for color continuity with the panels above. Use their exact cyan, blue, and lavender, with solid radial regions and a narrow 4% edge blend. Preserve rounded boundaries and the supplied fingerprint detail. This supersedes the slate/lavender/rose palette; no new data or interaction is introduced. See `docs/operator-ui/OVERVIEW_CONTINUATION.md` for verification.
+
+## Decision: 2026-09-06, consolidate Overview and enlarge statistics in place
+
+The user approved merging channel spend/performance, combining funnel/journey views, and collapsing data health. Keep all sources and metrics accessible through existing controls and a full-directory dialog. They specifically want expansion arrows to open enlarged statistics above a blurred page, so preserve a single mounted chart body and reserve its original card height while using the native modal layer. Verify keyboard cycling, nested dialogs, focus/scroll return, and state persistence. The later screenshot request replaces teal funnel bars with the surrounding blue/lavender palette only. Full continuation regression, focused five-width modal checks, build, and lint pass; see `docs/operator-ui/OVERVIEW_CONTINUATION.md`.
