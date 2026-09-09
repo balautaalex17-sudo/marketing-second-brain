@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "12 offer fields, connections, evidence, modal keyboard, persistent draft preserves confirmed price",
+    "All nine sections, field search, record templates, persistent creation and editing",
+    "Existing price-conflict deep link",
+    "Summary, detail, list and inspector fit 1440/1067/768/390/320",
+    "Unreadable drafts recovered explicitly",
+    "Storage write failure retains form input",
+    "Custom SVG animation and reduced-motion override, desktop/mobile identity links, Escape focus return, phone editor fit, Overview route"
+  ],
+  "errors": []
+}

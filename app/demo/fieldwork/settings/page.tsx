@@ -28,7 +28,7 @@ export default function DemoSettingsPage() {
             Experiment drafts and import review state stay on this device. They are not added to
             your real business records.
           </p>
-          <Link className="op-text-link" href="/demo/fieldwork/experiments">
+          <Link className="op-text-link" href="/demo/fieldwork/execution?view=experiments">
             View saved drafts →
           </Link>
         </ProfileRow>

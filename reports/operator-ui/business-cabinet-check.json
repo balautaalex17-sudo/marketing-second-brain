@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": [
+    "Actual 3D Offers drawer click changes the rendered cabinet",
+    "Offer record, persistent draft, unchanged source, cabinet draft label and evidence",
+    "All cabinet sections retain working record lists and honest empty drawers",
+    "New Offers records populate the cabinet and survive reload",
+    "Summary, detail and inspector fit five widths; phone cabinet expands and closes",
+    "Reduced motion settles immediately and renderer rests while idle",
+    "Failed model download keeps section navigation usable",
+    "Phone defers GLB until expansion and reuses it on reopen",
+    "Keyboard section and record links",
+    "Hidden-document rendering suspension and resume"
+  ],
+  "errors": [],
+  "glbBytes": 1032376
+}

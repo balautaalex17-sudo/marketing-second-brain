@@ -1,0 +1,57 @@
+{
+  "checks": [
+    "All 308 records and 519 relationships render on one canvas",
+    "Scope, type and missing-detail filters preserve the underlying dataset",
+    "Direct pan, short inertia and node dragging work without moving the camera during a node drag",
+    "A real canvas point opens its record immediately, without network navigation or refitting the map",
+    "Graph/List switching preserves the layout and camera",
+    "Dependency focus preserves the original geometry and opens the missing-cost evidence",
+    "Local graph depth expands real neighbours",
+    "Private review notes persist and export without changing evidence authority",
+    "Empty search recovers and appearance controls update the live canvas",
+    "Full screen and keyboard zoom/Fit remain available",
+    "Rendering stops completely when the graph is idle",
+    "Measured pan/zoom stays within the tested frame and draw budgets",
+    "Graph, filters and inspector fit five widths down to 320px",
+    "Needs attention, Learnings and Sources & data are preserved",
+    "Reduced motion removes camera easing and residual movement",
+    "Restricted worker environments retain a functioning graph",
+    "No browser errors"
+  ],
+  "widths": [
+    {
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "width": 1067,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "nodes": 308,
+  "links": 519,
+  "graphDomElements": 9,
+  "performance": {
+    "frames": 183,
+    "medianMs": 16.699999999999818,
+    "p95Ms": 16.800000000000182,
+    "maxMs": 16.800000000000182,
+    "longTasks": [],
+    "meanCanvasDrawMs": 0.18,
+    "graphDomElements": 9
+  },
+  "result": "passed"
+}

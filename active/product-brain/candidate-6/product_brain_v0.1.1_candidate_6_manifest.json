@@ -46,7 +46,7 @@
     "supabase/migrations/20260829120000_product_brain_candidate_6_hardening.sql",
     "workers/inngest/product-brain-website.ts"
   ],
-  "implementation_sha256": "74f02d2a894ee440de0d1fb3636c59f2d57e4a46d1d1d886e784abb6178f5add",
+  "implementation_sha256": "8217edf61f247e377c44005c05dcd7e7eca2b066fcf5c263bcf5be0af1d4ac2c",
   "status": {
     "live": false,
     "deployed": false,
@@ -66,5 +66,5 @@
     "required_branch_checks_configured": false,
     "human_legal_release_gates_passed": false
   },
-  "content_hash": "0821515998bf1a3cdff3927935fb55496bbe8699445b2dfdbce6cd2efff80976"
+  "content_hash": "84a9005d3b73c4f8e4a27cf155f29bb981bf9c348fc10467fe8be212b84994d5"
 }

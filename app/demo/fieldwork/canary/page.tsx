@@ -1,9 +1,5 @@
-import { Suspense } from "react";
-import { DemoCanary } from "@/components/operator/demo-operations";
-export default function DemoCanaryPage() {
-  return (
-    <Suspense>
-      <DemoCanary />
-    </Suspense>
-  );
+import { redirect } from "next/navigation";
+import { campaignId } from "@/lib/execution/demo";
+export default function Page() {
+  redirect(`/demo/fieldwork/execution?view=campaigns&record=${campaignId}&section=assets`);
 }

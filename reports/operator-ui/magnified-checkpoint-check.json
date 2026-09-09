@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "sizes": [
+    {
+      "width": 1440,
+      "height": 251.5
+    },
+    {
+      "width": 1067,
+      "height": 260.296875
+    },
+    {
+      "width": 768,
+      "height": 260.296875
+    },
+    {
+      "width": 390,
+      "height": 725.5
+    },
+    {
+      "width": 320,
+      "height": 728.6875
+    }
+  ],
+  "errors": []
+}

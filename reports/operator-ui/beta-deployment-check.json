@@ -1,0 +1,103 @@
+{
+  "target": "https://marketing-second-brain-beta.vercel.app",
+  "checkedAt": "2026-09-06T15:34:22.005Z",
+  "routes": [
+    {
+      "path": "/demo/fieldwork",
+      "status": 200,
+      "heading": "Marketing Performance"
+    },
+    {
+      "path": "/demo/fieldwork/brief",
+      "status": 200,
+      "heading": "Business"
+    },
+    {
+      "path": "/demo/fieldwork/brain",
+      "status": 200,
+      "heading": "Brain"
+    },
+    {
+      "path": "/demo/fieldwork/experiments",
+      "status": 200,
+      "heading": "Experiments"
+    },
+    {
+      "path": "/demo/fieldwork/activity",
+      "status": 200,
+      "heading": "Activity"
+    },
+    {
+      "path": "/demo/fieldwork/settings",
+      "status": 200,
+      "heading": "Settings"
+    },
+    {
+      "path": "/demo/fieldwork/reviews",
+      "status": 200,
+      "heading": "Review inbox"
+    },
+    {
+      "path": "/demo/fieldwork/measurement",
+      "status": 200,
+      "heading": "Data"
+    },
+    {
+      "path": "/demo/fieldwork/diagnosis",
+      "status": 200,
+      "heading": "Diagnosis"
+    },
+    {
+      "path": "/demo/fieldwork/canary",
+      "status": 200,
+      "heading": "Campaign package review"
+    }
+  ],
+  "interactions": [
+    "Offers navigation and a new browser-local draft persisted after reload",
+    "Brain canvas initialized, zoom and Fit worked, List found the new draft, and Graph returned"
+  ],
+  "viewports": [
+    {
+      "name": "overview",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "name": "business",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "name": "brain",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "name": "overview",
+      "width": 390,
+      "overflow": 0
+    },
+    {
+      "name": "business",
+      "width": 390,
+      "overflow": 0
+    },
+    {
+      "name": "brain",
+      "width": 390,
+      "overflow": 0
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "failedResponses": [],
+  "rootRedirect": "/demo/fieldwork",
+  "health": {
+    "status": "ok",
+    "service": "marketing-second-brain",
+    "supabaseConfigured": false
+  },
+  "modelBytes": 1032376,
+  "status": "passed"
+}

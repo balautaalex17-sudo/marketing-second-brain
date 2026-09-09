@@ -5,5 +5,7 @@ export const metadata = { title: "Review inbox" };
 
 export default async function ReviewsPage({ params }: { params: Promise<{ businessId: string }> }) {
   const { businessId } = await params;
-  return <Reviews model={await loadReviewInbox(businessId)} base={`/app/businesses/${businessId}`}/>;
+  return (
+    <Reviews model={await loadReviewInbox(businessId)} base={`/app/businesses/${businessId}`} />
+  );
 }

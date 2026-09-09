@@ -1,8 +1,90 @@
 # Changelog
 
+## 2026-09-09: Publish the complete reviewed Operator Desk source
+
+- User authorized committing and pushing the pending interface and connected Execution implementation to `main`, including its required Brain/Business/Overview components and assets.
+- Preserve the recorded passing local checks and explicit unverified database/live-provider gates. No database migration or provider action is part of this source publication.
+
+## 2026-09-07: Connected Execution workspace, local implementation
+
+- Replaced primary Experiments navigation with Execution and consolidated five views, versioned plans/assets, distinct reviews, simulated delivery/stop states, results and business-specific candidate learning.
+- Connected Brain, Activity and Overview to the same records; preserved existing UI additions and separated business knowledge updates from execution learning. Corrected unsupported causal wording and ambiguous reference-target units.
+- Added authenticated guided-work command handling, tenant/business-scoped persistence migration and prepared database isolation checks. No migration was applied; authoritative experiment planning, live providers, spend and validated memory promotion remain gated.
+- Added domain/service/browser checks, legacy draft import, corrupt-storage protection, keyboard/history verification and four-width screenshots. Fixed existing formatting/lint issues and stale route-contract assertions discovered by the full checks.
+- Replayed the existing deterministic Professional Brain benchmark against the current dependency inputs without altering frozen rubrics or enabling model calls. The Product Brain check regenerated its implementation manifest for current source.
+- Recorded reconciliation, architecture, requirement matrix, verification evidence and remaining release steps in `docs/operator-ui/EXECUTION_WORKSPACE.md` and `reports/execution/VERIFICATION.md`. Local changes only; no publication.
+## 2026-09-06: Hosted interface beta
+
+- Published all current interface changes to the dedicated `marketing-second-brain-beta` Vercel project, with the public root opening the Fieldwork demo.
+- Added `vercel.json` and `.vercelignore` to define the build/entry route and exclude local credentials and development artifacts.
+- Verified local/cloud builds, four Brain checks, all ten hosted demo pages, draft persistence, Brain interactions, the cabinet model, and desktop/phone layouts. Recorded deployment identity and evidence in `docs/operator-ui/BETA_DEPLOYMENT.md`.
+
+## 2026-09-06: Smooth Brain canvas and business context
+
+- Replaced SVG movement with a canvas renderer, worker-computed force layout and rendering that stops when idle. Kept actual records and explicit links.
+- Matched the surrounding pale page background with slate points and restrained selection highlights. Added a right column driven by existing reviews, learning and missing evidence.
+- Preserved camera position across record selection and Graph/List, removed selection-triggered server navigation, and retained touch/keyboard access. Full screen includes the record inspector and an exit available from List.
+- Recorded focused performance, interaction, responsive layout and touch verification. No live connector, production persistence or execution change.
+## 2026-09-06: Interactive Brain knowledge graph
+
+- Mapped the existing demo business, evidence, review, activity, import, channel and metric records into a searchable graph with explicit, inspectable relationships.
+- Added drag/zoom/Fit/full screen, readable labels, focused neighbourhoods, finite evidence traces, keyboard-accessible list navigation and a detailed record inspector.
+- Added local review notes and reviewed state without changing source authority, plus graph/annotation JSON export. Reused existing source and import views inside Brain and retained old measurement URLs.
+- Preserved missing values, original facts beside local drafts, catalogue scope, and separate marketing samples. Added focused graph integrity tests and browser evidence. Local preview only.
+
+## 2026-09-06: Remove header inbox shortcut
+
+- Removed the Review inbox icon link from the shared Operator Desk top bar at the user's request. Review inbox remains accessible through workspace search.
+
+## 2026-09-06: Unified Business cabinet navigation
+
+- Combined the small cabinet and separate index into one wide panel with larger 3D, eight readable section controls, counts, selected state, and record shortcuts.
+- Linked label hover/focus to drawer motion. Kept section controls visible during model failure and phone collapse; made narrow previews stack the larger cabinet above the controls.
+- Preserved the Blender asset, existing records, evidence and draft behavior. Local preview only.
+
+## 2026-09-06: Blender Business cabinet
+
+- Built and exported an original ceramic/metal cabinet through Blender MCP, with blue/lavender drawer fronts and preserved Blender source.
+- Integrated eight interactive drawers beside Business records, including actual offer cards, direct 3D record links, browser drafts, empty states, and accessible section navigation.
+- Added on-demand rendering, visibility suspension, reduced motion, expandable phone presentation, and loading failure fallback. Removed the abstract ribbon sculpture. Build, targeted lint, and five-width browser checks pass. See `docs/operator-ui/BUSINESS_CABINET.md`.
+
+## 2026-09-06: Universal Business sculpture
+
+- Replaced the desk-kit illustration with a custom projected 3D satin-ribbon wave, blue/lavender shading, slow motion, and pause/play. Pauses offscreen and respects reduced motion.
+- Removed decorative numbering across Business, preserving data values and links. Build, targeted lint, animation/control checks, and five viewport widths pass.
+
+## 2026-09-06: Detailed Business workspace redesign
+
+- Replaced the demo Business page with a compact identity strip, section index, custom product illustration, and summary matching the Overview's white, blue, and lavender style.
+- Added 16 detailed records across nine sections, field search, related-record navigation, evidence views, and record-template selection.
+- Added browser-persisted creation and editing with explicit draft labels, preserved source values, and visible storage errors. Production build, targeted lint, and five-width browser verification pass. See `docs/operator-ui/BUSINESS_WORKSPACE.md`.
+
+## 2026-09-06: Compact growth artwork polish
+
+- Tightened the three growth panels and their controls; the desktop row is 251.5px high at 1440px.
+- Refined SVG paper edges, registration marks, notebook binding, bookmark, and page layers. Added finite entrance, ink reveal, selection, and replayable page-turn motion, with reduced-motion support.
+- Preserved the concise copy and removed explanation block. Build, lint, five-width browser checks, keyboard containment, and measured motion pass.
+
+## 2026-09-06: Intuitive interactive growth visuals
+
+- Replaced the abstract growth SVGs with reusable ribbon, rehearsal storyboard, notebook, and evidence-slide components using dynamic labels and content.
+- Added selectable plan steps, source comparison, replayable page turning, and evidence slide drilldowns. Preserved reviewed draft and source flows.
+- Verified actual transform changes, keyboard containment, reduced-motion behavior, desktop/phone layout, build, and targeted lint.
+
+## 2026-09-06: Growth decision brief and Brain
+
+- Added a compact shared Overview surface with custom bottleneck, experiment-splice, revision, and evidence-seam SVGs. Detail dialogs provide conditional next moves and evidence limitations.
+- Added the demo Brain workspace with business knowledge, learning history, and searchable/filterable evidence; authenticated Brain navigation points to the existing memory page.
+- Reused the reviewed experiment definitions and draft editor, preserving local-only saving and review safeguards. No live decision engine or execution is introduced.
+- Verified production build, targeted lint, modal keyboard/backdrop behavior, source navigation, draft persistence, and five responsive widths.
+
 All meaningful changes to the permanent project workspace are recorded here. Dates use ISO 8601.
 
 ## 2026-09-06
+
+- Removed the business/page breadcrumb and tightened header spacing after the user's follow-up screenshots. The large insights shortcut was already removed with the matching icon buttons.
+
+- Removed the Overview's document/sparkle insights icon and duplicate icon buttons at the user's request. Preserved expansion arrows, inline campaign notes, pins, and the date-information control. Build and targeted lint pass.
 
 - User authorized pushing the completed Operator Desk work to main. Pre-push lint also separated authenticated Diagnosis/Experiments rendering from their data-loading try blocks, preserving existing load-error states.
 

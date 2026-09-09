@@ -68,7 +68,11 @@ export function Diagnosis({ model }: { model: DiagnosisView }) {
             {model.synthetic ? (
               <Link
                 className="op-button"
-                href={available ? "/demo/fieldwork/experiments" : "/demo/fieldwork/measurement"}
+                href={
+                  available
+                    ? "/demo/fieldwork/execution?view=experiments"
+                    : "/demo/fieldwork/measurement"
+                }
               >
                 {available ? "Compare studies" : "Review data"}
                 <OperatorIcon name="arrow" />

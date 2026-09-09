@@ -18,8 +18,16 @@ describe("Phase 1 route contracts", () => {
     await expect(source("app/(protected)/dashboard/layout.tsx")).resolves.toContain(
       "requireTenantContext",
     );
-    await expect(source("app/(protected)/app/page.tsx")).resolves.toContain("requireTenantContext");
-    await expect(source("app/(protected)/app/page.tsx")).resolves.toContain("Memory foundation");
+    // Operator Desk redirects the old app entry point; authentication lives in its shared layout.
+    await expect(source("app/(protected)/app/page.tsx")).resolves.toContain(
+      'redirect("/app/businesses")',
+    );
+    await expect(source("app/(protected)/app/layout.tsx")).resolves.toContain(
+      "requireTenantContext",
+    );
+    await expect(
+      source("app/(protected)/app/businesses/[businessId]/memory/page.tsx"),
+    ).resolves.toContain("ContextBuilderForm");
     await expect(source("app/onboarding/page.tsx")).resolves.toContain(
       "Create your first workspace",
     );

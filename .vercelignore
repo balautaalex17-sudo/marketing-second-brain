@@ -1,0 +1,22 @@
+# Local credentials and tooling must never be uploaded.
+.env*
+.mcp.json
+.operator-ui/
+.git/
+.github/
+.next/
+node_modules/
+*.log
+*.tsbuildinfo
+
+# Design originals and development evidence are not application assets.
+active/
+artifacts/
+design/
+reports/
+coverage/
+playwright-report/
+test-results/
+supabase/.temp/
+supabase/.branches/
+supabase/tests/generated/

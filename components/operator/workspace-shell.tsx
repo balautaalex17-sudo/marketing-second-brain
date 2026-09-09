@@ -8,8 +8,8 @@ import type { OperatorBusiness } from "@/lib/operator/contracts";
 const navigation = [
   ["Overview", ""],
   ["Business", "/brief"],
-  ["Data", "/measurement"],
-  ["Experiments", "/experiments"],
+  ["Brain", "/brain"],
+  ["Execution", "/execution"],
   ["Activity", "/activity"],
   ["Settings", "/settings"],
 ] as const;
@@ -62,6 +62,9 @@ export function WorkspaceShell({
   children: ReactNode;
 }) {
   const pathname = usePathname();
+  const workspaceNavigation = navigation.map(
+    ([label, suffix]) => [label, label === "Brain" && !demo ? "/memory" : suffix] as const,
+  );
   const [menuOpen, setMenuOpen] = useState(false);
   const [search, setSearch] = useState("");
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -71,20 +74,24 @@ export function WorkspaceShell({
   const base = selected
     ? `${demo ? "/demo" : "/app/businesses"}/${selected.id}`
     : "/app/businesses";
-  const active = pathname.endsWith("/diagnosis")
-    ? "Diagnosis"
-    : pathname.endsWith("/reviews")
-      ? "Review inbox"
-      : pathname.endsWith("/canary")
-        ? "Campaign review"
-        : (navigation.find(([, suffix]) => suffix && pathname.startsWith(base + suffix))?.[0] ??
-          (selected ? "Overview" : "Businesses"));
+  const active =
+    demo && pathname.endsWith("/measurement")
+      ? "Brain"
+      : pathname.endsWith("/diagnosis")
+        ? "Diagnosis"
+        : pathname.endsWith("/reviews")
+          ? "Review inbox"
+          : pathname.endsWith("/canary")
+            ? "Execution"
+            : (workspaceNavigation.find(
+                ([, suffix]) => suffix && pathname.startsWith(base + suffix),
+              )?.[0] ?? (selected ? "Overview" : "Businesses"));
   const destinations = selected
     ? [
-        ...navigation,
+        ...workspaceNavigation,
         ["Review inbox", "/reviews"],
         ["Diagnosis", "/diagnosis"],
-        ["Campaign review", "/canary"],
+        ["Campaign review", "/execution?view=campaigns"],
       ]
     : [["Businesses", ""]];
   function closeSearch() {
@@ -130,7 +137,7 @@ export function WorkspaceShell({
           aria-label="Main navigation"
           className={`op-topnav ${menuOpen ? "op-nav-open" : ""}`}
         >
-          {(selected ? navigation : [["Businesses", ""]]).map(([label, suffix]) => (
+          {(selected ? workspaceNavigation : [["Businesses", ""]]).map(([label, suffix]) => (
             <Link
               key={label}
               href={base + suffix}
@@ -155,16 +162,6 @@ export function WorkspaceShell({
           >
             <OperatorIcon name="search" />
           </button>
-          {selected ? (
-            <Link
-              className="op-icon-button op-inbox-link"
-              href={base + "/reviews"}
-              aria-label="Review inbox"
-              title="Review inbox"
-            >
-              <OperatorIcon name="inbox" />
-            </Link>
-          ) : null}
           <details className="op-account">
             <summary aria-label="Account and business">
               <span className="op-avatar">{tenantName.slice(0, 1).toUpperCase()}</span>
@@ -201,14 +198,6 @@ export function WorkspaceShell({
       </header>
       <div className="op-workspace">
         <div className="op-workspace-line">
-          <span>
-            <span className="op-workspace-mark" aria-hidden="true">
-              {selected?.name.slice(0, 1) ?? "W"}
-            </span>
-            {selected?.name ?? tenantName}
-            <span className="op-workspace-slash">/</span>
-            {active}
-          </span>
           <span className="op-environment">
             <i />
             {demo ? "Synthetic demo · no spending" : "Review mode · execution disabled"}

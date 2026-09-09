@@ -53,7 +53,8 @@ export const campaigns = [
     cac: 21.34,
     roas: 2.9,
     tone: "negative",
-    insight: "Performance drop caused by increased competition and higher CPM.",
+    insight:
+      "Possible driver to investigate: higher CPM. This campaign sample supplies no CPM time series or comparison window. Audience mix and creative fatigue are competing explanations; no causal driver is established.",
   },
   {
     id: "creators",

@@ -1,5 +1,7 @@
 # Documentation Index
 
+Current local implementation: [Execution workspace, complete requirement matrix and rollout limits](operator-ui/EXECUTION_WORKSPACE.md).
+
 This index is the navigation map for the permanent project workspace. Read `AGENTS.md`, `OBJECTIVES.md`, and `STATE.md` before selecting the documents relevant to a task.
 
 ## Root project documents
@@ -135,6 +137,10 @@ This index is the navigation map for the permanent project workspace. Read `AGEN
 | [EXPERIMENTS.md](../experience/EXPERIMENTS.md) | Human-readable experiment summaries linked to durable evidence.                  |
 
 ## Reading routes
+
+- **Interactive Brain:** [Brain knowledge graph](operator-ui/BRAIN_GRAPH.md), with record coverage, evidence boundaries and browser verification.
+
+- **Business UI redesign:** [Business workspace](operator-ui/BUSINESS_WORKSPACE.md), with source/draft boundaries and browser evidence.
 
 - **First engineering milestone:** `08`, `09`, the four schemas, `12`, then `10`.
 - **Knowledge work:** `02`, `03`, `15`, Knowledge Curator prompt, then `11`.

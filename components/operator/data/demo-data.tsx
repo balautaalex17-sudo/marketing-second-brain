@@ -4,13 +4,9 @@ import Link from "next/link";
 import { RevenueChart, OrderChart } from "../overview-charts";
 import { OperatorIcon } from "../operator-icon";
 import { StatusBadge, DataTable } from "../primitives";
-import { demoOverview } from "@/lib/operator/demo-fixtures";
+import { demoOverview, demoImportRows as seedRows } from "@/lib/operator/demo-fixtures";
 type DemoState = "healthy" | "missing-costs" | "stale" | "failed";
-const seedRows = [
-  { id: "fw-aug-001", order: "2026-08-04", gross: "80", refund: "0", status: "accepted" },
-  { id: "fw-aug-002", order: "2026-08-12", gross: "80", refund: "80", status: "duplicate" },
-  { id: "fw-aug-003", order: "2026-08-22", gross: "80", refund: "0", status: "rejected" },
-] as const;
+
 const stateCopy: Record<DemoState, { label: string; detail: string }> = {
   healthy: {
     label: "Synthetic healthy",

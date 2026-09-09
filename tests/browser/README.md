@@ -16,3 +16,13 @@ Required environment variables:
 The owner and viewer must be active members of the same business with their named business roles.
 The test creates one synthetic canonical event, one quality assessment, and one snapshot in the
 authorized staging business. Run it with `npm run test:browser` only after that mutation is approved.
+
+## Local Execution checks
+
+The synthetic Execution suite uses an isolated browser context and an enforced-local configuration. It is deliberately excluded from the staging suite above. Start the local dev server on port 4310, then run:
+
+```powershell
+node node_modules/@playwright/test/cli.js test --config tests/execution/playwright.config.ts
+```
+
+It checks the closed loop, version and review behavior, evidence/search focus, earlier draft import, unavailable/corrupt storage, and four screen widths. It does not call live providers or write to an authenticated database. Evidence and remaining database gates: [Execution workspace](../../docs/operator-ui/EXECUTION_WORKSPACE.md).

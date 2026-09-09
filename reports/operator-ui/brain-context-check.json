@@ -1,0 +1,34 @@
+{
+  "checks": [
+    "Pale canvas matches the page; reviews, source limits and dated learning come from real demo records",
+    "Context opens actual review evidence in place without resizing the graph",
+    "Missing-detail count drills into matching records",
+    "Opening source records clears the previous graph search",
+    "Full screen includes context, inspector and List with an accessible exit",
+    "Context and selected details fit five widths; summary sits right on desktop and below on phones"
+  ],
+  "widths": [
+    {
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "width": 1067,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "result": "passed"
+}

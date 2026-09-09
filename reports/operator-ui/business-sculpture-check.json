@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "widths": [
+    1440,
+    1067,
+    768,
+    390,
+    320
+  ],
+  "transformSamples": 37,
+  "checks": [
+    "Eight projected 3D ribbons",
+    "Measured motion",
+    "Pause/play",
+    "Offscreen suspension",
+    "Reduced motion",
+    "Decorative ordinals removed",
+    "Offer values and record link preserved"
+  ],
+  "errors": []
+}

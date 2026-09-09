@@ -2,6 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./tests/browser",
+  testIgnore: "execution.spec.ts", // Local simulation has its own enforced-local configuration.
   fullyParallel: false,
   workers: 1,
   retries: 0,

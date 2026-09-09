@@ -1,0 +1,57 @@
+{
+  "checks": [
+    "Record counts match the exported underlying graph; data sits inside Brain",
+    "All-records scope exposes the entire available dataset",
+    "Zoom, background dragging and Fit move the camera",
+    "Dragging a node preserves the camera; clicking it opens the correct record",
+    "Guided price conflict opens the real record and neighbourhood depth expands connections",
+    "Animated impact trace reaches blocked profit without unrelated marketing values",
+    "Search and list open the same graph records; evidence trace excludes folder membership",
+    "Local review persists across reload without promoting or changing source status",
+    "Needs attention exposes unresolved reviews and correctly filters every missing business detail",
+    "Learning history, five sources, 30 channels, metric definitions and isolated import review work",
+    "Empty results recover with Reset and record list supports keyboard activation",
+    "Full screen graph opens and exits",
+    "Graph, inspector and import review fit five viewport widths including 320px",
+    "Business edits appear as linked local drafts while original facts remain intact",
+    "Reduced motion disables travelling dots and animated camera transitions",
+    "Unavailable browser storage reports failure and preserves the unsaved note",
+    "No browser page errors"
+  ],
+  "widths": [
+    {
+      "width": 1440,
+      "graphOverflow": false,
+      "inspectorOverflow": false,
+      "importsOverflow": false
+    },
+    {
+      "width": 1067,
+      "graphOverflow": false,
+      "inspectorOverflow": false,
+      "importsOverflow": false
+    },
+    {
+      "width": 768,
+      "graphOverflow": false,
+      "inspectorOverflow": false,
+      "importsOverflow": false
+    },
+    {
+      "width": 390,
+      "graphOverflow": false,
+      "inspectorOverflow": false,
+      "importsOverflow": false
+    },
+    {
+      "width": 320,
+      "graphOverflow": false,
+      "inspectorOverflow": false,
+      "importsOverflow": false
+    }
+  ],
+  "errors": [],
+  "nodes": 308,
+  "links": 519,
+  "result": "passed"
+}

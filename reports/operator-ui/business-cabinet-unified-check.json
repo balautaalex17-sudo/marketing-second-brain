@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "checks": [
+    "Larger 3D Offers drawer opens its matching section and active control",
+    "Keyboard focus previews the matching drawer and Enter opens the section",
+    "Eight integrated controls navigate all sections with current-section feedback",
+    "Integrated record shortcuts still open details and source evidence",
+    "Section selection clears search and retains correct routing",
+    "Readable integrated navigation and no horizontal overflow at five viewport widths",
+    "Phone section links remain visible while 3D is collapsed and loads only on expansion",
+    "Reduced-motion cabinet settles and remains stable",
+    "Model failure preserves the integrated section navigation"
+  ],
+  "sizes": [
+    {
+      "width": 1440,
+      "panel": {
+        "x": 24,
+        "y": 302,
+        "width": 1392,
+        "height": 554
+      },
+      "nav": {
+        "x": 728,
+        "y": 385,
+        "width": 663,
+        "height": 304
+      }
+    },
+    {
+      "width": 1067,
+      "panel": {
+        "x": 25,
+        "y": 296,
+        "width": 1017,
+        "height": 561
+      },
+      "nav": {
+        "x": 492.34375,
+        "y": 386,
+        "width": 524.65625,
+        "height": 304
+      }
+    },
+    {
+      "width": 768,
+      "panel": {
+        "x": 25,
+        "y": 338,
+        "width": 718,
+        "height": 777
+      },
+      "nav": {
+        "x": 44,
+        "y": 800,
+        "width": 680,
+        "height": 148
+      }
+    },
+    {
+      "width": 390,
+      "panel": {
+        "x": 16,
+        "y": 305.5,
+        "width": 358,
+        "height": 554.28125
+      },
+      "nav": {
+        "x": 35,
+        "y": 408,
+        "width": 320,
+        "height": 277
+      }
+    },
+    {
+      "width": 320,
+      "panel": {
+        "x": 16,
+        "y": 305.5,
+        "width": 288,
+        "height": 575.28125
+      },
+      "nav": {
+        "x": 35,
+        "y": 408,
+        "width": 250,
+        "height": 298
+      }
+    }
+  ],
+  "errors": []
+}

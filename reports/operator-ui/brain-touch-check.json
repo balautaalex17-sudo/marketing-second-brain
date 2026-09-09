@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "Two-finger pinch zooms the graph without zooming the page or opening a record",
+    "One-finger pan works after releasing a pinch"
+  ],
+  "errors": [],
+  "result": "passed",
+  "zoom": {
+    "before": 0.2671,
+    "after": 0.6944
+  }
+}

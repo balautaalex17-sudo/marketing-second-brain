@@ -179,3 +179,7 @@
 **Detection:**  
 **Prevention:**  
 **Reusable lesson:**
+
+## 2026-09-07: Full verification exposed stale benchmark identity and browser test assumptions
+
+The Professional Brain frozen-run identity checks failed because package.json and package-lock.json describe newer UI dependencies and test registration than the tracked report. Diagnosis compared current bytes with the recorded hash and HEAD; frozen rubric files were unchanged. Re-run the deterministic harness with model execution explicitly disabled to produce a truthful current report; never substitute the expected hash. Initial browser checks used a mismatched local origin, an outdated button name and keyboard input before hydration; correcting test setup verified the actual controls without weakening application origins or assertions. Docker Desktop's engine remained unavailable after two attempts, so database migration/RLS verification stays open. Evidence: reports/execution and docs/operator-ui/EXECUTION_WORKSPACE.md.

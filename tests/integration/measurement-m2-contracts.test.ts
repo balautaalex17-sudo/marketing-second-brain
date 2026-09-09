@@ -16,8 +16,9 @@ describe("Measurement M2 manual import integration contracts", () => {
       source("app/(protected)/app/businesses/[businessId]/measurement/page.tsx"),
     ).resolves.toContain("loadMeasurementWorkspace");
     await expect(source("app/(protected)/app/businesses/[businessId]/page.tsx")).resolves.toContain(
-      `/measurement`,
+      "loadBusinessOverview",
     );
+    await expect(source("components/operator/overview.tsx")).resolves.toContain("/measurement");
   });
 
   it("keeps tenant authority and canonical flags out of client form input", async () => {

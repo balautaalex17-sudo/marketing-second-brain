@@ -4,6 +4,11 @@ import "./globals.css";
 import "./operator.css";
 import "./marketing-overview.css";
 import "./overview-tools.css";
+import "./growth-brief.css";
+import "./business-workspace.css";
+import "./business-cabinet.css";
+import "./brain-graph.css";
+import "./execution.css";
 
 export const metadata: Metadata = {
   title: { default: "Operator Desk · Marketing Second Brain", template: "%s · Operator Desk" },

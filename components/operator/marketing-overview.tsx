@@ -5,6 +5,7 @@ import { PageHeader } from "./primitives";
 import { OperatorIcon } from "./operator-icon";
 import { ChannelIcon } from "./channel-mark";
 import { GoalFingerprint } from "./goal-fingerprint";
+import { GrowthBrief } from "./growth-brief";
 import { OverviewMonitoring } from "./overview-monitoring";
 import { useDemoPreferences } from "@/lib/operator/demo-preferences";
 import { csv, downloadText } from "@/lib/operator/browser-export";
@@ -17,29 +18,6 @@ import {
   trafficPaths,
   type Channel,
 } from "@/lib/operator/marketing-demo";
-
-function InsightIcon() {
-  return (
-    <svg
-      className="op-icon"
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12 19H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M7 8h10M7 12h6M7 16h3" />
-      <path
-        d="m18 14 1.4 3.6L23 19l-3.6 1.4L18 24l-1.4-3.6L13 19l3.6-1.4Z"
-        transform="translate(0 -1) scale(1 .95)"
-      />
-    </svg>
-  );
-}
 
 function ExpandIcon() {
   return (
@@ -63,13 +41,11 @@ function ExpandIcon() {
 function Panel({
   title,
   name,
-  onInsight,
   children,
   className = "",
 }: {
   title: string;
   name: string;
-  onInsight?: () => void;
   children: ReactNode;
   className?: string;
 }) {
@@ -87,11 +63,6 @@ function Panel({
       <div className="mk-panel-heading">
         <h2 id={`mk-${name}-heading`}>{title}</h2>
         <div className="mk-panel-actions">
-          {onInsight ? (
-            <button className="mk-icon-button" aria-label={`${title} insights`} onClick={onInsight}>
-              <InsightIcon />
-            </button>
-          ) : null}
           <button
             className="mk-icon-button"
             aria-label={`${expanded ? "Restore" : "Expand"} ${title}`}
@@ -360,13 +331,7 @@ const columns: { label: string; key: SortKey }[] = [
 ];
 const formatNumber = (value: number) => value.toLocaleString("en-US");
 
-function CampaignTable({
-  channels,
-  onInsight,
-}: {
-  channels: Channel[];
-  onInsight: (title: string, body: string) => void;
-}) {
+function CampaignTable({ channels }: { channels: Channel[] }) {
   const [open, setOpen] = useState<string[]>(["summer"]);
   const { preferences, save } = useDemoPreferences();
   const [query, setQuery] = useState("");
@@ -482,7 +447,7 @@ function CampaignTable({
                 </th>
               ))}
               <th scope="col">
-                <span className="sr-only">Insights</span>
+                <span className="sr-only">Pin campaign</span>
               </th>
             </tr>
           </thead>
@@ -543,13 +508,6 @@ function CampaignTable({
                       }}
                     >
                       {preferences.pinned.includes(campaign.id) ? "Pinned" : "Pin"}
-                    </button>
-                    <button
-                      className="mk-icon-button"
-                      aria-label={`Insights for ${campaign.name}`}
-                      onClick={() => onInsight(campaign.name, campaign.insight)}
-                    >
-                      <InsightIcon />
                     </button>
                   </td>
                 </tr>
@@ -627,7 +585,7 @@ function GoalTracking() {
       <div className="mk-goal-item">
         <h3>
           <ChannelIcon channel="Google Ads" />
-          Google Ads — CPC Target
+          Google Ads · CPC reference target
         </h3>
         <div className="mk-goal-labels">
           <span>Current</span>
@@ -636,14 +594,14 @@ function GoalTracking() {
         <div
           className="mk-goal-track"
           role="img"
-          aria-label={`Google Ads CPC target: current 1200, target ${preferences.cpcTarget}`}
+          aria-label={`Google Ads reference target: current 1200, target ${preferences.cpcTarget}; unit unspecified in source`}
         >
           <span style={{ width: `${position}%` }} />
           <i style={{ left: `calc(${position}% - 4px)` }} />
         </div>
         <div className="mk-goal-values">
-          <span>1200</span>
-          <span>{preferences.cpcTarget}</span>
+          <span>1200 · unit unspecified</span>
+          <span>{preferences.cpcTarget} · unit unspecified</span>
         </div>
       </div>
       <div className="mk-goal-item">
@@ -791,18 +749,6 @@ export function MarketingOverview() {
               action={
                 <div className="op-actions mk-toolbar">
                   <button
-                    className="mk-assistant-button"
-                    aria-label="Marketing performance insights"
-                    onClick={() =>
-                      showInsight(
-                        "Marketing performance insights",
-                        "Summer Launch: Performance drop caused by increased competition and higher CPM. These are the sample metrics and insight text from the reference, not live measurements.",
-                      )
-                    }
-                  >
-                    <InsightIcon />
-                  </button>
-                  <button
                     className="op-snapshot-date"
                     onClick={() =>
                       showInsight(
@@ -879,18 +825,9 @@ export function MarketingOverview() {
                 </div>
               ))}
             </section>
+            <GrowthBrief />
             <div className="mk-charts">
-              <Panel
-                title="Funnel Conversion Breakdown"
-                name="funnel"
-                className="mk-funnel-panel"
-                onInsight={() =>
-                  showInsight(
-                    "Funnel Conversion Breakdown",
-                    "185,256 impressions · 112,125 clicks · 85,256 views · 41,527 signups. The 16.9%, 23.4%, and 59.8% labels retain the supplied sample percentages. Bar lengths are illustrative, not recalculated conversion rates.",
-                  )
-                }
-              >
+              <Panel title="Funnel Conversion Breakdown" name="funnel" className="mk-funnel-panel">
                 <div className="ov-view-switch" role="group" aria-label="Funnel view">
                   {["Conversion", "Customer journey"].map((view) => (
                     <button
@@ -908,28 +845,10 @@ export function MarketingOverview() {
                 </div>
                 <div hidden={funnelView !== "Customer journey"}>{journey}</div>
               </Panel>
-              <Panel
-                title="Traffic Trend"
-                name="traffic"
-                onInsight={() =>
-                  showInsight(
-                    "Traffic Trend",
-                    "Toggle Paid and Organic to compare the two sample series. The lines reproduce the reference's shape; daily measurement values were not provided.",
-                  )
-                }
-              >
+              <Panel title="Traffic Trend" name="traffic">
                 <TrafficChart />
               </Panel>
-              <Panel
-                title="Channel Performance"
-                name="spend"
-                onInsight={() =>
-                  showInsight(
-                    "Spend by Channel",
-                    "TikTok is highlighted at +24.3%. Channel bar lengths reproduce the reference visually. Exact channel spend totals and the comparison basis were not provided.",
-                  )
-                }
-              >
+              <Panel title="Channel Performance" name="spend">
                 {channelOverview}
               </Panel>
             </div>
@@ -938,7 +857,7 @@ export function MarketingOverview() {
                 <GoalTracking />
               </Panel>
               <Panel title="Campaign Insights" name="campaigns">
-                <CampaignTable channels={channels} onInsight={showInsight} />
+                <CampaignTable channels={channels} />
               </Panel>
             </div>
           </>

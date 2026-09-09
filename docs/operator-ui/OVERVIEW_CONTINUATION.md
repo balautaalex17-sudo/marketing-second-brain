@@ -102,3 +102,17 @@ Latest spending-color refinement (2026-09-06): matched the user's supplied chann
 2026-09-06 badge refinement: restored green positive and red negative percentage badges in app/marketing-overview.css at the user's request; the KPI numbers, surfaces, and accents remain neutral. Existing metric tone assignments remain. Production build passes; preview responds successfully. Refresh the KPI strip to review.
 
 2026-09-06: Removed the three decorative KPI dashes and their extra spacing in app/marketing-overview.css after user feedback. Build passes; local preview responds successfully. Refresh to review the cleaner labels.
+# Growth decision brief and Brain, 2026-09-06
+
+The four mandatory additions share one surface beneath the KPIs: suspected growth constraint, proposed experiment, recorded knowledge update, and evidence trust. Custom SVGs illustrate a pinched consideration path, a pricing-clarity splice, an annotated revision, and connected/broken evidence seams. These are explanatory illustrations, not quantitative charts. Expanded native dialogs use a blurred backdrop, keyboard containment, and focus return. The experiment includes Now / If it works / If it doesn't, then opens the existing reviewed pricing-clarity draft editor.
+
+The business fixture supports a conflict between the confirmed EUR 80 offer and an older EUR 72 page. Its impact on growth remains a hypothesis; no completed experiment or numerical confidence is fabricated. Marketing chart samples are explicitly separate. Shared study definitions avoid drifting from the existing review/save safeguards.
+
+Brain provides knowledge, learning history, and a searchable source register using the existing evidence inspector. Authenticated Brain navigation reuses `/memory`; no backend composition changes. Campaigns/Execution remains a later addition.
+
+Validation: production build and targeted ESLint pass. `reports/operator-ui/growth-brief-check.json` records modal branches, focus/Escape/backdrop behavior, all four trust checks, evidence deep links, Brain filters, draft persistence, and Overview/Brain fit at 1440, 1067, 768, 390, and 320px. Screenshots: `growth-overview-1440.png` and `brain-learnings-1440.png`. No browser page errors. Changes are local and uncommitted.
+# Interactive instruments, 2026-09-06
+
+The user-approved replacement uses a folded journey ribbon with dynamic constraint labels, three unfolding action panels, an open notebook with earlier/current evidence and a replayable page turn, and four selectable evidence slides. All components take content as props and preserve source/draft drilldowns. Short transform/opacity animations respond to explicit interaction; reduced motion disables page-turn and reveal animation while preserving readable content and controls. No automatic loop or invented outcome.
+
+Build and targeted lint pass. `reports/operator-ui/growth-instruments-check.json` verifies plan selection, sampled ribbon/page transforms, notebook comparison, four evidence drilldowns, modal focus containment, five viewport widths (1440/1067/768/390/320), and reduced motion, with no page errors. Desktop and phone captures are `growth-instruments-1440.png` and `growth-instruments-390.png`. This supersedes the abstract SVGs described below.

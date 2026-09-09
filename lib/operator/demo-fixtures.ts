@@ -121,7 +121,7 @@ export function demoOverview(scenario = "missing-costs"): BusinessOverviewVM {
             title: "Compare two ways to test the offer",
             detail:
               "An interview study and a pricing-clarity check are ready for synthetic review.",
-            href: `${DEMO_BASE}/experiments`,
+            href: `${DEMO_BASE}/execution?view=experiments`,
             status: "Advisory example",
             tone: "info",
           },
@@ -178,3 +178,41 @@ export function demoOverview(scenario = "missing-costs"): BusinessOverviewVM {
     evidence: empty ? [] : demoEvidence,
   };
 }
+
+export const demoActivityRows = [
+  {
+    title: "August orders reconciled",
+    detail: "120 orders and four refunds reviewed. Fulfillment costs remain unknown.",
+    status: "Confirmed",
+    href: "/measurement",
+    at: "1 September · 08:35 UTC",
+  },
+  {
+    title: "Website ingestion failed",
+    detail:
+      "The synthetic source returned an unavailable response. Open Business to review retained evidence.",
+    status: "Failed",
+    href: "/brief",
+    at: "1 September · 08:20 UTC",
+  },
+  {
+    title: "Pricing conflict recorded",
+    detail: "An older source lists €72; the founder brief confirms €80.",
+    status: "Needs review",
+    href: "/brief?candidate=pricing-website",
+    at: "1 September · 08:15 UTC",
+  },
+  {
+    title: "Provider stop outcome unknown",
+    detail:
+      "The example stop request has no provider confirmation. Do not assume the campaign is paused.",
+    status: "Unknown",
+    href: "/canary?scenario=unknown",
+    at: "Synthetic scenario · no provider contacted",
+  },
+];
+export const demoImportRows = [
+  { id: "fw-aug-001", order: "2026-08-04", gross: "80", refund: "0", status: "accepted" },
+  { id: "fw-aug-002", order: "2026-08-12", gross: "80", refund: "80", status: "duplicate" },
+  { id: "fw-aug-003", order: "2026-08-22", gross: "80", refund: "0", status: "rejected" },
+] as const;

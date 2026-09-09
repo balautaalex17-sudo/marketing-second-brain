@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { StoredLearningCandidates } from "@/components/operator/execution/server-views";
 
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -126,6 +127,7 @@ export default async function BusinessMemoryPage({
   const canDraft = canCreateKnowledgeDraft(businessMembership.role);
   return (
     <section className="stack">
+      <StoredLearningCandidates businessId={businessId} />
       <div className="row spread">
         <div>
           <h1>{business.name} memory</h1>

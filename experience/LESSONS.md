@@ -243,3 +243,7 @@ Browser checks also found that visually hidden absolute table labels could contr
 **Confidence:**  
 **Applicability:**  
 **Next action:**
+
+## 2026-09-07: Reviews must bind the interpreted result, not only the plan version
+
+A corrected outcome can share its plan version with the previous outcome. Matching a pending review by plan version alone would let the old review appear actionable. Match both review type and exact result/candidate target; retain the old request as superseded history. Tests exercise rejection until a new review is requested. Reuse the same rule for creative versions, results and learning proposals. See lib/execution/workflow.ts and tests/unit/execution-workflow.test.ts.
