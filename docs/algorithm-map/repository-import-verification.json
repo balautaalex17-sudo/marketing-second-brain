@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-09-14T11:09:10.8484998Z",
+  "source": "workspace outputs/algorithm-map",
+  "repositoryPath": "docs/algorithm-map",
+  "importedFiles": 81,
+  "excluded": [
+    "site/.vercel/*",
+    "*.log",
+    "*.pid"
+  ],
+  "build": "passed: 30 modules, 180 steps, 393 graphs, 2192 nodes",
+  "gestures": "passed: pinch, pan, pointer lifecycle and bounds",
+  "htmlSha256": "3f8a8653d4a80b463e1fe816603036313d1bfaef9ba1a2eecf1420f6c1f7b883",
+  "stagedHtmlSha256": "3f8a8653d4a80b463e1fe816603036313d1bfaef9ba1a2eecf1420f6c1f7b883",
+  "deploymentPerformed": false
+}

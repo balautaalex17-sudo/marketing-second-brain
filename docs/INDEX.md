@@ -1,5 +1,9 @@
 # Documentation Index
 
+Architecture atlas source and exports: [graph overview and rebuild instructions](algorithm-map/README.md).
+
+Current local AI judgment slice: [verified gap map](ai-judgment/GAP_MAP.md), [connected runtime and configuration](ai-judgment/RUNTIME.md), and [actual verification, outputs and remaining limits](../reports/ai-judgment/VERIFICATION.md). Live model quality and hosted runtime remain pending.
+
 Current local implementation: [Execution workspace, complete requirement matrix and rollout limits](operator-ui/EXECUTION_WORKSPACE.md).
 
 This index is the navigation map for the permanent project workspace. Read `AGENTS.md`, `OBJECTIVES.md`, and `STATE.md` before selecting the documents relevant to a task.

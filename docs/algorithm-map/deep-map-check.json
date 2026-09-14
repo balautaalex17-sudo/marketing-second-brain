@@ -1,0 +1,33 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "name": "Initial overview",
+      "pass": true,
+      "state": {
+        "selected": null,
+        "camera": {
+          "x": 349.98919024390244,
+          "y": 31.13871219512191,
+          "k": 0.07648390243902439
+        },
+        "depth": "overview",
+        "width": 1500,
+        "height": 834,
+        "counts": {
+          "width": 10460,
+          "height": 10090,
+          "moduleCount": 30,
+          "stepCount": 180,
+          "leafCount": 900
+        }
+      }
+    },
+    {
+      "name": "All 1110 zoom targets centered",
+      "pass": true,
+      "elapsedMs": 43070
+    }
+  ],
+  "layout": []
+}

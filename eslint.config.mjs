@@ -5,5 +5,12 @@ import nextTypeScript from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTypeScript,
-  globalIgnores([".next/**", "coverage/**", "node_modules/**", "supabase/.temp/**"]),
+  // The standalone documentation atlas has its own build and gesture checks.
+  globalIgnores([
+    ".next/**",
+    "coverage/**",
+    "node_modules/**",
+    "supabase/.temp/**",
+    "docs/algorithm-map/**",
+  ]),
 ]);

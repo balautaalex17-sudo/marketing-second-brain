@@ -4,10 +4,13 @@ import { loadExecutionWorkspace } from "@/lib/execution/service";
 import { loadOperatorBusiness } from "@/lib/operator/overview-service";
 import { mutateExecution } from "./actions";
 import type { ExecutionRecord } from "@/lib/execution/contracts";
+import { JudgmentWorkspace } from "@/components/operator/judgment-workspace";
+import { judgmentWorkspaceView } from "@/lib/ai-judgment/server";
 export const metadata = { title: "Execution" };
 export default async function Page({ params }: { params: Promise<{ businessId: string }> }) {
   const { businessId } = await params;
   await loadOperatorBusiness(businessId);
+  const judgment = await judgmentWorkspaceView(businessId);
   let records: ExecutionRecord[] = [];
   let error: string | null = null;
   let readOnly = true;
@@ -21,6 +24,7 @@ export default async function Page({ params }: { params: Promise<{ businessId: s
   }
   return (
     <Suspense>
+      <JudgmentWorkspace businessId={businessId} initial={judgment} />
       <AuthenticatedExecutionWorkspace
         initialRecords={records}
         base={`/app/businesses/${businessId}`}

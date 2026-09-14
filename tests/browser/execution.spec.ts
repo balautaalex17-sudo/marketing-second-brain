@@ -38,7 +38,7 @@ test("complete synthetic loop preserves provenance and changes the next decision
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto(`${base}/execution`);
+  await page.goto(`${base}/execution?view=queue`);
   await expect(
     page
       .getByRole("navigation", { name: "Main navigation" })
@@ -146,8 +146,12 @@ test("unavailable browser storage never claims a successful save", async ({ page
       throw new DOMException("Unavailable", "QuotaExceededError");
     };
   });
-  await page.goto(`${base}/execution`);
-  await page.getByRole("button", { name: "New work", exact: true }).click();
+  await page.goto(`${base}/execution?view=queue`);
+  await page.getByRole("button", { name: "New thread", exact: true }).click();
+  await page
+    .getByRole("textbox", { name: "Start a new organic thread" })
+    .fill("Check offer consistency");
+  await page.getByRole("button", { name: "Create thread", exact: false }).click();
   await expect(page.getByRole("status")).toContainText(
     "Browser storage is unavailable. Your change was not saved.",
   );
@@ -197,13 +201,62 @@ test("unreadable local storage is preserved and disables writes", async ({ page 
   await page.evaluate(() =>
     localStorage.setItem("operator-desk:fieldwork:execution:v1", '{"bad":true}'),
   );
-  await page.goto(`${base}/execution`);
+  await page.goto(`${base}/execution?view=queue`);
   await expect(page.getByText("Saved execution data is invalid.", { exact: false })).toBeVisible();
-  await expect(page.getByRole("button", { name: "New work" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "New thread" })).toBeDisabled();
   expect(
     await page.evaluate(() => localStorage.getItem("operator-desk:fieldwork:execution:v1")),
   ).toBe('{"bad":true}');
 });
+
+for (const width of [1440, 390])
+  test(`new work opens the shared thread composer; outcomes stay focused at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`${base}/execution?view=queue&lane=paid&app=google`);
+    const before = await page.evaluate(() =>
+      localStorage.getItem("operator-desk:fieldwork:execution:v1"),
+    );
+    const views = page.getByRole("navigation", { name: "Execution views" });
+    for (const view of ["Campaigns", "Experiments", "Reviews", "Results", "Queue"]) {
+      const tab = views.getByRole("link", { name: view, exact: true });
+      await tab.click();
+      await expect(tab).toHaveAttribute("aria-current", "page");
+      await expect(page.getByRole("combobox", { name: "Work type", exact: true })).toHaveCount(0);
+      await expect(page.getByRole("button", { name: "New thread", exact: true })).toHaveCount(
+        view === "Results" || view === "Reviews" ? 0 : 1,
+      );
+      await expect(
+        page.getByRole("button", { name: "Bring earlier saved study drafts into Execution" }),
+      ).toHaveCount(view === "Queue" ? 1 : 0);
+    }
+    await page.getByRole("button", { name: "New thread", exact: true }).click();
+    const prompt = page.getByRole("textbox", { name: "Start a new paid media thread" });
+    await expect(prompt).toBeFocused();
+    await expect(page.getByRole("heading", { name: "What should we work on?" })).toBeVisible();
+    await expect(page).toHaveURL(/view=threads&lane=paid&compose=1&app=google/);
+    expect(
+      await page.evaluate(() => localStorage.getItem("operator-desk:fieldwork:execution:v1")),
+    ).toBe(before);
+    await page.getByRole("button", { name: "Check performance", exact: true }).click();
+    await prompt.fill("Review paid campaign performance");
+    await page.getByRole("button", { name: "Create thread", exact: false }).click();
+    await expect(page).toHaveURL(/view=threads&lane=paid&record=.*app=google/);
+    await expect(page).not.toHaveURL(/compose=/);
+    await expect(
+      page.getByRole("heading", { name: "Review paid campaign performance", exact: true }),
+    ).toBeVisible();
+    await page.reload();
+    await expect(
+      page.getByRole("heading", { name: "Review paid campaign performance", exact: true }),
+    ).toBeVisible();
+    await page.getByRole("link", { name: "Open plan", exact: false }).click();
+    await expect(page.locator(".ex-record-head")).toContainText("Monitoring · Version 1");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+      true,
+    );
+  });
 
 test("evidence and search restore keyboard focus; approved versions stay readable", async ({
   page,
@@ -246,7 +299,7 @@ test("legacy drafts import without overwriting the old browser data", async ({ p
     (raw) => localStorage.setItem("operator-desk:fieldwork:synthetic-drafts:v1", raw),
     legacy,
   );
-  await page.goto(`${base}/execution`);
+  await page.goto(`${base}/execution?view=queue`);
   await page
     .getByRole("button", { name: "Bring earlier saved study drafts into Execution" })
     .click();
@@ -254,4 +307,223 @@ test("legacy drafts import without overwriting the old browser data", async ({ p
   expect(
     await page.evaluate(() => localStorage.getItem("operator-desk:fieldwork:synthetic-drafts:v1")),
   ).toBe(legacy);
+});
+
+test("organic video thread expands production and app steps; replay never changes the record", async ({
+  page,
+}) => {
+  await page.goto(`${base}/execution`);
+  await expect(
+    page
+      .getByRole("navigation", { name: "Execution media" })
+      .getByRole("link", { name: /Organic/ }),
+  ).toHaveAttribute("aria-current", "page");
+  await page.getByRole("button", { name: "Video & social", exact: true }).click();
+  await page
+    .getByLabel("Start a new organic thread")
+    .fill("Prepare a clear desk-kit product video");
+  await page.getByRole("button", { name: "Create thread", exact: true }).click();
+  await expect(page.locator(".xt-thread-header h2")).toHaveText(
+    "Prepare a clear desk-kit product video",
+  );
+  await expect(page.getByText("No rendered video file attached.", { exact: false })).toBeVisible();
+  await page.locator("summary").filter({ hasText: "Schedule & publish to each app" }).click();
+  const publishing = page.locator(".xt-step").filter({ hasText: "Schedule & publish to each app" });
+  for (const app of ["Instagram Reels", "TikTok", "YouTube Shorts"])
+    await expect(publishing.getByText(app, { exact: true })).toBeVisible();
+  const before = await page.evaluate(() =>
+    localStorage.getItem("operator-desk:fieldwork:execution:v1"),
+  );
+  await page.getByRole("button", { name: "Watch demo replay" }).click();
+  await expect
+    .poll(async () => (await page.locator(".xt-stream").innerText()).length)
+    .toBeGreaterThan(20);
+  await page.getByRole("button", { name: "Pause replay" }).click();
+  await expect(page.locator(".xt-caret")).toHaveCount(0);
+  const paused = await page.locator(".xt-stream").innerText();
+  await page.waitForTimeout(180); // Verify the pause actually stops progressive text.
+  expect(await page.locator(".xt-stream").innerText()).toBe(paused);
+  expect(
+    await page.evaluate(() => localStorage.getItem("operator-desk:fieldwork:execution:v1")),
+  ).toBe(before);
+  await page.getByRole("button", { name: "Close replay" }).click();
+  await page.getByRole("link", { name: "Open plan", exact: false }).click();
+  await expect(page.getByRole("button", { name: "Edit as new version" })).toBeVisible();
+});
+
+test("paid performance thread persists its lane and unknown statistics", async ({ page }) => {
+  await page.goto(`${base}/execution?lane=paid`);
+  await expect(
+    page
+      .getByRole("navigation", { name: "Execution media" })
+      .getByRole("link", { name: /Paid media/ }),
+  ).toHaveAttribute("aria-current", "page");
+  await page.getByRole("button", { name: "Check performance", exact: true }).click();
+  await page.locator(".xt-app-picker summary").click();
+  await page.getByRole("checkbox", { name: "TikTok Ads", exact: true }).check();
+  await page.getByRole("button", { name: "Create thread", exact: true }).click();
+  await expect(page).toHaveURL(/lane=paid.*record=/);
+  const stats = page
+    .locator(".xt-step")
+    .filter({ hasText: "Collect stats & check measurement quality" });
+  await expect(stats).toHaveAttribute("open", "");
+  await expect(
+    stats.getByText("Unknown; no attributed outcome data", { exact: true }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(page.locator(".xt-thread-header h2")).toContainText("Check performance");
+  await page.locator("summary").filter({ hasText: "Schedule & publish to each app" }).click();
+  await expect(
+    page
+      .locator(".xt-step")
+      .filter({ hasText: "Schedule & publish to each app" })
+      .getByText("TikTok Ads", { exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("navigation", { name: "Execution media" })
+    .getByRole("link", { name: /Organic/ })
+    .click();
+  await expect(
+    page
+      .getByRole("navigation", { name: "Execution threads" })
+      .getByRole("link", { name: /Check performance/ }),
+  ).toHaveCount(0);
+});
+
+test("thread accordions work with keyboard and reduced motion keeps the full explanation visible", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`${base}/execution`);
+  const disclosure = page
+    .locator("summary")
+    .filter({ hasText: "Collect stats & check measurement quality" });
+  await disclosure.focus();
+  await page.keyboard.press("Enter");
+  await expect(
+    page.getByText("Unknown; no attributed outcome data", { exact: true }),
+  ).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(
+    page.getByText("Unknown; no attributed outcome data", { exact: true }),
+  ).not.toBeVisible();
+  await page.getByRole("button", { name: "Watch demo replay" }).click();
+  await expect(page.locator(".xt-stream")).toContainText("requirements need attention");
+  await expect(page.locator(".xt-caret")).toHaveCount(0);
+});
+
+test("a failed thread save retains the prompt and never claims a successful creation", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException("Unavailable", "QuotaExceededError");
+    };
+  });
+  await page.goto(`${base}/execution`);
+  await page.getByRole("button", { name: "Video & social", exact: true }).click();
+  await page.getByLabel("Start a new organic thread").fill("Keep this video brief if saving fails");
+  await page.getByRole("button", { name: "Create thread", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText("Your change was not saved");
+  await expect(page.getByLabel("Start a new organic thread")).toHaveValue(
+    "Keep this video brief if saving fails",
+  );
+  await expect(page).not.toHaveURL(/record=/);
+});
+
+test("app filter persists through threads, details, all views and reload without changing data", async ({
+  page,
+}) => {
+  await page.goto(`${base}/execution?lane=paid`);
+  await page.getByRole("button", { name: "Check performance", exact: true }).click();
+  await page.getByLabel("Start a new paid media thread").fill("Google campaign check");
+  await page.locator(".xt-app-picker summary").click();
+  await page.getByRole("checkbox", { name: "Meta Ads", exact: true }).uncheck();
+  await page.getByRole("button", { name: "Create thread", exact: true }).click();
+  await expect(page.locator(".xt-thread-header h2")).toHaveText("Google campaign check");
+  const before = await page.evaluate(() =>
+    localStorage.getItem("operator-desk:fieldwork:execution:v1"),
+  );
+  await page.getByRole("combobox", { name: "Filter by app", exact: true }).selectOption("google");
+  await expect(
+    page.getByRole("navigation", { name: "Execution threads" }).getByRole("link"),
+  ).toHaveCount(1);
+  await expect(page.locator(".xt-thread-header h2")).toHaveText("Google campaign check");
+  await page.getByRole("link", { name: "Open plan", exact: false }).click();
+  await expect(page).toHaveURL(/app=google/);
+  await section(page, "Run");
+  await expect(page).toHaveURL(/app=google/);
+  for (const view of ["Queue", "Campaigns", "Experiments", "Reviews", "Results", "Threads"]) {
+    await page
+      .getByRole("navigation", { name: "Execution views" })
+      .getByRole("link", { name: view, exact: true })
+      .click();
+    await expect(
+      page
+        .getByRole("navigation", { name: "Execution views" })
+        .getByRole("link", { name: view, exact: true }),
+    ).toHaveAttribute("aria-current", "page");
+    await expect(page).toHaveURL(new RegExp(`view=${view.toLowerCase()}.*app=google`));
+    await expect(page.getByRole("combobox", { name: "Filter by app", exact: true })).toHaveValue(
+      "google",
+    );
+    await expect(page).toHaveURL(/app=google/);
+  }
+  await page.reload();
+  await expect(page.getByRole("combobox", { name: "Filter by app", exact: true })).toHaveValue(
+    "google",
+  );
+  await page
+    .getByRole("navigation", { name: "Execution media" })
+    .getByRole("link", { name: /Organic/ })
+    .click();
+  await expect(
+    page.getByText("No work is planned for Google in Organic.", { exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".xt-thread-header")).toHaveCount(0);
+  await page.getByRole("link", { name: "Clear app filter", exact: true }).click();
+  await expect(page.getByRole("combobox", { name: "Filter by app", exact: true })).toHaveValue(
+    "all",
+  );
+  await expect(
+    page.getByRole("navigation", { name: "Execution threads" }).getByRole("link"),
+  ).toHaveCount(3);
+  expect(
+    await page.evaluate(() => localStorage.getItem("operator-desk:fieldwork:execution:v1")),
+  ).toBe(before);
+});
+
+test("mobile app filter includes asset destinations and supports a direct results bookmark", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto(`${base}/execution?view=queue&lane=organic&app=meta`);
+  await expect(page.getByRole("list", { name: "Queue records" }).getByRole("listitem")).toHaveCount(
+    1,
+  );
+  await expect(
+    page.getByRole("link", { name: "Compare two offer messages", exact: false }),
+  ).toBeVisible();
+  await page
+    .getByRole("navigation", { name: "Execution views" })
+    .getByRole("link", { name: "Results", exact: true })
+    .click();
+  await expect(
+    page
+      .getByRole("navigation", { name: "Execution views" })
+      .getByRole("link", { name: "Results", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
+  await page.reload();
+  await expect(page.getByRole("list", { name: "Results records" })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Filter by app", exact: true })).toHaveValue(
+    "meta",
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+    true,
+  );
+  await page.screenshot({
+    path: "reports/execution/app-filter-390.png",
+    fullPage: true,
+    caret: "initial",
+  });
 });

@@ -1,0 +1,15 @@
+{
+  "provenance": "Browser rendering of the actual React component using synthetic static fixtures; Next navigation mocked. No authenticated API/model/interactive workflow claimed.",
+  "checks": [
+    "unavailable 390px: labels, state boundaries, native disclosure and no horizontal overflow",
+    "synthetic 390px: labels, state boundaries, native disclosure and no horizontal overflow",
+    "unavailable 1440px: labels, state boundaries, native disclosure and no horizontal overflow",
+    "synthetic 1440px: labels, state boundaries, native disclosure and no horizontal overflow",
+    "Local graph process 6 opens strategic selection and honest implementation status through preserved numeric ID",
+    "Romanian detail title and runtime status describe the same current responsibilities"
+  ],
+  "errors": [],
+  "startedAt": "2026-09-14T10:38:29.092Z",
+  "status": "passed",
+  "completedAt": "2026-09-14T10:38:31.411Z"
+}

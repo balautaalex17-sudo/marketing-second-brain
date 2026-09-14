@@ -247,3 +247,11 @@ Browser checks also found that visually hidden absolute table labels could contr
 ## 2026-09-07: Reviews must bind the interpreted result, not only the plan version
 
 A corrected outcome can share its plan version with the previous outcome. Matching a pending review by plan version alone would let the old review appear actionable. Match both review type and exact result/candidate target; retain the old request as superseded history. Tests exercise rejection until a new review is requested. Reuse the same rule for creative versions, results and learning proposals. See lib/execution/workflow.ts and tests/unit/execution-workflow.test.ts.
+
+## 2026-09-14: Comparison failure must not become hidden decision authority
+
+The existing diagnosis integration refused a synthetic but correctly retained Product directive/unknown bundle. Treating this as failure of all AI preparation would make the old baseline a hidden veto. Preserve the baseline's unavailable result and exact reason, then let the model reason over the complete authorized evidence while existing hard constraints still govern action. A source cannot disappear just because a comparison engine cannot classify it. Evidence: lib/ai-judgment/evidence.ts, tests/ai-judgment/learning-loop.test.ts and reports/ai-judgment/synthetic-loop.json. Confidence: local software observation, not model capability.
+
+## 2026-09-14: SQL row locks need narrowly scoped update privileges
+
+Disposable PostgreSQL exposed that SELECT alone does not permit FOR SHARE row locks on source counters. Grant the trusted service UPDATE on changed_at for locking while retaining denial of revision edits; verify the actual transaction instead of inferring behavior from migration text. Twenty real SQL checks, including two concurrent sessions and the 16-version guided learning loop, passed after this correction. Hosted Auth and PostgREST are still separate checks. Evidence: reports/ai-judgment/database-verification.json.

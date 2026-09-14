@@ -1,0 +1,32 @@
+[
+  {
+    "File": "index.html",
+    "Status": 200,
+    "MatchesLocal": true
+  },
+  {
+    "File": "second-brain-deep-map.svg",
+    "Status": 200,
+    "MatchesLocal": true
+  },
+  {
+    "File": "second-brain-deep-map.ro.svg",
+    "Status": 200,
+    "MatchesLocal": true
+  },
+  {
+    "File": "second-brain-graph.svg",
+    "Status": 200,
+    "MatchesLocal": true
+  },
+  {
+    "File": "SYSTEM-PROCESSES.md",
+    "Status": 200,
+    "MatchesLocal": true
+  },
+  {
+    "File": "EXECUTION-PROCESSES.md",
+    "Status": 200,
+    "MatchesLocal": true
+  }
+]

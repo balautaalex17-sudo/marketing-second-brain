@@ -111,6 +111,14 @@ export async function saveExecutionCommand(
   z.uuid().parse(businessId);
   z.uuid().parse(id);
   z.number().int().nonnegative().parse(revision);
+  if (command.type === "start" || command.type === "schedule") {
+    const workspace = await loadExecutionWorkspace(businessId);
+    const record = workspace.records.find((record) => record.id === id);
+    if (record && record.versions[0].plan.decisionId.startsWith("ai-judgment:")) {
+      const { assertJudgmentExecutionCurrent } = await import("@/lib/ai-judgment/server");
+      await assertJudgmentExecutionCurrent(businessId, record.versions[0].plan.decisionId, id);
+    }
+  }
   const requestId = crypto.randomUUID();
   return executeStoredCommand(
     {

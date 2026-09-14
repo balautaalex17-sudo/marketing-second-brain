@@ -61,3 +61,11 @@ No product or marketing experiments have run yet. Planning examples in schema do
 **Confidence:**  
 **Lesson:**  
 **Next experiment:**
+
+## 2026-09-14: AI judgment comparison prepared, capability results pending
+
+**Hypothesis:** Model-led mechanisms, candidate synthesis, targeted research and appropriate use of reviewed outcomes can produce more defensible marketing work than the unchanged fixed diagnosis/planner rules.
+**Comparison:** Six frozen synthetic business inputs; actual deterministic baseline, a single strong lead with the same research tools/common semantic verifier, workflow with selective challenge, and memory/research/challenge ablations. Two trials per case and condition, capped inference, saved receipts and blinded independent rubric review. Inputs were authored alongside implementation; an independent human-authored holdout is still needed.
+**Actual outcome:** No live inference was run and no expert quality grades exist. Software tests verify permitted disagreement, research-driven revision, exact result/memory review and subsequent context use with explicit canned responses. Real SQL persistence and authority checks pass. These are plumbing results, not capability or uplift evidence.
+**Next experiment:** Configure an approved account route, valid pricing and a small explicit synthetic inference allowance; execute the opt-in evaluation, preserve costs/outputs and obtain independent reviews before drawing a quality comparison. Hosted Auth and the full UI loop require separate approved runtime verification.
+**Evidence:** evaluation/ai-judgment, tests/ai-judgment/live-evaluation.test.ts and reports/ai-judgment/VERIFICATION.md.

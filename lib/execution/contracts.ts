@@ -72,6 +72,7 @@ export const assetSchema = z.strictObject({
   rights: z.enum(["unknown", "review_required", "reviewed"]),
 });
 export const planSchema = z.strictObject({
+  mediaLane: z.enum(["organic", "paid"]).optional(),
   title: required,
   objective: required,
   hypothesis: text,

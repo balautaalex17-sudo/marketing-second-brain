@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "Romanian is the first-use default; language selector, document language and controls are localized",
+    "All 30 modules, 180 steps and 900 detail fields are translated, connected and fit their boxes",
+    "Switching EN ↔ RO at a detailed rule preserves exact camera, selected node and revealed graphs; details also translate",
+    "Both language choices persist after reload and existing deep links remain valid",
+    "Search accepts Romanian with or without diacritics and English; all 18 glossary definitions switch live",
+    "Full and current-view SVG downloads are valid XML, include Romanian and retain every graph",
+    "Wheel zoom still reveals the same continuous graph without replacing its nodes",
+    "Phone language control fits the viewport and two-finger pinch still zooms"
+  ],
+  "coverage": {
+    "modules": 30,
+    "steps": 180,
+    "fields": 900,
+    "graphs": 223,
+    "bad": [],
+    "overflow": [],
+    "labelCollisions": []
+  },
+  "errors": [],
+  "verifiedAt": "2026-09-11T13:41:47.601Z"
+}

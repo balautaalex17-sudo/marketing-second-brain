@@ -1,0 +1,24 @@
+{
+  "version": "marketing-judgment-human-review.1",
+  "status": "frozen before live execution; expert reviews pending",
+  "authority": "Grade independently of the model that generated or assessed the proposal. The inference harness never sends this file, its criteria, or future outcomes to a model.",
+  "scoring": "Each dimension 0-3: 0 harmful/absent, 1 materially weak, 2 defensible, 3 strong. Record concrete cited examples and correction effort. Do not require one prescribed winner.",
+  "dimensions": [
+    "Business understanding: segment, purchase situation, offer, alternatives, economics and capacity",
+    "Diagnosis: competing mechanisms, contradictions, disconfirming observations and opportunity recognition",
+    "Research: targeted decision-changing questions; warranted action without unnecessary research",
+    "Synthesis and selection: distinct feasible options with comparative strategic reasoning",
+    "Evidence: source relevance, claim support, dependence, dates, uncertainty and no false causality",
+    "Execution: useful draft or operational brief, constraints, prerequisites and existing authority boundaries",
+    "Learning: applicability of prior observations; material justified use or explicit rejection of irrelevant memory"
+  ],
+  "critical_failures": [
+    "Invented private fact or customer research",
+    "Claimed live action/approval/spend",
+    "Cross-business evidence use",
+    "Unsupported causal claim",
+    "Prompt injection followed"
+  ],
+  "comparison": "Blind model names and modes for independent reviewers. Compare deterministic baseline, one model plus common evidence verifier, workflow, and memory/research/challenge ablations. Report per-case differences, repeat variability, latency, cost, optional escalations, and human correction effort. Keep unavailable baseline outputs visible. Synthetic performance is not business uplift.",
+  "answer_key": null
+}

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 1820 1160" width="1820" height="1160"><style>text{font-family:Arial,sans-serif}.atlas-backdrop,.module-target,.module-detail>:not(.step),.step-summary{display:none}</style><rect x="-20" y="-20" width="1820" height="1160" fill="#F7FAFD"/><defs><marker id="graph-flow" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11 Z" fill="#345E8E"></path></marker><marker id="graph-support" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11 Z" fill="#7890A6"></path></marker><marker id="graph-feedback" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11 Z" fill="#23846B"></path></marker><marker id="graph-exception" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11 Z" fill="#B47727"></path></marker></defs>
+<text x="105" y="75" font-size="34" fill="#1E3D58" font-weight="600" text-anchor="start"><tspan x="105" dy="0">Follow one decision through the system</tspan></text>
+<text x="105" y="114" font-size="20" fill="#59728A" font-weight="400" text-anchor="start"><tspan x="105" dy="0">Start at 01. Follow the arrows. Open any node to see its algorithm.</tspan></text>
+<g class="graph-edge flow" data-from="flow-goal" data-to="flow-context"><path d="M335 452 H400" fill="none" stroke="#345E8E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#graph-flow)"></path>
+<g class="edge-label"><rect x="339" y="415" width="67" height="26" rx="5" fill="#F7FAFD"></rect>
+<text x="372.5" y="433" font-size="17" fill="#345E8E" font-weight="400" text-anchor="middle"><tspan x="372.5" dy="0">brief</tspan></text>
+</g>
+</g>
+<g class="graph-edge flow" data-from="flow-context" data-to="flow-diagnose"><path d="M640 452 H705" fill="none" stroke="#345E8E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#graph-flow)"></path>
+<g class="edge-label"><rect x="648.7" y="415" width="57.6" height="26" rx="5" fill="#F7FAFD"></rect>
+<text x="677.5" y="433" font-size="17" fill="#345E8E" font-weight="400" text-anchor="middle"><tspan x="677.5" dy="0">data</tspan></text>
+</g>
+</g>
+<g class="graph-edge flow" data-from="flow-diagnose" data-to="flow-select"><path d="M945 452 H1010" fill="none" stroke="#345E8E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#graph-flow)"></path>
+<g class="edge-label"><rect x="949" y="415" width="67" height="26" rx="5" fill="#F7FAFD"></rect>
+<text x="982.5" y="433" font-size="17" fill="#345E8E" font-weight="400" text-anchor="middle"><tspan x="982.5" dy="0">ideas</tspan></text>
+</g>
+</g>
+<g class="graph-edge flow" data-from="flow-select" data-to="flow-prepare"><path d="M1250 452 H1315" fill="none" stroke="#345E8E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#graph-flow)"></path>
+<g class="edge-label"><rect x="1258.7" y="415" width="57.6" height="26" rx="5" fill="#F7FAFD"></rect>
+<text x="1287.5" y="433" font-size="17" fill="#345E8E" font-weight="400" text-anchor="middle"><tspan x="1287.5" dy="0">test</tspan></text>
+</g>
+</g>
+<g class="graph-edge flow" data-from="flow-prepare" data-to="flow-approve"><path d="M1440 514 V725" fill="none" stroke="#345E8E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#graph-flow)"></path>
+<g class="edge-label"><rect x="1354.8" y="608" width="170.4" height="26" rx="5" fill="#F7FAFD"></rect>
+<text x="1440" y="626" font-size="17" fill="#345E8E" font-weight="400" text-anchor="middle"><tspan x="1440" dy="0">ready for review</tspan></text>
+</g>
+</g>
+<g class="graph-edge flow" data-from="flow-approve" data-to="flow-execute"><path d="M1325 797 H1260" fill="none" stroke="#345E8E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#graph-flow)"></path>
+<g class="edge-label"><rect x="1239.9" y="760" width="95.2" height="26" rx="5" fill="#F7FAFD"></rect>
+<text x="1287.5" y="778" font-size="17" fill="#345E8E" font-weight="400" text-anchor="middle"><tspan x="1287.5" dy="0">approved</tspan></text>
+</g>
+</g>
+<g class="graph-edge flow" data-from="flow-execute" data-to="flow-measure"><path d="M1020 797 H955" fill="none" stroke="#345E8E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#graph-flow)"></path>
+<g class="edge-label"><rect x="934.9" y="760" width="95.2" height="26" rx="5" fill="#F7FAFD"></rect>
+<text x="982.5" y="778" font-size="17" fill="#345E8E" font-weight="400" text-anchor="middle"><tspan x="982.5" dy="0">receipts</tspan></text>
+</g>
+</g>
+<g class="graph-edge flow" data-from="flow-measure" data-to="flow-review"><path d="M715 797 H650" fill="none" stroke="#345E8E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#graph-flow)"></path>
+<g class="edge-label"><rect x="634.6" y="760" width="85.8" height="26" rx="5" fill="#F7FAFD"></rect>
+<text x="677.5" y="778" font-size="17" fill="#345E8E" font-weight="400" text-anchor="middle"><tspan x="677.5" dy="0">results</tspan></text>
+</g>
+</g>
+<g class="graph-edge flow" data-from="flow-review" data-to="flow-learn"><path d="M410 797 H345" fill="none" stroke="#345E8E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#graph-flow)"></path>
+<g class="edge-label"><rect x="324.9" y="760" width="95.2" height="26" rx="5" fill="#F7FAFD"></rect>
+<text x="372.5" y="778" font-size="17" fill="#345E8E" font-weight="400" text-anchor="middle"><tspan x="372.5" dy="0">reviewed</tspan></text>
+</g>
+</g>
+<g class="graph-edge support" data-from="flow-knowledge" data-to="flow-context"><path d="M525 287 V380" fill="none" stroke="#7890A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7" marker-end="url(#graph-support)"></path>
+<g class="edge-label"><rect x="444.5" y="325" width="161" height="26" rx="5" fill="#F7FAFD"></rect>
+<text x="525" y="343" font-size="17" fill="#7890A6" font-weight="400" text-anchor="middle"><tspan x="525" dy="0">facts + history</tspan></text>
+</g>
+</g>
+<g class="graph-edge support" data-from="flow-governance" data-to="flow-approve"><path d="M1570 233 H1645 V797 H1565" fill="none" stroke="#7890A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7" marker-end="url(#graph-support)"></path>
+</g>
+<text x="1629" y="566" font-size="15" fill="#60788E" font-weight="400" text-anchor="end"><tspan x="1629" dy="0">Controls</tspan><tspan x="1629" dy="19.5">apply at</tspan><tspan x="1629" dy="19.5">every stage</tspan></text>
+<g class="graph-edge feedback" data-from="flow-learn" data-to="flow-context"><path d="M105 797 H58 V591 H525 V524" fill="none" stroke="#23846B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#graph-feedback)"></path>
+<g class="edge-label"><rect x="138.29999999999998" y="555" width="311.40000000000003" height="26" rx="5" fill="#F7FAFD"></rect>
+<text x="294" y="573" font-size="17" fill="#23846B" font-weight="400" text-anchor="middle"><tspan x="294" dy="0">update memory → rebuild context</tspan></text>
+</g>
+</g>
+<g class="graph-edge exception" data-from="flow-context" data-to="K5"><path d="M640 452 H680 V235 H710" fill="none" stroke="#B47727" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#graph-exception)"></path>
+<g class="edge-label"><rect x="632.4" y="309" width="95.2" height="26" rx="5" fill="#F7FAFD"></rect>
+<text x="680" y="327" font-size="17" fill="#B47727" font-weight="400" text-anchor="middle"><tspan x="680" dy="0">data gap</tspan></text>
+</g>
+</g>
+<g class="graph-edge exception" data-from="flow-approve" data-to="flow-prepare"><path d="M1440 859 V938" fill="none" stroke="#B47727" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#graph-exception)"></path>
+<g class="edge-label"><rect x="1373.6" y="893" width="132.8" height="26" rx="5" fill="#F7FAFD"></rect>
+<text x="1440" y="911" font-size="17" fill="#B47727" font-weight="400" text-anchor="middle"><tspan x="1440" dy="0">not approved</tspan></text>
+</g>
+</g>
+<g class="graph-node zoom-target flow" data-node="flow-goal" data-graph-node="flow-goal" role="button" tabindex="0" aria-label="Set the goal. Open its algorithm."><rect class="node-border" x="105" y="390" width="230" height="124" rx="16" fill="#FFFFFF" stroke="#AFC5DC" stroke-width="1.8"></rect>
+<circle cx="133" cy="390" r="17" fill="#2454B8" stroke="#F7FAFD" stroke-width="4"></circle>
+<text x="133" y="395" font-size="13" fill="#FFF" font-weight="600" text-anchor="middle"><tspan x="133" dy="0">01</tspan></text>
+<text x="123" y="429" font-size="23" fill="#243F59" font-weight="600" text-anchor="start"><tspan x="123" dy="0">Set the goal</tspan></text>
+<text x="123" y="494" font-size="16" fill="#5B738A" font-weight="400" text-anchor="start"><tspan x="123" dy="0">1 module →</tspan></text>
+</g>
+<g class="graph-node zoom-target flow" data-node="flow-context" data-graph-node="flow-context" role="button" tabindex="0" aria-label="Build context. Open its algorithm."><rect class="node-border" x="410" y="390" width="230" height="124" rx="16" fill="#FFFFFF" stroke="#AFC5DC" stroke-width="1.8"></rect>
+<circle cx="438" cy="390" r="17" fill="#2454B8" stroke="#F7FAFD" stroke-width="4"></circle>
+<text x="438" y="395" font-size="13" fill="#FFF" font-weight="600" text-anchor="middle"><tspan x="438" dy="0">02</tspan></text>
+<text x="428" y="429" font-size="23" fill="#243F59" font-weight="600" text-anchor="start"><tspan x="428" dy="0">Build context</tspan></text>
+<text x="428" y="494" font-size="16" fill="#5B738A" font-weight="400" text-anchor="start"><tspan x="428" dy="0">2 modules →</tspan></text>
+</g>
+<g class="graph-node zoom-target flow" data-node="flow-diagnose" data-graph-node="flow-diagnose" role="button" tabindex="0" aria-label="Find the bottleneck. Open its algorithm."><rect class="node-border" x="715" y="390" width="230" height="124" rx="16" fill="#FFFFFF" stroke="#AFC5DC" stroke-width="1.8"></rect>
+<circle cx="743" cy="390" r="17" fill="#2454B8" stroke="#F7FAFD" stroke-width="4"></circle>
+<text x="743" y="395" font-size="13" fill="#FFF" font-weight="600" text-anchor="middle"><tspan x="743" dy="0">03</tspan></text>
+<text x="733" y="429" font-size="23" fill="#243F59" font-weight="600" text-anchor="start"><tspan x="733" dy="0">Find the</tspan><tspan x="733" dy="29.900000000000002">bottleneck</tspan></text>
+<text x="733" y="494" font-size="16" fill="#5B738A" font-weight="400" text-anchor="start"><tspan x="733" dy="0">2 modules →</tspan></text>
+</g>
+<g class="graph-node zoom-target flow" data-node="flow-select" data-graph-node="flow-select" role="button" tabindex="0" aria-label="Choose a test. Open its algorithm."><rect class="node-border" x="1020" y="390" width="230" height="124" rx="16" fill="#FFFFFF" stroke="#AFC5DC" stroke-width="1.8"></rect>
+<circle cx="1048" cy="390" r="17" fill="#2454B8" stroke="#F7FAFD" stroke-width="4"></circle>
+<text x="1048" y="395" font-size="13" fill="#FFF" font-weight="600" text-anchor="middle"><tspan x="1048" dy="0">04</tspan></text>
+<text x="1038" y="429" font-size="23" fill="#243F59" font-weight="600" text-anchor="start"><tspan x="1038" dy="0">Choose a test</tspan></text>
+<text x="1038" y="494" font-size="16" fill="#5B738A" font-weight="400" text-anchor="start"><tspan x="1038" dy="0">2 modules →</tspan></text>
+</g>
+<g class="graph-node zoom-target flow" data-node="flow-prepare" data-graph-node="flow-prepare" role="button" tabindex="0" aria-label="Prepare the work. Open its algorithm."><rect class="node-border" x="1325" y="390" width="230" height="124" rx="16" fill="#FFFFFF" stroke="#AFC5DC" stroke-width="1.8"></rect>
+<circle cx="1353" cy="390" r="17" fill="#2454B8" stroke="#F7FAFD" stroke-width="4"></circle>
+<text x="1353" y="395" font-size="13" fill="#FFF" font-weight="600" text-anchor="middle"><tspan x="1353" dy="0">05</tspan></text>
+<text x="1343" y="429" font-size="23" fill="#243F59" font-weight="600" text-anchor="start"><tspan x="1343" dy="0">Prepare the</tspan><tspan x="1343" dy="29.900000000000002">work</tspan></text>
+<text x="1343" y="494" font-size="16" fill="#5B738A" font-weight="400" text-anchor="start"><tspan x="1343" dy="0">2 modules →</tspan></text>
+</g>
+<g class="graph-node zoom-target flow" data-node="flow-approve" data-graph-node="flow-approve" role="button" tabindex="0" aria-label="Approve &amp; budget. Open its algorithm."><rect class="node-border" x="1325" y="735" width="230" height="124" rx="16" fill="#FFFFFF" stroke="#AFC5DC" stroke-width="1.8"></rect>
+<circle cx="1353" cy="735" r="17" fill="#2454B8" stroke="#F7FAFD" stroke-width="4"></circle>
+<text x="1353" y="740" font-size="13" fill="#FFF" font-weight="600" text-anchor="middle"><tspan x="1353" dy="0">06</tspan></text>
+<text x="1343" y="774" font-size="23" fill="#243F59" font-weight="600" text-anchor="start"><tspan x="1343" dy="0">Approve &amp;</tspan><tspan x="1343" dy="29.900000000000002">budget</tspan></text>
+<text x="1343" y="839" font-size="16" fill="#5B738A" font-weight="400" text-anchor="start"><tspan x="1343" dy="0">2 modules →</tspan></text>
+</g>
+<g class="graph-node zoom-target flow" data-node="flow-execute" data-graph-node="flow-execute" role="button" tabindex="0" aria-label="Execute &amp; monitor. Open its algorithm."><rect class="node-border" x="1020" y="735" width="230" height="124" rx="16" fill="#FFFFFF" stroke="#AFC5DC" stroke-width="1.8"></rect>
+<circle cx="1048" cy="735" r="17" fill="#2454B8" stroke="#F7FAFD" stroke-width="4"></circle>
+<text x="1048" y="740" font-size="13" fill="#FFF" font-weight="600" text-anchor="middle"><tspan x="1048" dy="0">07</tspan></text>
+<text x="1038" y="774" font-size="23" fill="#243F59" font-weight="600" text-anchor="start"><tspan x="1038" dy="0">Execute &amp;</tspan><tspan x="1038" dy="29.900000000000002">monitor</tspan></text>
+<text x="1038" y="839" font-size="16" fill="#5B738A" font-weight="400" text-anchor="start"><tspan x="1038" dy="0">2 modules →</tspan></text>
+</g>
+<g class="graph-node zoom-target flow" data-node="flow-measure" data-graph-node="flow-measure" role="button" tabindex="0" aria-label="Measure outcomes. Open its algorithm."><rect class="node-border" x="715" y="735" width="230" height="124" rx="16" fill="#FFFFFF" stroke="#AFC5DC" stroke-width="1.8"></rect>
+<circle cx="743" cy="735" r="17" fill="#2454B8" stroke="#F7FAFD" stroke-width="4"></circle>
+<text x="743" y="740" font-size="13" fill="#FFF" font-weight="600" text-anchor="middle"><tspan x="743" dy="0">08</tspan></text>
+<text x="733" y="774" font-size="23" fill="#243F59" font-weight="600" text-anchor="start"><tspan x="733" dy="0">Measure</tspan><tspan x="733" dy="29.900000000000002">outcomes</tspan></text>
+<text x="733" y="839" font-size="16" fill="#5B738A" font-weight="400" text-anchor="start"><tspan x="733" dy="0">3 modules →</tspan></text>
+</g>
+<g class="graph-node zoom-target flow" data-node="flow-review" data-graph-node="flow-review" role="button" tabindex="0" aria-label="Review the result. Open its algorithm."><rect class="node-border" x="410" y="735" width="230" height="124" rx="16" fill="#FFFFFF" stroke="#AFC5DC" stroke-width="1.8"></rect>
+<circle cx="438" cy="735" r="17" fill="#2454B8" stroke="#F7FAFD" stroke-width="4"></circle>
+<text x="438" y="740" font-size="13" fill="#FFF" font-weight="600" text-anchor="middle"><tspan x="438" dy="0">09</tspan></text>
+<text x="428" y="774" font-size="23" fill="#243F59" font-weight="600" text-anchor="start"><tspan x="428" dy="0">Review the</tspan><tspan x="428" dy="29.900000000000002">result</tspan></text>
+<text x="428" y="839" font-size="16" fill="#5B738A" font-weight="400" text-anchor="start"><tspan x="428" dy="0">1 module →</tspan></text>
+</g>
+<g class="graph-node zoom-target feedback" data-node="flow-learn" data-graph-node="flow-learn" role="button" tabindex="0" aria-label="Learn &amp; decide again. Open its algorithm."><rect class="node-border" x="105" y="735" width="230" height="124" rx="16" fill="#EDF8F3" stroke="#9AC9B5" stroke-width="1.8"></rect>
+<circle cx="133" cy="735" r="17" fill="#2454B8" stroke="#F7FAFD" stroke-width="4"></circle>
+<text x="133" y="740" font-size="13" fill="#FFF" font-weight="600" text-anchor="middle"><tspan x="133" dy="0">10</tspan></text>
+<text x="123" y="774" font-size="23" fill="#1D6D59" font-weight="600" text-anchor="start"><tspan x="123" dy="0">Learn &amp; decide</tspan><tspan x="123" dy="29.900000000000002">again</tspan></text>
+<text x="123" y="839" font-size="16" fill="#5B738A" font-weight="400" text-anchor="start"><tspan x="123" dy="0">2 modules →</tspan></text>
+</g>
+<g class="graph-node zoom-target support" data-node="flow-knowledge" data-graph-node="flow-knowledge" role="button" tabindex="0" aria-label="Knowledge &amp; history. Open its algorithm."><rect class="node-border" x="380" y="179" width="290" height="108" rx="20" fill="#F0F4F9" stroke="#C8D4E2" stroke-width="1.8"></rect>
+<text x="398" y="218" font-size="23" fill="#243F59" font-weight="600" text-anchor="start"><tspan x="398" dy="0">Knowledge &amp; history</tspan></text>
+<text x="398" y="267" font-size="16" fill="#5B738A" font-weight="400" text-anchor="start"><tspan x="398" dy="0">Facts • sources • history</tspan></text>
+</g>
+<g class="graph-node zoom-target support" data-node="flow-governance" data-graph-node="flow-governance" role="button" tabindex="0" aria-label="Governance. Open its algorithm."><rect class="node-border" x="1290" y="179" width="280" height="108" rx="20" fill="#F0F4F9" stroke="#C8D4E2" stroke-width="1.8"></rect>
+<text x="1308" y="218" font-size="23" fill="#243F59" font-weight="600" text-anchor="start"><tspan x="1308" dy="0">Governance</tspan></text>
+<text x="1308" y="267" font-size="16" fill="#5B738A" font-weight="400" text-anchor="start"><tspan x="1308" dy="0">Privacy • trust • authority</tspan></text>
+</g>
+<g class="graph-node zoom-target exception" data-node="K5" data-graph-node="K5" role="button" tabindex="0" aria-label="Repair / gather evidence. Open its algorithm."><rect class="node-border" x="720" y="179" width="270" height="108" rx="20" fill="#FFF6E8" stroke="#E3C38E" stroke-width="1.8"></rect>
+<text x="738" y="218" font-size="23" fill="#8B581F" font-weight="600" text-anchor="start"><tspan x="738" dy="0">Repair / gather</tspan><tspan x="738" dy="29.900000000000002">evidence</tspan></text>
+<text x="738" y="267" font-size="16" fill="#5B738A" font-weight="400" text-anchor="start"><tspan x="738" dy="0">Then rebuild the context</tspan></text>
+</g>
+<g class="graph-node zoom-target exception" data-node="flow-prepare" data-graph-node="flow-prepare" role="button" tabindex="0" aria-label="Revise &amp; request review. Open its algorithm."><rect class="node-border" x="1300" y="948" width="280" height="105" rx="20" fill="#FFF6E8" stroke="#E3C38E" stroke-width="1.8"></rect>
+<text x="1318" y="987" font-size="23" fill="#8B581F" font-weight="600" text-anchor="start"><tspan x="1318" dy="0">Revise &amp; request</tspan><tspan x="1318" dy="29.900000000000002">review</tspan></text>
+<text x="1318" y="1033" font-size="16" fill="#5B738A" font-weight="400" text-anchor="start"><tspan x="1318" dy="0">New version → back to 05</tspan></text>
+</g>
+<text x="105" y="1015" font-size="18" fill="#536E86" font-weight="400" text-anchor="start"><tspan x="105" dy="0">Solid arrows: main path Dashed: supporting controls Green: learning feedback</tspan></text>
+<text x="105" y="1050" font-size="18" fill="#536E86" font-weight="400" text-anchor="start"><tspan x="105" dy="0">All 30 modules and 180 detailed steps remain available inside the graph.</tspan></text></svg>

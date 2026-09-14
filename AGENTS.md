@@ -10,19 +10,16 @@ Agents are building:
 
 The system must improve measurable business outcomes while remaining honest, reversible, private, and auditable.
 
-## Mandatory reading order
+## Task context
 
-Before substantive work, read:
+Use the context relevant to the current decision, not a fixed reading sequence:
+- `OBJECTIVES.md` for product scope and priorities.
+- `STATE.md` when resuming work or depending on current implementation status.
+- `docs/INDEX.md` to locate unfamiliar subsystem documentation.
+- Relevant architecture and `experience/DECISIONS.md` for interfaces or constraints being changed.
+- Search `experience/LESSONS.md`, `experience/FAILURES.md`, and `experience/EXPERIMENTS.md` for the affected area when prior evidence may change the approach.
 
-1. `AGENTS.md`.
-2. `OBJECTIVES.md`.
-3. `STATE.md`.
-4. `docs/INDEX.md`.
-5. The architecture files relevant to the task.
-6. `experience/DECISIONS.md`.
-7. Relevant entries in `experience/LESSONS.md`, `experience/FAILURES.md`, and `experience/EXPERIMENTS.md`.
-
-Do not begin from an isolated prompt when the repository already records relevant context.
+Routine scoped edits do not require opening all of these files. Continue authorized implementation through appropriate verification and repair; existing privacy, spend, and production approval boundaries below remain in force.
 
 ## Source-of-truth hierarchy
 

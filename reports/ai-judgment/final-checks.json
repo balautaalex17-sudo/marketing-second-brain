@@ -1,0 +1,56 @@
+{
+  "checkedAt": "2026-09-14 10:47:44 UTC",
+  "scope": "Local candidate. Build uses loopback placeholder Supabase configuration and AI disabled. No live auth/model/execution proven.",
+  "checks": [
+    {
+      "name": "docs",
+      "exitCode": 0,
+      "output": "\n> marketing-second-brain@0.1.0 docs:check\n> node scripts/check-docs.mjs\n\nDocumentation validation passed for 40 required files.\n"
+    },
+    {
+      "name": "format",
+      "exitCode": 0,
+      "output": "\n> marketing-second-brain@0.1.0 format:check\n> prettier --check \"{app,components,lib,workers,tests,scripts}/**/*.{js,mjs,ts,tsx}\" \"*.{js,mjs,ts,json}\"\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "lint",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "name": "build",
+      "exitCode": 0,
+      "output": "✓ Compiled successfully in 4.6s\n  Running TypeScript ...\n  Finished TypeScript in 4.3s ...\n  Collecting page data using 15 workers ...\n  Generating static pages using 15 workers (0/28) ...\n  Generating static pages using 15 workers (7/28) \r\n  Generating static pages using 15 workers (14/28) \r\n  Generating static pages using 15 workers (21/28) \r\n✓ Generating static pages using 15 workers (28/28) in 631ms\n  Finalizing page optimization ...\n  Collecting build traces ...\n\nRoute (app)\n┌ ○ /\n├ ○ /_not-found\n├ ƒ /api/businesses/[businessId]/judgment\n├ ƒ /api/health\n├ ƒ /api/inngest\n├ ƒ /app\n├ ƒ /app/businesses\n├ ƒ /app/businesses/[businessId]\n├ ƒ /app/businesses/[businessId]/activity\n├ ƒ /app/businesses/[businessId]/brief\n├ ƒ /app/businesses/[businessId]/canary\n├ ƒ /app/businesses/[businessId]/diagnosis\n├ ƒ /app/businesses/[businessId]/execution\n├ ƒ /app/businesses/[businessId]/execution/ledger\n├ ƒ /app/businesses/[businessId]/experiments\n├ ƒ /app/businesses/[businessId]/export\n├ ƒ /app/businesses/[businessId]/measurement\n├ ƒ /app/businesses/[businessId]/memory\n├ ƒ /app/businesses/[businessId]/reviews\n├ ƒ /app/businesses/[businessId]/settings\n├ ƒ /app/businesses/new\n├ ƒ /app/knowledge/claims\n├ ƒ /app/knowledge/playbooks\n├ ƒ /app/knowledge/sources\n├ ƒ /auth/callback\n├ ƒ /dashboard\n├ ƒ /demo/fieldwork\n├ ○ /demo/fieldwork/activity\n├ ○ /demo/fieldwork/brain\n├ ○ /demo/fieldwork/brief\n├ ○ /demo/fieldwork/canary\n├ ƒ /demo/fieldwork/diagnosis\n├ ○ /demo/fieldwork/execution\n├ ƒ /demo/fieldwork/experiments\n├ ƒ /demo/fieldwork/measurement\n├ ○ /demo/fieldwork/reviews\n├ ○ /demo/fieldwork/settings\n├ ○ /execution\n├ ƒ /login\n├ ƒ /onboarding\n└ ƒ /signup\n\n\nƒ Proxy (Middleware)\n\n○  (Static)   prerendered as static content\nƒ  (Dynamic)  server-rendered on demand\n\n"
+    },
+    {
+      "name": "protected_diff",
+      "exitCode": 0,
+      "output": "warning: in the working copy of 'experience/DECISIONS.md', CRLF will be replaced by LF the next time Git touches it\nwarning: in the working copy of 'experience/EXPERIMENTS.md', CRLF will be replaced by LF the next time Git touches it\nwarning: in the working copy of 'experience/FAILURES.md', CRLF will be replaced by LF the next time Git touches it\nwarning: in the working copy of 'experience/LESSONS.md', CRLF will be replaced by LF the next time Git touches it\n"
+    }
+  ],
+  "fullRegression": {
+    "passed": 1049,
+    "skipped": 1,
+    "note": "Before final same-research-access comparison correction"
+  },
+  "finalAffectedTests": {
+    "passed": 65,
+    "skipped": 1
+  },
+  "disconnectedCapabilityProbe": {
+    "expectedExitCode": 1,
+    "outcome": "LIVE EVALUATION UNAVAILABLE before any inference dispatch; no fake provider fallback",
+    "artifact": "disconnected-capability-results.json"
+  },
+  "database": {
+    "passed": 20,
+    "migrations": 26,
+    "persistedExecutionVersions": 16,
+    "serverStopped": true
+  },
+  "renderedChecks": 6,
+  "liveModelCapability": "UNVERIFIED",
+  "hostedAuth": "UNVERIFIED",
+  "fullAuthenticatedBrowserFlow": "BLOCKED: automatic approval review rejected local app server startup with 'blocked by policy'",
+  "commitPushDeploymentPerformed": false
+}

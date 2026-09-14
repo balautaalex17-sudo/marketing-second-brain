@@ -1,0 +1,12 @@
+{
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/second-brain-deep-map.html",
+      "destination": "/index.html"
+    }
+  ]
+}

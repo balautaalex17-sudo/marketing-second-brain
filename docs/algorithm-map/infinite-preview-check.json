@@ -1,0 +1,148 @@
+{
+  "samples": [
+    {
+      "selected": null,
+      "camera": {
+        "x": 176.01243622448987,
+        "y": 58.33928571428578,
+        "k": 0.6449298469387754
+      },
+      "depth": "system",
+      "width": 1500,
+      "height": 884,
+      "counts": {
+        "width": 1780,
+        "height": 1120,
+        "moduleCount": 30,
+        "stepCount": 180,
+        "leafCount": 900,
+        "graphCount": 223
+      },
+      "revealed": [],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1780,
+        "h": 1120
+      }
+    },
+    {
+      "selected": "flow-measure",
+      "camera": {
+        "x": -4905.91307277628,
+        "y": -5011.5394204851755,
+        "k": 6.814353099730458
+      },
+      "depth": "stage",
+      "width": 1500,
+      "height": 884,
+      "counts": {
+        "width": 1780,
+        "height": 1120,
+        "moduleCount": 30,
+        "stepCount": 180,
+        "leafCount": 900,
+        "graphCount": 223
+      },
+      "revealed": [
+        "flow-measure"
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1780,
+        "h": 1120
+      }
+    },
+    {
+      "selected": "L3",
+      "camera": {
+        "x": -30819.124312299235,
+        "y": -27762.610779824983,
+        "k": 35.4719750396928
+      },
+      "depth": "module",
+      "width": 1500,
+      "height": 884,
+      "counts": {
+        "width": 1780,
+        "height": 1120,
+        "moduleCount": 30,
+        "stepCount": 180,
+        "leafCount": 900,
+        "graphCount": 223
+      },
+      "revealed": [
+        "flow-measure",
+        "L3"
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1780,
+        "h": 1120
+      }
+    },
+    {
+      "selected": "L3.1",
+      "camera": {
+        "x": -387758.3414673093,
+        "y": -343867.4506692745,
+        "k": 436.5781543346806
+      },
+      "depth": "step",
+      "width": 1500,
+      "height": 884,
+      "counts": {
+        "width": 1780,
+        "height": 1120,
+        "moduleCount": 30,
+        "stepCount": 180,
+        "leafCount": 900,
+        "graphCount": 223
+      },
+      "revealed": [
+        "flow-measure",
+        "L3",
+        "L3.1"
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1780,
+        "h": 1120
+      }
+    },
+    {
+      "selected": "L3.1.rule",
+      "camera": {
+        "x": -1245714.2622076173,
+        "y": -1103761.494260351,
+        "k": 1400.6882451571003
+      },
+      "depth": "rule",
+      "width": 1500,
+      "height": 884,
+      "counts": {
+        "width": 1780,
+        "height": 1120,
+        "moduleCount": 30,
+        "stepCount": 180,
+        "leafCount": 900,
+        "graphCount": 223
+      },
+      "revealed": [
+        "flow-measure",
+        "L3",
+        "L3.1"
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1780,
+        "h": 1120
+      }
+    }
+  ],
+  "errors": []
+}

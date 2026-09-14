@@ -1,0 +1,51 @@
+{
+  "checks": [
+    "Clicking an algorithm box does not enter it or move the camera",
+    "Actual wheel + drag events traverse system → stage → module → step → rule without selection calls",
+    "Deep vector zoom continues beyond the previous zoom limit",
+    "Current deep-zoom view exports valid vector SVG",
+    "Wheel zoom out reverses nested detail back to the full system",
+    "Graph DOM remains unchanged throughout wheel/pan navigation: one canvas, no scene replacement",
+    "All 223 graphs exist; all 180 steps have connected input/operation/check/yes/no paths; all 900 detail texts fit",
+    "Existing deep links and keyboard zoom work on the continuous canvas",
+    "Full SVG contains every nested graph with no duplicate element IDs",
+    "Phone layout stays within viewport; real two-touch pinch zooms the same nested canvas"
+  ],
+  "path": [
+    {
+      "id": "flow-measure",
+      "scale": 6.814353082893725,
+      "depth": "stage"
+    },
+    {
+      "id": "L3",
+      "scale": 35.47197517765442,
+      "depth": "module"
+    },
+    {
+      "id": "L3.1",
+      "scale": 436.57815660180916,
+      "depth": "step"
+    },
+    {
+      "id": "L3.1.rule",
+      "scale": 1400.6882310383337,
+      "depth": "rule"
+    }
+  ],
+  "coverage": {
+    "steps": 180,
+    "fields": 900,
+    "bad": [],
+    "textOverflow": [],
+    "graphs": 223
+  },
+  "fullSvg": {
+    "errors": 0,
+    "graphs": 222,
+    "leaves": 900,
+    "duplicateIds": 0
+  },
+  "errors": [],
+  "verifiedAt": "2026-09-10T19:22:08.892Z"
+}

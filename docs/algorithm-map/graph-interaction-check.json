@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "Click stage → module → step → individual rule",
+    "Up returns through every graph level",
+    "Shared-control hub returns to system",
+    "Research branch returns refreshed evidence to diagnosis",
+    "Existing #L3 link opens the new six-step graph",
+    "Keyboard Enter, Escape, and Home navigation",
+    "Wheel zoom stays anchored under the pointer",
+    "Dragging pans without selecting a node",
+    "Minimap follows the current graph bounds",
+    "Search reaches a step and Read retains implementation/source details",
+    "Current overview and detail export valid SVG files",
+    "Full-screen entry and exit",
+    "All 180 steps isolate correctly; all 900 rules retain text and center on selection",
+    "Phone layout, guided navigation, readable drawer, and pinch zoom"
+  ],
+  "coverage": {
+    "steps": 180,
+    "leaves": 900,
+    "bad": []
+  },
+  "errors": [],
+  "verifiedAt": "2026-09-10T18:42:42.287Z"
+}

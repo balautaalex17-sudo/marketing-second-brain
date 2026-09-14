@@ -1,5 +1,44 @@
 # Changelog
 
+## 2026-09-14: Publish all pending source to main
+
+- User authorized source publication of the pending Execution UI and AI judgment work, verification evidence and project instructions.
+- Added the complete standalone architecture atlas under `docs/algorithm-map`, including underlying definitions, current exports and dated design/verification history. Made repository source references portable and retained the atlas's separate build/gesture checks.
+- Excluded credentials, machine-specific Vercel linking files and server logs/PIDs. Source publication does not apply database migrations or authorize live model/advertising spend or graph deployment.
+
+## 2026-09-14: Local AI-led marketing judgment and reviewed learning slice
+
+- Added configured model diagnosis, competing mechanisms/opportunities, bounded research, candidate synthesis, strategic selection and semantic evidence review beside the unchanged deterministic baseline.
+- Connected selected work and descriptive learning to existing versioned reviews and persistence; added exact governed experiment composition, source-bound numerical tools, inference budgets, task leases, cancellation and stale-consent/source guards.
+- Added a compact Execution decision panel, independent capability-evaluation entry point and honest local graph definitions/statuses. Preserved the existing pending thread/filter UI changes.
+- Verified 1,049 full-suite tests, 65 final affected-path tests, 20 real disposable PostgreSQL checks, production build and static phone/desktop/bilingual graph rendering. Live inference and expert review remain pending; one live test was skipped. Full authenticated browser verification was blocked by automatic approval review rejecting local server startup. Nothing was committed, pushed or deployed. See `reports/ai-judgment/VERIFICATION.md`.
+
+## 2026-09-10: Simplify new work creation
+
+- Removed the ten-option Work type creation dropdown. Queue, Campaigns and Experiments open the existing thread composer through New thread, preserving the media lane and app filter and focusing the prompt.
+- Results and Reviews now focus on outcomes and approvals. Legacy draft import is available from Queue. The five optional thread templates and internal work types retain the existing versioning and approval rules.
+- Browser checks cover the new entry point on desktop and phone, failed saves, corrupt storage, template-backed creation and reloads.
+- Published and verified the updated preview: all 18 hosted browser checks, TypeScript, lint, formatting, documentation checks and builds passed. See `docs/operator-ui/BETA_DEPLOYMENT.md`.
+
+## 2026-09-10: Filter Execution by app
+
+- Added a shared Filter by app control to all Execution views, with normalized platform families, current plan/asset matching, URL persistence, clear-filter and empty-state behavior.
+- Preserved Organic/Paid scope and existing records. Added focused checks for platform aliases, version-bound matching, cross-view persistence, mobile Results and read-only filtering.
+- Published the app-filter preview after 36 targeted tests, 16 hosted browser checks, TypeScript, lint, formatting and local/cloud builds passed. Deployment identity: `docs/operator-ui/BETA_DEPLOYMENT.md`.
+
+## 2026-09-10: Organic and paid Execution threads
+
+- Added default thread navigation with Organic / Paid media lanes, expandable workflow steps, exact-record links, draft assets and audit history.
+- Added governed plan templates and app selection for video, campaigns, performance checks, research and content. Optional lane metadata preserves legacy records.
+- Added explicit progressive-text demo replay with pause/close, reduced-motion support and no execution side effects. Real agent generation and app statistics remain visibly unconnected.
+- Added projection and browser coverage for lane isolation, version-bound receipts, unknown stats, app persistence, keyboard disclosure, replay immutability and failed-save recovery. See `docs/operator-ui/EXECUTION_THREADS.md`.
+- Published the working-tree thread interface to a protected Vercel preview. Local/cloud builds, 983 unit tests, 13 local and 14 hosted browser checks passed; database/live-provider gates remain unchanged.
+
+## 2026-09-10: Publish the complete interface to a protected preview
+
+- Deployed the source already on main (`375125b`) to a Vercel preview in the dedicated beta project and supplied an expiring access link without changing deployment protection.
+- Cloud build/TypeScript and ten hosted checks passed: the synthetic Execution loop, storage safeguards, keyboard/version history, four viewport widths, routes, redirects, health and cabinet asset. No application changes or database migration were needed.
+
 ## 2026-09-09: Publish the complete reviewed Operator Desk source
 
 - User authorized committing and pushing the pending interface and connected Execution implementation to `main`, including its required Brain/Business/Overview components and assets.
@@ -13,6 +52,7 @@
 - Added domain/service/browser checks, legacy draft import, corrupt-storage protection, keyboard/history verification and four-width screenshots. Fixed existing formatting/lint issues and stale route-contract assertions discovered by the full checks.
 - Replayed the existing deterministic Professional Brain benchmark against the current dependency inputs without altering frozen rubrics or enabling model calls. The Product Brain check regenerated its implementation manifest for current source.
 - Recorded reconciliation, architecture, requirement matrix, verification evidence and remaining release steps in `docs/operator-ui/EXECUTION_WORKSPACE.md` and `reports/execution/VERIFICATION.md`. Local changes only; no publication.
+
 ## 2026-09-06: Hosted interface beta
 
 - Published all current interface changes to the dedicated `marketing-second-brain-beta` Vercel project, with the public root opening the Fieldwork demo.
@@ -25,6 +65,7 @@
 - Matched the surrounding pale page background with slate points and restrained selection highlights. Added a right column driven by existing reviews, learning and missing evidence.
 - Preserved camera position across record selection and Graph/List, removed selection-triggered server navigation, and retained touch/keyboard access. Full screen includes the record inspector and an exit available from List.
 - Recorded focused performance, interaction, responsive layout and touch verification. No live connector, production persistence or execution change.
+
 ## 2026-09-06: Interactive Brain knowledge graph
 
 - Mapped the existing demo business, evidence, review, activity, import, channel and metric records into a searchable graph with explicit, inspectable relationships.

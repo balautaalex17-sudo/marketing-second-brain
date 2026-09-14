@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-09-14T10:39:52.7755088Z",
+  "url": "https://second-brain-graph-delta.vercel.app/",
+  "status": 200,
+  "publishedSha256": "cfe80cb94f208495b583c0b5a217c042598eefaea30051df65c015400e7bec36",
+  "localSha256": "00562c93316d363895d1b7315aa85721d98e00aaa18ca4125a4f6556a4f391dd",
+  "previousPublishedSha256": "cfe80cb94f208495b583c0b5a217c042598eefaea30051df65c015400e7bec36",
+  "deployedUnchanged": true,
+  "localDiffers": true,
+  "localSource": "judgment-update.mjs and build-deep-map.mjs",
+  "publicationPerformed": false
+}

@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "name": "Click module reveals its algorithm",
+      "pass": true
+    },
+    {
+      "name": "Click step reveals input, rule, decision and outcomes",
+      "pass": true
+    },
+    {
+      "name": "Click individual rule zooms to its square",
+      "pass": true
+    },
+    {
+      "name": "Readable detail and source boundary retained",
+      "pass": true
+    },
+    {
+      "name": "Escape, Up and breadcrumbs restore parent views",
+      "pass": true
+    },
+    {
+      "name": "Wheel zoom keeps the pointed location fixed",
+      "pass": true
+    },
+    {
+      "name": "Dragging pans without accidentally opening a node",
+      "pass": true
+    },
+    {
+      "name": "Minimap repositions the viewport",
+      "pass": true
+    },
+    {
+      "name": "Search finds and opens an individual algorithm step",
+      "pass": true
+    },
+    {
+      "name": "Glossary explains technical terms",
+      "pass": true
+    },
+    {
+      "name": "Deep link survives reload",
+      "pass": true
+    },
+    {
+      "name": "Keyboard can enter a module",
+      "pass": true
+    },
+    {
+      "name": "Full-screen entry and exit work after their asynchronous transitions",
+      "pass": true
+    },
+    {
+      "name": "Full-detail vector SVG downloads",
+      "pass": true
+    },
+    {
+      "name": "Exported SVG parses and contains all 900 detail boxes",
+      "pass": true
+    },
+    {
+      "name": "Phone search opens readable step details without page overflow",
+      "pass": true
+    },
+    {
+      "name": "Two-finger touch pinch zooms the SVG camera",
+      "pass": true
+    },
+    {
+      "name": "All 900 detailed boxes retain their text inside the shape",
+      "pass": true
+    },
+    {
+      "name": "No desktop or mobile browser runtime errors",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "testCorrections": [
+    "Pointer anchor uses integer browser coordinates.",
+    "Full-screen assertion waits for fullscreenElement instead of testing immediately after click."
+  ]
+}

@@ -10,25 +10,33 @@ import {
   currentVersion,
   label,
   reviewTypes,
-  workTypes,
   conclusions,
   type Command,
   type ExecutionRecord,
   type Plan,
   type ReviewType,
-  type WorkType,
   type Result,
 } from "@/lib/execution/contracts";
 import { blockers, hasApproval, reviewTarget } from "@/lib/execution/workflow";
 import { blankPlan } from "@/lib/execution/demo";
 import { importLegacyDrafts, saveDemoCommand, useDemoExecution } from "@/lib/execution/storage";
+import {
+  executionLane,
+  laneLabel,
+  executionApps,
+  matchesExecutionApp,
+  appFilterQuery,
+  type ExecutionApp,
+  type MediaLane,
+} from "@/lib/execution/threads";
+import { ExecutionThreads } from "./threads";
 
 export type SaveExecution = (
   id: string,
   revision: number,
   command: Command,
 ) => Promise<{ record?: ExecutionRecord; error?: string }>;
-const views = ["queue", "campaigns", "experiments", "reviews", "results"] as const;
+const views = ["threads", "queue", "campaigns", "experiments", "reviews", "results"] as const;
 const sections = ["brief", "assets", "review", "run", "results"] as const;
 export function DemoExecutionWorkspace() {
   const { records, error } = useDemoExecution();
@@ -90,17 +98,30 @@ export function ExecutionWorkspace({
 }) {
   const params = useSearchParams();
   const router = useRouter();
-  const view = views.find((v) => v === params.get("view")) ?? "queue";
+  const view =
+    views.find((v) => v === params.get("view")) ?? (params.get("record") ? "queue" : "threads");
   const section = sections.find((v) => v === params.get("section")) ?? "brief";
-  const selected = records.find((r) => r.id === params.get("record"));
+  const requested = records.find((r) => r.id === params.get("record"));
+  const lane: MediaLane =
+    params.get("lane") === "paid"
+      ? "paid"
+      : params.get("lane") === "organic"
+        ? "organic"
+        : requested
+          ? executionLane(requested)
+          : "organic";
+  const laneRecords = records.filter((r) => executionLane(r) === lane);
+  const app: ExecutionApp =
+    executionApps.find((option) => option.id === params.get("app"))?.id ?? "all";
+  const appRecords = laneRecords.filter((record) => matchesExecutionApp(record, app));
+  const selected = appRecords.find((r) => r.id === params.get("record"));
   const [query, setQuery] = useState("");
-  const [type, setType] = useState<WorkType>("operational_verification");
   const [feedback, setFeedback] = useState("");
   const [busy, setBusy] = useState(false);
   const href = (record: ExecutionRecord, tab = "brief") =>
-    `${base}/execution?view=${view}&record=${record.id}&section=${tab}`;
+    `${base}/execution?view=${view}&lane=${executionLane(record)}&record=${record.id}&section=${tab}${matchesExecutionApp(record, app) ? appFilterQuery(app) : ""}`;
   async function dispatch(command: Command, record: ExecutionRecord | null | undefined = selected) {
-    if (busy || readOnly || error) return;
+    if (busy || readOnly || error) return false;
     setBusy(true);
     setFeedback("");
     try {
@@ -110,17 +131,19 @@ export function ExecutionWorkspace({
         throw new Error(result.error ?? "The change was not saved.");
       setFeedback(`Saved. ${result.record.events.at(-1)?.detail ?? ""}`);
       if (!record) router.push(href(result.record));
+      return true;
     } catch (failure) {
       setFeedback(
         failure instanceof Error
           ? failure.message
           : "The change could not be saved. Reload and try again.",
       );
+      return false;
     } finally {
       setBusy(false);
     }
   }
-  const filtered = records.filter((r) => {
+  const filtered = appRecords.filter((r) => {
     if (!currentVersion(r).plan.title.toLowerCase().includes(query.toLowerCase())) return false;
     if (view === "campaigns") return r.workType === "campaign";
     if (view === "experiments")
@@ -145,27 +168,77 @@ export function ExecutionWorkspace({
       : "Operator-linked evidence; confirm authority in Business and Measurement.",
   }));
   return (
-    <div className="ex-workspace">
+    <div className={`ex-workspace${view === "threads" ? " ex-thread-mode" : ""}`}>
       <PageHeader
         title="Execution"
-        description="Plan the work. Review the exact version. Record what happened and what it means."
+        description="Direct the work. Follow every step. Learn from the outcome."
         meta={
           <StatusBadge tone={demo ? "info" : "neutral"}>
             {demo ? "Local simulation · no real spend" : "Business records · guided work"}
           </StatusBadge>
         }
       />
-      <nav className="op-tabs ex-views" aria-label="Execution views">
-        {views.map((v) => (
+      <nav className="xt-lanes" aria-label="Execution media">
+        {(["organic", "paid"] as const).map((value) => (
           <Link
-            key={v}
-            href={`${base}/execution?view=${v}`}
-            aria-current={view === v ? "page" : undefined}
+            key={value}
+            href={`${base}/execution?view=${view}&lane=${value}${appFilterQuery(app)}`}
+            aria-current={lane === value ? "page" : undefined}
           >
-            {label(v)}
+            {laneLabel(value)}
+            <span>{records.filter((r) => executionLane(r) === value).length}</span>
           </Link>
         ))}
       </nav>
+      <div className="ex-view-controls">
+        <nav className="op-tabs ex-views" aria-label="Execution views">
+          {views.map((v) => (
+            <Link
+              key={v}
+              href={`${base}/execution?view=${v}&lane=${lane}${appFilterQuery(app)}`}
+              aria-current={view === v ? "page" : undefined}
+            >
+              {label(v)}
+            </Link>
+          ))}
+        </nav>
+        <div className="ex-app-filter">
+          <label>
+            Filter by app
+            <select
+              value={app}
+              onChange={(event) =>
+                router.push(
+                  `${base}/execution?view=${view}&lane=${lane}${appFilterQuery(event.target.value as ExecutionApp)}`,
+                  { scroll: false },
+                )
+              }
+            >
+              <option value="all">All apps</option>
+              {executionApps.map((option) => (
+                <option key={option.id} value={option.id}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          {app !== "all" && (
+            <Link
+              href={`${base}/execution?view=${view}&lane=${lane}`}
+              className="xt-text-button"
+              scroll={false}
+            >
+              Clear app filter
+            </Link>
+          )}
+        </div>
+      </div>
+      {app !== "all" && !appRecords.length && (
+        <p className="ex-filter-empty">
+          No work is planned for {executionApps.find((option) => option.id === app)?.label} in{" "}
+          {laneLabel(lane)}.
+        </p>
+      )}
       {view === "reviews" && (
         <p>
           <Link href={`${base}/reviews`}>Open Business evidence review inbox →</Link>
@@ -188,11 +261,34 @@ export function ExecutionWorkspace({
       <p className="ex-feedback" role="status" aria-live="polite">
         {busy ? "Saving…" : feedback}
       </p>
-      {selected ? (
+      {view === "threads" ? (
+        <>
+          {params.get("record") && !selected && (
+            <p role="alert">
+              That thread is not available in this business with the selected filters.
+            </p>
+          )}
+          <ExecutionThreads
+            key={`${lane}:${params.get("compose") === "1"}`}
+            initiallyComposing={params.get("compose") === "1"}
+            records={appRecords}
+            app={app}
+            selected={selected}
+            lane={lane}
+            base={base}
+            demo={demo}
+            disabled={busy || readOnly || !!error}
+            create={(command) => dispatch(command, null)}
+          />
+        </>
+      ) : selected ? (
         <EvidenceInspector evidence={evidence}>
           <div className="ex-record-head">
             <div>
-              <Link href={`${base}/execution?view=${view}`} className="op-text-link">
+              <Link
+                href={`${base}/execution?view=${view}&lane=${lane}${appFilterQuery(app)}`}
+                className="op-text-link"
+              >
                 ← {label(view)}
               </Link>
               <h2>{currentVersion(selected).plan.title}</h2>
@@ -223,7 +319,9 @@ export function ExecutionWorkspace({
               records={records}
               base={base}
               section={section}
-              dispatch={dispatch}
+              dispatch={async (command, record) => {
+                await dispatch(command, record);
+              }}
               demo={demo}
             />
           </fieldset>
@@ -242,39 +340,19 @@ export function ExecutionWorkspace({
                 placeholder="Search titles"
               />
             </label>
-            <div className="ex-create">
-              <label>
-                Work type
-                <select value={type} onChange={(e) => setType(e.target.value as WorkType)}>
-                  {workTypes.map((t) => (
-                    <option key={t} value={t}>
-                      {label(t)}
-                    </option>
-                  ))}
-                </select>
-              </label>
+            {view !== "results" && view !== "reviews" && (
               <button
                 className="op-button"
                 disabled={busy || readOnly || !!error}
                 onClick={() =>
-                  dispatch({
-                    type: "create",
-                    workType: type,
-                    plan: {
-                      ...blankPlan(demo ? "demo" : "authenticated"),
-                      methodology:
-                        type === "research_study"
-                          ? "qualitative"
-                          : type === "experiment" || type === "campaign"
-                            ? "exploratory"
-                            : "operational_check",
-                    },
-                  })
+                  router.push(
+                    `${base}/execution?view=threads&lane=${lane}&compose=1${appFilterQuery(app)}`,
+                  )
                 }
               >
-                New work
+                New thread
               </button>
-            </div>
+            )}
           </div>
           <div className="ex-list" role="list" aria-label={`${label(view)} records`}>
             <div className="ex-list-labels" aria-hidden="true">
@@ -346,7 +424,9 @@ export function ExecutionWorkspace({
                 <p>
                   {view === "results"
                     ? "Finish a reviewed work item to record observations, costs, interpretation, and the next decision."
-                    : "These views share the same records. Create work or open another view to continue."}
+                    : view === "reviews"
+                      ? "Open a thread and request a review. Pending reviews will appear here."
+                      : "Start a new thread or open another view to continue."}
                 </p>
               </div>
             )}
@@ -356,9 +436,10 @@ export function ExecutionWorkspace({
               ? "Fieldwork execution scenario · September 2026 · EUR · synthetic local records. Separate from August business records and marketing-reference charts."
               : "Only records returned for the current business and role. Outcomes entered here are operator reports, not verified provider measurements."}
           </p>
-          {demo && (
+          {demo && view === "queue" && (
             <button
               className="op-text-link"
+              disabled={busy || readOnly || !!error}
               onClick={async () => {
                 try {
                   setFeedback(

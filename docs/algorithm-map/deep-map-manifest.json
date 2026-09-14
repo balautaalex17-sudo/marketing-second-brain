@@ -1,0 +1,250 @@
+{
+  "moduleCount": 30,
+  "stepCount": 180,
+  "leafCount": 900,
+  "recipeCount": 180,
+  "recipeNodeCount": 1080,
+  "consensusStepCount": 0,
+  "width": 1240,
+  "height": 3630,
+  "graphCount": 393,
+  "nodeCount": 2192,
+  "processOrder": [
+    {
+      "id": "D1",
+      "title": "Set the goal",
+      "romanian": "Stabilește obiectivul",
+      "number": 0
+    },
+    {
+      "id": "D2",
+      "title": "Find relevant knowledge",
+      "romanian": "Găsește cunoștințele relevante",
+      "number": 1
+    },
+    {
+      "id": "D3",
+      "title": "Build the evidence bundle",
+      "romanian": "Construiește pachetul de dovezi",
+      "number": 2
+    },
+    {
+      "id": "D4",
+      "title": "Diagnose problems and opportunities",
+      "romanian": "Diagnostichează probleme și oportunități",
+      "number": 3
+    },
+    {
+      "id": "K5",
+      "title": "Research missing evidence",
+      "romanian": "Cercetează dovezile lipsă",
+      "number": 4
+    },
+    {
+      "id": "D5",
+      "title": "Synthesize candidate work",
+      "romanian": "Construiește opțiuni de lucru",
+      "number": 5
+    },
+    {
+      "id": "D6",
+      "title": "Select strategically and verify",
+      "romanian": "Selectează strategic și verifică",
+      "number": 6
+    },
+    {
+      "id": "E1",
+      "title": "Design the experiment",
+      "romanian": "Proiectează experimentul",
+      "number": 7
+    },
+    {
+      "id": "E2",
+      "title": "Create the assets",
+      "romanian": "Creează materialele",
+      "number": 8
+    },
+    {
+      "id": "E3",
+      "title": "Approve the exact version",
+      "romanian": "Aprobă versiunea exactă",
+      "number": 9
+    },
+    {
+      "id": "E4",
+      "title": "Authorize the budget",
+      "romanian": "Autorizează bugetul",
+      "number": 10
+    },
+    {
+      "id": "E5",
+      "title": "Dispatch and confirm",
+      "romanian": "Trimite și confirmă",
+      "number": 11
+    },
+    {
+      "id": "E6",
+      "title": "Monitor and verify stops",
+      "romanian": "Monitorizează și verifică oprirea",
+      "number": 12
+    },
+    {
+      "id": "L1",
+      "title": "Collect measurements",
+      "romanian": "Colectează măsurătorile",
+      "number": 13
+    },
+    {
+      "id": "L2",
+      "title": "Normalize events and money",
+      "romanian": "Normalizează evenimentele și banii",
+      "number": 14
+    },
+    {
+      "id": "L3",
+      "title": "Check and freeze the evidence",
+      "romanian": "Verifică și fixează dovezile",
+      "number": 15
+    },
+    {
+      "id": "L4",
+      "title": "Interpret the results",
+      "romanian": "Interpretează rezultatele",
+      "number": 16
+    },
+    {
+      "id": "L5",
+      "title": "Propose a lesson",
+      "romanian": "Propune o lecție",
+      "number": 17
+    },
+    {
+      "id": "L6",
+      "title": "Choose the next cycle",
+      "romanian": "Alege ciclul următor",
+      "number": 18
+    },
+    {
+      "id": "K1",
+      "title": "Collect source material",
+      "romanian": "Colectează materialele sursă",
+      "number": 19
+    },
+    {
+      "id": "K2",
+      "title": "Build reusable playbooks",
+      "romanian": "Construiește proceduri reutilizabile",
+      "number": 20
+    },
+    {
+      "id": "K3",
+      "title": "Add industry context",
+      "romanian": "Adaugă contextul industriei",
+      "number": 21
+    },
+    {
+      "id": "K4",
+      "title": "Maintain business knowledge",
+      "romanian": "Menține cunoștințele afacerii",
+      "number": 22
+    },
+    {
+      "id": "K6",
+      "title": "Keep decision and test history",
+      "romanian": "Păstrează istoricul deciziilor și testelor",
+      "number": 23
+    },
+    {
+      "id": "G1",
+      "title": "Verify business facts",
+      "romanian": "Verifică faptele afacerii",
+      "number": 24
+    },
+    {
+      "id": "G2",
+      "title": "Validate local lessons",
+      "romanian": "Validează lecțiile locale",
+      "number": 25
+    },
+    {
+      "id": "G3",
+      "title": "Share approved learning",
+      "romanian": "Distribuie învățarea aprobată",
+      "number": 26
+    },
+    {
+      "id": "G4",
+      "title": "Resolve conflicts and stale knowledge",
+      "romanian": "Rezolvă contradicțiile și informațiile depășite",
+      "number": 27
+    },
+    {
+      "id": "G5",
+      "title": "Evaluate system changes",
+      "romanian": "Evaluează schimbările sistemului",
+      "number": 28
+    },
+    {
+      "id": "G6",
+      "title": "Control access and keep an audit trail",
+      "romanian": "Controlează accesul și păstrează istoricul verificabil",
+      "number": 29
+    }
+  ],
+  "sourceFiles": [
+    "docs/15_KNOWLEDGE_SOURCES_AND_INGESTION.md",
+    "docs/21_KNOWLEDGE_INGESTION_POLICY.md",
+    "docs/02_PROFESSIONAL_MARKETING_CORE.md",
+    "docs/01_SECOND_BRAIN_ARCHITECTURE.md",
+    "docs/05_PRIVATE_PRODUCT_BRAIN.md",
+    "lib/product-brain/canonical-context-packet.ts",
+    "prompts/RESEARCH_AGENT.md",
+    "lib/ai-judgment/runner.ts",
+    "lib/ai-judgment/server.ts",
+    "docs/ai-judgment/RUNTIME.md",
+    "lib/closed-loop/v1/server.ts",
+    "lib/experiment-ledger/v0/experiment.ts",
+    "lib/execution/workflow.ts",
+    "prompts/GROWTH_ORCHESTRATOR.md",
+    "lib/memory/context-builder.ts",
+    "lib/memory/filtering.ts",
+    "lib/memory/ranking.ts",
+    "lib/decision-context/v0/builder.ts",
+    "lib/decision-context/v0/quality.ts",
+    "lib/decision-context/v0/integrity.ts",
+    "docs/07_PRODUCT_AND_GROWTH_DIAGNOSIS.md",
+    "lib/growth-diagnostician/v0/engine.ts",
+    "lib/growth-diagnostician/v0/rules.ts",
+    "docs/04_EXPERIMENTATION_AND_CAUSAL_LEARNING.md",
+    "lib/experiment-planner/v0/contracts.ts",
+    "lib/experiment-planner/v2/planner.ts",
+    "lib/experiment-planner/v2/contracts.ts",
+    "lib/execution/contracts.ts",
+    "docs/06_MARKETING_EXECUTION_ENGINE.md",
+    "docs/operator-ui/EXECUTION_THREADS.md",
+    "lib/paid-ads-canary/v0/spend-governor.ts",
+    "lib/paid-ads-canary/v0/approval.ts",
+    "lib/paid-ads-canary/v0/executor.ts",
+    "lib/paid-ads-canary/v0/state-machine.ts",
+    "lib/paid-ads-canary/v0/monitoring.ts",
+    "lib/measurement/manual-adapter.ts",
+    "lib/measurement/connectors/contracts.ts",
+    "docs/measurement/connectors/CONNECTOR_CONTRACT.md",
+    "docs/25_MEASUREMENT_M0.md",
+    "lib/measurement/contracts.ts",
+    "lib/measurement/quality.ts",
+    "lib/measurement/snapshot.ts",
+    "docs/operator-ui/EXECUTION_WORKSPACE.md",
+    "schemas/MEMORY_STATES.md",
+    "lib/memory/transition-matrix.ts",
+    "docs/12_PRIVACY_LEGAL_AND_GOVERNANCE.md",
+    "docs/03_MEMORY_ARCHITECTURE.md",
+    "AGENTS.md",
+    "docs/11_EVALUATION_AND_VALIDATION.md",
+    "docs/08_TECHNICAL_ARCHITECTURE.md",
+    "docs/17_SECURITY_AND_ACCESS_MODEL.md"
+  ],
+  "aiStatus": "LOCAL_SLICE_IMPLEMENTED_LIVE_MODEL_PENDING",
+  "designDecision": "design-proposals/decision.md",
+  "generatedAt": "2026-09-14T11:08:25.510Z"
+}

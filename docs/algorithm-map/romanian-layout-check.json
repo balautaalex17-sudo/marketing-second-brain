@@ -1,0 +1,9 @@
+{
+  "modules": 30,
+  "steps": 180,
+  "fields": 900,
+  "graphs": 223,
+  "bad": [],
+  "overflow": [],
+  "labelCollisions": []
+}
