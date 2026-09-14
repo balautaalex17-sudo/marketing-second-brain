@@ -1,0 +1,104 @@
+{
+  "packagedAt": "2026-09-14T11:21:35.017Z",
+  "sourceDataSha256": "c938b9ea1fc80583466414f6ff13be2c91b9e14d089f800a42e6a2923ca88dbe",
+  "reconstruction": "exact",
+  "encodedUploadBytes": 1048996,
+  "files": [
+    {
+      "file": "index.html.gz",
+      "bytes": 124862,
+      "sha256": "82dceab742a9cb6c0aa013ce80361454ebcc6a754a1f02baffd405e498862ad2",
+      "uncompressedFile": "index.html",
+      "uncompressedSha256": "240d9dc835894de725dcecf31a4ae6b4ac08a9a3d4d81bcdf4472ae6108cc87b"
+    },
+    {
+      "file": "atlas-data-01.js.gz",
+      "bytes": 93625,
+      "sha256": "568b6b4186ff0d8a218bbf4ba0f5fe7cb327bce7b20e9c76e9f4183272fdc234",
+      "uncompressedFile": "atlas-data-01.js",
+      "uncompressedSha256": "22b46e772161e7db374cb80972150d55c98d1aced24af91a258d1efb01cde4bf"
+    },
+    {
+      "file": "atlas-data-02.js.gz",
+      "bytes": 144009,
+      "sha256": "78576eb854345e2e84a586a947d71ef90616f28cfe9068653ffc2f6d4b55aea2",
+      "uncompressedFile": "atlas-data-02.js",
+      "uncompressedSha256": "a25900238b98f12786fbdc5c94a59c889b98bc31cd1c7f6376477284f537ab0b"
+    },
+    {
+      "file": "atlas-data-03.js.gz",
+      "bytes": 52869,
+      "sha256": "26bb489757afec564562789d8d170b79698da127aab5facd57bf2e486776a32d",
+      "uncompressedFile": "atlas-data-03.js",
+      "uncompressedSha256": "d66060f3f3c3269ed496671151eac0cb6e516ce43b2f25d4bc8b6e5011cbefb8"
+    },
+    {
+      "file": "atlas-data-04.js.gz",
+      "bytes": 36225,
+      "sha256": "9df6e022cb786f38b28d3ec2ccfbd7ea00a1c760f7a50ce9c316c53aff4b586c",
+      "uncompressedFile": "atlas-data-04.js",
+      "uncompressedSha256": "8cfe38261c72b140252819aab31a3c789cb6e343605fae47aa399e439603265c"
+    },
+    {
+      "file": "atlas-data-05.js.gz",
+      "bytes": 37657,
+      "sha256": "cccf63d4de77ec4ebd770eba61919b4fa45a1914dedd4f5e855e8dfbfb12286c",
+      "uncompressedFile": "atlas-data-05.js",
+      "uncompressedSha256": "1d04deb1e3c9499713de4c0ed72b92d33b74efa3e006d13ae4e8ad6b1d7e8a86"
+    },
+    {
+      "file": "atlas-data-06.js.gz",
+      "bytes": 38349,
+      "sha256": "fd42b1aec29780a532cc75502698cd5f7a0b626ffb564546e2a7273e118ecdfa",
+      "uncompressedFile": "atlas-data-06.js",
+      "uncompressedSha256": "3d2847adf29eadb0b26f4223c61f1daa8e47b19deabdf6f03a0ca8a08b42e507"
+    },
+    {
+      "file": "atlas-data-07.js.gz",
+      "bytes": 4974,
+      "sha256": "e881a3dd5a8aaf0c03f07d80eca8ff5b05b9ed3e49edabdeff58858d001fdf71",
+      "uncompressedFile": "atlas-data-07.js",
+      "uncompressedSha256": "9bd5e9f9c2def50ab8739be42383e2c8ce8949c7c79c3cd322e2c19e2727c762"
+    },
+    {
+      "file": "second-brain-deep-map.svg.gz",
+      "bytes": 112125,
+      "sha256": "6c5e6794ba9d99a92405673f05955c733bee55de3836bff12fe0f54258783194",
+      "uncompressedFile": "second-brain-deep-map.svg",
+      "uncompressedSha256": "d1b7f4ad7b3828cc6673fac9d17ca93abb81c7c782cc92c5c9b0d0b3da59b7ef"
+    },
+    {
+      "file": "second-brain-deep-map.ro.svg.gz",
+      "bytes": 119439,
+      "sha256": "6e80033042f676a1bebdcc4ceb4f7a1d8efa5fd2c3a268037a09a3eed5338062",
+      "uncompressedFile": "second-brain-deep-map.ro.svg",
+      "uncompressedSha256": "ba053b9ff47c9fef1bc8266fbb278aa09d20508cfc1648c63f8db93bc8f0ce75"
+    },
+    {
+      "file": "second-brain-graph.svg.gz",
+      "bytes": 3570,
+      "sha256": "1caf6d34b789b09e2b2deee962bbc32a2fdecd37906a21f3e7dd177c29c025fb",
+      "uncompressedFile": "second-brain-graph.svg",
+      "uncompressedSha256": "5c0eea3eb1eff58de36137d1e4683daba2848959945e9998e154c49c199075e5"
+    },
+    {
+      "file": "SYSTEM-PROCESSES.md.gz",
+      "bytes": 5068,
+      "sha256": "54e7e6ddac5e9a52169e7c42a6d4e5430a629a3f56c6ed40c51e6ae3ce39f1cf",
+      "uncompressedFile": "SYSTEM-PROCESSES.md",
+      "uncompressedSha256": "29338d521805550c1bc577de30aa324693a8589da4d483f847cd984c63afb2c7"
+    },
+    {
+      "file": "EXECUTION-PROCESSES.md.gz",
+      "bytes": 1297,
+      "sha256": "2fc194b18f70dbe68d5f4ea17e56703657b859e654d77193880b8304019a4ebc",
+      "uncompressedFile": "EXECUTION-PROCESSES.md",
+      "uncompressedSha256": "affb9d4280a9746a9e8be2fae1c44401d686e8b8242aa46c84f25c988f3e20a0"
+    },
+    {
+      "file": "vercel.json",
+      "bytes": 12669,
+      "sha256": "bad80a41f7592dae0485b64aff9e42038cd5af0af75685cd85717442af6fb1a0"
+    }
+  ]
+}

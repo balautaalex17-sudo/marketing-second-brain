@@ -1,0 +1,15 @@
+{
+  "url": "https://second-brain-graph-day5fv134-nexuswork.vercel.app/",
+  "sourceDataSha256": "c938b9ea1fc80583466414f6ff13be2c91b9e14d089f800a42e6a2923ca88dbe",
+  "checks": [
+    "1440px English: exact graph data, strategic selection, status, navigation and no horizontal overflow",
+    "1440px Romanian: matching responsibilities and implementation status",
+    "390px English: exact graph data, strategic selection, status, navigation and no horizontal overflow",
+    "390px Romanian: matching responsibilities and implementation status"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "startedAt": "2026-09-14T11:23:32.272Z",
+  "status": "passed",
+  "completedAt": "2026-09-14T11:23:38.210Z"
+}

@@ -1,0 +1,54 @@
+{
+  "teamId": "team_EHpyc3l1lFc3onfRiBCuYjyC",
+  "projectId": "prj_HndFodSclAz7xFKgshpaY6gliJXy",
+  "projectName": "second-brain-graph",
+  "createdAt": "2026-09-11T17:22:19.564Z",
+  "state": "READY",
+  "files": [
+    {
+      "file": "index.html",
+      "sha": "c2f4adbc6776579b86f589f856b52b522bea259f",
+      "size": 6972735
+    },
+    {
+      "file": "second-brain-deep-map.svg",
+      "sha": "76202c75081e0571989f1f6d705809c31e0e5b49",
+      "size": 2365299
+    },
+    {
+      "file": "second-brain-deep-map.ro.svg",
+      "sha": "c9ef439fc83ad7cf61b9809197fd05e159f027c1",
+      "size": 2435302
+    },
+    {
+      "file": "second-brain-graph.svg",
+      "sha": "4dcbbb6d7e7d69b38e331fec90ed74e83677ef62",
+      "size": 26370
+    },
+    {
+      "file": "SYSTEM-PROCESSES.md",
+      "sha": "237bc4198f9b45cc853651af0a3df2150e4e0617",
+      "size": 17463
+    },
+    {
+      "file": "EXECUTION-PROCESSES.md",
+      "sha": "0df90a01ac9a0b726ad9b9f1a8227fc76597aaa0",
+      "size": 3092
+    },
+    {
+      "file": "vercel.json",
+      "sha": "3f3d8dceb1b45ad6dcf3776d18ce6b505d8ad136",
+      "size": 210
+    }
+  ],
+  "deploymentId": "dpl_EDXpogFqo2GKEzeKdrLpaq6xbosg",
+  "url": "https://second-brain-graph-alu7q28or-nexuswork.vercel.app",
+  "aliases": [
+    "second-brain-graph-delta.vercel.app",
+    "second-brain-graph-nexuswork.vercel.app"
+  ],
+  "checkedAt": "2026-09-11T17:22:31.147Z",
+  "publicUrl": "https://second-brain-graph-delta.vercel.app",
+  "publicVerifiedAt": "2026-09-11T17:22:52.3229271Z",
+  "publicFilesVerified": 6
+}

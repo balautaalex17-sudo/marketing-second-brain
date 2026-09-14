@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-09-14: Publish the updated public architecture graph
+
+- Published the current judgment responsibilities and honest implementation statuses to the existing public graph URL, deployment `dpl_Ct9PCne3ubZGQNRm9FWXkb3QDk2B`, READY.
+- Added reproducible static packaging for the connector's upload limits: split embedded graph data, gzip resources, explicit decoding headers and preserved URL routes. Exact reconstruction and decompression checks pass.
+- Verified preview and production on desktop/phone in both languages, all 13 decoded assets and the legacy HTML alias. No browser errors or failed requests. Deployment and browser evidence are recorded in `docs/algorithm-map`.
+
 ## 2026-09-14: Publish all pending source to main
 
 - User authorized source publication of the pending Execution UI and AI judgment work, verification evidence and project instructions.
