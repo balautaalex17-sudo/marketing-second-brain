@@ -1,9 +1,12 @@
 "use client";
+import { CreativeControls } from "./creative-controls";
+import { OutcomeImport } from "./outcome-import";
+import { qualityChecks } from "@/lib/creative/contracts";
 
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { EvidenceInspector, EvidenceLink } from "../evidence-inspector";
 import { PageHeader, StatusBadge, ReviewDiff, BlockerPanel } from "../primitives";
 import {
@@ -65,13 +68,18 @@ export function AuthenticatedExecutionWorkspace({
   error: string | null;
   readOnly?: boolean;
 }) {
-  const [records, setRecords] = useState(initialRecords);
+  const [updates, setRecords] = useState<ExecutionRecord[]>([]);
+  const latest = new Map(initialRecords.map((record) => [record.id, record]));
+  for (const record of updates)
+    if ((latest.get(record.id)?.revision ?? -1) < record.revision) latest.set(record.id, record);
+  const records = [...latest.values()];
   return (
     <ExecutionWorkspace
       records={records}
       base={base}
       error={error}
       readOnly={readOnly}
+      embedded
       save={async (id, revision, command) => {
         const result = await save(id, revision, command);
         if (result.record)
@@ -88,6 +96,7 @@ export function ExecutionWorkspace({
   demo = false,
   error,
   readOnly = false,
+  embedded = false,
 }: {
   records: ExecutionRecord[];
   base: string;
@@ -95,6 +104,7 @@ export function ExecutionWorkspace({
   demo?: boolean;
   error: string | null;
   readOnly?: boolean;
+  embedded?: boolean;
 }) {
   const params = useSearchParams();
   const router = useRouter();
@@ -167,17 +177,8 @@ export function ExecutionWorkspace({
       ? "Synthetic evidence for this scenario; no measured causal effect."
       : "Operator-linked evidence; confirm authority in Business and Measurement.",
   }));
-  return (
-    <div className={`ex-workspace${view === "threads" ? " ex-thread-mode" : ""}`}>
-      <PageHeader
-        title="Execution"
-        description="Direct the work. Follow every step. Learn from the outcome."
-        meta={
-          <StatusBadge tone={demo ? "info" : "neutral"}>
-            {demo ? "Local simulation · no real spend" : "Business records · guided work"}
-          </StatusBadge>
-        }
-      />
+  const browseControls = (
+    <>
       <nav className="xt-lanes" aria-label="Execution media">
         {(["organic", "paid"] as const).map((value) => (
           <Link
@@ -233,6 +234,33 @@ export function ExecutionWorkspace({
           )}
         </div>
       </div>
+    </>
+  );
+  return (
+    <div
+      className={`ex-workspace${view === "threads" ? " ex-thread-mode" : ""}${embedded && selected ? " ex-record-mode" : ""}`}
+    >
+      {embedded ? (
+        !selected && <h2 className="kw-work-heading">Work</h2>
+      ) : (
+        <PageHeader
+          title="Execution"
+          description="Direct the work. Follow every step. Learn from the outcome."
+          meta={
+            <StatusBadge tone={demo ? "info" : "neutral"}>
+              {demo ? "Local simulation · no real spend" : "Business records · guided work"}
+            </StatusBadge>
+          }
+        />
+      )}
+      {embedded && selected ? (
+        <details className="ex-browse-controls">
+          <summary>Browse work · {laneLabel(lane)}</summary>
+          {browseControls}
+        </details>
+      ) : (
+        browseControls
+      )}
       {app !== "all" && !appRecords.length && (
         <p className="ex-filter-empty">
           No work is planned for {executionApps.find((option) => option.id === app)?.label} in{" "}
@@ -459,6 +487,106 @@ export function ExecutionWorkspace({
   );
 }
 
+export function WorkflowExecutionPanel({
+  record,
+  records,
+  base,
+  section,
+  save,
+  readOnly,
+  error,
+  onRecordChange,
+}: {
+  record: ExecutionRecord;
+  records: ExecutionRecord[];
+  base: string;
+  section: "brief" | "assets" | "review" | "run" | "results";
+  save: SaveExecution;
+  readOnly: boolean;
+  error: string | null;
+  onRecordChange: (record: ExecutionRecord) => void;
+}) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [feedback, setFeedback] = useState("");
+  const version = currentVersion(record);
+  const saveLock = useRef(false);
+  const evidence = version.plan.evidence.map((item) => ({
+    ...item,
+    kind: "Source" as const,
+    excerpt: item.detail,
+    limitation: "Operator-linked evidence; confirm authority in Business and Measurement.",
+  }));
+
+  async function dispatch(command: Command, target: ExecutionRecord | null = record) {
+    if (saveLock.current || readOnly || error) return;
+    saveLock.current = true;
+    setBusy(true);
+    setFeedback("");
+    try {
+      const id = target?.id ?? crypto.randomUUID();
+      const result = await save(id, target?.revision ?? 0, command);
+      if (result.error || !result.record)
+        throw new Error(result.error ?? "The change was not saved.");
+      const saved = result.record;
+      if (target) {
+        onRecordChange(saved);
+        setFeedback(`Saved. ${saved.events.at(-1)?.detail ?? ""}`);
+      } else {
+        setFeedback("New work saved. Opening the saved execution record.");
+        router.push(
+          `${base}/execution?view=queue&lane=${executionLane(saved)}&record=${saved.id}&section=${section}`,
+        );
+      }
+    } catch (failure) {
+      setFeedback(
+        failure instanceof Error
+          ? failure.message
+          : "The change could not be saved. Reload and try again.",
+      );
+    } finally {
+      saveLock.current = false;
+      setBusy(false);
+    }
+  }
+
+  return (
+    <EvidenceInspector evidence={evidence}>
+      <section className="ex-workflow-panel wf-execution" aria-label="Current execution work">
+        <header className="ex-record-head">
+          <div>
+            <span className="xt-muted">Guided work · {label(record.workType)}</span>
+            <h2>{version.plan.title}</h2>
+            <p>
+              Version {version.number} · {version.plan.owner}
+            </p>
+          </div>
+          <StatusBadge tone={record.state === "blocked" ? "warning" : "neutral"}>
+            {label(record.state)}
+          </StatusBadge>
+        </header>
+        {error && <BlockerPanel title="Execution records are unavailable">{error}</BlockerPanel>}
+        <p className="ex-feedback" role="status" aria-live="polite">
+          {busy ? "Saving…" : feedback}
+        </p>
+        <fieldset className="ex-disabled-scope" disabled={busy || readOnly || !!error}>
+          <ExecutionDetail
+            key={`${record.id}:${section}:${record.revision}`}
+            record={record}
+            records={records}
+            base={base}
+            section={section}
+            dispatch={async (command, target) => {
+              await dispatch(command, target === undefined ? record : target);
+            }}
+            demo={false}
+          />
+        </fieldset>
+      </section>
+    </EvidenceInspector>
+  );
+}
+
 type DetailProps = {
   record: ExecutionRecord;
   records: ExecutionRecord[];
@@ -674,6 +802,11 @@ function ExecutionDetail({ record, records, base, section, dispatch, demo }: Det
                     </Fact>
                   ))}
                 </dl>
+                <CreativeControls
+                  key={`${asset.id}:${version.number}`}
+                  record={record}
+                  assetId={asset.id}
+                />
               </article>
             ))}
           </div>
@@ -973,7 +1106,7 @@ function PlanEditor({
                 key={key}
                 name={`source.${index}.${key}`}
                 label={`Source ${index + 1} ${fieldLabel(key)}`}
-                value={val}
+                value={typeof val === "string" ? val : ""}
                 required
               />
             ))}
@@ -1039,13 +1172,13 @@ function PlanEditor({
         {assets.map((asset, index) => (
           <div className="ex-form-grid ex-source-editor" key={asset.id}>
             {Object.entries(asset)
-              .filter(([key]) => !["id", "format", "rights"].includes(key))
+              .filter(([key]) => key !== "creative" && !["id", "format", "rights"].includes(key))
               .map(([key, value]) => (
                 <Field
                   key={key}
                   name={`asset.${index}.${key}`}
                   label={`${asset.name} · ${fieldLabel(key)}`}
-                  value={value}
+                  value={typeof value === "object" ? "" : value}
                   area={key === "copy"}
                 />
               ))}
@@ -1204,9 +1337,24 @@ function ReviewPanel({
                     decision: submitter.value as "approved" | "changes_requested" | "rejected",
                     notes: String(data.get("notes")),
                     conditions: String(data.get("conditions")),
+                    creativeChecks: data.getAll(
+                      "creativeCheck",
+                    ) as (typeof qualityChecks)[number][],
                   });
                 }}
               >
+                {review.type === "creative" &&
+                  currentVersion(record).plan.assets.some((a) => a.creative) && (
+                    <fieldset>
+                      <legend>Inspect the exact output and source rights</legend>
+                      {qualityChecks.map((check) => (
+                        <label key={check} style={{ display: "block" }}>
+                          <input type="checkbox" name="creativeCheck" value={check} />{" "}
+                          {check.replace(/([A-Z])/g, " $1")}
+                        </label>
+                      ))}
+                    </fieldset>
+                  )}
                 <Field name="notes" label="Review reason / notes" required area />
                 <Field
                   name="conditions"
@@ -1290,12 +1438,22 @@ function RunPanel({ record, dispatch, demo }: Pick<DetailProps, "record" | "disp
         )}
         {attempt && (
           <section className="ex-panel">
-            <h3>Attempt · version {attempt.version}</h3>
+            <h3>
+              {demo ? "Attempt" : "Guided work record"} · version {attempt.version}
+            </h3>
             <dl className="ex-facts">
-              <Fact name="Action confirmation">{label(attempt.confirmation)}</Fact>
-              <Fact name="Stop confirmation">{label(attempt.stop)}</Fact>
+              <Fact name={demo ? "Action confirmation" : "Guided action record"}>
+                {label(attempt.confirmation)}
+              </Fact>
+              <Fact name={demo ? "Stop confirmation" : "Operator stop record"}>
+                {label(attempt.stop)}
+              </Fact>
               <Fact name="Requested">{attempt.requestedAt}</Fact>
-              <Fact name="Execution confirmed">{attempt.confirmedAt ?? "Not confirmed"}</Fact>
+              <Fact name={demo ? "Execution confirmed" : "Provider confirmation"}>
+                {demo
+                  ? (attempt.confirmedAt ?? "Not confirmed")
+                  : "Not connected; operator report only"}
+              </Fact>
               <Fact name="Exact account / channel">
                 {attempt.account || "No provider account"} · {attempt.channel}
               </Fact>
@@ -1409,6 +1567,7 @@ function ResultsPanel({
     <div className="ex-detail-grid">
       <section className="ex-main">
         <h3>Intention → observation → interpretation</h3>
+        <OutcomeImport record={record} />
         <p className="ex-objective">{plan.objective}</p>
         <p>
           Approved delivery: version {record.attempts.at(-1)?.version ?? "not executed"} ·{" "}
@@ -1425,7 +1584,7 @@ function ResultsPanel({
         )}
         {result && (
           <>
-            <ResultSummary result={result} currency={plan.scope.currency} />
+            <ResultSummary result={result} currency={plan.scope.currency} demo={demo} />
             {!hasApproval(record, "result") && (
               <div className="ex-actions">
                 <Link
@@ -1562,7 +1721,15 @@ function ResultsPanel({
     </div>
   );
 }
-function ResultSummary({ result, currency }: { result: Result; currency: string }) {
+function ResultSummary({
+  result,
+  currency,
+  demo,
+}: {
+  result: Result;
+  currency: string;
+  demo: boolean;
+}) {
   return (
     <section className="ex-panel">
       <h3>{label(result.conclusion)}</h3>
@@ -1571,8 +1738,9 @@ function ResultSummary({ result, currency }: { result: Result; currency: string 
         {Object.entries({
           "What happened": result.primaryOutcome,
           "Secondary outcomes": result.secondaryOutcomes,
-          "Actually delivered": `Version ${result.deliveredVersion} · ${result.actualAt} · ${result.actualChannel} · ${result.actualAccount}`,
-          Confirmation: label(result.confirmation),
+          [demo ? "Actually delivered" : "Operator-reported delivery"]:
+            `Version ${result.deliveredVersion} · ${result.actualAt} · ${result.actualChannel} · ${result.actualAccount}`,
+          [demo ? "Confirmation" : "Outcome record"]: label(result.confirmation),
           Deviations: result.deviations,
           "Failures / interruptions": `${result.failures || "None reported"} / ${result.interruptions || "None reported"}`,
           "Actual spend": money(result.actualSpendMinor, currency),

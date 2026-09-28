@@ -3022,7 +3022,7 @@ button:disabled {
     max-width: none;
   }
 }
-/* Existing folder assets used by the business overview. */
+/* Plain overview metric cards; business fingerprint artwork is separate. */
 .op-folder-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3031,17 +3031,15 @@ button:disabled {
 }
 .op-folder {
   position: relative;
-  height: 200px;
+  min-height: 170px;
   min-width: 0;
-  isolation: isolate;
-}
-.op-folder-art {
-  object-fit: fill;
-  z-index: -1;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #dfe2e6;
+  border-radius: 14px;
 }
 .op-folder-content {
-  position: absolute;
-  inset: 83px 23px 17px;
+  position: relative;
 }
 .op-folder-label {
   display: flex;
@@ -3084,13 +3082,13 @@ button:disabled {
   line-height: 1.5;
 }
 .op-folder-mint {
-  color: #256834;
+  color: #172026;
 }
 .op-folder-blue {
-  color: #266789;
+  color: #172026;
 }
 .op-folder-coral {
-  color: #4b2115;
+  color: #172026;
 }
 .op-folder-coral .op-folder-content > strong {
   font-size: 37px;
@@ -3316,7 +3314,7 @@ button:disabled {
   gap: 12px;
 }
 .op-evidence-open .op-folder-content {
-  inset: 83px 15px 17px;
+  inset: auto;
 }
 .op-evidence-open .op-folder-content > strong {
   font-size: 30px;
@@ -3329,7 +3327,7 @@ button:disabled {
     gap: 16px;
   }
   .op-folder-content {
-    inset: 83px 18px 17px;
+    inset: auto;
   }
   .op-folder-content > strong {
     font-size: 36px;
@@ -3343,7 +3341,7 @@ button:disabled {
     gap: 12px;
   }
   .op-folder-content {
-    inset: 83px 14px 17px;
+    inset: auto;
   }
   .op-folder-content > strong {
     font-size: 33px;
@@ -3372,11 +3370,11 @@ button:disabled {
     margin-bottom: 20px;
   }
   .op-folder {
-    height: 174px;
+    min-height: 150px;
   }
   .op-folder-content,
   .op-evidence-open .op-folder-content {
-    inset: 72px 22px 16px;
+    inset: auto;
   }
   .op-folder-content > strong,
   .op-evidence-open .op-folder-content > strong {
@@ -3423,5 +3421,26 @@ button:disabled {
   }
   .op-next-body h3 {
     font-size: 24px;
+  }
+}
+.op-session-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  padding-left: 20px;
+}
+.op-session-steps li {
+  padding-right: 12px;
+}
+.op-session-steps span {
+  display: block;
+  margin-top: 8px;
+  color: var(--op-muted, #666);
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .op-session-steps {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 }

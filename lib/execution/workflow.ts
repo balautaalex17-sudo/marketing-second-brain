@@ -1,3 +1,4 @@
+import { qualityChecks } from "@/lib/creative/contracts";
 import {
   commandSchema,
   currentVersion,
@@ -244,11 +245,29 @@ export function applyCommand(
           r.version === currentVersion(record).number,
       );
     requireRule(review?.decision === "pending", "Request review of this exact version first.");
+    if (
+      command.reviewType === "creative" &&
+      command.decision === "approved" &&
+      currentVersion(record).plan.assets.some((a) => a.creative)
+    ) {
+      requireRule(
+        currentVersion(record)
+          .plan.assets.filter((a) => a.creative)
+          .every((a) => a.creative?.receipt),
+        "Produce and inspect the creative output before approving it.",
+      );
+      requireRule(
+        qualityChecks.every((check) => command.creativeChecks?.includes(check)),
+        "Inspect readability, composition, product fidelity, claims, captions, cropping, destination, accessibility and rights before approving.",
+      );
+    }
     Object.assign(review, {
       decision: command.decision,
       reviewer: actor.id,
       reviewedAt: at,
-      notes: command.notes,
+      notes: command.creativeChecks?.length
+        ? `${command.notes}\nCreative checks: ${command.creativeChecks.join(", ")}`
+        : command.notes,
       conditions: command.conditions,
     });
     reviewId = review.id;

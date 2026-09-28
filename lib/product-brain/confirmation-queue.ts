@@ -29,6 +29,8 @@ export interface ProductConfirmationRecord {
 }
 
 export interface ProductConfirmationExperience {
+  /** Complete accessible active collection, before the seven-question review shortlist. */
+  readonly records?: readonly ProductConfirmationRecord[];
   readonly whatIKnow: readonly ProductConfirmationRecord[];
   readonly whatIInferred: readonly ProductConfirmationRecord[];
   readonly whatIStillNeed: readonly ProductConfirmationRecord[];
@@ -109,5 +111,12 @@ export function buildProductConfirmationExperience(
     ),
   );
 
-  return { whatIKnow, whatIInferred, whatIStillNeed, reviewQueue, factConfirmationQueue };
+  return {
+    records: stable(active),
+    whatIKnow,
+    whatIInferred,
+    whatIStillNeed,
+    reviewQueue,
+    factConfirmationQueue,
+  };
 }

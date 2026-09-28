@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { creativeAssetSchema, qualityChecks } from "@/lib/creative/contracts";
+import { channelSetupSchema } from "@/lib/channels/contracts";
 
 export const workTypes = [
   "operational_verification",
@@ -70,8 +72,10 @@ export const assetSchema = z.strictObject({
   assetUrl: text,
   destinationVersion: text,
   rights: z.enum(["unknown", "review_required", "reviewed"]),
+  creative: creativeAssetSchema.optional(),
 });
 export const planSchema = z.strictObject({
+  channelSetup: channelSetupSchema.optional(),
   mediaLane: z.enum(["organic", "paid"]).optional(),
   title: required,
   objective: required,
@@ -191,6 +195,7 @@ export const commandSchema = z.discriminatedUnion("type", [
     decision: z.enum(["approved", "changes_requested", "rejected"]),
     notes: required,
     conditions: text,
+    creativeChecks: z.array(z.enum(qualityChecks)).optional(),
   }),
   z.strictObject({ type: z.literal("schedule") }),
   z.strictObject({ type: z.literal("start") }),

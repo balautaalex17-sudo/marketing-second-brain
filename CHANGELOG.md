@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-09-28: Publish the Research and Strategy workspace source
+
+- Add five Research views in the existing Operator Desk shell with shared records, filters, editing, deep links and responsive inspectors.
+- Connect Context questions, source-backed findings, reviewed Knowledge and opportunities to Strategy candidates, priority approval, Roadmap and outcome learning.
+- Reuse the versioned planning record and tenant-scoped save path. Keep illustrative preview data separate from connected businesses.
+- Verify the isolated source build, 1,107 local tests, disposable database checks, browser flows, lint, formatting and documentation checks. Hosted migration and authenticated persistence remain separate. See [Research workspace](docs/operator-ui/RESEARCH_WORKSPACE.md).
+
 ## 2026-09-14: Publish the updated public architecture graph
 
 - Published the current judgment responsibilities and honest implementation statuses to the existing public graph URL, deployment `dpl_Ct9PCne3ubZGQNRm9FWXkb3QDk2B`, READY.

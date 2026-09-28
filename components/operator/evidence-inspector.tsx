@@ -83,7 +83,16 @@ export function EvidenceInspector({
               <dl className="op-definition-pairs">
                 <div>
                   <dt>Source</dt>
-                  <dd>{selected.source}</dd>
+                  <dd>
+                    {selected.source}
+                    {selected.sourceUrl && /^https?:\/\//.test(selected.sourceUrl) && (
+                      <p>
+                        <a href={selected.sourceUrl} target="_blank" rel="noreferrer">
+                          Open original source ↗
+                        </a>
+                      </p>
+                    )}
+                  </dd>
                 </div>
               </dl>
               <FreshnessLabel at={selected.recordedAt} label="Recorded" />

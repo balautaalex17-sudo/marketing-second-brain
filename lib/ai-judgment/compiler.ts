@@ -2,6 +2,7 @@ import { sha256Canonical } from "@/lib/decision-context/v0/canonical";
 import { planSchema, type Actor, type ExecutionRecord } from "@/lib/execution/contracts";
 import { applyCommand } from "@/lib/execution/workflow";
 import { JudgmentError, type JudgmentRun } from "./contracts";
+import { strategyCreative } from "@/lib/creative/strategy";
 
 export function stableWorkId(run: JudgmentRun): string {
   const h = sha256Canonical({
@@ -159,6 +160,7 @@ export function compileGuidedWork(run: JudgmentRun, actor: Actor, now: string): 
             assetUrl: "",
             destinationVersion: "",
             rights: "review_required",
+            creative: strategyCreative(c, p, run),
           },
         ]
       : [],

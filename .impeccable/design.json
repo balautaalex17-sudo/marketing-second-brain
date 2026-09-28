@@ -1,0 +1,1420 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-25T20:08:56.787740Z",
+  "title": "Design System: Operator Desk Unified Workspace",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Primary",
+        "tonalRamp": [
+          "oklch(15% 0.1897 32.05)",
+          "oklch(26.43% 0.1897 32.05)",
+          "oklch(37.86% 0.1897 32.05)",
+          "oklch(49.29% 0.1897 32.05)",
+          "oklch(60.71% 0.1897 32.05)",
+          "oklch(72.14% 0.1897 32.05)",
+          "oklch(83.57% 0.1897 32.05)",
+          "oklch(95% 0.1897 32.05)"
+        ]
+      },
+      "focus": {
+        "role": "secondary",
+        "displayName": "Focus",
+        "tonalRamp": [
+          "oklch(15% 0.1364 259.71)",
+          "oklch(26.43% 0.1364 259.71)",
+          "oklch(37.86% 0.1364 259.71)",
+          "oklch(49.29% 0.1364 259.71)",
+          "oklch(60.71% 0.1364 259.71)",
+          "oklch(72.14% 0.1364 259.71)",
+          "oklch(83.57% 0.1364 259.71)",
+          "oklch(95% 0.1364 259.71)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "tonalRamp": [
+          "oklch(15% 0.0029 264.54)",
+          "oklch(26.43% 0.0029 264.54)",
+          "oklch(37.86% 0.0029 264.54)",
+          "oklch(49.29% 0.0029 264.54)",
+          "oklch(60.71% 0.0029 264.54)",
+          "oklch(72.14% 0.0029 264.54)",
+          "oklch(83.57% 0.0029 264.54)",
+          "oklch(95% 0.0029 264.54)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26.43% 0.0000 89.88)",
+          "oklch(37.86% 0.0000 89.88)",
+          "oklch(49.29% 0.0000 89.88)",
+          "oklch(60.71% 0.0000 89.88)",
+          "oklch(72.14% 0.0000 89.88)",
+          "oklch(83.57% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "sidebar": {
+        "role": "neutral",
+        "displayName": "Sidebar",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26.43% 0.0000 89.88)",
+          "oklch(37.86% 0.0000 89.88)",
+          "oklch(49.29% 0.0000 89.88)",
+          "oklch(60.71% 0.0000 89.88)",
+          "oklch(72.14% 0.0000 89.88)",
+          "oklch(83.57% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "divider": {
+        "role": "neutral",
+        "displayName": "Divider",
+        "tonalRamp": [
+          "oklch(15% 0.0013 286.37)",
+          "oklch(26.43% 0.0013 286.37)",
+          "oklch(37.86% 0.0013 286.37)",
+          "oklch(49.29% 0.0013 286.37)",
+          "oklch(60.71% 0.0013 286.37)",
+          "oklch(72.14% 0.0013 286.37)",
+          "oklch(83.57% 0.0013 286.37)",
+          "oklch(95% 0.0013 286.37)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0150 256.80)",
+          "oklch(26.43% 0.0150 256.80)",
+          "oklch(37.86% 0.0150 256.80)",
+          "oklch(49.29% 0.0150 256.80)",
+          "oklch(60.71% 0.0150 256.80)",
+          "oklch(72.14% 0.0150 256.80)",
+          "oklch(83.57% 0.0150 256.80)",
+          "oklch(95% 0.0150 256.80)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0094 253.91)",
+          "oklch(26.43% 0.0094 253.91)",
+          "oklch(37.86% 0.0094 253.91)",
+          "oklch(49.29% 0.0094 253.91)",
+          "oklch(60.71% 0.0094 253.91)",
+          "oklch(72.14% 0.0094 253.91)",
+          "oklch(83.57% 0.0094 253.91)",
+          "oklch(95% 0.0094 253.91)"
+        ]
+      },
+      "link": {
+        "role": "neutral",
+        "displayName": "Link",
+        "tonalRamp": [
+          "oklch(15% 0.0103 253.98)",
+          "oklch(26.43% 0.0103 253.98)",
+          "oklch(37.86% 0.0103 253.98)",
+          "oklch(49.29% 0.0103 253.98)",
+          "oklch(60.71% 0.0103 253.98)",
+          "oklch(72.14% 0.0103 253.98)",
+          "oklch(83.57% 0.0103 253.98)",
+          "oklch(95% 0.0103 253.98)"
+        ]
+      },
+      "active": {
+        "role": "neutral",
+        "displayName": "Active",
+        "tonalRamp": [
+          "oklch(15% 0.0013 286.37)",
+          "oklch(26.43% 0.0013 286.37)",
+          "oklch(37.86% 0.0013 286.37)",
+          "oklch(49.29% 0.0013 286.37)",
+          "oklch(60.71% 0.0013 286.37)",
+          "oklch(72.14% 0.0013 286.37)",
+          "oklch(83.57% 0.0013 286.37)",
+          "oklch(95% 0.0013 286.37)"
+        ]
+      },
+      "group": {
+        "role": "neutral",
+        "displayName": "Group",
+        "tonalRamp": [
+          "oklch(15% 0.0013 286.38)",
+          "oklch(26.43% 0.0013 286.38)",
+          "oklch(37.86% 0.0013 286.38)",
+          "oklch(49.29% 0.0013 286.38)",
+          "oklch(60.71% 0.0013 286.38)",
+          "oklch(72.14% 0.0013 286.38)",
+          "oklch(83.57% 0.0013 286.38)",
+          "oklch(95% 0.0013 286.38)"
+        ]
+      },
+      "label-fill": {
+        "role": "neutral",
+        "displayName": "Label Fill",
+        "tonalRamp": [
+          "oklch(15% 0.0013 286.38)",
+          "oklch(26.43% 0.0013 286.38)",
+          "oklch(37.86% 0.0013 286.38)",
+          "oklch(49.29% 0.0013 286.38)",
+          "oklch(60.71% 0.0013 286.38)",
+          "oklch(72.14% 0.0013 286.38)",
+          "oklch(83.57% 0.0013 286.38)",
+          "oklch(95% 0.0013 286.38)"
+        ]
+      },
+      "row-hover": {
+        "role": "neutral",
+        "displayName": "Row Hover",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26.43% 0.0000 89.88)",
+          "oklch(37.86% 0.0000 89.88)",
+          "oklch(49.29% 0.0000 89.88)",
+          "oklch(60.71% 0.0000 89.88)",
+          "oklch(72.14% 0.0000 89.88)",
+          "oklch(83.57% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "row-selected": {
+        "role": "neutral",
+        "displayName": "Row Selected",
+        "tonalRamp": [
+          "oklch(15% 0.0029 264.54)",
+          "oklch(26.43% 0.0029 264.54)",
+          "oklch(37.86% 0.0029 264.54)",
+          "oklch(49.29% 0.0029 264.54)",
+          "oklch(60.71% 0.0029 264.54)",
+          "oklch(72.14% 0.0029 264.54)",
+          "oklch(83.57% 0.0029 264.54)",
+          "oklch(95% 0.0029 264.54)"
+        ]
+      },
+      "confirmed": {
+        "role": "secondary",
+        "displayName": "Confirmed",
+        "tonalRamp": [
+          "oklch(15% 0.0560 168.52)",
+          "oklch(26.43% 0.0560 168.52)",
+          "oklch(37.86% 0.0560 168.52)",
+          "oklch(49.29% 0.0560 168.52)",
+          "oklch(60.71% 0.0560 168.52)",
+          "oklch(72.14% 0.0560 168.52)",
+          "oklch(83.57% 0.0560 168.52)",
+          "oklch(95% 0.0560 168.52)"
+        ]
+      },
+      "action": {
+        "role": "neutral",
+        "displayName": "Action",
+        "tonalRamp": [
+          "oklch(15% 0.0050 248.05)",
+          "oklch(26.43% 0.0050 248.05)",
+          "oklch(37.86% 0.0050 248.05)",
+          "oklch(49.29% 0.0050 248.05)",
+          "oklch(60.71% 0.0050 248.05)",
+          "oklch(72.14% 0.0050 248.05)",
+          "oklch(83.57% 0.0050 248.05)",
+          "oklch(95% 0.0050 248.05)"
+        ]
+      },
+      "action-hover": {
+        "role": "neutral",
+        "displayName": "Action Hover",
+        "tonalRamp": [
+          "oklch(15% 0.0308 282.29)",
+          "oklch(26.43% 0.0308 282.29)",
+          "oklch(37.86% 0.0308 282.29)",
+          "oklch(49.29% 0.0308 282.29)",
+          "oklch(60.71% 0.0308 282.29)",
+          "oklch(72.14% 0.0308 282.29)",
+          "oklch(83.57% 0.0308 282.29)",
+          "oklch(95% 0.0308 282.29)"
+        ]
+      },
+      "action-active": {
+        "role": "neutral",
+        "displayName": "Action Active",
+        "tonalRamp": [
+          "oklch(15% 0.0218 280.29)",
+          "oklch(26.43% 0.0218 280.29)",
+          "oklch(37.86% 0.0218 280.29)",
+          "oklch(49.29% 0.0218 280.29)",
+          "oklch(60.71% 0.0218 280.29)",
+          "oklch(72.14% 0.0218 280.29)",
+          "oklch(83.57% 0.0218 280.29)",
+          "oklch(95% 0.0218 280.29)"
+        ]
+      },
+      "secondary-hover": {
+        "role": "neutral",
+        "displayName": "Secondary Hover",
+        "tonalRamp": [
+          "oklch(15% 0.0121 291.28)",
+          "oklch(26.43% 0.0121 291.28)",
+          "oklch(37.86% 0.0121 291.28)",
+          "oklch(49.29% 0.0121 291.28)",
+          "oklch(60.71% 0.0121 291.28)",
+          "oklch(72.14% 0.0121 291.28)",
+          "oklch(83.57% 0.0121 291.28)",
+          "oklch(95% 0.0121 291.28)"
+        ]
+      },
+      "agent-violet": {
+        "role": "secondary",
+        "displayName": "Agent Violet",
+        "tonalRamp": [
+          "oklch(15% 0.0276 299.53)",
+          "oklch(26.43% 0.0276 299.53)",
+          "oklch(37.86% 0.0276 299.53)",
+          "oklch(49.29% 0.0276 299.53)",
+          "oklch(60.71% 0.0276 299.53)",
+          "oklch(72.14% 0.0276 299.53)",
+          "oklch(83.57% 0.0276 299.53)",
+          "oklch(95% 0.0276 299.53)"
+        ]
+      },
+      "agent-violet-ink": {
+        "role": "secondary",
+        "displayName": "Agent Violet Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0841 297.15)",
+          "oklch(26.43% 0.0841 297.15)",
+          "oklch(37.86% 0.0841 297.15)",
+          "oklch(49.29% 0.0841 297.15)",
+          "oklch(60.71% 0.0841 297.15)",
+          "oklch(72.14% 0.0841 297.15)",
+          "oklch(83.57% 0.0841 297.15)",
+          "oklch(95% 0.0841 297.15)"
+        ]
+      },
+      "agent-blue": {
+        "role": "secondary",
+        "displayName": "Agent Blue",
+        "tonalRamp": [
+          "oklch(15% 0.0219 239.44)",
+          "oklch(26.43% 0.0219 239.44)",
+          "oklch(37.86% 0.0219 239.44)",
+          "oklch(49.29% 0.0219 239.44)",
+          "oklch(60.71% 0.0219 239.44)",
+          "oklch(72.14% 0.0219 239.44)",
+          "oklch(83.57% 0.0219 239.44)",
+          "oklch(95% 0.0219 239.44)"
+        ]
+      },
+      "agent-blue-ink": {
+        "role": "secondary",
+        "displayName": "Agent Blue Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0740 238.77)",
+          "oklch(26.43% 0.0740 238.77)",
+          "oklch(37.86% 0.0740 238.77)",
+          "oklch(49.29% 0.0740 238.77)",
+          "oklch(60.71% 0.0740 238.77)",
+          "oklch(72.14% 0.0740 238.77)",
+          "oklch(83.57% 0.0740 238.77)",
+          "oklch(95% 0.0740 238.77)"
+        ]
+      },
+      "agent-green": {
+        "role": "secondary",
+        "displayName": "Agent Green",
+        "tonalRamp": [
+          "oklch(15% 0.0200 164.57)",
+          "oklch(26.43% 0.0200 164.57)",
+          "oklch(37.86% 0.0200 164.57)",
+          "oklch(49.29% 0.0200 164.57)",
+          "oklch(60.71% 0.0200 164.57)",
+          "oklch(72.14% 0.0200 164.57)",
+          "oklch(83.57% 0.0200 164.57)",
+          "oklch(95% 0.0200 164.57)"
+        ]
+      },
+      "agent-green-ink": {
+        "role": "secondary",
+        "displayName": "Agent Green Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0546 167.33)",
+          "oklch(26.43% 0.0546 167.33)",
+          "oklch(37.86% 0.0546 167.33)",
+          "oklch(49.29% 0.0546 167.33)",
+          "oklch(60.71% 0.0546 167.33)",
+          "oklch(72.14% 0.0546 167.33)",
+          "oklch(83.57% 0.0546 167.33)",
+          "oklch(95% 0.0546 167.33)"
+        ]
+      },
+      "agent-clay": {
+        "role": "secondary",
+        "displayName": "Agent Clay",
+        "tonalRamp": [
+          "oklch(15% 0.0162 52.55)",
+          "oklch(26.43% 0.0162 52.55)",
+          "oklch(37.86% 0.0162 52.55)",
+          "oklch(49.29% 0.0162 52.55)",
+          "oklch(60.71% 0.0162 52.55)",
+          "oklch(72.14% 0.0162 52.55)",
+          "oklch(83.57% 0.0162 52.55)",
+          "oklch(95% 0.0162 52.55)"
+        ]
+      },
+      "agent-clay-ink": {
+        "role": "secondary",
+        "displayName": "Agent Clay Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0607 52.60)",
+          "oklch(26.43% 0.0607 52.60)",
+          "oklch(37.86% 0.0607 52.60)",
+          "oklch(49.29% 0.0607 52.60)",
+          "oklch(60.71% 0.0607 52.60)",
+          "oklch(72.14% 0.0607 52.60)",
+          "oklch(83.57% 0.0607 52.60)",
+          "oklch(95% 0.0607 52.60)"
+        ]
+      },
+      "workflow-ink": {
+        "role": "neutral",
+        "displayName": "Workflow Ink",
+        "canonical": "#252729",
+        "tonalRamp": [
+          "oklch(15% 0.004 270)",
+          "oklch(26.43% 0.004 270)",
+          "oklch(37.86% 0.004 270)",
+          "oklch(49.29% 0.004 270)",
+          "oklch(60.71% 0.004 270)",
+          "oklch(72.14% 0.004 270)",
+          "oklch(83.57% 0.004 270)",
+          "oklch(95% 0.004 270)"
+        ]
+      },
+      "workflow-muted": {
+        "role": "neutral",
+        "displayName": "Workflow Muted",
+        "canonical": "#60656b",
+        "tonalRamp": [
+          "oklch(15% 0.006 260)",
+          "oklch(26.43% 0.006 260)",
+          "oklch(37.86% 0.006 260)",
+          "oklch(49.29% 0.006 260)",
+          "oklch(60.71% 0.006 260)",
+          "oklch(72.14% 0.006 260)",
+          "oklch(83.57% 0.006 260)",
+          "oklch(95% 0.006 260)"
+        ]
+      },
+      "workflow-line": {
+        "role": "neutral",
+        "displayName": "Workflow Line",
+        "canonical": "#e7e8ea",
+        "tonalRamp": [
+          "oklch(15% 0.001 260)",
+          "oklch(26.43% 0.001 260)",
+          "oklch(37.86% 0.001 260)",
+          "oklch(49.29% 0.001 260)",
+          "oklch(60.71% 0.001 260)",
+          "oklch(72.14% 0.001 260)",
+          "oklch(83.57% 0.001 260)",
+          "oklch(95% 0.001 260)"
+        ]
+      },
+      "workflow-field-line": {
+        "role": "neutral",
+        "displayName": "Workflow Field Line",
+        "canonical": "#d9dce0",
+        "tonalRamp": [
+          "oklch(15% 0.002 260)",
+          "oklch(26.43% 0.002 260)",
+          "oklch(37.86% 0.002 260)",
+          "oklch(49.29% 0.002 260)",
+          "oklch(60.71% 0.002 260)",
+          "oklch(72.14% 0.002 260)",
+          "oklch(83.57% 0.002 260)",
+          "oklch(95% 0.002 260)"
+        ]
+      },
+      "workflow-hover": {
+        "role": "neutral",
+        "displayName": "Workflow Hover",
+        "canonical": "#f7f7f8",
+        "tonalRamp": [
+          "oklch(15% 0.001 270)",
+          "oklch(26.43% 0.001 270)",
+          "oklch(37.86% 0.001 270)",
+          "oklch(49.29% 0.001 270)",
+          "oklch(60.71% 0.001 270)",
+          "oklch(72.14% 0.001 270)",
+          "oklch(83.57% 0.001 270)",
+          "oklch(95% 0.001 270)"
+        ]
+      },
+      "workflow-active": {
+        "role": "neutral",
+        "displayName": "Workflow Active",
+        "canonical": "#f4f4f5",
+        "tonalRamp": [
+          "oklch(15% 0.001 270)",
+          "oklch(26.43% 0.001 270)",
+          "oklch(37.86% 0.001 270)",
+          "oklch(49.29% 0.001 270)",
+          "oklch(60.71% 0.001 270)",
+          "oklch(72.14% 0.001 270)",
+          "oklch(83.57% 0.001 270)",
+          "oklch(95% 0.001 270)"
+        ]
+      },
+      "workflow-selected": {
+        "role": "neutral",
+        "displayName": "Workflow Selected",
+        "canonical": "#34383d",
+        "tonalRamp": [
+          "oklch(15% 0.006 260)",
+          "oklch(26.43% 0.006 260)",
+          "oklch(37.86% 0.006 260)",
+          "oklch(49.29% 0.006 260)",
+          "oklch(60.71% 0.006 260)",
+          "oklch(72.14% 0.006 260)",
+          "oklch(83.57% 0.006 260)",
+          "oklch(95% 0.006 260)"
+        ]
+      },
+      "workflow-step-line": {
+        "role": "neutral",
+        "displayName": "Workflow Step Line",
+        "canonical": "#d4d7da",
+        "tonalRamp": [
+          "oklch(15% 0.002 260)",
+          "oklch(26.43% 0.002 260)",
+          "oklch(37.86% 0.002 260)",
+          "oklch(49.29% 0.002 260)",
+          "oklch(60.71% 0.002 260)",
+          "oklch(72.14% 0.002 260)",
+          "oklch(83.57% 0.002 260)",
+          "oklch(95% 0.002 260)"
+        ]
+      },
+      "workflow-attention": {
+        "role": "secondary",
+        "displayName": "Workflow Attention",
+        "canonical": "#9a491f",
+        "tonalRamp": [
+          "oklch(15% 0.08 45)",
+          "oklch(26.43% 0.08 45)",
+          "oklch(37.86% 0.08 45)",
+          "oklch(49.29% 0.08 45)",
+          "oklch(60.71% 0.08 45)",
+          "oklch(72.14% 0.08 45)",
+          "oklch(83.57% 0.08 45)",
+          "oklch(95% 0.08 45)"
+        ]
+      },
+      "workflow-ready": {
+        "role": "secondary",
+        "displayName": "Workflow Ready",
+        "canonical": "#356353",
+        "tonalRamp": [
+          "oklch(15% 0.05 165)",
+          "oklch(26.43% 0.05 165)",
+          "oklch(37.86% 0.05 165)",
+          "oklch(49.29% 0.05 165)",
+          "oklch(60.71% 0.05 165)",
+          "oklch(72.14% 0.05 165)",
+          "oklch(83.57% 0.05 165)",
+          "oklch(95% 0.05 165)"
+        ]
+      },
+      "workflow-ready-fill": {
+        "role": "secondary",
+        "displayName": "Workflow Ready Fill",
+        "canonical": "#edf5f0",
+        "tonalRamp": [
+          "oklch(15% 0.03 165)",
+          "oklch(26.43% 0.03 165)",
+          "oklch(37.86% 0.03 165)",
+          "oklch(49.29% 0.03 165)",
+          "oklch(60.71% 0.03 165)",
+          "oklch(72.14% 0.03 165)",
+          "oklch(83.57% 0.03 165)",
+          "oklch(95% 0.03 165)"
+        ]
+      },
+      "workflow-notice": {
+        "role": "neutral",
+        "displayName": "Workflow Notice",
+        "canonical": "#f6f6f7",
+        "tonalRamp": [
+          "oklch(15% 0.001 270)",
+          "oklch(26.43% 0.001 270)",
+          "oklch(37.86% 0.001 270)",
+          "oklch(49.29% 0.001 270)",
+          "oklch(60.71% 0.001 270)",
+          "oklch(72.14% 0.001 270)",
+          "oklch(83.57% 0.001 270)",
+          "oklch(95% 0.001 270)"
+        ]
+      },
+      "intelligence-ink": {
+        "role": "neutral",
+        "displayName": "Intelligence Ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.0167 259.78)",
+          "oklch(26.43% 0.0167 259.78)",
+          "oklch(37.86% 0.0167 259.78)",
+          "oklch(49.29% 0.0167 259.78)",
+          "oklch(60.71% 0.0167 259.78)",
+          "oklch(72.14% 0.0167 259.78)",
+          "oklch(83.57% 0.0167 259.78)",
+          "oklch(95.00% 0.0167 259.78)"
+        ]
+      },
+      "intelligence-muted": {
+        "role": "neutral",
+        "displayName": "Intelligence Muted",
+        "tonalRamp": [
+          "oklch(15.00% 0.0279 259.80)",
+          "oklch(26.43% 0.0279 259.80)",
+          "oklch(37.86% 0.0279 259.80)",
+          "oklch(49.29% 0.0279 259.80)",
+          "oklch(60.71% 0.0279 259.80)",
+          "oklch(72.14% 0.0279 259.80)",
+          "oklch(83.57% 0.0279 259.80)",
+          "oklch(95.00% 0.0279 259.80)"
+        ]
+      },
+      "intelligence-line": {
+        "role": "neutral",
+        "displayName": "Intelligence Line",
+        "tonalRamp": [
+          "oklch(15.00% 0.0063 255.48)",
+          "oklch(26.43% 0.0063 255.48)",
+          "oklch(37.86% 0.0063 255.48)",
+          "oklch(49.29% 0.0063 255.48)",
+          "oklch(60.71% 0.0063 255.48)",
+          "oklch(72.14% 0.0063 255.48)",
+          "oklch(83.57% 0.0063 255.48)",
+          "oklch(95.00% 0.0063 255.48)"
+        ]
+      },
+      "intelligence-sidebar": {
+        "role": "neutral",
+        "displayName": "Intelligence Sidebar",
+        "tonalRamp": [
+          "oklch(15.00% 0.0017 247.84)",
+          "oklch(26.43% 0.0017 247.84)",
+          "oklch(37.86% 0.0017 247.84)",
+          "oklch(49.29% 0.0017 247.84)",
+          "oklch(60.71% 0.0017 247.84)",
+          "oklch(72.14% 0.0017 247.84)",
+          "oklch(83.57% 0.0017 247.84)",
+          "oklch(95.00% 0.0017 247.84)"
+        ]
+      },
+      "intelligence-selected": {
+        "role": "neutral",
+        "displayName": "Intelligence Selected",
+        "tonalRamp": [
+          "oklch(15.00% 0.0069 247.90)",
+          "oklch(26.43% 0.0069 247.90)",
+          "oklch(37.86% 0.0069 247.90)",
+          "oklch(49.29% 0.0069 247.90)",
+          "oklch(60.71% 0.0069 247.90)",
+          "oklch(72.14% 0.0069 247.90)",
+          "oklch(83.57% 0.0069 247.90)",
+          "oklch(95.00% 0.0069 247.90)"
+        ]
+      },
+      "intelligence-focus": {
+        "role": "secondary",
+        "displayName": "Intelligence Focus",
+        "tonalRamp": [
+          "oklch(15.00% 0.1006 256.07)",
+          "oklch(26.43% 0.1006 256.07)",
+          "oklch(37.86% 0.1006 256.07)",
+          "oklch(49.29% 0.1006 256.07)",
+          "oklch(60.71% 0.1006 256.07)",
+          "oklch(72.14% 0.1006 256.07)",
+          "oklch(83.57% 0.1006 256.07)",
+          "oklch(95.00% 0.1006 256.07)"
+        ]
+      },
+      "intelligence-action": {
+        "role": "primary",
+        "displayName": "Intelligence Action",
+        "tonalRamp": [
+          "oklch(15.00% 0.0283 256.83)",
+          "oklch(26.43% 0.0283 256.83)",
+          "oklch(37.86% 0.0283 256.83)",
+          "oklch(49.29% 0.0283 256.83)",
+          "oklch(60.71% 0.0283 256.83)",
+          "oklch(72.14% 0.0283 256.83)",
+          "oklch(83.57% 0.0283 256.83)",
+          "oklch(95.00% 0.0283 256.83)"
+        ]
+      },
+      "intelligence-action-hover": {
+        "role": "neutral",
+        "displayName": "Intelligence Action Hover",
+        "tonalRamp": [
+          "oklch(15.00% 0.0329 255.25)",
+          "oklch(26.43% 0.0329 255.25)",
+          "oklch(37.86% 0.0329 255.25)",
+          "oklch(49.29% 0.0329 255.25)",
+          "oklch(60.71% 0.0329 255.25)",
+          "oklch(72.14% 0.0329 255.25)",
+          "oklch(83.57% 0.0329 255.25)",
+          "oklch(95.00% 0.0329 255.25)"
+        ]
+      },
+      "intelligence-tab-selected": {
+        "role": "neutral",
+        "displayName": "Intelligence Tab Selected",
+        "tonalRamp": [
+          "oklch(15.00% 0.0262 255.10)",
+          "oklch(26.43% 0.0262 255.10)",
+          "oklch(37.86% 0.0262 255.10)",
+          "oklch(49.29% 0.0262 255.10)",
+          "oklch(60.71% 0.0262 255.10)",
+          "oklch(72.14% 0.0262 255.10)",
+          "oklch(83.57% 0.0262 255.10)",
+          "oklch(95.00% 0.0262 255.10)"
+        ]
+      },
+      "intelligence-nav-selected": {
+        "role": "neutral",
+        "displayName": "Intelligence Nav Selected",
+        "tonalRamp": [
+          "oklch(15.00% 0.0080 253.85)",
+          "oklch(26.43% 0.0080 253.85)",
+          "oklch(37.86% 0.0080 253.85)",
+          "oklch(49.29% 0.0080 253.85)",
+          "oklch(60.71% 0.0080 253.85)",
+          "oklch(72.14% 0.0080 253.85)",
+          "oklch(83.57% 0.0080 253.85)",
+          "oklch(95.00% 0.0080 253.85)"
+        ]
+      },
+      "intelligence-locator": {
+        "role": "neutral",
+        "displayName": "Intelligence Locator",
+        "tonalRamp": [
+          "oklch(15.00% 0.0435 253.46)",
+          "oklch(26.43% 0.0435 253.46)",
+          "oklch(37.86% 0.0435 253.46)",
+          "oklch(49.29% 0.0435 253.46)",
+          "oklch(60.71% 0.0435 253.46)",
+          "oklch(72.14% 0.0435 253.46)",
+          "oklch(83.57% 0.0435 253.46)",
+          "oklch(95.00% 0.0435 253.46)"
+        ]
+      },
+      "intelligence-field-line": {
+        "role": "neutral",
+        "displayName": "Intelligence Field Line",
+        "tonalRamp": [
+          "oklch(15.00% 0.0098 252.82)",
+          "oklch(26.43% 0.0098 252.82)",
+          "oklch(37.86% 0.0098 252.82)",
+          "oklch(49.29% 0.0098 252.82)",
+          "oklch(60.71% 0.0098 252.82)",
+          "oklch(72.14% 0.0098 252.82)",
+          "oklch(83.57% 0.0098 252.82)",
+          "oklch(95.00% 0.0098 252.82)"
+        ]
+      },
+      "intelligence-control-line": {
+        "role": "neutral",
+        "displayName": "Intelligence Control Line",
+        "tonalRamp": [
+          "oklch(15.00% 0.0098 252.82)",
+          "oklch(26.43% 0.0098 252.82)",
+          "oklch(37.86% 0.0098 252.82)",
+          "oklch(49.29% 0.0098 252.82)",
+          "oklch(60.71% 0.0098 252.82)",
+          "oklch(72.14% 0.0098 252.82)",
+          "oklch(83.57% 0.0098 252.82)",
+          "oklch(95.00% 0.0098 252.82)"
+        ]
+      },
+      "intelligence-control-hover": {
+        "role": "neutral",
+        "displayName": "Intelligence Control Hover",
+        "tonalRamp": [
+          "oklch(15.00% 0.0051 247.88)",
+          "oklch(26.43% 0.0051 247.88)",
+          "oklch(37.86% 0.0051 247.88)",
+          "oklch(49.29% 0.0051 247.88)",
+          "oklch(60.71% 0.0051 247.88)",
+          "oklch(72.14% 0.0051 247.88)",
+          "oklch(83.57% 0.0051 247.88)",
+          "oklch(95.00% 0.0051 247.88)"
+        ]
+      },
+      "intelligence-badge": {
+        "role": "neutral",
+        "displayName": "Intelligence Badge",
+        "tonalRamp": [
+          "oklch(15.00% 0.0052 247.88)",
+          "oklch(26.43% 0.0052 247.88)",
+          "oklch(37.86% 0.0052 247.88)",
+          "oklch(49.29% 0.0052 247.88)",
+          "oklch(60.71% 0.0052 247.88)",
+          "oklch(72.14% 0.0052 247.88)",
+          "oklch(83.57% 0.0052 247.88)",
+          "oklch(95.00% 0.0052 247.88)"
+        ]
+      },
+      "intelligence-badge-ink": {
+        "role": "neutral",
+        "displayName": "Intelligence Badge Ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.0320 260.25)",
+          "oklch(26.43% 0.0320 260.25)",
+          "oklch(37.86% 0.0320 260.25)",
+          "oklch(49.29% 0.0320 260.25)",
+          "oklch(60.71% 0.0320 260.25)",
+          "oklch(72.14% 0.0320 260.25)",
+          "oklch(83.57% 0.0320 260.25)",
+          "oklch(95.00% 0.0320 260.25)"
+        ]
+      },
+      "intelligence-green": {
+        "role": "secondary",
+        "displayName": "Intelligence Green",
+        "tonalRamp": [
+          "oklch(15.00% 0.0818 165.84)",
+          "oklch(26.43% 0.0818 165.84)",
+          "oklch(37.86% 0.0818 165.84)",
+          "oklch(49.29% 0.0818 165.84)",
+          "oklch(60.71% 0.0818 165.84)",
+          "oklch(72.14% 0.0818 165.84)",
+          "oklch(83.57% 0.0818 165.84)",
+          "oklch(95.00% 0.0818 165.84)"
+        ]
+      },
+      "intelligence-green-fill": {
+        "role": "secondary",
+        "displayName": "Intelligence Green Fill",
+        "tonalRamp": [
+          "oklch(15.00% 0.0116 162.05)",
+          "oklch(26.43% 0.0116 162.05)",
+          "oklch(37.86% 0.0116 162.05)",
+          "oklch(49.29% 0.0116 162.05)",
+          "oklch(60.71% 0.0116 162.05)",
+          "oklch(72.14% 0.0116 162.05)",
+          "oklch(83.57% 0.0116 162.05)",
+          "oklch(95.00% 0.0116 162.05)"
+        ]
+      },
+      "intelligence-amber": {
+        "role": "secondary",
+        "displayName": "Intelligence Amber",
+        "tonalRamp": [
+          "oklch(15.00% 0.0963 77.20)",
+          "oklch(26.43% 0.0963 77.20)",
+          "oklch(37.86% 0.0963 77.20)",
+          "oklch(49.29% 0.0963 77.20)",
+          "oklch(60.71% 0.0963 77.20)",
+          "oklch(72.14% 0.0963 77.20)",
+          "oklch(83.57% 0.0963 77.20)",
+          "oklch(95.00% 0.0963 77.20)"
+        ]
+      },
+      "intelligence-amber-fill": {
+        "role": "secondary",
+        "displayName": "Intelligence Amber Fill",
+        "tonalRamp": [
+          "oklch(15.00% 0.0236 88.23)",
+          "oklch(26.43% 0.0236 88.23)",
+          "oklch(37.86% 0.0236 88.23)",
+          "oklch(49.29% 0.0236 88.23)",
+          "oklch(60.71% 0.0236 88.23)",
+          "oklch(72.14% 0.0236 88.23)",
+          "oklch(83.57% 0.0236 88.23)",
+          "oklch(95.00% 0.0236 88.23)"
+        ]
+      },
+      "intelligence-red": {
+        "role": "secondary",
+        "displayName": "Intelligence Red",
+        "tonalRamp": [
+          "oklch(15.00% 0.1271 18.87)",
+          "oklch(26.43% 0.1271 18.87)",
+          "oklch(37.86% 0.1271 18.87)",
+          "oklch(49.29% 0.1271 18.87)",
+          "oklch(60.71% 0.1271 18.87)",
+          "oklch(72.14% 0.1271 18.87)",
+          "oklch(83.57% 0.1271 18.87)",
+          "oklch(95.00% 0.1271 18.87)"
+        ]
+      },
+      "intelligence-red-fill": {
+        "role": "secondary",
+        "displayName": "Intelligence Red Fill",
+        "tonalRamp": [
+          "oklch(15.00% 0.0154 7.49)",
+          "oklch(26.43% 0.0154 7.49)",
+          "oklch(37.86% 0.0154 7.49)",
+          "oklch(49.29% 0.0154 7.49)",
+          "oklch(60.71% 0.0154 7.49)",
+          "oklch(72.14% 0.0154 7.49)",
+          "oklch(83.57% 0.0154 7.49)",
+          "oklch(95.00% 0.0154 7.49)"
+        ]
+      },
+      "intelligence-blue": {
+        "role": "secondary",
+        "displayName": "Intelligence Blue",
+        "tonalRamp": [
+          "oklch(15.00% 0.0637 246.99)",
+          "oklch(26.43% 0.0637 246.99)",
+          "oklch(37.86% 0.0637 246.99)",
+          "oklch(49.29% 0.0637 246.99)",
+          "oklch(60.71% 0.0637 246.99)",
+          "oklch(72.14% 0.0637 246.99)",
+          "oklch(83.57% 0.0637 246.99)",
+          "oklch(95.00% 0.0637 246.99)"
+        ]
+      },
+      "intelligence-blue-fill": {
+        "role": "secondary",
+        "displayName": "Intelligence Blue Fill",
+        "tonalRamp": [
+          "oklch(15.00% 0.0120 247.95)",
+          "oklch(26.43% 0.0120 247.95)",
+          "oklch(37.86% 0.0120 247.95)",
+          "oklch(49.29% 0.0120 247.95)",
+          "oklch(60.71% 0.0120 247.95)",
+          "oklch(72.14% 0.0120 247.95)",
+          "oklch(83.57% 0.0120 247.95)",
+          "oklch(95.00% 0.0120 247.95)"
+        ]
+      },
+      "intelligence-violet": {
+        "role": "secondary",
+        "displayName": "Intelligence Violet",
+        "tonalRamp": [
+          "oklch(15.00% 0.0888 301.68)",
+          "oklch(26.43% 0.0888 301.68)",
+          "oklch(37.86% 0.0888 301.68)",
+          "oklch(49.29% 0.0888 301.68)",
+          "oklch(60.71% 0.0888 301.68)",
+          "oklch(72.14% 0.0888 301.68)",
+          "oklch(83.57% 0.0888 301.68)",
+          "oklch(95.00% 0.0888 301.68)"
+        ]
+      },
+      "intelligence-violet-fill": {
+        "role": "secondary",
+        "displayName": "Intelligence Violet Fill",
+        "tonalRamp": [
+          "oklch(15.00% 0.0137 299.80)",
+          "oklch(26.43% 0.0137 299.80)",
+          "oklch(37.86% 0.0137 299.80)",
+          "oklch(49.29% 0.0137 299.80)",
+          "oklch(60.71% 0.0137 299.80)",
+          "oklch(72.14% 0.0137 299.80)",
+          "oklch(83.57% 0.0137 299.80)",
+          "oklch(95.00% 0.0137 299.80)"
+        ]
+      },
+      "intelligence-graph-canvas": {
+        "role": "neutral",
+        "displayName": "Intelligence Graph Canvas",
+        "tonalRamp": [
+          "oklch(15.00% 0.0017 247.84)",
+          "oklch(26.43% 0.0017 247.84)",
+          "oklch(37.86% 0.0017 247.84)",
+          "oklch(49.29% 0.0017 247.84)",
+          "oklch(60.71% 0.0017 247.84)",
+          "oklch(72.14% 0.0017 247.84)",
+          "oklch(83.57% 0.0017 247.84)",
+          "oklch(95.00% 0.0017 247.84)"
+        ]
+      },
+      "intelligence-node-knowledge": {
+        "role": "secondary",
+        "displayName": "Intelligence Node Knowledge",
+        "tonalRamp": [
+          "oklch(15.00% 0.0872 258.11)",
+          "oklch(26.43% 0.0872 258.11)",
+          "oklch(37.86% 0.0872 258.11)",
+          "oklch(49.29% 0.0872 258.11)",
+          "oklch(60.71% 0.0872 258.11)",
+          "oklch(72.14% 0.0872 258.11)",
+          "oklch(83.57% 0.0872 258.11)",
+          "oklch(95.00% 0.0872 258.11)"
+        ]
+      },
+      "intelligence-node-assumption": {
+        "role": "secondary",
+        "displayName": "Intelligence Node Assumption",
+        "tonalRamp": [
+          "oklch(15.00% 0.0961 79.55)",
+          "oklch(26.43% 0.0961 79.55)",
+          "oklch(37.86% 0.0961 79.55)",
+          "oklch(49.29% 0.0961 79.55)",
+          "oklch(60.71% 0.0961 79.55)",
+          "oklch(72.14% 0.0961 79.55)",
+          "oklch(83.57% 0.0961 79.55)",
+          "oklch(95.00% 0.0961 79.55)"
+        ]
+      },
+      "intelligence-node-evidence": {
+        "role": "secondary",
+        "displayName": "Intelligence Node Evidence",
+        "tonalRamp": [
+          "oklch(15.00% 0.0741 163.83)",
+          "oklch(26.43% 0.0741 163.83)",
+          "oklch(37.86% 0.0741 163.83)",
+          "oklch(49.29% 0.0741 163.83)",
+          "oklch(60.71% 0.0741 163.83)",
+          "oklch(72.14% 0.0741 163.83)",
+          "oklch(83.57% 0.0741 163.83)",
+          "oklch(95.00% 0.0741 163.83)"
+        ]
+      },
+      "intelligence-node-decision": {
+        "role": "secondary",
+        "displayName": "Intelligence Node Decision",
+        "tonalRamp": [
+          "oklch(15.00% 0.1222 303.22)",
+          "oklch(26.43% 0.1222 303.22)",
+          "oklch(37.86% 0.1222 303.22)",
+          "oklch(49.29% 0.1222 303.22)",
+          "oklch(60.71% 0.1222 303.22)",
+          "oklch(72.14% 0.1222 303.22)",
+          "oklch(83.57% 0.1222 303.22)",
+          "oklch(95.00% 0.1222 303.22)"
+        ]
+      },
+      "intelligence-node-experiment": {
+        "role": "secondary",
+        "displayName": "Intelligence Node Experiment",
+        "tonalRamp": [
+          "oklch(15.00% 0.0897 53.10)",
+          "oklch(26.43% 0.0897 53.10)",
+          "oklch(37.86% 0.0897 53.10)",
+          "oklch(49.29% 0.0897 53.10)",
+          "oklch(60.71% 0.0897 53.10)",
+          "oklch(72.14% 0.0897 53.10)",
+          "oklch(83.57% 0.0897 53.10)",
+          "oklch(95.00% 0.0897 53.10)"
+        ]
+      },
+      "intelligence-node-result": {
+        "role": "secondary",
+        "displayName": "Intelligence Node Result",
+        "tonalRamp": [
+          "oklch(15.00% 0.0731 168.01)",
+          "oklch(26.43% 0.0731 168.01)",
+          "oklch(37.86% 0.0731 168.01)",
+          "oklch(49.29% 0.0731 168.01)",
+          "oklch(60.71% 0.0731 168.01)",
+          "oklch(72.14% 0.0731 168.01)",
+          "oklch(83.57% 0.0731 168.01)",
+          "oklch(95.00% 0.0731 168.01)"
+        ]
+      },
+      "intelligence-node-learning": {
+        "role": "secondary",
+        "displayName": "Intelligence Node Learning",
+        "tonalRamp": [
+          "oklch(15.00% 0.0280 266.51)",
+          "oklch(26.43% 0.0280 266.51)",
+          "oklch(37.86% 0.0280 266.51)",
+          "oklch(49.29% 0.0280 266.51)",
+          "oklch(60.71% 0.0280 266.51)",
+          "oklch(72.14% 0.0280 266.51)",
+          "oklch(83.57% 0.0280 266.51)",
+          "oklch(95.00% 0.0280 266.51)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Workspace title",
+        "purpose": "Sidebar workspace identity; Operator is the locally hosted Manrope family."
+      },
+      "section-title": {
+        "displayName": "Work section title",
+        "purpose": "Compact embedded Work heading."
+      },
+      "view-title": {
+        "displayName": "View title",
+        "purpose": "Current resource view in the content header."
+      },
+      "body": {
+        "displayName": "Working body",
+        "purpose": "Interface reading and navigation."
+      },
+      "record-title": {
+        "displayName": "Record title",
+        "purpose": "Compact neutral-filled record name."
+      },
+      "group-label": {
+        "displayName": "Group label",
+        "purpose": "Resource group disclosure label."
+      },
+      "label": {
+        "displayName": "Metadata",
+        "purpose": "Descriptions, states and tabular counts."
+      },
+      "button": {
+        "displayName": "Action label",
+        "purpose": "Shared compact Work buttons."
+      },
+      "workflow-heading": {
+        "displayName": "Workflow heading",
+        "purpose": "Responsive Workspace flow title, 22px to 28px at weight 650."
+      },
+      "workflow-stage-title": {
+        "displayName": "Workflow stage title",
+        "purpose": "Selected stage heading at 20px with a restrained negative tracking step."
+      },
+      "workflow-copy": {
+        "displayName": "Workflow supporting copy",
+        "purpose": "Stage summaries, notices and evidence reading at 14px with 1.6 line-height."
+      },
+      "workflow-label": {
+        "displayName": "Workflow stage label",
+        "purpose": "Compact stage labels at 12px and weight 650."
+      },
+      "intelligence-heading": {
+        "displayName": "Intelligence page heading",
+        "purpose": "Titles the selected intelligence view; 25px on phones."
+      },
+      "intelligence-identity": {
+        "displayName": "Intelligence workspace identity",
+        "purpose": "Compact sidebar Workspace title."
+      },
+      "intelligence-detail-title": {
+        "displayName": "Intelligence detail title",
+        "purpose": "Selected record heading before kind metadata; 19px on phones."
+      },
+      "intelligence-body": {
+        "displayName": "Intelligence reading text",
+        "purpose": "Primary record reading and navigation."
+      },
+      "intelligence-detail-copy": {
+        "displayName": "Intelligence evidence copy",
+        "purpose": "Inspector evidence with generous line height."
+      },
+      "intelligence-control": {
+        "displayName": "Intelligence action label",
+        "purpose": "Compact primary and secondary action text."
+      },
+      "intelligence-badge": {
+        "displayName": "Intelligence state label",
+        "purpose": "Visible state words; color supplements the label."
+      }
+    },
+    "shadows": [
+      {
+        "name": "account-menu",
+        "value": "0 4px 8px #2225320c",
+        "purpose": "Ambient depth for the floating business and account menu."
+      },
+      {
+        "name": "selected-count",
+        "value": "0 1px 2px rgb(0 0 0 / 0.08)",
+        "purpose": "White count within an active workspace type tab."
+      },
+      {
+        "name": "selected-work-lane",
+        "value": "0 1px 3px #243b4712",
+        "purpose": "Inherited selected lane control inside Work."
+      }
+    ],
+    "motion": [
+      {
+        "name": "record-state",
+        "value": "background-color 150ms ease-out",
+        "purpose": "Resource row state feedback; none under prefers-reduced-motion: reduce."
+      },
+      {
+        "name": "action-state",
+        "value": "background-color 150ms ease",
+        "purpose": "Inherited Work button state feedback."
+      },
+      {
+        "name": "intelligence-state",
+        "value": "background-color 140ms ease-out, border-color 140ms ease-out",
+        "purpose": "Scoped intelligence controls and table feedback; removed for reduced motion. The stopped graph layout has no continuous simulation."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "detail-replaces-list",
+        "value": "1200px"
+      },
+      {
+        "name": "compact-desktop",
+        "value": "1000px"
+      },
+      {
+        "name": "phone-workspace",
+        "value": "760px"
+      },
+      {
+        "name": "intelligence-wide",
+        "value": "1700px"
+      },
+      {
+        "name": "intelligence-compact",
+        "value": "1250px"
+      },
+      {
+        "name": "intelligence-stacked-detail",
+        "value": "1050px"
+      },
+      {
+        "name": "intelligence-phone-detail",
+        "value": "760px"
+      },
+      {
+        "name": "intelligence-narrow-canvas",
+        "value": "600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Work button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Shared dark action for a concrete save or review operation.",
+      "html": "<button class=\"ds-primary\" type=\"button\">Save for review</button>",
+      "css": ".ds-primary {font-family:Operator,Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:40px;padding:9px 13px;border:1px solid transparent;border-radius:var(--op-control-radius,11px);background:var(--op-ink,#191b1d);color:#fff;font-size:12px;font-weight:500;line-height:1.5;cursor:pointer;transition:background-color 150ms ease}.ds-primary:hover{background:#3d3e50}.ds-primary:active{background:#161722}.ds-primary:focus-visible{outline:2px solid #2757a5;outline-offset:3px;}.ds-primary:disabled{opacity:.55;cursor:not-allowed}"
+    },
+    {
+      "name": "Secondary Work button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet alternative beside a primary Work action.",
+      "html": "<button class=\"ds-secondary\" type=\"button\">Request changes</button>",
+      "css": ".ds-secondary {font-family:Operator,Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 13px;border:1px solid var(--op-line,#e3e5e8);border-radius:var(--op-control-radius,11px);background:#fff;color:var(--op-ink,#191b1d);font-size:12px;font-weight:500;line-height:1.5;cursor:pointer;transition:background-color 150ms ease}.ds-secondary:hover{background:#edecf5}.ds-secondary:focus-visible{outline:2px solid #2757a5;outline-offset:3px;}.ds-secondary:disabled{opacity:.55;cursor:not-allowed}"
+    },
+    {
+      "name": "Workspace search",
+      "kind": "input",
+      "refersTo": "search",
+      "description": "A single search field in the sidebar or phone toolbar.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 5 5\"/></svg><input aria-label=\"Search resources\" placeholder=\"Search resources\" /></label>",
+      "css": ".ds-search{font-family:Operator,Arial,sans-serif;display:flex;align-items:center;gap:8px;border:1px solid #e1e2e4;border-radius:8px;padding:0 11px;height:42px;width:260px;max-width:100%;background:#fff;color:#20252c}.ds-search svg{color:#6e7783;flex-shrink:0}.ds-search input{font-family:Operator,Arial,sans-serif;min-width:0;width:100%;border:0;outline:none;padding:7px 0;background:transparent;color:inherit;font-size:14px;line-height:1.5;caret-color:#2757a5}.ds-search input::placeholder{color:#66707d;opacity:1}.ds-search:focus-within{outline:2px solid #2757a5;outline-offset:2px}.ds-search input:focus-visible{outline:none}"
+    },
+    {
+      "name": "Workspace job navigation",
+      "kind": "nav",
+      "refersTo": "collection",
+      "description": "Five recurring, unnumbered jobs reuse the pale sidebar and orange location marker; Agents remains a separate group.",
+      "html": "<nav class=\"ds-job-nav\" aria-label=\"Workspace areas\"><a class=\"ds-job\" href=\"#next\" aria-current=\"page\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 8v5M12 16h.01\"/></svg><span>Next actions</span></a><a class=\"ds-job\" href=\"#business\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M9 5V3h6v2M8 10h8M8 14h8M8 18h5\"/></svg><span>Business &amp; offer</span></a><a class=\"ds-job\" href=\"#plan\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 19 19 4M9 4h10v10M4 12v7h7\"/></svg><span>Growth plan</span></a><a class=\"ds-job\" href=\"#create\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M8 10h8M8 14h8M8 18h5\"/></svg><span>Create &amp; test</span></a><a class=\"ds-job\" href=\"#results\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 20V10M12 20V4M19 20v-7\"/></svg><span>Results &amp; learning</span></a></nav>",
+      "css": ".ds-job-nav{padding:8px 10px;background:#fcfcfc;display:grid;gap:2px}.ds-job{font-family:Operator,Arial,sans-serif;position:relative;display:flex;align-items:center;gap:11px;min-height:36px;padding:7px 10px;border-radius:8px;color:#61656a;font-size:14px;line-height:1.5;text-decoration:none}.ds-job[aria-current=\"page\"]{color:#1c1e21;background:#f0f0f1;font-weight:600}.ds-job[aria-current=\"page\"]:before{content:\"\";position:absolute;left:-8px;height:22px;width:3px;border-radius:3px;background:#dd482f}.ds-job svg{color:#7a8491;width:17px;height:17px;flex-shrink:0}.ds-job:hover{background:#f0f0f1}.ds-job:focus-visible{outline:2px solid #2757a5;outline-offset:3px}"
+    },
+    {
+      "name": "Resource type tab",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Existing count-bearing view selector retained for resource browsing; primary job destinations do not aggregate counts.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Workspace views\"><a class=\"ds-tab\" href=\"#business\" aria-current=\"page\">Business<span>8</span></a><a class=\"ds-tab\" href=\"#sources\">Sources<span>4</span></a></nav>",
+      "css": ".ds-tabs{display:flex;gap:8px}.ds-tab{font-family:Operator,Arial,sans-serif;display:flex;align-items:center;gap:8px;padding:6px 10px;min-height:36px;border-radius:7px;color:#5d6065;font-size:14px;line-height:1.5;white-space:nowrap;text-decoration:none}.ds-tab span{background:#f4f4f5;border-radius:5px;padding:1px 7px;font-size:12px;font-variant-numeric:tabular-nums}.ds-tab[aria-current]{background:#f0f0f1;color:#191b1e;font-weight:600}.ds-tab[aria-current] span{background:#fff;box-shadow:0 1px 2px rgb(0 0 0 / .08)}.ds-tab:hover{background:#f4f4f5}.ds-tab:focus-visible{outline:2px solid #2757a5;outline-offset:3px;}"
+    },
+    {
+      "name": "Collection count",
+      "kind": "chip",
+      "refersTo": "count",
+      "description": "A genuine resource total, demonstrated with an illustrative count.",
+      "html": "<span class=\"ds-count\" aria-label=\"12 resources\">12</span>",
+      "css": ".ds-count{font-family:Operator,Arial,sans-serif;display:inline-block;background:#fff;border:1px solid #e3e4e6;border-radius:5px;min-width:23px;text-align:center;padding:0 4px;color:#606469;font-size:12px;font-weight:400;font-variant-numeric:tabular-nums;line-height:19px}"
+    },
+    {
+      "name": "Workspace sheet",
+      "kind": "card",
+      "refersTo": "workspace",
+      "description": "The full-width white resource surface below the shared app header; sample padding belongs to its child content.",
+      "html": "<section class=\"ds-sheet\"><div class=\"ds-sheet-content\">Business knowledge</div></section>",
+      "css": ".ds-sheet{font-family:Operator,Arial,sans-serif;min-width:0;min-height:0;overflow:hidden;border-top:1px solid #e8e8e9;background:#fff;color:#20252c;font-size:14px;line-height:1.5}.ds-sheet-content{padding:24px 28px}"
+    },
+    {
+      "name": "Resource row",
+      "kind": "custom",
+      "refersTo": "resource-row",
+      "description": "A grouped record opens its evidence; the sample content is illustrative.",
+      "html": "<button type=\"button\" class=\"ds-record\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M9 5V3h6v2M8 10h8M8 14h8M8 18h5\"/></svg><span class=\"ds-record-copy\"><strong>Business positioning</strong><span>Confirmed description and source evidence</span></span><span class=\"ds-state\">FACT</span></button>",
+      "css": ".ds-record{font-family:Operator,Arial,sans-serif;display:flex;align-items:center;gap:12px;width:100%;min-height:60px;text-align:left;padding:10px 28px;border:0;border-top:1px solid #f0f1f3;background:#fff;color:#20252c;font-size:14px;line-height:1.5;cursor:pointer;transition:background-color 150ms ease-out}.ds-record>svg{color:#83878b;flex-shrink:0}.ds-record-copy{flex:1;min-width:0}.ds-record-copy>strong{display:block;width:fit-content;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:500;color:#252d37;background:#f4f4f5;padding:1px 6px;border-radius:4px}.ds-record-copy>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;padding-left:6px;color:#676b70;margin-top:2px}.ds-state{flex:0 0 140px;color:#386454;font-size:12px;white-space:nowrap}.ds-record:hover{background:#fafafa}.ds-record[aria-pressed=true]{background:#f1f2f4}.ds-record:focus-visible{outline:2px solid #2757a5;outline-offset:3px;}@media(max-width:760px){.ds-record{flex-wrap:wrap;padding:12px 16px;gap:6px 10px}.ds-record-copy{width:calc(100% - 56px);flex:auto}.ds-state{flex-basis:auto;margin-left:34px}}@media(prefers-reduced-motion:reduce){.ds-record{transition:none}}"
+    },
+    {
+      "name": "Agent initials",
+      "kind": "chip",
+      "refersTo": "agent-marker",
+      "description": "Role identity without an implied run or connection status.",
+      "html": "<span class=\"ds-agent\" aria-label=\"Strategist role\">ST</span>",
+      "css": ".ds-agent{font-family:Operator,Arial,sans-serif;display:inline-grid;place-items:center;width:23px;height:23px;flex-shrink:0;background:#e6e0f4;color:#544477;border-radius:5px;font-size:10px;font-weight:700;line-height:1.5}"
+    },
+    {
+      "name": "Browse Work disclosure",
+      "kind": "custom",
+      "refersTo": "browse-disclosure",
+      "description": "Secondary browsing controls stay collapsed while a record is selected.",
+      "html": "<details class=\"ds-browse\"><summary>Browse work · Organic</summary><div class=\"ds-browse-body\">Existing lane and view controls appear here.</div></details>",
+      "css": ".ds-browse{font-family:Operator,Arial,sans-serif;border-bottom:1px solid #e8e8e9;margin-bottom:12px;font-size:13px;line-height:1.5;color:#263d47}.ds-browse>summary{padding:8px 0 12px;cursor:pointer}.ds-browse[open]{padding-bottom:14px}.ds-browse>summary:focus-visible{outline:2px solid #2757a5;outline-offset:3px;}.ds-browse-body{font-size:14px}"
+    },
+    {
+      "name": "Local job views",
+      "kind": "nav",
+      "description": "A selected job narrows into local views, with neutral selection and horizontal scrolling at narrow widths.",
+      "html": "<nav class=\"ds-area-tabs\" aria-label=\"Next action views\"><a href=\"#needs-you\" aria-current=\"page\">Needs you</a><a href=\"#in-progress\">In progress</a></nav>",
+      "css": ".ds-area-tabs{display:flex;gap:4px;overflow-x:auto;margin:0 0 20px;border-bottom:1px solid #e7e8ea;font-family:Operator,Arial,sans-serif}.ds-area-tabs a{min-height:40px;display:inline-flex;align-items:center;white-space:nowrap;padding:8px 12px;color:#59616c;border-radius:6px;font-size:13px;text-decoration:none}.ds-area-tabs a[aria-current=\"page\"]{background:#eef1f5;color:#20252c;font-weight:600}.ds-area-tabs a:hover{background:#f7f7f8}.ds-area-tabs a:focus-visible{outline:2px solid #2757a5;outline-offset:3px}"
+    },
+    {
+      "name": "Next-action row",
+      "kind": "custom",
+      "description": "A recorded issue, consequence, status and recovery link form a flat row. Illustrative failed-read content demonstrates a full-page reload.",
+      "html": "<article class=\"ds-action-row\"><div class=\"ds-action-copy\"><h4>Execution data unavailable</h4><p>The execution records could not be loaded.</p></div><span class=\"ds-action-state\">Setup needed</span><a class=\"ds-action-link\" href=\"\">Reload workspace <span aria-hidden=\"true\">→</span></a></article>",
+      "css": ".ds-action-row{font-family:Operator,Arial,sans-serif;color:#252729;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;align-items:center;min-height:64px;padding:11px 0;border-top:1px solid #f0f1f3;border-bottom:1px solid #e7e8ea}.ds-action-copy{min-width:0}.ds-action-copy h4{margin:0;overflow-wrap:anywhere;font-size:14px;line-height:1.45;font-weight:600}.ds-action-copy p{margin:3px 0 0;color:#60656b;font-size:12px;line-height:1.5;max-width:70ch;overflow-wrap:anywhere}.ds-action-state{color:#59616c;white-space:nowrap;font-size:12px}.ds-action-link{min-height:40px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:13px;justify-self:end;color:#2757a5;text-decoration:none;text-underline-offset:3px}.ds-action-link:hover{text-decoration:underline}.ds-action-link:focus-visible{outline:2px solid #2757a5;outline-offset:3px}@media(max-width:760px){.ds-action-row{grid-template-columns:minmax(0,1fr);gap:7px;align-items:start;padding:14px 0}.ds-action-state{white-space:normal}.ds-action-link{justify-self:start;min-height:44px}}"
+    },
+    {
+      "name": "Legacy workflow stage strip",
+      "kind": "custom",
+      "refersTo": "workflow-strip",
+      "description": "Retained only in the standalone legacy flow. The five job areas use local views; internal stages still address exact records and existing controls.",
+      "html": "<nav class=\"ds-wf-stages\" aria-label=\"Growth cycle steps\"><a href=\"#goal\" aria-current=\"step\"><span class=\"ds-wf-number\">1</span><span><strong>Goal</strong><small>In progress</small></span></a><a href=\"#evidence\"><span class=\"ds-wf-number\">2</span><span><strong>Evidence</strong><small>Ready</small></span></a><a href=\"#decision\"><span class=\"ds-wf-number\">3</span><span><strong>Decision</strong><small>Not started</small></span></a><a href=\"#prepare\"><span class=\"ds-wf-number\">4</span><span><strong>Prepare &amp; approve</strong><small>Not started</small></span></a><a href=\"#run\"><span class=\"ds-wf-number\">5</span><span><strong>Run</strong><small>Not started</small></span></a><a href=\"#learn\"><span class=\"ds-wf-number\">6</span><span><strong>Results &amp; learning</strong><small>Not started</small></span></a></nav>",
+      "css": ".ds-wf-stages{font-family:Operator,Arial,sans-serif;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-block:1px solid #e7e8ea}.ds-wf-stages>a{display:flex;gap:8px;align-items:flex-start;min-width:0;padding:18px 10px;border-bottom:2px solid transparent;color:#252729;text-decoration:none}.ds-wf-stages>a:hover{background:#f7f7f8}.ds-wf-stages>a[aria-current]{background:#f4f4f5;border-bottom-color:#34383d}.ds-wf-number{display:grid;place-items:center;flex-shrink:0;width:23px;height:23px;border:1px solid #d4d7da;border-radius:6px;color:#60656b;font-size:12px;font-variant-numeric:tabular-nums}.ds-wf-stages>a[aria-current] .ds-wf-number{background:#34383d;border-color:#34383d;color:#fff}.ds-wf-stages strong{display:block;font-size:12px;font-weight:650;line-height:1.4}.ds-wf-stages small{display:block;margin-top:5px;color:#646a71;font-size:11px}.ds-wf-stages>a:focus-visible{outline:2px solid #2757a5;outline-offset:3px}@media(max-width:1200px){.ds-wf-stages{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.ds-wf-stages>a{padding:12px 6px;gap:6px}.ds-wf-number{display:none}.ds-wf-stages strong{font-size:11px}.ds-wf-stages small{font-size:10px}}"
+    },
+    {
+      "name": "Embedded work detail panel",
+      "kind": "custom",
+      "refersTo": "workflow-panel",
+      "description": "Flat record-specific content inside a job area, with a saved goal, status, next action and existing controls.",
+      "html": "<section class=\"ds-wf-panel\" aria-labelledby=\"ds-wf-title\"><div class=\"ds-wf-head\"><div><h3 id=\"ds-wf-title\">What supports this plan?</h3><p>Inspect the saved evidence and its limitations.</p></div><span class=\"ds-wf-status\">Ready</span></div><p class=\"ds-wf-next\"><strong>Next:</strong> Inspect the evidence supplied to reasoning.</p></section>",
+      "css": ".ds-wf-panel{font-family:Operator,Arial,sans-serif;color:#252729;font-size:14px;line-height:1.6}.ds-wf-head{display:flex;gap:20px;align-items:flex-start;justify-content:space-between}.ds-wf-head h3{margin:0 0 8px;font-size:20px;letter-spacing:-.015em}.ds-wf-head p{margin:0;color:#60656b;max-width:70ch}.ds-wf-status{padding:5px 9px;border-radius:5px;background:#f1f2f3;color:#50565c;font-size:11px;line-height:1.5;white-space:nowrap}.ds-wf-next{padding:14px 0;margin:10px 0 14px;border-bottom:1px solid #ededee}.ds-wf-panel form{max-width:760px;margin:20px 0}.ds-wf-panel label{display:block;font-size:16px;font-weight:550}.ds-wf-panel textarea,.ds-wf-panel select,.ds-wf-panel input{display:block;width:100%;margin-top:8px;padding:10px 12px;border:1px solid #d9dce0;border-radius:7px;background:#fff;color:#252729;font:inherit;resize:vertical}.ds-wf-panel textarea{min-height:100px}.ds-wf-panel button{margin-top:12px;min-height:40px;padding:9px 13px;border:1px solid transparent;border-radius:11px;background:#191b1d;color:#fff;font:500 12px/1.5 Operator,Arial,sans-serif;cursor:pointer}.ds-wf-panel :is(button,input,textarea,select):focus-visible{outline:2px solid #2757a5;outline-offset:3px}.ds-wf-panel button:disabled{opacity:.55;cursor:not-allowed}"
+    },
+    {
+      "name": "Intelligence primary button",
+      "kind": "button",
+      "refersTo": "intelligence-button-primary",
+      "description": "Compact slate action in Sources, Knowledge, Assumptions and Gaps.",
+      "html": "<button class=\"ds-in-button ds-in-primary\" type=\"button\">Add knowledge</button>",
+      "css": ".ds-in-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #dfe4ea;background:#fff;color:#354154;border-radius:5px;padding:7px 11px;min-height:34px;font:400 11px/1.45 Operator,Arial,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color 140ms ease-out,border-color 140ms ease-out}.ds-in-button:hover{background:#f0f3f6;border-color:#c7d0da}.ds-in-button:focus-visible{outline:2px solid #426ca4;outline-offset:3px}.ds-in-button:disabled{cursor:not-allowed;opacity:.48}@media(prefers-reduced-motion:reduce){.ds-in-button{transition:none}}.ds-in-primary{background:#2d3745;border-color:#2d3745;color:#fff}.ds-in-primary:hover{background:#424f60}"
+    },
+    {
+      "name": "Intelligence secondary button",
+      "kind": "button",
+      "refersTo": "intelligence-button-secondary",
+      "description": "Quiet action with a thin cool border and visible keyboard focus.",
+      "html": "<button class=\"ds-in-button\" type=\"button\">Filters</button>",
+      "css": ".ds-in-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #dfe4ea;background:#fff;color:#354154;border-radius:5px;padding:7px 11px;min-height:34px;font:400 11px/1.45 Operator,Arial,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color 140ms ease-out,border-color 140ms ease-out}.ds-in-button:hover{background:#f0f3f6;border-color:#c7d0da}.ds-in-button:focus-visible{outline:2px solid #426ca4;outline-offset:3px}.ds-in-button:disabled{cursor:not-allowed;opacity:.48}@media(prefers-reduced-motion:reduce){.ds-in-button{transition:none}}"
+    },
+    {
+      "name": "Intelligence search",
+      "kind": "input",
+      "refersTo": "intelligence-search",
+      "description": "The search container receives focus while text filters available records.",
+      "html": "<label class=\"ds-in-search\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 5 5\"/></svg><input type=\"search\" aria-label=\"Search workspace\" placeholder=\"Search workspace…\"/></label>",
+      "css": ".ds-in-search{display:flex;align-items:center;gap:9px;border:1px solid #dce1e7;border-radius:6px;padding:0 10px;height:37px;min-width:120px;background:#fff;color:#717d8c}.ds-in-search:focus-within{outline:2px solid #426ca4;outline-offset:2px}.ds-in-search input{min-width:0;width:100%;border:0;background:transparent;outline:0;padding:0;color:#20252d;caret-color:#426ca4;font:400 12px/1.6 Operator,Arial,sans-serif}.ds-in-search input::placeholder{color:#69778a;opacity:1}"
+    },
+    {
+      "name": "Intelligence context navigation",
+      "kind": "nav",
+      "refersTo": "intelligence-nav-selected",
+      "description": "Five context views use a pale selected fill and slate locator within the existing workspace shell.",
+      "html": "<nav class=\"ds-in-nav\" aria-label=\"Context and reasoning\"><strong>Context &amp; reasoning</strong><div><a href=\"#sources\" aria-current=\"page\">Sources</a><a href=\"#knowledge\">Knowledge</a><a href=\"#assumptions\">Assumptions</a><a href=\"#graph\">Graph</a><a href=\"#gaps\">Gaps</a></div></nav>",
+      "css": ".ds-in-nav{padding:16px;background:#fafbfc;font:400 13px/1.6 Operator,Arial,sans-serif;color:#20252d}.ds-in-nav>strong{display:block;border-radius:5px;background:#edf0f3;padding:7px 10px;font-size:12px;font-weight:650}.ds-in-nav>div{display:flex;flex-direction:column;margin:8px 0 13px 26px;padding-left:9px;border-left:1px solid #dce2e9;gap:2px}.ds-in-nav a{padding:6px 11px;min-height:33px;display:flex;align-items:center;color:#566275;border-radius:4px;position:relative;text-decoration:none}.ds-in-nav a[aria-current=\"page\"]{background:#e9edf2;color:#202a38;font-weight:650}.ds-in-nav a[aria-current=\"page\"]:before{content:\"\";width:2px;height:20px;background:#52657c;position:absolute;left:-10px;border-radius:1px}.ds-in-nav a:hover{background:#edf0f4}.ds-in-nav a:focus-visible{outline:2px solid #426ca4;outline-offset:3px}"
+    },
+    {
+      "name": "Intelligence filter tabs",
+      "kind": "nav",
+      "refersTo": "intelligence-tab-selected",
+      "description": "Mutually exclusive pressed filter buttons; selected main filters use dark slate.",
+      "html": "<div class=\"ds-in-tabs\" role=\"group\" aria-label=\"Source kinds\"><button type=\"button\" aria-pressed=\"true\">All</button><button type=\"button\" aria-pressed=\"false\">Connected</button><button type=\"button\" aria-pressed=\"false\">Files</button></div>",
+      "css": ".ds-in-tabs{display:flex;gap:5px;max-width:100%;overflow-x:auto;padding:2px}.ds-in-tabs button{border:1px solid transparent;border-radius:5px;padding:7px 12px;min-height:33px;background:#f5f6f8;color:#505b6c;white-space:nowrap;font:400 12px/1.6 Operator,Arial,sans-serif;cursor:pointer}.ds-in-tabs button[aria-pressed=\"true\"]{background:#343e4b;color:#fff}.ds-in-tabs button:not([aria-pressed=\"true\"]):hover{background:#e9edf2}.ds-in-tabs button:focus-visible{outline:2px solid #426ca4;outline-offset:3px}"
+    },
+    {
+      "name": "Intelligence state badge",
+      "kind": "chip",
+      "refersTo": "intelligence-badge",
+      "description": "Color supplements a written state; the neutral variant is shown alongside illustrative evidence states.",
+      "html": "<div class=\"ds-in-badges\"><span class=\"ds-in-badge\">Not assessed</span><span class=\"ds-in-badge ds-in-green\">High</span><span class=\"ds-in-badge ds-in-amber\">Needs validation</span></div>",
+      "css": ".ds-in-badges{display:flex;gap:7px;flex-wrap:wrap}.ds-in-badge{display:inline-flex;align-items:center;gap:5px;width:fit-content;padding:2px 6px;border-radius:4px;color:#566173;background:#eef1f4;font:500 10px/1.7 Operator,Arial,sans-serif;white-space:nowrap}.ds-in-green{color:#33785e;background:#edf6f1}.ds-in-amber{color:#8a631f;background:#faf3e2}"
+    },
+    {
+      "name": "Intelligence evidence inspector",
+      "kind": "card",
+      "refersTo": "intelligence-inspector",
+      "description": "Flat evidence region with title-first hierarchy and metadata below; content is illustrative.",
+      "html": "<aside class=\"ds-in-inspector\" aria-label=\"Selected record details\"><h2>Audience evidence</h2><span class=\"ds-in-kind\">Knowledge</span><p>Inspect the recorded evidence and its limitations.</p><section><h3>Evidence</h3><p>No confidence assessment has been recorded.</p></section><button type=\"button\" class=\"ds-in-button\">View record</button></aside>",
+      "css": ".ds-in-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #dfe4ea;background:#fff;color:#354154;border-radius:5px;padding:7px 11px;min-height:34px;font:400 11px/1.45 Operator,Arial,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color 140ms ease-out,border-color 140ms ease-out}.ds-in-button:hover{background:#f0f3f6;border-color:#c7d0da}.ds-in-button:focus-visible{outline:2px solid #426ca4;outline-offset:3px}.ds-in-button:disabled{cursor:not-allowed;opacity:.48}@media(prefers-reduced-motion:reduce){.ds-in-button{transition:none}}.ds-in-inspector{border-left:1px solid #e9ecf0;padding:22px 24px;background:#fff;color:#20252d;font-family:Operator,Arial,sans-serif}.ds-in-inspector h2{margin:0;font-size:18px;line-height:1.5;letter-spacing:-.025em;font-weight:650}.ds-in-kind{display:block;margin:9px 0 0;color:#687388;font-size:10px}.ds-in-inspector p{font-size:12px;line-height:1.8;color:#646e7e;max-width:75ch}.ds-in-inspector section{border-top:1px solid #e9ecf0;padding:16px 0}.ds-in-inspector h3{margin:0 0 9px;font-size:13px;font-weight:650}"
+    },
+    {
+      "name": "Intelligence relationship node",
+      "kind": "custom",
+      "refersTo": "intelligence-graph",
+      "description": "Illustrative selected decision node on the dotted SVG map; source code supplies keyboard selection, static layout and camera controls.",
+      "html": "<div class=\"ds-in-graph\"><svg viewBox=\"0 0 300 150\" role=\"group\" aria-label=\"Illustrative graph node\"><g class=\"ds-in-node\" role=\"button\" tabindex=\"0\" aria-label=\"Decision: Test the offer\" aria-pressed=\"true\" transform=\"translate(150 75)\"><rect class=\"ds-in-hit\" x=\"-94\" y=\"-34\" width=\"188\" height=\"68\" rx=\"7\"/><rect class=\"ds-in-node-card\" x=\"-94\" y=\"-34\" width=\"188\" height=\"68\" rx=\"7\"/><circle cx=\"-76\" cy=\"-12\" r=\"6\"/><text x=\"-61\" y=\"-10\">Test the offer</text><text class=\"ds-in-node-type\" x=\"-61\" y=\"26\">Decision</text></g></svg></div>",
+      "css": ".ds-in-graph{border:1px solid #e9ecf0;border-radius:7px;background-color:#fcfdfe;background-image:radial-gradient(#d7e0e9 .65px,transparent .65px);background-size:17px 17px}.ds-in-graph svg{display:block;width:100%;font-family:Operator,Arial,sans-serif}.ds-in-node{cursor:pointer;outline:none}.ds-in-hit{fill:transparent;stroke:transparent}.ds-in-node-card{fill:#fbf9fe;stroke:#9875c5;stroke-width:1.7}.ds-in-node circle{fill:#9875c5;stroke:#9875c5;stroke-width:5}.ds-in-node text{font-size:15px;fill:#314159}.ds-in-node .ds-in-node-type{font-size:11px;fill:#61718a}.ds-in-node:focus-visible .ds-in-hit{stroke:#426ca4;stroke-width:2}.ds-in-node:hover .ds-in-node-card{fill:#f8f6fc}"
+    },
+    {
+      "name": "Intelligence gap row",
+      "kind": "custom",
+      "description": "An illustrative unresolved question with context and recorded blocked-item count.",
+      "html": "<button type=\"button\" class=\"ds-in-gap\"><span class=\"ds-in-number\">1</span><span class=\"ds-in-gap-copy\"><strong>Which audience needs evidence?</strong><span>Identify the missing evidence before the next decision.</span></span><span class=\"ds-in-blocked\"><strong>2</strong><small>blocked</small></span></button>",
+      "css": ".ds-in-gap{display:flex;align-items:center;gap:13px;width:100%;border:0;border-bottom:1px solid #e9ecf0;background:transparent;text-align:left;padding:16px 6px;font-family:Operator,Arial,sans-serif;color:#20252d;cursor:pointer}.ds-in-gap:hover{background:#f7f9fb}.ds-in-gap:focus-visible{outline:2px solid #426ca4;outline-offset:3px}.ds-in-number{width:26px;height:26px;background:#edf0f4;border-radius:50%;display:grid;place-items:center;color:#687a8e;flex-shrink:0;font-size:11px}.ds-in-gap-copy{flex:1;min-width:0}.ds-in-gap-copy>strong{display:block;font-size:13px;font-weight:600;line-height:1.6}.ds-in-gap-copy>span{display:block;color:#646e7e;font-size:12px;line-height:1.65;margin-top:3px}.ds-in-blocked{width:62px;text-align:center;color:#63748a;flex-shrink:0}.ds-in-blocked strong{display:block;font-size:15px;color:#455971;font-weight:600}.ds-in-blocked small{display:block;font-size:9px}"
+    },
+    {
+      "name": "Intelligence dialog",
+      "kind": "custom",
+      "refersTo": "intelligence-dialog",
+      "description": "Static specimen of the native dialog; runtime opens modally, contains focus and restores the prior focus on close.",
+      "html": "<dialog open class=\"ds-in-dialog\"><header><h2>Add knowledge</h2><button type=\"button\" aria-label=\"Close dialog\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"m6 6 12 12M18 6 6 18\"/></svg></button></header><label>Title<input type=\"text\" /></label></dialog>",
+      "css": ".ds-in-dialog{position:relative;border:1px solid #dce2e8;border-radius:9px;padding:24px;width:min(510px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;color:#263345;font:400 13px/1.65 Operator,Arial,sans-serif;background:#fff}.ds-in-dialog::backdrop{background:rgb(30 40 55 / .28)}.ds-in-dialog header{display:flex;justify-content:space-between;gap:14px;margin-bottom:18px}.ds-in-dialog h2{margin:0;font-size:19px;letter-spacing:-.025em}.ds-in-dialog button{border:0;background:#fff;color:#354154;font:inherit;cursor:pointer}.ds-in-dialog label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600}.ds-in-dialog input{border:1px solid #d8e0e8;border-radius:5px;background:#fff;padding:9px 10px;color:#34455d;font:400 12px/1.65 Operator,Arial,sans-serif}.ds-in-dialog :is(input,button):focus-visible{outline:2px solid #426ca4;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Connected Resource Desk",
+    "overview": "The Connected Resource Desk brings business knowledge, agent context and Work into one quiet, readable workspace. The unchanged Operator Desk header and black logo sit above a pale navigation sidebar and white resource sheet. The working material is grouped records, short descriptions, real counts and visible evidence states.\n\nThe retained Work baseline was recorded on 2026-09-20: Next actions, Business & offer, Growth plan, Create & test, and Results & learning remain the documented five-area organization for those surfaces. The intelligence extension recorded from source on 2026-09-25 supplies Sources, Knowledge, Assumptions, Graph and Gaps under Context & reasoning. Its sidebar uses a slate locator and links onward to Strategy & priorities, Research & opportunities, Create & test, and Results & learnings, followed by Agents. Intelligence-specific tokens and paragraphs below supersede the older workspace values only within these five views. Overview, Channels and unrelated surfaces keep their existing systems.\n\nThe intelligence extension makes context inspectable: select a claim, inspect its evidence and see the relationships and unanswered questions around it. It follows the five user-supplied references through compact tables, a static relationship map and grouped gap rows. It inherits locally hosted Manrope and the black Operator mark; small semantic colors supplement visible words. The separate sample workspace labels illustrative data and session-only changes.\n\nPrimary evidence: app/unified-workspace.css, app/knowledge-hub.css, app/workspace-areas.css, app/workspace-flow.css, app/operator.css, app/layout.tsx, the knowledge hub, workspace areas and shared workspace shell components, and the embedded execution workspace. docs/operator-ui/UNIFIED_WORKSPACE.md records the visual foundation; docs/operator-ui/WORKSPACE_ORGANIZATION.md supersedes the primary navigation from docs/operator-ui/WORKSPACE_FLOW.md. Accepted captures are in .impeccable/review/organization/. docs/operator-ui/DESIGN.md retains older and Overview-specific decisions; its historical rail, font and anti-initial rules are not instructions for this newer scoped workspace. No raster illustration or photo ships in the new workspace.\n\nIntelligence evidence: app/intelligence.css, components/operator/intelligence/workspace.tsx, primitives.tsx, inspectors.tsx and graph.tsx, and lib/operator/intelligence.ts. docs/operator-ui/INTELLIGENCE.md is the direction contract. This record describes the implemented source, including the adjusted mobile graph camera and metadata placed below inspector titles; it is not a final visual-review or build verdict. The intelligence views ship inline SVG and CSS without raster assets.",
+    "keyCharacteristics": [
+      "Grouped, neutral resource rows with state text and compact counts.",
+      "Five recurring jobs in one stable navigation shell, with local views and a separate Agents group.",
+      "Original black brand mark, orange destination selection, dark action buttons and blue keyboard focus.",
+      "Progressive disclosure keeps the selected record ahead of secondary controls.",
+      "Local Manrope, inline SVG icons and small initial-based role markers.",
+      "Next-action rows pair the recorded issue with its consequence, status and recovery action.",
+      "Intelligence uses five context views, a slate selected-navigation marker and compact list-to-inspector selection.",
+      "Graph selection emphasizes recorded neighbors without changing the camera; mobile offers a readable node-list companion.",
+      "Known facts, assumptions, missing evidence and unknown capability remain distinct in text."
+    ],
+    "rules": [],
+    "dos": [
+      "Do keep the unified shell and current business visible across Next actions, Business & offer, Growth plan, Create & test, and Results & learning.",
+      "Do browse resources as grouped rows with their description, evidence state and genuine count.",
+      "Do preserve the shared header and black logo, the retained Work workspace's orange locator, the intelligence workspace's slate locator and distinct blue keyboard focus.",
+      "Do put selected Work content before secondary recommendations and reveal browsing controls through the existing disclosure.",
+      "Do show Defined role for agents without an independent runtime, and Recorded runs only for real stored runs.",
+      "Do retain keyboard operation, focus return, readable states, reduced motion and the existing narrow-screen detail replacement.",
+      "Do use five unnumbered job destinations, local views and flat action rows that pair consequence, status and recovery.",
+      "Do preserve the saved goal, exact evidence, review boundaries and truthful provider limitations at the point of use.",
+      "Do retain internal stage links for exact records and existing controls while keeping the numbered strip in the legacy layout only.",
+      "Do keep intelligence evidence inspectable through a shared list, selection and detail pattern, with dedicated phone details and the graph's text companion.",
+      "Do label sample records and session-only edits, retain unknown states and use only recorded relationships in connected graphs."
+    ],
+    "donts": [
+      "Don't apply this scoped workspace composition to unrelated pages without a new direction.",
+      "Don't turn resource browsing into a decorative card wall or replace evidence with charts, brain imagery or a chat-first blank canvas.",
+      "Don't use role initials, counts or unavailable sections as fictional activity or substitute zero for data that could not load.",
+      "Don't add large display typography, decorative eyebrow copy or ornament to the compact record hierarchy.",
+      "Don't make the selected phone Work record compete with a permanently expanded filter stack.",
+      "Don't turn the five jobs into sequential gates, combine unrelated counts into a health score, or imply that a recorded operator result is a provider receipt.",
+      "Don't hide failed reads behind an empty state or direct recovery to a control that is absent from the selected layout.",
+      "Don't infer evidence links, confidence or provider capability from graph placement, color, sample data or empty metadata.",
+      "Don't turn intelligence graph selection into a camera jump or continuous decorative simulation."
+    ]
+  }
+}

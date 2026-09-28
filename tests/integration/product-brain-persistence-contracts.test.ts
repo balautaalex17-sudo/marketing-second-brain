@@ -229,16 +229,18 @@ describe("Product Brain authoritative persistence contracts", () => {
   });
 
   it("removes ordinary request paths that used to claim a fact was confirmed", async () => {
-    const [actions, page] = await Promise.all([
+    const [actions, page, legacy] = await Promise.all([
       source("app/(protected)/app/actions.ts"),
       source("app/(protected)/app/businesses/[businessId]/memory/page.tsx"),
+      source("app/(protected)/app/businesses/[businessId]/memory/legacy-memory.tsx"),
     ]);
     expect(actions).not.toContain("addBusinessFactAction");
     expect(actions).not.toContain("supersedeBusinessFactAction");
     expect(actions).not.toContain("reviewBusinessHypothesisAction");
     expect(actions).toContain("reviewProductCandidateAction");
-    expect(page).not.toContain("Add confirmed business fact");
-    expect(page).toContain("Reviewed website text still remains");
-    expect(page).toContain("What I still need");
+    expect(page).toContain("<LegacyMemory");
+    expect(legacy).not.toContain("Add confirmed business fact");
+    expect(legacy).toContain("Reviewed website text still remains");
+    expect(legacy).toContain("What I still need");
   });
 });

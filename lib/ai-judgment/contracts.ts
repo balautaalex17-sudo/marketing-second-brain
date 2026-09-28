@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const JUDGMENT_VERSION = "marketing-judgment.v1" as const;
-export const PROMPT_VERSION = "marketing-strategist.2026-09-13.1" as const;
+export const PROMPT_VERSION = "marketing-strategist.2026-09-14.1" as const;
 export const POLICY_VERSION = "judgment-authority.1" as const;
 const text = z.string().trim().min(1).max(3000);
 const id = z.string().trim().min(1).max(200);
@@ -252,7 +252,7 @@ export interface DecisionContext {
   measurementSnapshotId: string | null;
 }
 export const modelRouteSchema = z.strictObject({
-  provider: z.literal("openai"),
+  provider: z.enum(["openai", "anthropic"]),
   model: id,
   capabilities: z
     .array(z.enum(["reasoning", "structured_output", "long_context", "vision"]))
@@ -260,8 +260,8 @@ export const modelRouteSchema = z.strictObject({
   evaluatedTasks: z.array(z.enum(["diagnose", "assess"])).min(1),
   maxInputTokens: z.number().int().min(4096).max(200000),
   maxOutputTokens: z.number().int().min(1000).max(20000),
-  inputUsdPerMillion: z.number().positive().max(1000),
-  outputUsdPerMillion: z.number().positive().max(2000),
+  inputUsdPerMillion: z.number().nonnegative().max(1000),
+  outputUsdPerMillion: z.number().nonnegative().max(2000),
   pricingValidUntil: z.iso.datetime(),
   reference: z.url(),
 });
@@ -312,6 +312,7 @@ export interface ResearchResult {
   retrievedAt: string;
 }
 export interface JudgmentRun {
+  agentProvider?: "chatgpt" | "claude";
   version: typeof JUDGMENT_VERSION;
   id: string;
   operationId: string;
@@ -322,7 +323,7 @@ export interface JudgmentRun {
   question: string;
   context: DecisionContext;
   policy: RunPolicy;
-  promptVersion: typeof PROMPT_VERSION;
+  promptVersion: typeof PROMPT_VERSION | "marketing-strategist.2026-09-13.1";
   policyVersion: typeof POLICY_VERSION;
   mode: "workflow" | "single_model";
   ablations: { memory: boolean; research: boolean; challenge: boolean };

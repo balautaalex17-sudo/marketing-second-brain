@@ -8,6 +8,7 @@ coverage/
 # Test and deployment output
 playwright-report/
 test-results/
+.impeccable/review/
 .vercel/
 *.log
 

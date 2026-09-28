@@ -9,6 +9,7 @@ export interface EvidenceReference {
   kind: "Confirmed fact" | "Assumption" | "Unknown" | "Source" | "Measurement";
   excerpt: string;
   source: string;
+  sourceUrl?: string;
   recordedAt?: string;
   limitation?: string;
   technical?: Readonly<Record<string, unknown>>;

@@ -10,8 +10,11 @@ import { sha256Canonical } from "@/lib/decision-context/v0/canonical";
 import { JudgmentError, runPolicySchema, type JudgmentRun } from "./contracts";
 import { parseRun } from "./storage-validation";
 import { contextFromBundle, executionSourceKey } from "./evidence";
-import { configuredProvider, createOpenAIProvider } from "./provider";
-import { newRun, advanceRun } from "./runner";
+import { configuredAgentProvider } from "@/lib/agent-connections/provider";
+import { requireAgentConnection } from "@/lib/agent-connections/server";
+import type { AgentProvider } from "@/lib/agent-connections/contracts";
+import { inngest } from "@/lib/inngest/client";
+import { newRun } from "./runner";
 import { compileGuidedWork } from "./compiler";
 import { compileLearningCandidate } from "./learning";
 import { compileJudgmentLedger } from "./ledger-compiler";
@@ -53,7 +56,7 @@ export async function loadJudgmentWorkspace(businessId: string) {
     archived: !!business.archived_at,
     policy,
     runs: value.runs.map((r) => parseRun(r, scope)),
-    providerConfigured: !!configuredProvider(),
+    providerConfigured: !!configuredAgentProvider("chatgpt") || !!configuredAgentProvider("claude"),
   };
 }
 async function executionRevision(actorId: string, businessId: string) {
@@ -119,7 +122,12 @@ async function mutate(
 }
 export async function startJudgment(
   businessId: string,
-  input: { operationId: string; question: string; supersedesRunId?: string | null },
+  input: {
+    operationId: string;
+    question: string;
+    supersedesRunId?: string | null;
+    agentProvider?: AgentProvider;
+  },
 ) {
   z.uuid().parse(input.operationId);
   if (input.supersedesRunId) z.uuid().parse(input.supersedesRunId);
@@ -128,24 +136,32 @@ export async function startJudgment(
     throw new JudgmentError("ACCESS_DENIED", "This business is read only.");
   const prior = workspace.runs.find((r) => r.operationId === input.operationId);
   if (prior) {
-    if (prior.question !== input.question.trim())
+    if (
+      prior.question !== input.question.trim() ||
+      prior.agentProvider !== (input.agentProvider ?? "chatgpt")
+    )
       throw new JudgmentError(
         "REQUEST_REUSED",
         "This operation identity already belongs to a different question.",
       );
     return prior;
   }
-  const configuration = configuredProvider();
+  const agentProvider = input.agentProvider ?? "chatgpt";
+  const configuration = configuredAgentProvider(agentProvider);
   if (!configuration)
     throw new JudgmentError(
       "MODEL_UNAVAILABLE",
-      "AI reasoning is unavailable. An administrator must configure an approved model, API credentials, and current inference pricing; no AI answer has been generated.",
+      "This agent provider is unavailable. An administrator must configure its account service and approved models. Open Channels to check your account connection.",
     );
   if (!workspace.policy?.enabled)
     throw new JudgmentError(
       "PERMISSION_MISSING",
       "An administrator must record this business's provider consent and inference limits.",
     );
+  await requireAgentConnection(
+    { tenantId: workspace.tenantId, actorId: workspace.actorId },
+    agentProvider,
+  );
   const { context } = await decisionContext(
     businessId,
     input.question,
@@ -162,7 +178,10 @@ export async function startJudgment(
     supersedesRunId: input.supersedesRunId,
     routes: configuration.routes,
   });
-  return mutate(businessId, run.id, "begin", 0, null, run);
+  run.agentProvider = agentProvider;
+  const saved = await mutate(businessId, run.id, "begin", 0, null, run);
+  await wakeJudgment(saved);
+  return saved;
 }
 async function getCurrent(businessId: string, runId: string) {
   z.uuid().parse(runId);
@@ -202,51 +221,20 @@ async function authorize(run: JudgmentRun) {
     executionKey: loaded.context.executionKey,
   };
 }
-export async function advanceJudgment(businessId: string, runId: string, signal?: AbortSignal) {
+async function wakeJudgment(run: JudgmentRun) {
+  if (run.status === "active")
+    await inngest
+      .send({ name: "judgment/run.requested", data: { runId: run.id } })
+      .catch(() => undefined);
+}
+/** Backwards-compatible wake action. It never performs inference inside the HTTP request. */
+export async function advanceJudgment(businessId: string, runId: string) {
   const { run } = await getCurrent(businessId, runId);
-  if (run.status !== "active") return run;
-  const configuration = configuredProvider();
-  if (!configuration)
-    throw new JudgmentError(
-      "MODEL_UNAVAILABLE",
-      "The model connection is unavailable. No reasoning task was dispatched.",
-    );
-  await authorize(run);
-  const leaseId = crypto.randomUUID();
-  await mutate(businessId, run.id, "claim", run.revision, leaseId);
-  const next = await advanceRun(run, {
-    provider: createOpenAIProvider(configuration),
-    routes: configuration.routes,
-    signal,
-    authorize: () => authorize(run),
-    retrieve: async (request) => {
-      await authorize(run);
-      const { context } = await decisionContext(
-        businessId,
-        request.question,
-        run.policy.memoryMaxAgeDays,
-      );
-      if (
-        context.sourceKey !== run.context.sourceKey ||
-        context.executionKey !== run.context.executionKey
-      )
-        throw new JudgmentError(
-          "STALE_CONTEXT",
-          "Research observed a changed business evidence version.",
-        );
-      return {
-        evidence: context.evidence,
-        limitation: `Authorized private retrieval. ${context.omitted.length} records omitted; private retrieval cannot establish current external facts.`,
-      };
-    },
-  });
-  try {
-    return await mutate(businessId, run.id, "finish", run.revision, leaseId, next);
-  } catch (error) {
-    const current = await getCurrent(businessId, runId);
-    if (current.run.status === "cancelled") return current.run;
-    throw error;
-  }
+  await wakeJudgment(run);
+  return run;
+}
+export async function readJudgment(businessId: string, runId: string) {
+  return (await getCurrent(businessId, runId)).run;
 }
 export async function cancelJudgment(businessId: string, runId: string) {
   await getCurrent(businessId, runId);
@@ -379,8 +367,8 @@ export async function judgmentWorkspaceView(businessId: string): Promise<Judgmen
       message: !workspace.policy?.enabled
         ? "AI reasoning needs recorded business consent and inference limits."
         : !workspace.providerConfigured
-          ? "AI reasoning is unavailable: no approved model connection with current pricing is configured."
-          : "AI recommendations are advisory. Work needs its own exact-version human review.",
+          ? "AI reasoning needs an account service and approved models. Check AI accounts in Channels."
+          : "Connect your selected AI account in Channels. Subscription limits apply; recommendations still need human review.",
     };
   } catch {
     return {

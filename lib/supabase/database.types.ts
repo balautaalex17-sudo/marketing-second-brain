@@ -4448,6 +4448,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      import_business_profile: {
+        Args: { p_tenant_id: string; p_profile: Json }
+        Returns: Json
+      }
       ack_paid_ads_canary_outbox: {
         Args: { p_event_id: string; p_outbox_id: string }
         Returns: string

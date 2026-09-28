@@ -1,5 +1,10 @@
 # Decisions
 
+## 2026-09-28: Let Research feed the existing planning record
+
+Keep questions, signals, segments, competitors, findings and opportunities in the versioned Strategy cycle. This preserves one evidence trail and the existing tenant, role and review controls. A validated finding may enter Knowledge; sending a Ready opportunity creates a priority candidate, while approval remains a separate decision before Roadmap. Source publication does not apply the pending hosted Strategy migration or grant execution authority. See [Research workspace](../docs/operator-ui/RESEARCH_WORKSPACE.md).
+
+
 Accepted project decisions are append-only. If a decision changes, add a new entry that names the superseded decision and update `STATE.md`.
 
 ## Decision: 2026-09-05, bounded paid-canary candidate

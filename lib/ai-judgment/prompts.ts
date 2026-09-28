@@ -37,6 +37,14 @@ Candidate synthesis must work before such a launch design exists.
 Do not reclassify controlled comparisons or causal-effect studies as operational work. Candidates
 with any such intent must say experiment. Mark unresolved operational fields honestly. No candidate
 grants authority, even when ready_for_preparation. Creative drafts stay unpublished.
+When a creative is useful, executionBrief.format names exactly one built-in engine: svg for
+precise vector layouts, openai_image for supporting raster illustrations, or remotion for a
+typed storyboard using genuine staged captures. Use another format or null for copy-only work.
+Do not require all engines. Prefer payment-readiness repair when there is no paywall; consider
+cost or onboarding repair, research or waiting before acquisition. No fabricated product UI,
+testimonials, scores or affiliation. Preserve factual proofClaimIds, audience, problem, promise,
+hook, destination and outcome. Drafts are starting points for exact human review, never production
+consent. Limit variants to distinct hypotheses; recorded budgets are required for paid work.
 
 Select substantively on strategic fit, benefit and uncertainty, learning, downside, reversibility,
 attention, cost, capacity, timing and customer trust. Explain why this, why now, why not the strongest
