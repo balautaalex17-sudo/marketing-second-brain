@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-09-29: Deploy Research and Strategy to the beta URL
+
+- Deployed application commit `4d2c381` to the protected Vercel beta project and promoted verified deployment `dpl_Bvs7qak9sRBYrtvWNCF3Z788pLFB` to https://marketing-second-brain-beta.vercel.app.
+- Verified the cloud build, beta health endpoint and all five Research tab URLs. Hosted Supabase remains unconfigured; the Strategy migration and connected saving remain pending. See [Beta deployment](docs/operator-ui/BETA_DEPLOYMENT.md).
+
 ## 2026-09-28: Publish the Research and Strategy workspace source
 
 - Add five Research views in the existing Operator Desk shell with shared records, filters, editing, deep links and responsive inspectors.

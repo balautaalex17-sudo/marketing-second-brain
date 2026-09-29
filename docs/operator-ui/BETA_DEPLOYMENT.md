@@ -1,5 +1,12 @@
 # Second Brain beta deployment
 
+## Research and Strategy beta release, 2026-09-29
+
+- Production beta: https://marketing-second-brain-beta.vercel.app, deployment `dpl_Bvs7qak9sRBYrtvWNCF3Z788pLFB` (READY). Vercel protection remains enabled.
+- Application source: GitHub `main` commit `4d2c3813e4313bfb863f66bcd99a23e596f25b3b`, deployed from a clean worktree to the `nexuswork/marketing-second-brain-beta` project. The build passed compilation and TypeScript. The deployment was verified at its exact URL, then promoted to the beta alias.
+- Live verification: the beta alias resolves to that deployment; `/api/health` returns `status: ok`; `/preview/research` and all five Research tab URLs return HTTP 200. The served Research page carries the expected deployment ID.
+- The health response reports `supabaseConfigured: false`. The Strategy migration was not applied. Sample views are available, while connected saving and authenticated business flows remain unverified until hosted Supabase is configured and the migration is applied.
+
 ## Current simplified-creation preview, 2026-09-10
 
 - Preview: https://marketing-second-brain-beta-6172izrng-nexuswork.vercel.app/demo/fieldwork/execution?view=results&lane=organic
