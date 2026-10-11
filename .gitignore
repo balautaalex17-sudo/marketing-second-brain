@@ -26,3 +26,9 @@ supabase/tests/generated/
 # Operating-system files
 .DS_Store
 Thumbs.db
+
+# Cloud/local builds with task-specific output directories
+.next-*/
+# Keep environment credentials out of source snapshots
+.env.*
+!.env.example

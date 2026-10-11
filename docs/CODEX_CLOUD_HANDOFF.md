@@ -23,4 +23,8 @@ Before the last spacing repairs, one local production build, typecheck, scoped l
 
 Known final checks: tablet Market table overflow containment, cycle/filter spacing, mobile side padding, Brief document/inspector padding, date-range control sizing, and heading role consistency. Another local chat changed rounded panels and the grey sidebar during this work; preserve those current choices.
 
-Read applicable AGENTS.md, PRODUCT.md, DESIGN.md, and .impeccable guidance for the affected area. Local personal skills are not automatically available in Cloud; use available repository guidance and report if Impeccable cannot be run. Update appropriate project documentation with actual final results.
+Read applicable AGENTS.md, PRODUCT.md, DESIGN.md, and .impeccable guidance for the affected area. Impeccable 4.3.1 is included at .agents/skills/impeccable, with its design references and executable Linux launcher. Run its context command once in the Cloud session with the project as cwd and a source file as --target. The launcher downloads the matching Linux engine if network access permits. If that fails, follow the documented direct-context fallback and report the detector limit. Use the supplied skill for the requested polish. The optional live-browser assets and font-index database are omitted; this task preserves the existing Inter typography and does not use live variants. Update appropriate project documentation with actual final results.
+
+## User communication
+
+The user is a high-school student learning through real projects. Before code changes, explain the behavior in 2-3 plain English sentences. Define a genuinely new concept once in one line. Keep updates and the final result concise, use absolute workspace paths, and explain failures before repairs. Continue authorized work through verification without repeatedly asking whether to continue.
