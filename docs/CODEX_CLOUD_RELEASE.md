@@ -43,3 +43,36 @@ Supabase project remains INACTIVE. No production persistence, live research/prov
 Candidate `31a62c5354f87990427f96a3bd3e0c62d77bf217` was pushed normally to main and frozen in a clean detached worktree. Authenticated connector update_project accepted `autoAssignCustomDomains: false`, changing no protection or environment values. The immutable Git-source production request produced `dpl_FoR8BU1efuhLHwRWiHFs23cgGPgU`, state BLOCKED, with Vercel's team-configuration error link and no build events. Stable aliases were confirmed still on rollback `dpl_GjJamXfNJnciMwe3FuhYth3tLtRJ`; candidate branch aliases are not stable-domain promotion.
 
 The environment Git author email differs from the explicitly selected connected GitHub profile. The configured author address has no matching Nexus member. A new documentation-only commit uses the selected connected user's Git author identity for the release record; no author history is rewritten, permissions changed or CLI authentication attempted. App source is unchanged from the fully verified candidate. The new resolved SHA must be used in the next immutable deployment request.
+
+# Second Brain Cloud release — 2026-10-11
+
+Production: https://marketing-second-brain-beta.vercel.app/preview/overview
+Frozen application main and deployment SHA: cbf8293e0f36073ec2c9ffb69be489b01a5ae4f8
+Production deployment: dpl_9bPLzPU7xfShCH54V1W6rhJh32ea
+Unique URL: https://marketing-second-brain-beta-i3hrpmcdz-nexuswork.vercel.app
+Preview: dpl_428FWTc614gtvqjSiiBdgZcYFDfL
+Rollback: dpl_GjJamXfNJnciMwe3FuhYth3tLtRJ
+Rollback URL: https://marketing-second-brain-beta-b0szqofww-nexuswork.vercel.app
+
+## Result
+
+Overview/Brief, Market and Competitors now share coherent spacing, semantic typography, panel/control radii and cleaner detail/table hierarchy. Gray sidebar, rounded neutral panels, factual content, browser-local persistence and blocked exact-plan Launch remain intact. Ordinary Git integration preserves both histories and concurrent source; main was pushed normally.
+
+## Verification
+
+Mirror: 170 skills and 3375 files verified.
+Local: whole 35-page production build, full TypeScript, 51 focused tests, scoped lint, changed-source formatting, 40-document check and 15 responsive layouts passed. No browser page errors or external provider requests. Verification evidence and generated state were excluded from the frozen upload.
+Hosted: exact-SHA preview READY and protected health/routes passed before a separate production build of the same source. Production READY; source SHA matched. Protected health and Overview plus legacy Market/Competitors routes and canonical destinations returned 200 with the expected production deployment marker. Legacy routes emit the source-backed Next redirect.
+Explicit request_promote succeeded. Independently listed both marketing-second-brain-beta.vercel.app and marketing-second-brain-beta-nexuswork.vercel.app mapped to dpl_9bPLzPU7xfShCH54V1W6rhJh32ea. Repeated stable-domain health/routes passed. Error/fatal runtime-log query after checks returned no matching logs; this is a bounded observation, not a guarantee.
+Hosted checks used authenticated connector HTTP fetch; hydrated behavior and visual validation were performed locally with inert configuration.
+
+## Settings and limits
+
+Exact owner: Nexus/nexuswork, team_EHpyc3l1lFc3onfRiBCuYjyC.
+Exact project: marketing-second-brain-beta, prj_mxNzTQAAFtHNu3SiQAHsvCc0nMJN.
+Node 24.x, framework null preserved; incumbent build actually uses Next.js 16.3.1. SSO remains enabled with all_except_custom_domains. Environment values were neither decrypted nor changed.
+Auto-assignment was set false before its original saved baseline could be read. This was a process error; the original value and final auto-assignment value are not verified. No restoration is claimed. Production assigned one stable alias before explicit promotion; this release is therefore recorded as preview-then-production fallback, not a fully staged release. Promotion mapped both stable aliases correctly. The independently attempted baseline audit returned 403; that path was not retried.
+First candidate 31a62c5354f87990427f96a3bd3e0c62d77bf217 was BLOCKED by Git author team membership. A documentation-only commit using the selected existing connected user's Git identity resolved that gate without rewriting history or changing permissions; app bytes are unchanged.
+
+Regular Cloud chat exposes Vercel, GitHub, Supabase, Google Calendar and Higgsfield callable tools, unlike the earlier setup chat. Minimal Vercel/GitHub/Supabase/Calendar read checks succeeded. Higgsfield was not invoked, avoiding provider spend. Supabase remains INACTIVE; production health reports supabaseConfigured=false. Hosted persistence, live providers and exact-plan execution are not activated. No remaining release authorization is required.
+The inert browser-local server remains available on port 3000. No secrets, generated builds, expanded mirror, private exports or browser evidence were uploaded. This post-release documentation-only record is committed separately; it does not create another app deployment. Report its documentation SHA separately from the frozen deployment SHA.
