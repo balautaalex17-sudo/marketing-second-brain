@@ -397,3 +397,7 @@ Efferd source-bar fills used border-style without clearing the other border widt
 ## 2026-10-11: Cloud chat connectors and runtime are separate
 
 LOCAL_LESSON: setup-chat tool absence does not establish regular-chat connector absence. In this regular chat, four connector reads succeeded while the runtime had no secrets or outbound identities. Check callable tools and minimal reads in the actual chat; do not replace working connectors with CLI login or infer application credentials. Evidence: [Cloud access check](../docs/CODEX_CLOUD_ACCESS_CHECK.md). Scope: this session, not all environments.
+
+## 2026-10-11: Check the selected Git author identity before a private Git release
+
+LOCAL_LESSON: a normal main push can succeed while Vercel blocks the immutable Git-source deployment at its team-collaboration gate. In this environment the configured author email differed from the selected GitHub account's profile. Check that identity before freezing; use the user's selected author identity for new commits rather than copying tokens, changing permissions or rewriting published history. Evidence: [Cloud release record](../docs/CODEX_CLOUD_RELEASE.md).

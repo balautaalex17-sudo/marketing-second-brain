@@ -37,3 +37,9 @@ Rollback reference: `dpl_GjJamXfNJnciMwe3FuhYth3tLtRJ`, `marketing-second-brain-
 The exposed create_deployment schema has no skip-domain/alias-suppression field. A deployment must not be called staged unless its aliases were actually withheld. Do not silently replace the verified-production-candidate-then-promotion procedure with an unverified automatic alias assignment. Exact source SHA, hosted deployment/health/route evidence and promotion outcome must be recorded after the connector operation; local readiness is not hosted readiness.
 
 Supabase project remains INACTIVE. No production persistence, live research/provider integration or exact-plan execution is established by this frontend release.
+
+## First frozen candidate and Git author diagnosis
+
+Candidate `31a62c5354f87990427f96a3bd3e0c62d77bf217` was pushed normally to main and frozen in a clean detached worktree. Authenticated connector update_project accepted `autoAssignCustomDomains: false`, changing no protection or environment values. The immutable Git-source production request produced `dpl_FoR8BU1efuhLHwRWiHFs23cgGPgU`, state BLOCKED, with Vercel's team-configuration error link and no build events. Stable aliases were confirmed still on rollback `dpl_GjJamXfNJnciMwe3FuhYth3tLtRJ`; candidate branch aliases are not stable-domain promotion.
+
+The environment Git author email differs from the explicitly selected connected GitHub profile. The configured author address has no matching Nexus member. A new documentation-only commit uses the selected connected user's Git author identity for the release record; no author history is rewritten, permissions changed or CLI authentication attempted. App source is unchanged from the fully verified candidate. The new resolved SHA must be used in the next immutable deployment request.
