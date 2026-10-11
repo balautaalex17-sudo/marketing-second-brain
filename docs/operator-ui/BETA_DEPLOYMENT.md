@@ -75,7 +75,7 @@
 - Intermediate deployment `dpl_GQ16ZsFsCe5n5362NWDuyN5xPcgM` exposed missing runtime enumeration of compiled `NEXT_PUBLIC_APP_URL`. Corrected `lib/validation/env.server.ts` to merge `getPublicEnv()` with runtime secrets and added two regression tests.
 - Twenty focused tests, TypeScript, scoped ESLint, formatting and local/cloud production builds pass. Hosted setup save survived reload. Content preparation is visible in Execution. Read-only database verification confirms two draft records at revision 1, zero attempts and zero spending authority.
 - Upload manifest: 1,386 entries; SHA256 `32F7AAFB2ECA9C0C476E79BF6CF9CFF9F302E7B475B0FB03E76D0FB238325C37`. Private files excluded.
-- Evidence: [saving verification](../../reports/operator-ui/nexas-session/channels-saving-verification.json). No platform connection, publication, paid generation, ad launch or session execution occurred.
+- Evidence: saving verification (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/nexas-session/channels-saving-verification.json`). No platform connection, publication, paid generation, ad launch or session execution occurred.
 
 ## Channel portals, 2026-09-17
 
@@ -118,7 +118,7 @@ Next tester action: select a fingerprint legend entry on Overview, then open a d
 - The inspected upload contains 1,370 entries and excludes environment files, local credentials, runtime outputs, and verification reports. Source remains the uncommitted working tree on `c6e76ed`; metadata records `interfaceRevision: nexas-session-connected-20260915` and the inspected manifest hash.
 - A temporary share link was opened for account creation. Verification also used Vercel CLI's automatic deployment-protection bypass, which created its own project-scoped bypass token. Tokens are excluded from these records.
 
-Account creation, real profile import, authenticated application checks, and the first budgeted marketing run remain pending. See [first-session status](NEXAS_FIRST_SESSION.md) and [hosted evidence](../../reports/operator-ui/nexas-session/hosted-setup.json).
+Account creation, real profile import, authenticated application checks, and the first budgeted marketing run remain pending. See [first-session status](NEXAS_FIRST_SESSION.md) and hosted evidence (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/nexas-session/hosted-setup.json`).
 
 ## Current empty-workspace preview, 2026-09-15
 

@@ -47,16 +47,16 @@ Final verification and disclosed inline visual review are recorded in `reports/o
 - Scoped ESLint passed without warnings for the eight affected TypeScript files; scoped formatting and documentation checks passed.
 - All 70 production-browser checks passed: 27 for the combined panel, chart drill-downs, focus, selection/history, reduced motion, source borders and responsive widths, plus the 43 existing Research interaction checks. Both runs record zero runtime/console errors and zero business API requests.
 - Fifteen live text-token contrast pairs passed normal-text contrast, with a minimum ratio of 5.31:1. The final layout detector returned an empty finding list. This is not a complete accessibility certification.
-- Inspected production screenshots at 1440/1600/1280/1024/768/390/320px, then opened the actual combined Research preview in the in-app browser. [Inline finish review](../../reports/operator-ui/research-efferd-5/finish-review.md), [combined checks](../../reports/operator-ui/research-efferd-5/combined-checks.json), [existing paths](../../reports/operator-ui/research-efferd-5/regression/browser-checks.json).
+- Inspected production screenshots at 1440/1600/1280/1024/768/390/320px, then opened the actual combined Research preview in the in-app browser. Inline finish review (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-efferd-5/finish-review.md`), combined checks (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-efferd-5/combined-checks.json`), existing paths (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-efferd-5/regression/browser-checks.json`).
 
-- [Previous Research desktop](../../reports/operator-ui/research-efferd-5/before-current.png)
-- [Original supplied screenshot](../../reports/operator-ui/research-efferd-5/before-original.png)
-- [Combined desktop entry](../../reports/operator-ui/research-efferd-5/after-desktop.png)
-- [Wide map and source profile](../../reports/operator-ui/research-efferd-5/after-analytics.png)
-- [Priority opportunities and unknowns](../../reports/operator-ui/research-efferd-5/after-opportunities.png)
-- [Source bar drill-down](../../reports/operator-ui/research-efferd-5/after-source-filter.png)
-- [390px evidence profile](../../reports/operator-ui/research-efferd-5/after-390-profile.png)
-- [320px evidence profile](../../reports/operator-ui/research-efferd-5/after-320-profile.png)
+- Previous Research desktop (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-efferd-5/before-current.png`)
+- Original supplied screenshot (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-efferd-5/before-original.png`)
+- Combined desktop entry (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-efferd-5/after-desktop.png`)
+- Wide map and source profile (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-efferd-5/after-analytics.png`)
+- Priority opportunities and unknowns (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-efferd-5/after-opportunities.png`)
+- Source bar drill-down (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-efferd-5/after-source-filter.png`)
+- 390px evidence profile (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-efferd-5/after-390-profile.png`)
+- 320px evidence profile (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-efferd-5/after-320-profile.png`)
 
 Before: the compact landscape followed the opportunity table and source composition required opening the inspector. After: the landscape leads the analytical region beside visible source composition and retrieval distribution; chart selection opens the exact scoped source view. The decision and evidence relationships remain intact.
 

@@ -50,9 +50,9 @@ Local preview: `http://127.0.0.1:4320/preview/research?tab=customers&area=resear
 
 ## Screenshots
 
-Before: [previous Market screen](../../reports/operator-ui/market-customers/before-market.png).
+Before: previous Market screen (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-customers/before-market.png`).
 
-After: [Customers](../../reports/operator-ui/market-customers/customers-desktop.png), [Market empty state](../../reports/operator-ui/market-customers/market-desktop.png), [phone layout](../../reports/operator-ui/market-customers/customers-phone.png), [bounded-run preview](../../reports/operator-ui/market-customers/research-preflight.png).
+After: Customers (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-customers/customers-desktop.png`), Market empty state (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-customers/market-desktop.png`), phone layout (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-customers/customers-phone.png`), bounded-run preview (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-customers/research-preflight.png`).
 
 The before screen used the dark mission plus a plain findings panel and separate sidebar entries. The new screen uses one light Market workspace, two contextual tabs, a seamless findings area and connected detail panel.
 

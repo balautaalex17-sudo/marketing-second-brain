@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-10-11: Finish Cloud Research refinement and integrate main
+
+- Normalize shared controls, inspector spacing, readable sample labels, table numerals and Brief reading measure while preserving neutral rounded design and browser-local behavior.
+- Merge current main history, preserve release evidence, correct the stale homepage smoke expectation and label snapshot-omitted report references honestly.
+- Verify the integrated build and record the protected production release procedure in docs/CODEX_CLOUD_RELEASE.md.
+
 ## 2026-10-11: Verify regular Cloud chat connectors and local readiness
 
 - Record exact snapshot/mirror verification, four successful read-only connector checks, exact Nexus Vercel beta ownership and fresh inert browser checks. Preserve application source and existing design. See docs/CODEX_CLOUD_ACCESS_CHECK.md.
@@ -13,7 +19,7 @@
 ## 2026-10-11: Keep semantic research colours with outlined buttons
 
 - Remove Activity's neutral status-colour override and emphasize the status inside expanded requirements. Retain existing Market red/amber/green/blue meanings, neutral saved metadata and the outlined action faces.
-- Pass production build/TypeScript, 25 focused tests, scoped lint/formatting and ten disposable desktop/mobile browser check groups. All eight status states retain readable labels and at least 5.27:1 measured contrast. Rebuild the same port 4388 preview. [Colour evidence and captures](reports/research-status-2026-10-11/button-affordance/README.md).
+- Pass production build/TypeScript, 25 focused tests, scoped lint/formatting and ten disposable desktop/mobile browser check groups. All eight status states retain readable labels and at least 5.27:1 measured contrast. Rebuild the same port 4388 preview. Colour evidence and captures (local evidence omitted from Cloud snapshot: `reports/research-status-2026-10-11/button-affordance/README.md`).
 
 ## 2026-10-11: Integrate Market and Customers into Overview
 
@@ -25,12 +31,12 @@
 
 - Move the outlined Activity action treatment into the shared research component stylesheet for Brief readiness, Activity, branch requirements and preflight; remove duplicate queue-specific rules. Preserve status labels, single-button semantics, saved records and exact requirement actions.
 - Reflect actual row keyboard focus on the action face, with shared 180ms hover/pressed/selected/disabled feedback and reduced motion. Rebuild and refresh the existing port 4388 preview.
-- Pass production build/TypeScript, 103 unit tests, stylesheet formatting and 22 disposable browser check groups; retain twelve before/after pairs at desktop, intermediate and phone widths. [Current evidence](reports/research-status-2026-10-11/button-affordance/README.md).
+- Pass production build/TypeScript, 103 unit tests, stylesheet formatting and 22 disposable browser check groups; retain twelve before/after pairs at desktop, intermediate and phone widths. Current evidence (local evidence omitted from Cloud snapshot: `reports/research-status-2026-10-11/button-affordance/README.md`).
 
 ## 2026-10-11: Clear Research Activity action buttons
 
 - Restore an outlined button treatment for Inspect, Answer, Configure and Review, with aligned 84px/34px minimum dimensions, 13px text, neutral hover/pressed states, focus and disabled styling. Keep the editor's collapse control compact.
-- Preserve the single native row button and existing inspection/editing behavior. Production build and ten disposable desktop/phone browser checks pass. [Local evidence](reports/research-studio/activity-buttons-2026-10-11/verification.json).
+- Preserve the single native row button and existing inspection/editing behavior. Production build and ten disposable desktop/phone browser checks pass. Local evidence (local evidence omitted from Cloud snapshot: `reports/research-studio/activity-buttons-2026-10-11/verification.json`).
 
 ## 2026-10-11: Semantic research statuses and attention actions
 
@@ -43,7 +49,7 @@
 
 - Halve visible editor copy while retaining all saved audience names/origins. Replace duplicate context and instructions with one context line and a prominent question.
 - Use a 720px editing measure, deliberate spacing, neutral statuses, native audience radios, subtle selection, black Save changes, quiet Cancel and a header collapse control. Preserve the established font and surrounding shell.
-- Keep radios synchronized with the existing draft and restore focus to the stable header after collapse. Preserve validation, revisions, explicit save, draft recovery, Undo and investigation relationships. [Implementation and checks](reports/research-studio/attention-editor-2026-10-11/README.md).
+- Keep radios synchronized with the existing draft and restore focus to the stable header after collapse. Preserve validation, revisions, explicit save, draft recovery, Undo and investigation relationships. Implementation and checks (local evidence omitted from Cloud snapshot: `reports/research-studio/attention-editor-2026-10-11/README.md`).
 
 ## 2026-10-11: Research object navigation
 
@@ -56,7 +62,7 @@
 - Preserve the existing rounded workspace, segmented views, four compact requests, outlined actions and Brief/readiness/Protocol grid. Derive the summary from actual saved requirements; strengthen typography, neutral selection and focus without decorative effects.
 - Add a bounded inline research control using existing Dice Editable, saved-context suggestions, validation, explicit Save/Cancel, unpublished tab drafts, 200ms disclosure and guarded Undo. Use shadcn Hover Card/Collapsible/Select/Sonner and Motion Primitives' active-tab underline over existing installed foundations; Sonner is the only new dependency.
 - Recompose source inspection as Object / Problem / Resolution / Affected research / Additional context. Stage assessment edits, retain resolved-source editing, label related-object navigation, collapse detailed context and pin actions around one scroll region. Preserve history, revision/checkpoint restoration, shared state and the source-access truth boundary.
-- Pass 69 unit tests, TypeScript, scoped lint, production build and 32 disposable browser check groups at four widths and two short heights, with 47 captures and zero page errors. Fix portal hint styling/focus and keep feedback above pinned actions. Serve the final production preview on original port 4371. External approval remains pending; the manual screenshot packet is prepared. [Implementation and evidence](reports/research-studio/premium-activity-2026-10-11/REVIEW-PACKET.md).
+- Pass 69 unit tests, TypeScript, scoped lint, production build and 32 disposable browser check groups at four widths and two short heights, with 47 captures and zero page errors. Fix portal hint styling/focus and keep feedback above pinned actions. Serve the final production preview on original port 4371. External approval remains pending; the manual screenshot packet is prepared. Implementation and evidence (local evidence omitted from Cloud snapshot: `reports/research-studio/premium-activity-2026-10-11/REVIEW-PACKET.md`).
 
 ## 2026-10-11: Research activity, exact version comparison and safe restoration
 
@@ -67,7 +73,7 @@
 
 ## 2026-10-11: Rounded lower activity sections
 
-Rounded Inbox and History containers (2026-10-11, local FACT): the user clarified that both lower sections need visible rounded corners. activity.css now gives each section a thin 16px rounded outline matching Brief/Protocol, 24px separation and natural content height. The desktop 40/60 split and mobile stack remain. The same port 4364 preview was restarted and reloaded, preserving browser origin. Final build/typecheck and 155 refreshed browser checks pass with 35 captures, no runtime errors or business API requests. No behavior, dependency, global design identity or external submission changed. [Correction evidence](reports/research-studio/inbox-history-2026-10-11/ROUNDED-PANELS.md).
+Rounded Inbox and History containers (2026-10-11, local FACT): the user clarified that both lower sections need visible rounded corners. activity.css now gives each section a thin 16px rounded outline matching Brief/Protocol, 24px separation and natural content height. The desktop 40/60 split and mobile stack remain. The same port 4364 preview was restarted and reloaded, preserving browser origin. Final build/typecheck and 155 refreshed browser checks pass with 35 captures, no runtime errors or business API requests. No behavior, dependency, global design identity or external submission changed. Correction evidence (local evidence omitted from Cloud snapshot: `reports/research-studio/inbox-history-2026-10-11/ROUNDED-PANELS.md`).
 
 ## 2026-10-11: Integrate Investigation Inbox and History beneath Brief
 
@@ -80,7 +86,7 @@ Rounded Inbox and History containers (2026-10-11, local FACT): the user clarifie
 
 - Restore the rounded white workspace and composer requested by the user across Studio, Market, Customers and Competitors, using shared 24/16/12/9px page/panel/row/control corners and a pale gray surrounding canvas.
 - Keep Readiness inside Brief and the integrated full-width Activity list; apply coherent geometry to Protocol, resizable Plan panes, Sources, History, inspectors, popovers and controls. Preserve existing behavior and saved records.
-- Keep one visible outer composer focus ring. Final production build/full TypeScript and 161 disposable browser checks pass with zero runtime errors at 1600, 1440, 1280 and 390px. [Current source, captures and manual review packet](reports/research-studio/rounded/REVIEW-PACKET.md). External Director approval remains pending.
+- Keep one visible outer composer focus ring. Final production build/full TypeScript and 161 disposable browser checks pass with zero runtime errors at 1600, 1440, 1280 and 390px. Current source, captures and manual review packet (local evidence omitted from Cloud snapshot: `reports/research-studio/rounded/REVIEW-PACKET.md`). External Director approval remains pending.
 
 ## 2026-10-11: Replace the split activity section with Research Continuity
 
@@ -108,7 +114,7 @@ Rounded Inbox and History containers (2026-10-11, local FACT): the user clarifie
 - Compose one investigation header and move Outline / Map / Coverage into the central work surface. Clarify outline hierarchy and put editable research questions ahead of visible methodology/source/validation requirements.
 - Focus Copilot on one active proposal, keep its decision controls accessible and separate prior conversation, reviewed changes and revision checkpoints. Save exact before/after review receipts beyond the bounded undo history.
 - Preserve local routes, state, controls and honest disconnected preflight. Correct question layouts across tablet/phone widths and wrap the Brief toolbar.
-- Pass production build/full TypeScript, scoped lint, 23 focused model tests and 66 disposable browser checks. Prepare six actual 1440 × 900 screenshots for the existing main review chat; both independent review fixes are resolved, and the screenshot packet was sent through the ChatGPT app to the exact main review conversation. External design approval remains pending. [Review packet and verification](reports/research-studio/director-round-1/REVIEW.md).
+- Pass production build/full TypeScript, scoped lint, 23 focused model tests and 66 disposable browser checks. Prepare six actual 1440 × 900 screenshots for the existing main review chat; both independent review fixes are resolved, and the screenshot packet was sent through the ChatGPT app to the exact main review conversation. External design approval remains pending. Review packet and verification (local evidence omitted from Cloud snapshot: `reports/research-studio/director-round-1/REVIEW.md`).
 
 ## 2026-10-10: Complete Research Studio frontend component refinements
 
@@ -1019,13 +1025,13 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 
 - Adapt Kibo Choicebox/Combobox, Arc Segmented Control/Date Range Picker and shadcn Popover/Command into one rounded Brief inspector, reusing existing dependencies and Market styling.
 - Preserve all advanced settings, actual local protocol/preset persistence, objectives and legacy values; add calendar-day validation, atomic date Apply and searchable confirmed preset management.
-- Final production preview passes 88 browser checks, 31 focused tests, TypeScript, changed-file lint and build; 13 captures receive fresh internal SHIP review. Eight protected adjacent source files and global design-system files are preserved. Full repository lint retains its pre-existing failure; external design approval, hosted persistence and deployment remain unverified. [Handoff and evidence](reports/protocol-redesign/HANDOFF.md).
+- Final production preview passes 88 browser checks, 31 focused tests, TypeScript, changed-file lint and build; 13 captures receive fresh internal SHIP review. Eight protected adjacent source files and global design-system files are preserved. Full repository lint retains its pre-existing failure; external design approval, hosted persistence and deployment remain unverified. Handoff and evidence (local evidence omitted from Cloud snapshot: `reports/protocol-redesign/HANDOFF.md`).
 
 ## 2026-10-10: Replace the Research Studio toolbar with inset navigation
 
 - Remove the rejected full-width toolbar and duplicate Brief heading; put one editable investigation title, real local-save disclosure, history and Launch beside the inset heading, followed by underlined view tabs and All research.
 - Preserve existing state, schema, dependencies, editor, rounded Protocol, Plan and Sources. Scope the responsive styles to the new heading, including the inherited tablet visibility repair and 44px phone actions.
-- Pass production build, full TypeScript, scoped app lint and 17 disposable browser checks at five widths with 11 captures and zero runtime/console errors. Fresh internal review ships; global design and adjacent source files are preserved. Browser-local only, with no hosted execution or deployment claim. [Handoff and evidence](reports/studio-navigation/HANDOFF.md).
+- Pass production build, full TypeScript, scoped app lint and 17 disposable browser checks at five widths with 11 captures and zero runtime/console errors. Fresh internal review ships; global design and adjacent source files are preserved. Browser-local only, with no hosted execution or deployment claim. Handoff and evidence (local evidence omitted from Cloud snapshot: `reports/studio-navigation/HANDOFF.md`).
 
 
 ## 2026-09-29: Deploy Research and Strategy to the beta URL

@@ -12,7 +12,8 @@ async function source(relativePath: string): Promise<string> {
 
 describe("Phase 1 route contracts", () => {
   it("keeps the public, auth, protected, onboarding, health, and job route entry points", async () => {
-    await expect(source("app/page.tsx")).resolves.toContain("Create an account");
+    // The current public entry opens the workspace; account creation stays on /signup.
+    await expect(source("app/page.tsx")).resolves.toContain('redirect("/workspace")');
     await expect(source("app/(auth)/login/page.tsx")).resolves.toContain("Sign in");
     await expect(source("app/(auth)/signup/page.tsx")).resolves.toContain("Create account");
     await expect(source("app/(protected)/dashboard/layout.tsx")).resolves.toContain(

@@ -22,3 +22,7 @@ test-results/
 supabase/.temp/
 supabase/.branches/
 supabase/tests/generated/
+
+# Cloud mirror and local verification are tooling, not application source.
+.agents/
+work/

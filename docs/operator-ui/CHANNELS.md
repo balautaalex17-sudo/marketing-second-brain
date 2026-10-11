@@ -38,7 +38,7 @@ Checked 2026-09-17. These sources establish platform requirements, not this busi
 - 34 tests pass across channel preparation, Execution workflow and channel filters. Tests cover URL/step rejection, draft-only zero-budget behavior across all recipes, immutable history, stale writes, repeat-click deduplication, identity scoping and denied/unconfigured writes.
 - TypeScript, scoped ESLint and production build pass.
 - Authenticated local UI loaded the real business with no server credential. All eight portals rendered the expected form/guide, disabled unavailable saves, and fit at 390px. Index fits at 390px; TikTok fits at 320px. An unsaved checkbox change does not alter the unconnected label. Desktop screenshots inspected. No browser application errors observed.
-- Hosted save/reload, workflow handoff and server-side persistence verified on 2026-09-19. Two records are draft revision 1 with no attempts. Twenty focused regression tests and local/cloud builds pass. See [saving evidence](../../reports/operator-ui/nexas-session/channels-saving-verification.json).
+- Hosted save/reload, workflow handoff and server-side persistence verified on 2026-09-19. Two records are draft revision 1 with no attempts. Twenty focused regression tests and local/cloud builds pass. See saving evidence (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/nexas-session/channels-saving-verification.json`).
 
 Next: review the saved content preparation plan and establish real account identity and permissions. Platform authorization, connector implementation, content review and any spending approval remain separate later work.
 

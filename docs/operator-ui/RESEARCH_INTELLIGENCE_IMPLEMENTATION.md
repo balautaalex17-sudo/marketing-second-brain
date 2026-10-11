@@ -103,11 +103,11 @@ Semantic tables, buttons and native disclosures, labelled modal dialogs, visible
 - **State coverage:** no research, missing evidence, queued, active, synthesis, partial failure, unavailable/stale sources, disagreement, compatible cycle changes, loading and failed configuration/start responses.
 - **Responsive coverage:** 1600, 1440, 1280, 768, 390 and 320px, including child/table overflow, phone scope, navigation, full-width inspection and reduced motion.
 - **Runtime boundary:** production and final captures recorded no runtime errors and no research mutations. Two expected 503 responses in the disposable-state suite were locally intercepted mock POSTs; no real service request was sent.
-- **Visual review:** final desktop, analysis, inspector, command and phone captures were inspected and the layout was polished. Review was inline because no independent reviewer was used; [review record](../../reports/operator-ui/research-intelligence/finish-review.md).
+- **Visual review:** final desktop, analysis, inspector, command and phone captures were inspected and the layout was polished. Review was inline because no independent reviewer was used; review record (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-intelligence/finish-review.md`).
 
-Raw evidence: [production interactions](../../reports/operator-ui/research-intelligence/browser-checks.json), [disposable states](../../reports/operator-ui/research-intelligence/state-checks.json), [detail checks](../../reports/operator-ui/research-intelligence/detail-checks.json), [focus checks](../../reports/operator-ui/research-intelligence/focus-checks.json), [final capture/contrast checks](../../reports/operator-ui/research-intelligence/final-captures.json).
+Raw evidence: production interactions (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-intelligence/browser-checks.json`), disposable states (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-intelligence/state-checks.json`), detail checks (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-intelligence/detail-checks.json`), focus checks (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-intelligence/focus-checks.json`), final capture/contrast checks (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-intelligence/final-captures.json`).
 
-The final token detector ran once and returned six advisory findings. Its three 3px radii were normalized to 4px, its literal neutral color was replaced by the neutral token, and its two 16px heading uses were documented as the inspector-title role. Those resolutions were checked directly; the [raw detector report](../../reports/operator-ui/research-intelligence/design-detector.json) was retained rather than rewritten as a zero-finding result.
+The final token detector ran once and returned six advisory findings. Its three 3px radii were normalized to 4px, its literal neutral color was replaced by the neutral token, and its two 16px heading uses were documented as the inspector-title role. Those resolutions were checked directly; the raw detector report (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-intelligence/design-detector.json`) was retained rather than rewritten as a zero-finding result.
 
 ## Before and after
 
@@ -124,21 +124,21 @@ The final token detector ran once and returned six advisory findings. Its three 
 
 Baseline screenshot:
 
-![Research briefing before redesign](../../reports/operator-ui/research-intelligence/before.png)
+!Research briefing before redesign (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-intelligence/before.png`)
 
 Final briefing:
 
-![Research briefing after redesign](../../reports/operator-ui/research-intelligence/after-desktop.png)
+!Research briefing after redesign (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-intelligence/after-desktop.png`)
 
 Final analytical region:
 
-![Ranked opportunities, landscape, unknowns and evaluations](../../reports/operator-ui/research-intelligence/after-analysis.png)
+!Ranked opportunities, landscape, unknowns and evaluations (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-intelligence/after-analysis.png`)
 
 Final evidence inspector:
 
-![Floating evidence inspector with source recency and filtering](../../reports/operator-ui/research-intelligence/after-evidence-library.png)
+!Floating evidence inspector with source recency and filtering (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-intelligence/after-evidence-library.png`)
 
-Additional captures: [source detail](../../reports/operator-ui/research-intelligence/after-source.png), [command palette](../../reports/operator-ui/research-intelligence/after-command.png), [run preflight](../../reports/operator-ui/research-intelligence/after-preflight.png), [coverage and changes](../../reports/operator-ui/research-intelligence/after-coverage.png), [tablet](../../reports/operator-ui/research-intelligence/after-768.png), [390px phone](../../reports/operator-ui/research-intelligence/after-390.png), [320px phone](../../reports/operator-ui/research-intelligence/after-320.png), [phone inspector](../../reports/operator-ui/research-intelligence/after-mobile-drawer.png).
+Additional captures: source detail (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-intelligence/after-source.png`), command palette (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-intelligence/after-command.png`), run preflight (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-intelligence/after-preflight.png`), coverage and changes (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-intelligence/after-coverage.png`), tablet (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-intelligence/after-768.png`), 390px phone (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-intelligence/after-390.png`), 320px phone (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-intelligence/after-320.png`), phone inspector (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/research-intelligence/after-mobile-drawer.png`).
 
 ## Remaining weaknesses and boundaries
 

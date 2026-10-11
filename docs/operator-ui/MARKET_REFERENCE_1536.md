@@ -39,12 +39,12 @@ The final production build including TypeScript, scoped lint and 36 focused offl
 
 Durable report directory: `reports/operator-ui/market-reference-1536/`.
 
-- [Final browser report](../../reports/operator-ui/market-reference-1536/verification.json)
-- [1536px reference capture](../../reports/operator-ui/market-reference-1536/desktop.png)
-- [1920px capture](../../reports/operator-ui/market-reference-1536/user-1920.png)
-- [1280px capture](../../reports/operator-ui/market-reference-1536/user-1280.png) and [detail](../../reports/operator-ui/market-reference-1536/user-1280-detail.png)
-- [Phone capture](../../reports/operator-ui/market-reference-1536/mobile.png) and [detail](../../reports/operator-ui/market-reference-1536/mobile-detail.png)
-- [Comparison](../../reports/operator-ui/market-reference-1536/comparison.png), [overlay](../../reports/operator-ui/market-reference-1536/overlay.png), [difference image](../../reports/operator-ui/market-reference-1536/diff.png) and [difference report](../../reports/operator-ui/market-reference-1536/diff-report.json)
+- Final browser report (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-reference-1536/verification.json`)
+- 1536px reference capture (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-reference-1536/desktop.png`)
+- 1920px capture (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-reference-1536/user-1920.png`)
+- 1280px capture (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-reference-1536/user-1280.png`) and detail (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-reference-1536/user-1280-detail.png`)
+- Phone capture (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-reference-1536/mobile.png`) and detail (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-reference-1536/mobile-detail.png`)
+- Comparison (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-reference-1536/comparison.png`), overlay (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-reference-1536/overlay.png`), difference image (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-reference-1536/diff.png`) and difference report (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-reference-1536/diff-report.json`)
 
 Pixel difference statistics diagnose geometric and rendering differences; they are not a perceptual pass score. Local UI checks do not establish hosted persistence, live provider execution, source quality, accessibility certification or business outcomes. No production deployment, business write or spend was part of this change.
 

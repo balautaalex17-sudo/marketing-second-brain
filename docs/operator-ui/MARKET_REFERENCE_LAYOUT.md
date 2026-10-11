@@ -50,11 +50,11 @@ The final production build, including full TypeScript, passed. Fifty-two focused
 
 Reference dimensions are measured at 1280 x 853. The checks cover rail width, summary/table placement, right-column placement, column labels, scope/history behavior, inspector close/reopen, source and opportunity inspection, segment popover, search reset, preflight gates, settings, commands, keyboard and narrow layouts. No business API mutations or live research are intended in this verification.
 
-- [Previous combined screen](../../reports/operator-ui/market-customers/customers-desktop.png)
-- [Reference-matched Customers screen](../../reports/operator-ui/market-reference/customers-desktop.png)
-- [Market empty state](../../reports/operator-ui/market-reference/market-desktop.png)
-- [Phone layout](../../reports/operator-ui/market-reference/customers-phone.png)
-- [Research preflight](../../reports/operator-ui/market-reference/research-preflight.png)
+- Previous combined screen (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-customers/customers-desktop.png`)
+- Reference-matched Customers screen (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-reference/customers-desktop.png`)
+- Market empty state (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-reference/market-desktop.png`)
+- Phone layout (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-reference/customers-phone.png`)
+- Research preflight (local evidence omitted from Cloud snapshot: `../../reports/operator-ui/market-reference/research-preflight.png`)
 
 Preview: [Market](http://127.0.0.1:4320/preview/research?tab=market&area=research&cycle=sample-cycle) / [Customers](http://127.0.0.1:4320/preview/research?tab=customers&area=research&cycle=sample-cycle).
 
