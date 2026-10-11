@@ -124,7 +124,7 @@ function RecordInspector({
         </div>
         {node.kind !== "group" && (
           <div className="ng-confidence">
-            <strong>Evidence confidence</strong>
+            <strong>Source context and limitations</strong>
             <p>
               {node.id === "source:pricing-website"
                 ? "Conflicts with a newer confirmation. What customers currently see still needs checking."

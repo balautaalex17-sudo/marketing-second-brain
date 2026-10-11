@@ -4,7 +4,7 @@ if (!["localhost", "127.0.0.1"].includes(new URL(baseURL).hostname))
   throw new Error("Execution browser checks require a local disposable browser context.");
 export default defineConfig({
   testDir: "../browser",
-  testMatch: "execution.spec.ts",
+  testMatch: "workspace-empty.spec.ts",
   workers: 1,
   retries: 0,
   timeout: 90000,

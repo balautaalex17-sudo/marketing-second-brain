@@ -1,5 +1,27 @@
 # Failures
 
+## 2026-10-11: Continuity controls, build space and screenshot transmission
+
+**OBSERVATION:** The first continuity finish review found white-on-white Save text and a missing selected-view indicator caused by inherited button-reset precedence, a mobile Side by side label despite stacked values, and desktop comparison captures without visible differences. Scoped styles, the mobile compound selector, and reframed settled captures corrected these issues. The [bounded verdict](../reports/research-studio/continuity-final-2026-10-11/FINISH-REVIEW-VERDICT.md) resolves all four findings for external review only.
+
+**OBSERVATION:** Production compilation failed with ENOSPC during cache writing and a worker exited with code 3221226505. Automatic approval review rejected removal of the incomplete build output and narrower cache cleanup without a stated reason; cleanup attempts stopped. Passing unit/type/scoped-lint checks and a running development preview do not establish a successful production build. [Current limits](../reports/research-studio/continuity-final-2026-10-11/REVIEW-PACKET.md).
+
+**OBSERVATION:** The actual Chrome chooser could not attach ten selected review screenshots because the ChatGPT extension lacks file-URL access. No images were submitted and the permission was left unchanged. The Director confirmed the text report and replied DESIGN APPROVAL PENDING while awaiting screenshots. Use the authorized [manual submission packet](../reports/research-studio/continuity-final-2026-10-11/MANUAL-SUBMISSION.md), then record the actual visual-review response.
+
+## 2026-10-11: Population descriptions and narrow audit rows failed internal review
+
+**OBSERVATION:** The initial Inbox/History finish review found a population label that implied confirmation after the value had been cleared, phone audit columns that broke words and timestamps, and a 1280px registry action column that split Resume. The original audit facts were retained; the display description failed the truth boundary and the narrow layouts failed legibility. [Original findings](../reports/research-studio/inbox-history-2026-10-11/FINISH-REVIEW.md).
+
+Derive population descriptions from before/after values, use labelled phone audit records and reserve an intact desktop action column. Three population-transition tests and refreshed four-width browser checks pass; the [bounded verdict](../reports/research-studio/inbox-history-2026-10-11/FINISH-REVIEW-VERDICT.md) clears these fixes. Recheck those states when event labels or table geometry change. This was a local presentation defect, not a research result, permission change or external approval.
+
+## 2026-10-04: Duplicate sibling keys corrupted Research interaction identity
+
+Orchestration and the lazy command menu initially used the same run/candidate string as a React sibling key. React requires keys to be unique across the entire sibling list, including different component types. Namespacing keys by component responsibility fixed the warning and preserved command/orchestration identity. Production browser verification now records runtime errors and tests repeated command and inspector paths. This was a local interface defect; no provider request or stored research record was affected.
+
+## 2026-10-04: Temporary browser verification artifacts must stay outside the shipped route set
+
+Disposable execution-state fixtures were verified through a temporary local route. After removing that route, one cached generated route-type file still referred to it and blocked a production type check. Removed only that exact generated file, rebuilt successfully, and verified the fixture URL returns 404 in the final production build. Screenshot tooling also needed to preserve the caret to avoid racing React hydration through injected screenshot styles. These were verification setup defects, not live research failures.
+
 ## Failure — 2026-08-21
 
 **What was attempted:** Build the Phase 3 ingestion workbook from a temporary artifact-tool script.

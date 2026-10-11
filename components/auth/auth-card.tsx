@@ -8,7 +8,10 @@ interface AuthCardProps {
 
 export function AuthCard({ title, description, children }: AuthCardProps) {
   return (
-    <main className="shell">
+    <main className="shell auth-reference">
+      <div className="auth-reference-brand">
+        <span aria-hidden="true">S</span> Second Brain
+      </div>
       <section className="card stack" aria-labelledby="auth-title">
         <div>
           <h1 id="auth-title">{title}</h1>

@@ -64,10 +64,9 @@ describe("authoritative guided execution boundary", () => {
     ).rejects.toThrow();
     expect(persist).not.toHaveBeenCalled();
   });
-  it("fails closed for candidate composition instead of inventing a Ledger draft", async () => {
+  it("saves an experiment design without granting Ledger execution authority", async () => {
     const { adapter, persist } = store();
-    await expect(
-      executeStoredCommand(
+    const draft = await executeStoredCommand(
         adapter,
         {
           id,
@@ -80,8 +79,12 @@ describe("authoritative guided execution boundary", () => {
           },
         },
         at,
-      ),
-    ).rejects.toThrow(/atomic Ledger/);
+      );
+    expect(draft.state).toBe("draft");
+    expect(draft.attempts).toHaveLength(0);
+    adapter.load = async () => ({ actor, records: [draft], archived: false });
+    persist.mockClear();
+    await expect(executeStoredCommand(adapter, { id, revision: draft.revision, requestId, command: { type: "start" } }, at)).rejects.toThrow(/Ledger adapter/);
     expect(persist).not.toHaveBeenCalled();
   });
   it("rejects cross-business campaign and learning references", async () => {

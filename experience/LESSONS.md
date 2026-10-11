@@ -1,5 +1,81 @@
 # Lessons
 
+## 2026-10-11: Embedded research needs a style boundary as well as a shared frame
+
+The existing Market and Customer workflows could be composed inside Overview without replacing their state model. Functional checks passed while visual review still found broad Studio resets overriding embedded headings/tabs and a left-aligned Market flex child shrinking below the available width. Exclude the embedded subtree from the resets without increasing selector specificity, give the content an explicit full width and allow wrapped header text to determine its row height. Verify the mounted frame and browser history separately from desktop/tablet/phone layout. [Concrete implementation and evidence](../docs/operator-ui/OVERVIEW_RESEARCH_INTEGRATION.md).
+
+## 2026-10-11: Shared action faces must follow the list's actual keyboard focus
+
+**LOCAL_LESSON:** A React Aria research list can focus the row while its inner native action remains unfocused. Give the action face feedback for that row focus and verify Arrow/Enter navigation on the real row, preserving one action rather than nesting buttons. When measuring a transitioned state, wait for its settled computed style; keep the test pointer clear of hover-expanding navigation. [Twenty-two local browser checks and correction notes](../reports/research-status-2026-10-11/button-affordance/README.md). This finding concerns the checked local UI, without a hosted persistence or research execution claim.
+
+## 2026-10-11: Modal confirmation must share the modal interaction region
+
+**LOCAL_LESSON:** A toast can be visible above a modal while its Undo control remains unreachable because the modal restricts pointer and keyboard interaction outside its content. Render actionable confirmation inside the active modal and verify the actual Undo click, restored source/request and cleared reversal action. Increasing stacking order alone does not fix interaction. [Disposable production-browser checks](../reports/research-status-2026-10-11/browser-verification.json) verify saved source resolution, guarded Undo and restored readiness; [implementation notes](../docs/RESEARCH_STATUS_COMPONENTS.md). This is a local accessibility and behavior finding, without a claim about hosted persistence or research execution.
+
+## 2026-10-11: Object navigation needs a real destination alongside in-place handling
+
+**LOCAL_LESSON:** Use Next.js Link's `onNavigate` for an existing in-place navigation callback while keeping a complete object URL in `href`. Ctrl-click then preserves the native new-tab behavior and the exact investigation/source/branch context. Read branch selection from that URL without saving a preference on first load. Existing scroll-preference writes still trigger the store's cross-tab protection; verify link opening separately from those writes. Activity's React Aria grid remembers row focus, so keyboard checks should start on the intended row and use its arrow-key controls. [Local implementation and evidence](../docs/RESEARCH_OBJECT_LINKS.md).
+
+## 2026-10-11: Nested native controls need a stable keyboard boundary
+
+**LOCAL_LESSON:** GridList captures arrows before a descendant radio fieldset's bubbling handler can act, and filters a caller's capture handler on its own element. A native section outside the list can stop propagation without preventing the browser's default radio navigation. A separate tooltip-wrapper swap can unmount the trigger and break return focus; retain the wrapper and conditionally render its content. Browser verification covers native selection, ordinary row navigation, Escape/focus, custom input, draft recovery and guarded saving. [Evidence](../reports/research-studio/attention-editor-2026-10-11/README.md).
+
+## 2026-10-11: Portaled feedback needs both scoped styling and clear action space
+
+**LOCAL_LESSON:** A tooltip rendered outside the styled Research container can inherit incomplete theme tokens and crowd the object title when the close button receives initial modal focus. Give the portal explicit scoped styling and focus the actual resolution control. A normal bottom toast can cover pinned inspector actions even when a viewport assertion passes; verify their rectangles and use an inspector-specific offset at desktop/mobile and short heights. The final production browser run checks focus, hint styling and non-overlapping feedback; refreshed captures show the settled interface. [Local evidence](../reports/research-studio/premium-activity-2026-10-11/REVIEW-PACKET.md).
+
+## 2026-10-11: Pre-change checkpoints and responsive controls must tell the truth
+
+**LOCAL_LESSON:** A checkpoint recorded before a mutation must say Before, not imply it contains the completed change. Exact comparisons need the full structured snapshots because audit summaries can be truncated. Restoration should validate the saved schema and plan, check the revision captured at confirmation, and preserve current content through the existing change path; immediate Undo must be guarded against newer work. Five focused version cases and the final browser restoration/reload checks cover this local contract. [Source and verification](../reports/research-studio/continuity-final-2026-10-11/REVIEW-PACKET.md).
+
+**LOCAL_LESSON:** A broad existing button reset can defeat a new component's fill or selected underline. Check the rendered enabled/disabled action and selected navigation, then give scoped styles the necessary precedence. Mobile mode labels must agree with the available layout: the full compound selector is needed to hide a split-view control that another display rule otherwise restores. Final captures must include complete before/after fields, not just selectors. [Four resolved findings](../reports/research-studio/continuity-final-2026-10-11/FINISH-REVIEW-VERDICT.md).
+
+## 2026-10-11: Audit descriptions must agree with recorded values
+
+**LOCAL_LESSON:** A display label can falsely imply confirmation even when the stored event is accurate. Derive specified/changed/cleared from the actual before/after population values; preserve the event title and changes. Share that description across display, audit search and accessible inspection names. Three real transitions verify the truth boundary. [Tests and final evidence](../reports/research-studio/inbox-history-2026-10-11/REVIEW-PACKET.md).
+
+**LOCAL_LESSON:** Narrow audit tables need readable record layout, labelled object/revision/time fields and intact action words. Check expanded details as well as registry rows at 1280px and 390px; timestamp and revision references must remain legible beside the changes they explain. The [fresh continuation](../reports/research-studio/inbox-history-2026-10-11/FINISH-REVIEW-VERDICT.md) clears these local fixes without establishing whole-surface or external approval.
+
+## 2026-10-11: Shared surfaces need cold-route and focus verification
+
+**LOCAL_LESSON:** Scoped geometry should work when each Research route is loaded directly as well as after navigation. Verify page/panel dimensions and overflow at desktop and phone widths. A rounded composer already marks focus through its outer `:focus-within` ring; the nested textarea should not add a square duplicate. [Local route and final focus checks](../reports/research-studio/rounded/verification.json).
+
+## 2026-10-11: Grouped dependencies need shared identity and one saved update
+
+**LOCAL_LESSON:** Matching source titles do not establish a shared dependency. Group by stable source identity, retain every investigation/branch relationship and commit the confirmed access status for all affected records together. Derive the surrounding counts and filters from that saved condition. Nine focused continuity cases and the final disposable browser run cover grouping, resolution, persistence and audit behavior. [Verification](../reports/research-studio/continuity/verification.json).
+
+**OBSERVATION:** A recovery test must follow the view actually opened by the successful action. Retry saved the retained plan and opened Research Plan; a locator expecting Brief after reload was wrong. Correcting that expectation and passing the complete 51-assertion run verifies the intended recovery without changing the product to satisfy a stale test. This is local engineering evidence, not a research outcome or external design approval.
+
+## 2026-10-11: Moving an editor entry point must preserve creation and initialization
+
+**LOCAL_LESSON:** Replacing a landing page with its editor can remove the only populated-workspace action for starting another record. Keep a contextual New investigation action, preserve old saved-ID/view URLs through redirects, and verify search, History and browser Back against the exact record. A persisted initialization flag protects edits and intentional removal across reloads. The six new unit cases and 38 browser checks are recorded in [Overview verification](../reports/research-studio/overview/verification.json).
+
+## 2026-10-10: Brief editor equality, references and expanded audit metadata
+
+**LOCAL_LESSON:** Serialized object/property order is not a reliable equality test for a Plate document. Schema-equivalent content triggered external resets and caret jumps. Normalize both documents before equality comparison, keep mention insertion and its saved reference-ID update atomic, and restore focus using the saved command caret rather than the toolbar's current focus. [Disposable Brief browser checks](../reports/research-studio/activity/brief-browser-checks.json) cover formatting, insertion, actual IDs, caret retention and reload behavior.
+
+**LOCAL_LESSON:** Expanding audit details can hide essential metadata even when the event is stored correctly. Retain the summary row and actual timestamp above the detail row, and check the expanded state on both desktop and phone. The [initial review](../reports/research-studio/activity/finish-review.md) found the defect; the [final verdict](../reports/research-studio/activity/finish-verdict.md) resolved this fix with no material regressions observed. These are local engineering observations, not external design approval or research outcomes; recheck when editor synchronization, focus handling or audit layout changes.
+
+## 2026-10-10: Plan previews must agree with Apply and source requirements
+
+Generate proposal diffs from the same application rules as Apply. A split adds children while retaining its parent; previewing it must not imply a deletion or write to the store. Requirement coverage must check assigned source categories, access and defined validation rules, while preserving the separate Planned/Assigned/Retrieved/Evaluated lifecycle. Twenty-two focused tests and 25 disposable browser checks support these local observations. Inline callback refs that change every render can reset editor scrolling while typing; use a stable callback tied to the intended scroll key. See [component report](../docs/RESEARCH_STUDIO_COMPONENTS.md).
+
+## 2026-10-04: A successful registry command does not prove usable source
+
+The Efferd Dashboard 5 CLI completed but full TypeScript found a missing configured utility alias, an unsupported sidebar mode and an omitted indicator dependency. Scoped lint also flagged the raw flag image. Repair only the newly generated files and preserve customized existing primitives at overwrite prompts. The `sb` Tailwind transform also missed array-based indicator classes, so inspect helpers as well as ordinary `className` strings. Full TypeScript, scoped lint and original-file hashes now pass. Source: [Dashboard 5 installation](../docs/operator-ui/EFFERD_DASHBOARD_5.md).
+
+## Research interface observation: 2026-10-04
+
+Passing interactions and absence of document overflow do not prove a usable rendered layout. Independent review found Tabs beside a character-width body and enlarged labels clipped by automatic grid minimums. Use explicit Radix orientation/state selectors when importing registry components without their style shortcuts, and zero minimum grid tracks for wrapping navigation. Check element bounds against the containing rail, not only its own scroll width. Phone captures also exposed inherited overflow:visible beneath a fixed-height hidden shell; make the actual canvas scroll explicitly and verify user scrolling before capturing below-screen content. Opening workspace search exposed old global routes through Next.js prefetch before any click; reuse canonical area destinations and test the opened dialog. These are local engineering observations, not measured marketing outcomes. Source and captures: [Research design](../docs/operator-ui/RESEARCH_DESIGN.md).
+
+## Evidence interface observation: 2026-09-30
+
+Combining navigation does not require collapsing record types. Reviewed claims and raw observations can share one Knowledge section while exact links preserve their different meanings, original limitations and review history. In browser verification, wait for a newly created record's URL before capturing its ID; use screenshot `caret: "initial"` to avoid a temporary cursor-style mutation racing server-page activation.
+
+## Engineering observation: 2026-09-26
+
+Planning review flags must follow source provenance, not only the derived record's title or update label. A source-only change can invalidate the decision while those visible fields stay unchanged. Hash the referenced record together with its supporting source metadata, retain the original approval rationale, and ask for review. A focused service test verifies that source-only edits change the reference version. Likewise, missing linked execution data remains unavailable and cannot resolve a dependency through a manual fallback.
+
 ## Engineering observation: 2026-09-05
 
 Monitoring must validate the live values behind stable provider IDs and prove that spend responses
@@ -255,3 +331,65 @@ The existing diagnosis integration refused a synthetic but correctly retained Pr
 ## 2026-09-14: SQL row locks need narrowly scoped update privileges
 
 Disposable PostgreSQL exposed that SELECT alone does not permit FOR SHARE row locks on source counters. Grant the trusted service UPDATE on changed_at for locking while retaining denial of revision edits; verify the actual transaction instead of inferring behavior from migration text. Twenty real SQL checks, including two concurrent sessions and the 16-version guided learning loop, passed after this correction. Hosted Auth and PostgREST are still separate checks. Evidence: reports/ai-judgment/database-verification.json.
+
+## 2026-09-29: Track changes through evidence dependencies
+
+A proposal sourced from a learning becomes stale when the learning's underlying result changes, even if its claim text is untouched. Include supporting and opposing source versions in the learning reference, and remove old derived references before rebuilding that list. The regression test corrects a measurement, flags the indirect proposal and verifies that the result reference is not duplicated. Reuse this for later knowledge and planning consumers.
+
+## 2026-09-29: Check the scrollable child, not only the page width
+
+A phone page can have no document overflow while a register silently clips its content. A later mobile min-width rule overrode stacked rows in the delivery workspace. Browser verification now checks each table's width, and screenshots verify complete descriptions and next actions.
+
+## 2026-10-04: Keep evidence age, expiry and credibility separate
+
+Retrieval age only says when a record was obtained. Policy refresh uses the saved refresh interval, while expiry requires an explicit source review date. Missing or future dates stay unknown; an old retrieval does not automatically invalidate evidence. Research UI helper tests cover these boundaries, and the inspector states the distinction beside its recency distribution.
+
+## 2026-10-04: Restore the original inspector opener across nested inspection
+
+An evidence library can open a source and then an opportunity without closing the modal. Capture the original opener when inspection begins and preserve it through these nested views. Escape should return focus to that opener rather than an unmounted inner button. Eight repeated browser checks cover this behavior after screenshot capture and multiple source openings.
+
+## 2026-10-04: Registry components can assume global styles that a scoped interface does not have
+
+Efferd source-bar fills used border-style without clearing the other border widths, producing default heavy outlines inside Research's scoped stylesheet. Their clipped wrapper also hid an outside keyboard outline. Normalize the full border widths and inset focus locally rather than adding a global reset. The combined production-browser checks verify computed border widths, visible focus geometry and exact source drill-downs. Separately, desktop column selectors can still outrank a generic mobile cell rule even when a table reports `display: block`; validate the title cell's actual width and inspect its screenshot.
+
+## 2026-10-04: Company names must not join saved records to illustrative analytics
+
+**Context:** The Competitors reference supplies realistic-looking sample metrics, while the existing Research contract stores profiles and linked findings without traffic, market-share or revenue fields.
+
+**Observation:** A saved competitor may have the same name as a sample company. Sharing its fixture by name would silently attach invented analytics to a real record.
+
+**Lesson:** Use a separate saved-record presentation path. Derive only recorded fields and linked findings, preserve evidence identifiers, and render missing metrics as unknown. Sort moves by their recorded observation date, with a valid update-date fallback, rather than storage order.
+
+**Evidence:** [Three focused presentation tests](../tests/unit/competitor-presentation.test.ts) verify the same-name boundary, chronology/evidence preservation and safe source-domain extraction. [Local browser results](../reports/operator-ui/competitors-reference/verification.json) verify saved Add/Edit and unknown analytics.
+
+**Confidence:** LOCAL_LESSON. This proves local software behavior; no live competitor metric or hosted persistence is implied.
+
+**Next action:** Reuse this boundary if authenticated metrics are added later, linking each metric to its source and period.
+
+## 2026-10-09: Restoring an editor must not create a new user revision
+
+**Observation:** Plate reports value changes for both typing and externally restored documents. Feeding an undo snapshot back into the editor without distinguishing that restore created another store revision and cleared redo.
+
+**Lesson:** Mark external synchronization, clone the incoming document and skip its change callback. Keep user edits, undo and redo on the single versioned store. Tree keyboard navigation must also avoid intercepting a drag handle's arrow keys.
+
+**Evidence:** [Production-browser checks](../reports/research-studio/browser-checks.json) verify document undo/redo, keyboard reorder, saved references, migration backups and view restoration. [Migration report](../docs/RESEARCH_STUDIO_MIGRATION.md).
+
+**Confidence:** LOCAL_LESSON, proven against disposable browser-local fixtures. Hosted persistence and research execution remain separate.
+
+**Next action:** Reuse the synchronization guard for other rich editors; require an exact typed execution contract before connecting a designed plan to the existing worker.
+
+## 2026-10-10: Preserve calendar days and saved research windows
+
+**Context:** Research Protocol date ranges in the browser-local Brief inspector; disposable local fixtures, no customer or production data.
+
+**Lesson:** Treat `YYYY-MM-DD` as a local calendar day rather than serializing it through UTC. Clamp month offsets, validate both bounds and commit the range together. Opening a date picker must preserve explicit saved dates and unknown legacy labels rather than recomputing them from today's date.
+
+**Evidence:** [Six date/compatibility tests](../tests/unit/research-protocol.test.ts), [passing focused test run](../reports/protocol-redesign/unit-tests.log) and [2026-10-10 production-browser checks](../reports/protocol-redesign/verification.json), including custom range Apply, reversal rejection, cancel and legacy restoration in Europe/Bucharest.
+
+**Confidence:** LOCAL_LESSON for this browser-local implementation. No known contradiction in the checked fixtures; cross-timezone browser coverage and hosted persistence are not established. Recheck when date representation or persistence changes.
+
+## 2026-10-10: Relocated controls retain inherited responsive rules
+
+**LOCAL_LESSON:** Moving Saved locally into the new investigation heading left it subject to an older tablet `display: none` rule. A `display: block` override scoped to the new action container restored visibility without changing the older surface. When relocating a control, inspect inherited rules at the target widths as well as its new layout. [Final production checks](../reports/studio-navigation/verification.json) verify tablet visibility and phone disclosure after the repair; [scoped styles](../components/operator/research/studio/workspace-heading.css). This is local layout evidence, without a broader usability claim.
+
+- 2026-10-11: Verify rounded geometry on the visible section container itself. Rounded inner rows and controls do not give the parent an outline; compare all four container corners and border color with the intended sibling panels on desktop and mobile.

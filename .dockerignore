@@ -1,0 +1,9 @@
+**
+!package.json
+!package-lock.json
+!workers/
+!workers/render/
+!workers/render/**
+!lib/
+!lib/creative/
+!lib/creative/contracts.ts

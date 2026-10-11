@@ -435,7 +435,19 @@ try {
   );
   report.syntheticLoopProvenance = specimen.provenance;
   report.persistedExecutionVersions = states.length;
+  if (process.env.VERIFY_RESEARCH_DB === "1") {
+    const { verifyResearchDatabase } = await import("./verify-research-engine-db.mjs");
+    await verifyResearchDatabase({ db, check });
+  }
+  if (process.env.VERIFY_CREATIVE_DB === "1") {
+    const { verifyCreativeDatabase } = await import("./verify-creative-db.mjs");
+    await verifyCreativeDatabase({ db, Client, port, root, check });
+  }
   report.status = "passed";
+  if (process.env.VERIFY_PROFILE_DB === "1") {
+    const { verifyProfileDatabase } = await import("./verify-profile-db.mjs");
+    await verifyProfileDatabase({ db, root, check });
+  }
 } catch (error) {
   report.status = "failed";
   report.error = error.message;

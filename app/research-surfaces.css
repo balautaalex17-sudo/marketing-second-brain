@@ -1,0 +1,319 @@
+/* Shared Research geometry. The light Market palette and existing interactions stay intact. */
+.st-app.studio-active,
+.st-popover,
+.st-menu,
+.st-search-dialog,
+.st-preflight-sheet,
+.st-mobile-drawer,
+.rb-rebuild-dialog,
+.rp-popover,
+.ia-filter-popover,
+.rc-peek,
+.rd-market-theme.rd-app-shell,
+.cf-popover,
+.mf-filter-popover,
+.mf-preview-dialog {
+  --research-radius-page: 0px;
+  --research-radius-panel: 16px;
+  --research-radius-row: 12px;
+  --research-radius-control: 9px;
+  --research-frame: #f2f3f5;
+  --research-panel-line: #e2e4e9;
+}
+
+/* Research fills a continuous white canvas without an outer page frame. */
+.st-app.studio-active {
+  --st-workspace-inset: 28px;
+  display: flow-root;
+  background: #fff;
+}
+.st-app.studio-active .st-workspace {
+  margin: 0 0 0 64px;
+  min-height: 100dvh;
+  border: 0;
+  border-radius: var(--research-radius-page);
+  background: #fff;
+  overflow: clip;
+}
+.st-app.studio-active.plan-active .st-workspace {
+  height: 100dvh;
+}
+.st-app.studio-active .st-sidebar {
+  background: var(--research-frame);
+  border-right: 0;
+}
+.st-app.studio-active .st-investigation-heading {
+  padding-top: 26px;
+}
+.st-app.studio-active .st-main {
+  padding-bottom: 28px;
+}
+
+/* The document contains its readiness footer; protocol and activity share its grid. */
+.st-app.studio-active.brief-active .st-brief:has(.rp-inspector) {
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+.st-app.studio-active.brief-active .rb-document {
+  padding: 22px 24px;
+  border: 1px solid var(--research-panel-line);
+  border-radius: var(--research-radius-panel);
+  background: #fff;
+}
+.st-app.studio-active.brief-active .rp-inspector {
+  padding: 22px;
+  border: 1px solid var(--research-panel-line);
+  border-radius: var(--research-radius-panel);
+  background: #fafafb;
+}
+.st-app.studio-active .ia-workspace:has(.rc-workspace),
+.st-app.studio-active .ia-full-history {
+  margin-top: 24px;
+  padding: 22px 24px;
+  border: 1px solid var(--research-panel-line);
+  border-radius: var(--research-radius-panel);
+  background: #fff;
+}
+.st-app.studio-active .rc-row,
+.st-app.studio-active .ia-history-row {
+  border-radius: var(--research-radius-row);
+}
+.st-app.studio-active .rc-list {
+  gap: 4px;
+}
+
+/* Compact controls use a smaller corner than their containing surface. */
+.st-app.studio-active
+  :is(.st-button, .st-nav-link, .st-tree-row, .rb-text-button, .rb-attach-button, .rb-source-chip),
+.st-app.studio-active
+  :is(.st-question-main, .st-copilot-empty > button, .ia-search, .ia-history-toolbar > select),
+.st-app.studio-active .st-field :is(input, textarea, select),
+.st-app.studio-active
+  :is(.st-outline-search, .st-source-toolbar input, .st-source-toolbar select, .st-history-search),
+.st-app.studio-active .rp-inspector :is(.rp-control, .rp-preset-trigger),
+.st-app.studio-active :is(.rp-segment, .st-segment, .st-mobile-plan-tabs),
+.st-app.studio-active .rp-inspector .rp-segment,
+.st-app.studio-active .rc-navigation .rp-segment {
+  border-radius: var(--research-radius-control);
+}
+.st-app.studio-active :is(.rp-segment, .st-segment, .st-mobile-plan-tabs) button,
+.st-app.studio-active .rp-inspector .rp-segment button,
+.st-app.studio-active .rp-segment-indicator {
+  border-radius: 7px;
+}
+.st-app.studio-active .rb-source-chip {
+  overflow: hidden;
+}
+.st-app.studio-active .rp-section > summary {
+  border-radius: var(--research-radius-control);
+}
+
+/* The three resizable plan panes keep their rounded working surface. */
+.st-app.studio-active.plan-active .st-plan-main {
+  padding: 20px var(--st-workspace-inset) 24px;
+}
+.st-app.studio-active .st-plan-panes {
+  border: 1px solid var(--research-panel-line);
+  border-radius: var(--research-radius-panel);
+  overflow: hidden;
+}
+.st-app.studio-active .st-copilot {
+  background: #fafafb;
+}
+.st-app.studio-active :is(.st-prompt-input, .st-launch-composer) {
+  border-radius: var(--research-radius-panel);
+  overflow: hidden;
+}
+.st-app.studio-active .st-prompt-input > textarea {
+  border-radius: var(--research-radius-control);
+}
+.st-app.studio-active .st-prompt-input > textarea:focus-visible {
+  outline: 0; /* The existing rounded composer shows focus through :focus-within. */
+}
+.st-app.studio-active :is(.st-proposal, .st-message.user, .st-plan-diff) {
+  border-radius: var(--research-radius-row);
+}
+
+/* Sources keep their readable list, with a contained on-demand record inspector. */
+.st-app.studio-active .st-source-list {
+  align-self: start;
+  margin-top: 18px;
+  padding: 6px;
+  border: 1px solid var(--research-panel-line);
+  border-radius: var(--research-radius-panel);
+}
+.st-app.studio-active .st-source-list > .research-object-link + .research-object-link {
+  margin-top: 3px;
+}
+.st-app.studio-active .st-source-inspector {
+  align-self: start;
+  padding: 20px;
+  border: 1px solid var(--research-panel-line);
+  border-radius: var(--research-radius-panel);
+  background: #fafafb;
+}
+.st-app.studio-active :is(.st-source-add, .st-source-limitation, .st-cited-finding) {
+  border-radius: var(--research-radius-row);
+}
+.st-app.studio-active :is(.st-map-node, .st-coverage-stat, .st-source-freshness) {
+  border-radius: var(--research-radius-row);
+}
+.st-app.studio-active .st-copilot-context select {
+  border-radius: var(--research-radius-control);
+}
+
+/* Portals sit outside the page, so they receive the same values explicitly. */
+.st-popover[role="dialog"],
+.rp-popover[data-slot="popover-content"],
+.st-search-dialog[role="dialog"],
+.rb-rebuild-dialog[role="dialog"],
+.ia-filter-popover,
+.cf-popover,
+.mf-filter-popover,
+.mf-preview-dialog {
+  border-radius: var(--research-radius-panel);
+}
+.st-menu[data-slot="dropdown-menu-content"] {
+  border-radius: var(--research-radius-row);
+}
+.st-popover :is(.st-button, input, textarea, select),
+.rb-rebuild-dialog .st-button,
+.st-preflight-sheet .st-button,
+.st-search-dialog :is(input, button, a),
+.rp-popover :is(.rp-small-button, .rp-choicebox-option, [cmdk-item]),
+.st-menu .st-menu-item,
+.rc-peek :is(.rc-close, .rc-primary, select, .rc-source-links > button) {
+  border-radius: var(--research-radius-control);
+}
+.rc-peek[data-slot="sheet-content"][role="dialog"],
+.st-preflight-sheet[data-slot="sheet-content"][role="dialog"] {
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  height: calc(100dvh - 24px);
+  border-radius: var(--research-radius-panel);
+  overflow: hidden;
+}
+
+/* Neighboring Research pages also fill the viewport without rounded outer frames. */
+.rd-market-theme.rd-app-shell:is(.rd-research-browser, .rd-competitor-reference) {
+  margin: 0;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  border: 0;
+  border-radius: var(--research-radius-page);
+  box-shadow: none;
+  overflow: hidden;
+}
+.rd-market-theme.rd-app-shell {
+  margin: 0;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  border: 0;
+  border-radius: var(--research-radius-page);
+  box-shadow: none;
+  overflow: hidden;
+}
+.rd-market-theme.rd-app-shell .rd-sidebar-container[data-slot="sidebar-container"] {
+  left: 0;
+  top: 0;
+  bottom: 0;
+  height: 100dvh;
+  border-radius: 0;
+  background: var(--rd-sidebar);
+}
+.rd-market-theme.rd-app-shell .rd-app-main[data-slot="sidebar-inset"] {
+  border-radius: 0;
+  background: #fff;
+  overflow: hidden;
+}
+.rd-market-theme.rd-app-shell
+  :is(
+    .mw-metrics,
+    .mw-inspector,
+    .mw-sparkline,
+    .mw-mission-card,
+    .mf-metrics,
+    .mf-chart,
+    .mf-detail,
+    .cf-metrics,
+    .cf-detail-panel,
+    .rd-card
+  ) {
+  border-radius: var(--research-radius-panel);
+  box-shadow: none;
+}
+.rd-market-theme.rd-app-shell
+  :is(button, input, select, textarea, .mw-search, .cf-search, .rd-rail a) {
+  border-radius: var(--research-radius-control);
+}
+.rd-market-theme.rd-app-shell :is(.mw-findings-table tbody tr, .mf-row, .cf-row) {
+  border-radius: var(--research-radius-row);
+}
+
+@media (max-width: 1180px) {
+  .st-app.studio-active.brief-active .st-brief:has(.rp-inspector) {
+    grid-template-columns: minmax(0, 1fr) 296px;
+    gap: 20px;
+  }
+}
+@media (max-width: 900px) {
+  .st-app.studio-active.brief-active .st-brief:has(.rp-inspector) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+@media (max-width: 767px) {
+  .rd-market-theme.rd-app-shell,
+  .rd-market-theme.rd-app-shell:is(.rd-research-browser, .rd-competitor-reference) {
+    margin: 0;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  .rd-market-theme.rd-app-shell .rd-app-main[data-slot="sidebar-inset"] {
+    border-radius: 0;
+  }
+}
+@media (max-width: 700px) {
+  .st-app.studio-active .st-workspace {
+    margin: 0;
+  }
+}
+@media (max-width: 650px) {
+  .st-app.studio-active {
+    --st-workspace-inset: 14px;
+  }
+  .st-app.studio-active .st-workspace {
+    margin: 0;
+    min-height: 100dvh;
+    border-radius: 0;
+  }
+  .st-app.studio-active.plan-active .st-workspace {
+    height: 100dvh;
+  }
+  .st-app.studio-active .st-investigation-heading {
+    padding-top: 54px;
+  }
+  .st-app.studio-active.brief-active .rb-document,
+  .st-app.studio-active.brief-active .rp-inspector,
+  .st-app.studio-active .ia-workspace:has(.rc-workspace),
+  .st-app.studio-active .ia-full-history {
+    padding: 18px 16px;
+  }
+  .st-app.studio-active.plan-active .st-plan-main {
+    padding: 16px 10px;
+  }
+  .rc-peek[data-slot="sheet-content"][role="dialog"],
+  .st-preflight-sheet[data-slot="sheet-content"][role="dialog"] {
+    top: 6px;
+    right: 0;
+    bottom: 0;
+    height: calc(100dvh - 6px);
+    border-radius: var(--research-radius-panel) var(--research-radius-panel) 0 0;
+  }
+}

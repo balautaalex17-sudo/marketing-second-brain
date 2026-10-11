@@ -10,6 +10,11 @@ export default async function Page({ params }: { params: Promise<{ businessId: s
       <section className="op-panel">
         <h2>Business access and integrations</h2>
         <p>
+          <Link href={`/app/businesses/${businessId}/channels`}>
+            Set up channel accounts, tools and workflows →
+          </Link>
+        </p>
+        <p>
           Provider execution, secret-vault composition, Measurement health and alert delivery
           require verified configuration. Paid activity remains disabled.
         </p>

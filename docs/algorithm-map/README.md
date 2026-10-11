@@ -1,5 +1,7 @@
 # Second Brain architecture atlas
 
+The 15 September local source update records fixed creative adapters and tested browser-closed recovery. It has not been published. The hosted graph and its dated publication records below describe the earlier deployment. See [creative runtime](../creative/RUNTIME.md) for the local/hosted boundary.
+
 Repository source and exports imported on 2026-09-14 from the workspace's
 `outputs/algorithm-map`. This copy makes the complete graph work available with
 the application's source. Credentials, local Vercel linking files and running-server

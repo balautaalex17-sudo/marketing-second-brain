@@ -77,6 +77,18 @@ describes the memory topology. It explains where different knowledge scopes live
 
 ## Main operating flow
 
+The canonical decision flow, confirmed by the user on 2026-09-26, is:
+
+```text
+Sources → Evidence → Assumptions → validation → Knowledge
+→ Direction → Bottlenecks → Priorities → Roadmap → Results
+Results → new evidence → Evidence
+```
+
+See [Decision flow](operator-ui/DECISION_FLOW.md) for the stage boundaries and workspace mapping. Business objectives and constraints scope the whole cycle. Research fills evidence gaps; approved execution carries out roadmap commitments. Validation is required before an assumption becomes knowledge, and outcomes re-enter as evidence.
+
+The execution detail within that cycle is:
+
 ```text
 Business objective and constraints
 → retrieve verified local facts and relevant professional knowledge

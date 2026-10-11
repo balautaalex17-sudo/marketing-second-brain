@@ -35,7 +35,7 @@ export async function reviewProductCandidateAction(
       .parse(value(data, "disposition"));
     const snapshot = value(data, "candidateSnapshot");
     const candidate = await currentReviewCandidate(businessId, candidateId);
-    if (!candidate)
+    if (!candidate || candidate.kind !== "EXTRACTION_CANDIDATE")
       throw new Error(
         "This candidate is no longer pending for this business. Refresh the brief before reviewing it.",
       );
@@ -59,6 +59,7 @@ export async function reviewProductCandidateAction(
       ...(disposition === "CORRECT" ? { correctedValue: { statement: correctedValue } } : {}),
     });
     revalidatePath(`/app/businesses/${businessId}/brief`);
+    revalidatePath(`/app/businesses/${businessId}/memory`);
     revalidatePath(`/app/businesses/${businessId}/reviews`);
     return {
       status: "success",
@@ -94,6 +95,7 @@ export async function confirmProductFactAction(
       label: z.string().trim().min(1).max(300).parse(value(data, "label")),
     });
     revalidatePath(`/app/businesses/${businessId}/brief`);
+    revalidatePath(`/app/businesses/${businessId}/memory`);
     return { status: "success", message: "Canonical fact confirmed from the selected evidence." };
   } catch (error) {
     return { status: "error", message: boundedError(error) };

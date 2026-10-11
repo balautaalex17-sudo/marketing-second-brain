@@ -1,0 +1,741 @@
+import { record, type IntelligenceModel, type IntelSource, type IntelRecord } from "./intelligence";
+
+// Illustrative fixtures are only imported by /preview/intelligence, never by connected readers.
+const sources: IntelSource[] = [
+  {
+    id: "website",
+    name: "Nexas Work website",
+    kind: "Web",
+    status: "Current",
+    updated: "2026-09-25",
+    usedFor: ["Offer", "Positioning"],
+    icon: "globe",
+    description: "Product positioning, features and public offer information.",
+  },
+  {
+    id: "spec",
+    name: "Product specification",
+    kind: "Files",
+    status: "Current",
+    updated: "2026-09-24",
+    usedFor: ["Product", "Features"],
+    icon: "document",
+    description: "The product specification and the current feature inventory.",
+  },
+  {
+    id: "analytics",
+    name: "Google Analytics",
+    kind: "Connected",
+    status: "Current",
+    updated: "2026-09-25",
+    usedFor: ["Funnel", "Retention"],
+    icon: "chart",
+    description: "Traffic, acquisition and product usage across the customer journey.",
+  },
+  {
+    id: "search",
+    name: "Search Console",
+    kind: "Connected",
+    status: "Current",
+    updated: "2026-09-25",
+    usedFor: ["Acquisition", "SEO"],
+    icon: "search",
+    description: "Search visibility, queries and organic acquisition.",
+  },
+  {
+    id: "interviews",
+    name: "Customer interviews",
+    kind: "Files",
+    status: "Current",
+    updated: "2026-09-22",
+    usedFor: ["Audience"],
+    icon: "people",
+    description: "Interview notes from students, advanced learners and teachers.",
+  },
+  {
+    id: "competitors",
+    name: "Competitor research",
+    kind: "Files",
+    status: "Aging",
+    updated: "2026-09-10",
+    usedFor: ["Market", "Pricing"],
+    icon: "document",
+    description: "A comparison of competing learning products. Due for a new review.",
+  },
+  {
+    id: "notes",
+    name: "Founder notes",
+    kind: "Manual",
+    status: "Current",
+    updated: "2026-09-25",
+    usedFor: ["Strategy"],
+    icon: "business",
+    description: "Business direction, current constraints and decisions from the founder.",
+  },
+  {
+    id: "ads",
+    name: "Meta Ads",
+    kind: "Connected",
+    status: "Missing",
+    updated: null,
+    usedFor: ["Acquisition"],
+    icon: "channel",
+    description: "No advertising account is connected in this illustrative workspace.",
+  },
+];
+const knowledge = [
+  [
+    "k1",
+    "Nexas Work is a language learning and exam preparation platform.",
+    "Focused on English and other major languages, with AI-powered practice.",
+    "Business",
+    "High",
+    ["website", "spec", "notes"],
+    "Business",
+    null,
+  ],
+  [
+    "k2",
+    "Primary target users are high school and university students.",
+    "Especially those preparing for language exams, including Cambridge and IELTS.",
+    "Audience",
+    "High",
+    ["interviews", "notes"],
+    "C1/C2 segment growing",
+    [200, 215],
+  ],
+  [
+    "k3",
+    "The core offer is realistic exam practice with instant feedback.",
+    "Practice covers reading, writing, listening and speaking.",
+    "Product",
+    "High",
+    ["website", "spec"],
+    "Advanced feature usage",
+    [585, 150],
+  ],
+  [
+    "k4",
+    "The current monetization model is freemium with paid plans.",
+    "Free access to basics; paid access to full exams and AI feedback.",
+    "Business",
+    "Medium",
+    ["notes", "website"],
+    "Freemium model",
+    null,
+  ],
+  [
+    "k5",
+    "Speaking practice uses AI-generated feedback.",
+    "Students can record their answers and receive an evaluation.",
+    "Product",
+    "High",
+    ["spec", "website"],
+    "Speaking practice usage",
+    [665, 257],
+  ],
+  [
+    "k6",
+    "C1/C2 content is limited and has reliability issues.",
+    "Some advanced-level questions fail to load or generate incorrect content.",
+    "Product",
+    "Medium",
+    ["spec", "interviews"],
+    "Advanced content reliability",
+    [785, 130],
+  ],
+  [
+    "k7",
+    "TikTok is the strongest organic acquisition channel in this sample.",
+    "Based on the illustrative traffic and sign-up data.",
+    "Acquisition",
+    "Medium",
+    ["analytics", "search"],
+    "TikTok acquisition",
+    [175, 480],
+  ],
+  [
+    "k8",
+    "New users look for free exam resources before paid plans.",
+    "Price sensitivity is a recurring theme in customer interviews.",
+    "Audience",
+    "Medium",
+    ["interviews"],
+    "Price sensitivity",
+    [330, 278],
+  ],
+  [
+    "k9",
+    "Alternatives include British Council, Duolingo and E2Language.",
+    "Each has different strengths in pricing, content and credibility.",
+    "Market",
+    "High",
+    ["competitors"],
+    "Price comparison",
+    [540, 610],
+  ],
+  [
+    "k10",
+    "The long-term vision includes a teacher dashboard.",
+    "Class management tools would extend the product to schools.",
+    "Product",
+    "Low",
+    ["notes"],
+    "Teacher dashboard",
+    [820, 250],
+  ],
+] as const;
+const assumptions = [
+  [
+    "a1",
+    "C1/C2 students are willing to pay more for premium features.",
+    "Advanced learners may place more value on specialized practice.",
+    "Pricing",
+    "Low",
+    [],
+    [385, 335],
+  ],
+  [
+    "a2",
+    "TikTok will remain the strongest acquisition channel.",
+    "Short-form educational content could bring the most new users.",
+    "Acquisition",
+    "Low",
+    ["analytics"],
+    [315, 535],
+  ],
+  [
+    "a3",
+    "Exam simulations significantly increase retention.",
+    "Students who complete mock exams may be more likely to return.",
+    "Retention",
+    "Medium",
+    ["analytics", "interviews"],
+    [900, 460],
+  ],
+  [
+    "a4",
+    "Teachers could become a relevant B2B channel.",
+    "Language teachers may use Nexas Work with their classes.",
+    "Audience",
+    "Low",
+    ["interviews"],
+    null,
+  ],
+  [
+    "a5",
+    "Users prefer immediate access over personalization.",
+    "Skipping setup may improve activation.",
+    "Product",
+    "Medium",
+    ["analytics"],
+    null,
+  ],
+  [
+    "a6",
+    "Price sensitivity is high among younger users.",
+    "High school students may be less likely to pay.",
+    "Pricing",
+    "Medium",
+    ["interviews"],
+    null,
+  ],
+  [
+    "a7",
+    "Competitors have weaker speaking practice.",
+    "Our feedback experience may offer a meaningful advantage.",
+    "Market",
+    "Medium",
+    ["competitors"],
+    null,
+  ],
+  [
+    "a8",
+    "Free users will convert after repeated usage.",
+    "Regular use may lead to an eventual paid conversion.",
+    "Retention",
+    "Low",
+    ["analytics"],
+    null,
+  ],
+  [
+    "a9",
+    "Students mainly use the product for exam preparation.",
+    "Upcoming language exams may be the primary motivation.",
+    "Audience",
+    "High",
+    ["interviews", "analytics"],
+    null,
+  ],
+  [
+    "a10",
+    "Additional languages could be viable at launch.",
+    "There may be sufficient demand beyond English and Spanish.",
+    "Market",
+    "Low",
+    [],
+    null,
+  ],
+  [
+    "a11",
+    "A teacher dashboard will be valuable for schools.",
+    "Schools may adopt centralized class management tools.",
+    "Product",
+    "Low",
+    ["notes"],
+    null,
+  ],
+] as const;
+const records: IntelRecord[] = [
+  record({
+    id: "activation-measurement",
+    kind: "evidence",
+    title: "First-session completion export",
+    description:
+      "Illustrative Sep 1–24, 2026 signup cohort: 44% have a recorded first exercise completion. Event coverage has not been validated; this is a provisional observation, not a causal finding.",
+    category: "Product",
+    sourceIds: ["analytics"],
+    confidence: "Not assessed",
+    updated: "2026-09-24",
+    status: "Provisional",
+    limitations: [
+      "Event coverage has not been validated. This observation does not establish causality.",
+    ],
+  }),
+  ...knowledge.map(
+    ([id, title, description, category, confidence, sourceIds, graphLabel, position]) =>
+      record({
+        id,
+        kind: "knowledge",
+        title,
+        description,
+        category,
+        confidence,
+        sourceIds: [...sourceIds],
+        updated: "2026-09-23",
+        status: "Current",
+        points:
+          id === "k1"
+            ? [
+                "Focused on standardized language exams",
+                "AI-powered practice and feedback",
+                "Reading, writing, listening and speaking",
+                "Designed primarily for students",
+                "Freemium model with paid plans",
+              ]
+            : [description],
+        notes:
+          id === "k1"
+            ? "Aligned with the product specification and website. Review when the offer changes."
+            : "Review this item when new evidence becomes available.",
+        history: [
+          "Sep 23, 2026 · Reviewed against linked sample sources",
+          "Sep 18, 2026 · Added to knowledge",
+        ],
+        graphLabel,
+        position: position ? [...position] : undefined,
+      }),
+  ),
+  ...assumptions.map(([id, title, description, category, confidence, sourceIds, position]) =>
+    record({
+      id,
+      kind: "assumption",
+      title,
+      description,
+      category,
+      confidence,
+      sourceIds: [...sourceIds],
+      status: id === "a9" ? "Supported" : "Needs validation",
+      updated: "2026-09-23",
+      rationale:
+        id === "a1"
+          ? "Advanced learners require more specialized preparation. This may increase perceived value, but feature usage alone does not establish willingness to pay."
+          : description,
+      validation:
+        id === "a1"
+          ? [
+              "Interview 10–15 C1/C2 learners about willingness to pay",
+              "Run a pricing test with multiple price points",
+              "Compare conversion rates by language level",
+            ]
+          : [
+              "Collect direct customer evidence",
+              "Compare the observed result with this hypothesis",
+            ],
+      history: ["Sep 23, 2026 · Added as an unvalidated hypothesis"],
+      graphLabel:
+        id === "a1"
+          ? "C1/C2 users may pay more"
+          : id === "a2"
+            ? "Acquisition sustainability"
+            : "Exam practice & retention",
+      position: position ? [...position] : undefined,
+    }),
+  ),
+  record({
+    id: "e1",
+    kind: "evidence",
+    title: "Teacher interviews",
+    description:
+      "Sample interviews suggest interest in guided practice. They do not establish demand for a paid dashboard.",
+    category: "Audience",
+    sourceIds: ["interviews"],
+    updated: "2026-09-22",
+    evidenceQuality: "Medium",
+    position: [190, 117],
+    limitations: ["These interviews do not establish demand for a paid dashboard."],
+  }),
+  record({
+    id: "e2",
+    kind: "evidence",
+    title: "Advanced learner interviews",
+    description: "Qualitative observations about specialized language practice.",
+    category: "Audience",
+    sourceIds: ["interviews"],
+    updated: "2026-09-22",
+    evidenceQuality: "Medium",
+    position: [340, 150],
+    limitations: [
+      "Qualitative interviews do not measure segment-wide demand or willingness to pay.",
+    ],
+  }),
+  record({
+    id: "e3",
+    kind: "evidence",
+    title: "Organic acquisition",
+    description: "Illustrative acquisition by channel, without cohort-level attribution.",
+    category: "Acquisition",
+    sourceIds: ["analytics"],
+    updated: "2026-09-25",
+    evidenceQuality: "Weak",
+    position: [90, 575],
+    limitations: ["Cohort-level attribution is unavailable."],
+  }),
+  record({
+    id: "e4",
+    kind: "evidence",
+    title: "Retention by segment",
+    description: "Sample retention cohort observations; causality remains untested.",
+    category: "Retention",
+    sourceIds: ["analytics"],
+    updated: "2026-09-25",
+    evidenceQuality: "Medium",
+    position: [950, 340],
+    limitations: ["Causality remains untested."],
+  }),
+  record({
+    id: "d1",
+    kind: "decision",
+    title: "Premium C1/C2 plan",
+    description:
+      "Explore a premium plan for advanced learners with specialized practice and richer speaking feedback.",
+    category: "Pricing",
+    confidence: "Medium",
+    status: "Proposed",
+    position: [650, 380],
+    points: [
+      "Advanced learners use specialized features",
+      "Willingness to pay still needs direct evidence",
+    ],
+    rationale:
+      "Higher feature use makes this segment worth investigating. Pricing stays a proposal until the underlying assumptions are tested.",
+    validation: [
+      "Test pricing with a small cohort of C1/C2 users before making a launch decision.",
+    ],
+    sourceIds: ["analytics", "interviews"],
+  }),
+  record({
+    id: "d2",
+    kind: "decision",
+    title: "Pricing strategy",
+    description: "Select a price range after testing willingness to pay.",
+    category: "Pricing",
+    confidence: "Low",
+    status: "Blocked",
+  }),
+  record({
+    id: "d3",
+    kind: "decision",
+    title: "Revenue forecast",
+    description: "Revenue assumptions depend on a validated price and conversion estimate.",
+    category: "Pricing",
+    confidence: "Low",
+    status: "Blocked",
+  }),
+  record({
+    id: "x1",
+    kind: "experiment",
+    title: "Pricing experiment",
+    description: "A proposed, unlaunched test of premium pricing with advanced learners.",
+    category: "Pricing",
+    status: "Draft",
+    position: [510, 510],
+  }),
+  record({
+    id: "r1",
+    kind: "result",
+    title: "Sample conversion uplift",
+    description:
+      "Illustrative +18% observed conversion change. This fixture is not a real experiment result or causal claim.",
+    category: "Retention",
+    status: "Illustrative",
+    position: [870, 580],
+    limitations: [
+      "This is illustrative sample data, not a real experiment result or causal claim.",
+    ],
+  }),
+  record({
+    id: "l1",
+    kind: "learning",
+    title: "Validate pricing by segment",
+    description: "Test whether the observed sample pattern holds across comparable cohorts.",
+    category: "Retention",
+    status: "Needs replication",
+    position: [1030, 515],
+  }),
+];
+const gaps = [
+  [
+    "g1",
+    "Willingness to pay by segment",
+    "No direct pricing evidence for high school, university, C1/C2 learners or teachers.",
+    "Pricing",
+    "Critical blockers",
+    ["d1", "d2", "d3"],
+  ],
+  [
+    "g2",
+    "Exact activation and 7-day retention",
+    "Analytics cannot yet tell us whether activation or retention is the main constraint.",
+    "Retention",
+    "Critical blockers",
+    ["d1", "d3"],
+  ],
+  [
+    "g3",
+    "True unit cost per speaking session",
+    "Generation costs are not tracked accurately enough to evaluate pricing and margins.",
+    "Product",
+    "Critical blockers",
+    ["d1", "d2"],
+  ],
+  [
+    "g4",
+    "Best acquisition channel by cohort",
+    "Channel performance is not segmented by student type or language level.",
+    "Acquisition",
+    "Needs evidence",
+    ["d3"],
+  ],
+  [
+    "g5",
+    "Content impact on retention",
+    "We do not know which practice types drive long-term retention.",
+    "Product",
+    "Needs evidence",
+    ["d1"],
+  ],
+  [
+    "g6",
+    "Teacher demand and adoption",
+    "Limited evidence of how teachers would use Nexas Work and for which use cases.",
+    "Audience",
+    "Needs evidence",
+    ["d2"],
+  ],
+  [
+    "g7",
+    "Effect of additional languages",
+    "No direct demand evidence for languages beyond English and Spanish.",
+    "Market",
+    "Lower priority",
+    [],
+  ],
+] as const;
+records.push(
+  ...gaps.map(([id, title, description, category, priority, blockedIds]) =>
+    record({
+      id,
+      kind: "gap",
+      title,
+      description,
+      category,
+      priority,
+      blockedIds: [...blockedIds],
+      status: "Open",
+      updated: "2026-09-21",
+      missing:
+        id === "g1" ? "Direct willingness-to-pay evidence across user segments" : description,
+      known:
+        id === "g1"
+          ? [
+              "Advanced learners use specialized features more",
+              "AI speaking sessions have a higher cost to serve",
+            ]
+          : [],
+      assumed: id === "g1" ? ["C1/C2 learners and teachers may be willing to pay more"] : [],
+      rationale:
+        id === "g1"
+          ? "How much are different user segments actually willing to pay for Nexas Work?"
+          : description,
+      validation:
+        id === "g1"
+          ? [
+              "Interview 10–15 C1/C2 learners about willingness to pay",
+              "Run a pricing test with multiple price points",
+              "Compare conversion rates by language level",
+            ]
+          : [
+              "Define the evidence needed",
+              "Collect and review the evidence",
+              "Revisit the blocked decision",
+            ],
+      history: ["Sep 21, 2026 · Opened"],
+    }),
+  ),
+);
+
+// Gap metadata is illustrative and scoped to the existing Nexas Work preview.
+const gapContext: Record<string, NonNullable<IntelRecord["gap"]>> = {
+  g1: {
+    owner: "Research",
+    impact: "Critical",
+    urgency: "Now",
+    why: "Willingness to pay determines whether the premium offer can cover speaking-session costs. Pricing, packaging and the revenue forecast remain assumption-driven until each target segment is tested.",
+    missingEvidence: [
+      "Direct willingness-to-pay interviews across student, advanced learner and teacher segments",
+      "A controlled pricing test with conversion measured at each price point",
+      "Price sensitivity compared with the cost to serve each segment",
+    ],
+    recommendation: {
+      title: "Run segment interviews and a controlled pricing test",
+      description:
+        "Combine 10–15 advanced-learner interviews with a small pricing experiment. Compare stated willingness to pay with observed conversion before reviewing the premium offer.",
+      effort: "10–15 interviews + one test",
+      target: "Next 2 weeks",
+    },
+  },
+  g2: {
+    owner: "Growth",
+    impact: "High",
+    urgency: "Now",
+    why: "An agreed activation event and reliable retention cohorts are needed to decide whether onboarding or ongoing product value is the more urgent constraint.",
+    missingEvidence: [
+      "An agreed activation event with verified tracking",
+      "Seven-day retention by signup cohort",
+      "A comparison of activated and non-activated users",
+    ],
+    recommendation: {
+      title: "Audit activation tracking and compare seven-day cohorts",
+      description:
+        "Check the event definition against real sessions, then compare retention for equivalent signup cohorts.",
+      effort: "Event audit + cohort review",
+    },
+  },
+  g3: {
+    owner: "Product",
+    impact: "Critical",
+    urgency: "Now",
+    why: "A premium price cannot be evaluated against margins without knowing the full cost of a speaking session, including retries and longer sessions.",
+    missingEvidence: [
+      "Provider usage and cost receipts per session",
+      "Cost distribution by session length",
+      "Retry and failure costs",
+    ],
+    recommendation: {
+      title: "Measure the full cost of a speaking-session cohort",
+      description:
+        "Link session lengths and retries to provider receipts. Review the distribution before using an average in pricing.",
+    },
+  },
+  g4: {
+    owner: "Growth",
+    impact: "Medium",
+    urgency: "This quarter",
+    missingEvidence: [
+      "Attributed acquisition and activation by learner cohort",
+      "Comparable channel costs and conversion windows",
+    ],
+  },
+  g5: {
+    owner: "Product",
+    impact: "Medium",
+    urgency: "This quarter",
+    missingEvidence: [
+      "Retention by comparable practice cohorts",
+      "A controlled test that isolates practice type",
+    ],
+  },
+  g6: {
+    owner: "Research",
+    impact: "Medium",
+    urgency: "This quarter",
+    missingEvidence: [
+      "Teacher interviews about the specific paid use case",
+      "Observed adoption beyond stated interest",
+    ],
+  },
+  g7: {
+    owner: "Research",
+    impact: "Low",
+    urgency: "Later",
+    missingEvidence: ["Direct requests and usage evidence for additional languages"],
+  },
+};
+for (const gap of records.filter((entry) => entry.kind === "gap")) {
+  gap.gap = gapContext[gap.id];
+  gap.confidence = gap.id === "g3" ? "Very low" : gap.id === "g7" ? "Medium" : "Low";
+  if (gap.id === "g7") gap.status = "Monitoring";
+}
+
+export const intelligenceSample: IntelligenceModel = {
+  sample: true,
+  businessName: "Nexas Work",
+  sources,
+  records,
+  edges: [
+    ["e1", "k2", "supports"],
+    ["e2", "k8", "supports"],
+    ["k2", "a1", "informs"],
+    ["k8", "a1", "challenges"],
+    ["k3", "a1", "informs"],
+    ["e2", "a1", "informs"],
+    ["a1", "d1", "influences"],
+    ["k3", "d1", "supports"],
+    ["k5", "d1", "supports"],
+    ["k6", "k3", "qualifies"],
+    ["e1", "k10", "informs"],
+    ["e3", "k7", "supports"],
+    ["k7", "a2", "informs"],
+    ["k8", "a2", "informs"],
+    ["d1", "x1", "leads to"],
+    ["k9", "x1", "informs"],
+    ["x1", "r1", "sample outcome"],
+    ["e4", "a3", "informs"],
+    ["a3", "d1", "influences"],
+    ["r1", "l1", "suggests"],
+    ["e4", "l1", "informs"],
+    ["g1", "a1", "questions"],
+    ["g1", "d1", "blocks"],
+    ["g1", "d2", "blocks"],
+    ["g1", "d3", "blocks"],
+    ["e2", "g1", "informs"],
+    ["e4", "g2", "informs"],
+    ["e3", "g4", "informs"],
+    ["e4", "g5", "informs"],
+    ["e1", "g6", "informs"],
+  ].map(([from, to, label]) => ({ from, to, label })),
+  agents: [
+    ["strategist", "Marketing strategist", "MS"],
+    ["growth", "Growth orchestrator", "GO"],
+    ["research", "Research agent", "RA"],
+    ["experiments", "Experiment designer", "ED"],
+    ["analysis", "Causal analyst", "CA"],
+    ["knowledge", "Knowledge curator", "KC"],
+  ].map(([id, name, initials]) => ({
+    id,
+    name,
+    initials,
+    description: "A specialist role in the workspace. This sample has no connected agent runtime.",
+  })),
+};

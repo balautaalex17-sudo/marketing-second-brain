@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
-export default function Page() {
-  redirect("/demo/fieldwork/execution");
+
+export default function ExecutionPage() {
+  redirect("/workspace/execution");
 }

@@ -91,6 +91,43 @@ describe("Product Brain confirmation service", () => {
     expect(experience.reviewQueue[0]).toMatchObject({ confirmationEvidenceId: evidenceId });
   });
 
+  it.each(["2026-09-16T13:55:04.135161+00:00", "2026-09-16T16:55:04.135161+03:00"])(
+    "loads reviewed records with the database timestamp %s",
+    async (reviewedAt) => {
+      createSupabaseServerClient.mockResolvedValue({
+        rpc: vi.fn().mockResolvedValue({
+          error: null,
+          data: [
+            {
+              id: candidateId,
+              kind: "EXTRACTION_CANDIDATE",
+              title: "Owner-reviewed product evidence",
+              value: { statement: "An owner-reviewed statement" },
+              reviewStatus: "APPROVED",
+              promotionEvidenceId: evidenceId,
+              reviewedAt,
+              archivedAt: null,
+            },
+            {
+              id: factId,
+              kind: "FACT",
+              title: "Archived evidence",
+              value: {},
+              reviewStatus: "ARCHIVED",
+              archivedAt: reviewedAt,
+            },
+          ],
+        }),
+      });
+
+      const experience = await loadProductConfirmationExperience(businessId);
+      expect(experience.factConfirmationQueue).toEqual([
+        expect.objectContaining({ id: candidateId, reviewedAt }),
+      ]);
+      expect(experience.whatIKnow).toEqual([]);
+    },
+  );
+
   it("rejects malformed fact confirmations before calling the authority boundary", async () => {
     await expect(
       confirmProductFactFromEvidence({ evidenceId, factKey: "", label: "Price" }),

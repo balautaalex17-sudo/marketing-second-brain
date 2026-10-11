@@ -1,10 +1,5 @@
-import { Suspense } from "react";
-import { DemoExecutionWorkspace } from "@/components/operator/execution/workspace";
-export const metadata = { title: "Execution" };
+import { redirect } from "next/navigation";
+
 export default function Page() {
-  return (
-    <Suspense>
-      <DemoExecutionWorkspace />
-    </Suspense>
-  );
+  redirect("/workspace/execution");
 }

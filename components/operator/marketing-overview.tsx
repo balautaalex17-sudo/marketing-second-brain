@@ -581,7 +581,17 @@ function GoalTracking() {
   }
   return (
     <div className="mk-goals">
-      <GoalFingerprint onEditTargets={editTargets} />
+      <GoalFingerprint
+        items={[
+          { label: "On Track", value: 42 },
+          { label: "At Risk", value: 34 },
+          { label: "Off Track", value: 24 },
+        ]}
+        unit="%"
+        caption="Sample goal profile"
+        note="Sample distribution. Individual goal records are not available."
+        onEditTargets={editTargets}
+      />
       <div className="mk-goal-item">
         <h3>
           <ChannelIcon channel="Google Ads" />

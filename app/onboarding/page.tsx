@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 
 import { TenantOnboardingForm } from "@/components/tenants/tenant-onboarding-form";
+import { AuthCard } from "@/components/auth/auth-card";
 import { getTenantContextForUser, requireUser } from "@/lib/auth/require-user";
 
 interface OnboardingPageProps {
@@ -14,16 +15,11 @@ export default async function OnboardingPage({ searchParams }: OnboardingPagePro
 
   const parameters = await searchParams;
   return (
-    <main className="shell">
-      <section className="card stack">
-        <div>
-          <h1>Create your first workspace</h1>
-          <p className="muted">
-            A workspace is a tenant: its members and data are isolated from every other business.
-          </p>
-        </div>
-        <TenantOnboardingForm error={parameters.error} />
-      </section>
-    </main>
+    <AuthCard
+      title="Create your first workspace"
+      description="Bring your business information and team into one private workspace."
+    >
+      <TenantOnboardingForm error={parameters.error} />
+    </AuthCard>
   );
 }

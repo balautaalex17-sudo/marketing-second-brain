@@ -1,0 +1,534 @@
+/* Shared presentation, with each workspace retaining its own content layout. */
+body:has(.op-shell) {
+  background: #e9ebef;
+}
+.op-shell,
+.in-dialog {
+  --op-canvas: #fcfcfd;
+  --op-surface: #ffffff;
+  --op-subtle: #f4f5f7;
+  --op-ink: #242932;
+  --op-muted: #5e6673;
+  --op-line: #e9ebef;
+  --op-accent: #242932;
+  --op-accent-hover: #3d454f;
+  --op-radius: 10px;
+  --op-control-radius: 7px;
+  --op-shadow: 0 1px 3px #24293206;
+  font-family: Operator, Arial, sans-serif;
+  color-scheme: light;
+}
+.op-shell:not(.op-shell-research) {
+  margin: 10px;
+  width: calc(100% - 20px);
+  min-height: calc(100dvh - 20px);
+  border: 1px solid #d7dbe1;
+  border-radius: 16px;
+  background: var(--op-canvas);
+  box-shadow: 0 3px 15px #20283812;
+  overflow: clip;
+}
+.op-shell.op-shell-brief:not(.op-shell-research) {
+  height: calc(100dvh - 20px);
+  min-height: 0;
+}
+.op-shell:not(.op-shell-research) > .op-topbar {
+  height: 72px;
+  max-width: none;
+  padding-inline: 24px;
+  background: #f5f6f8;
+  border-bottom: 1px solid var(--op-line);
+}
+.op-shell:not(.op-shell-research) .op-topnav {
+  background: #eceef2;
+  border-radius: 8px;
+}
+.op-shell:not(.op-shell-research) .op-topnav a {
+  border-radius: 6px;
+}
+.op-shell:not(.op-shell-brief) > .op-workspace {
+  padding: 24px 28px;
+}
+.op-shell:not(.op-shell-research)
+  :is(.op-page-header h1, .in-heading-title h1, .sp-header h1, .dl-header h1) {
+  font-size: 28px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+.op-shell :is(.in-workspace, .in-dialog) {
+  --in-ink: #242932;
+  --in-muted: #5e6673;
+  --in-line: #e9ebef;
+  --in-soft: #f4f5f7;
+  --in-selected: #e9eef0;
+  --in-focus: #426f6b;
+  background: #fcfcfd;
+  color: var(--in-ink);
+  font-size: 13px;
+}
+.op-shell .ws-workspace {
+  --ws-space: 28px;
+  --ws-sidebar: #f5f6f8;
+  --ws-active: #e8eaee;
+}
+.op-shell .ws-workspace > .in-sidebar {
+  padding-inline: 14px;
+}
+.op-shell .ws-workspace-identity {
+  padding: 24px 8px;
+}
+.op-shell .ws-area-button {
+  font-weight: 550 !important;
+}
+.op-shell .ws-area-links {
+  padding-left: 20px;
+}
+.op-shell .ws-area-links a[aria-current="page"] {
+  background: #e8eaee;
+}
+.op-shell .ws-main > .ws-location {
+  min-height: 44px;
+  font-size: 12px;
+  border-bottom-color: transparent;
+}
+.op-shell .ws-workspace :is(.in-page-heading, .sp-header, .dl-header) {
+  padding-top: 16px;
+  padding-bottom: 24px;
+}
+.op-shell .ws-workspace :is(.in-page-heading p, .sp-header p, .dl-header p) {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.op-shell .in-button {
+  min-height: 36px;
+  border-radius: 7px;
+}
+.op-shell .in-button.in-primary {
+  background: #242932;
+  border-color: #242932;
+  color: #fff;
+}
+.op-shell .in-button.in-primary:hover {
+  background: #3d454f;
+}
+.op-shell .in-button.in-primary.in-danger {
+  background: #a34743;
+  border-color: #a34743;
+}
+.op-shell .mk-dashboard {
+  --op-accent: #426f6b;
+  --op-accent-hover: #365d59;
+  --op-accent-subtle: #e3eeeb;
+  --op-line: #e9ebef;
+  --op-radius: 10px;
+  --mk-gap: 20px;
+  --mk-padding: 22px;
+}
+.op-shell :is(.mk-panel, .op-review-panel, .op-next-panel, .op-chart-panel) {
+  border-color: #e9ebef;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px #24293206;
+}
+.op-shell .mk-panel-heading {
+  margin-bottom: 20px;
+}
+.op-shell .mk-panel-heading h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* A portal is rendered outside the shell, so it also needs the shared tokens. */
+.research-design-scope {
+  --background: #fcfcfd;
+  --surface-1: #ffffff;
+  --surface-2: #f4f5f7;
+  --surface-3: #e9ecf0;
+  --surface-hover: #f0f2f5;
+  --border-subtle: #e9ebef;
+  --border-default: #d7dbe1;
+  --border-strong: #9da5b1;
+  --text-primary: #242932;
+  --text-secondary: #5e6673;
+  --text-tertiary: #626b78;
+  --text-disabled: #727b88;
+  --accent: #426f6b;
+  --positive: #366d59;
+  --warning: #8d6427;
+  --negative: #a34743;
+  --uncertain: #766284;
+  --neutral: #667181;
+  --rd-sidebar: #f5f6f8;
+  --rd-action: #242932;
+  --rd-action-ink: #ffffff;
+  --rd-success: var(--positive);
+  --rd-warn: var(--warning);
+  --rd-warn-surface: #fbf5e9;
+  --rd-danger: var(--negative);
+  --rd-selection: #e3eeeb;
+  --ri-radius: 10px;
+  color-scheme: light;
+}
+.rd-market-theme .mw-primary-navigation a[aria-current="page"] {
+  background: #e8eaee;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.rd-market-theme:not(.rd-market-view) .rd-workspace {
+  padding: 20px 28px 32px;
+}
+.rd-market-theme:not(.rd-market-view) .rd-workspace > .rd-workspace-header {
+  padding: 0;
+  margin: 0 0 24px;
+}
+.rd-market-theme:not(.rd-market-view) .rd-workspace-header h1 {
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.rd-market-theme:not(.rd-market-view) .rd-workspace-header > div > p {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.rd-market-theme:not(.rd-market-view) .rd-engine {
+  gap: 24px;
+}
+.rd-market-theme:not(.rd-market-view) .rd-mission {
+  gap: 24px;
+}
+.rd-market-theme:not(.rd-market-view) .rd-mission-meta {
+  margin-top: 20px;
+  padding-block: 16px;
+}
+.rd-market-theme:not(.rd-market-view) .rd-contextual {
+  margin-top: 24px;
+}
+.rd-market-theme:not(.rd-market-view) .re-manual-records {
+  margin-top: 24px;
+}
+.research-design-scope [data-slot="card"] {
+  border-radius: 10px;
+}
+.research-design-scope.rd-comparison-dialog,
+.research-design-scope.rd-config-dialog,
+.research-design-scope.ri-command-dialog,
+.op-shell .in-dialog {
+  border-color: #d7dbe1;
+  border-radius: 12px;
+  box-shadow: 0 12px 48px #2429321c;
+}
+body:has(.rd-app-shell) :is([data-slot="dialog-overlay"], [data-slot="sheet-overlay"]) {
+  background: #24293240;
+}
+
+@media (min-width: 761px) {
+  .op-shell .ws-workspace {
+    grid-template-columns: 208px minmax(0, 1fr);
+  }
+}
+@media (max-width: 960px) {
+  .op-shell:not(.op-shell-research) > .op-topbar {
+    padding-inline: 18px;
+    gap: 16px;
+  }
+  .op-shell .ws-workspace {
+    --ws-space: 22px;
+  }
+  .rd-market-theme:not(.rd-market-view) .rd-mission {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  .op-shell:not(.op-shell-research) {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    min-height: 100dvh;
+  }
+  .op-shell.op-shell-brief:not(.op-shell-research) {
+    height: auto;
+    min-height: 100dvh;
+  }
+  .op-shell:not(.op-shell-research) > .op-topbar {
+    height: 64px;
+    padding-inline: 16px;
+  }
+  .op-shell:not(.op-shell-brief) > .op-workspace {
+    padding: 20px 16px;
+  }
+  .op-shell .ws-workspace {
+    --ws-space: 18px;
+  }
+  .op-shell:not(.op-shell-research)
+    :is(.op-page-header h1, .in-heading-title h1, .sp-header h1, .dl-header h1) {
+    font-size: 26px;
+  }
+  .op-shell .in-button {
+    min-height: 44px;
+  }
+  .op-shell .mk-dashboard {
+    --mk-gap: 16px;
+    --mk-padding: 18px;
+  }
+  .rd-market-theme:not(.rd-market-view) .rd-workspace {
+    padding: 16px 18px 28px;
+  }
+  .rd-market-theme:not(.rd-market-view) .rd-workspace > .rd-workspace-header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .rd-market-theme:not(.rd-market-view) .rd-workspace-header h1 {
+    font-size: 26px;
+  }
+}
+
+/* Semantic chart surfaces also follow the light research theme. */
+.research-design-scope .ri-map-band[data-evidence="supported"] {
+  background: #edf4f1;
+}
+.research-design-scope .ri-map-point[aria-pressed="true"] > span {
+  background: #e3eeeb;
+  color: #365d59;
+}
+
+/* All app routes share the user-approved Market frame. */
+.op-shell.op-shell-reference:not(.op-shell-research) {
+  display: block;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+  background: #e9ebef;
+}
+.app-reference-content {
+  min-width: 0;
+  min-height: 100%;
+}
+.op-shell-reference .app-reference-content .op-workspace {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+.app-reference-content
+  :is(.op-workspace-line, .op-workspace-footer, .ws-location, .in-mobile-menu) {
+  display: none;
+}
+.op-shell-reference .app-reference-content .op-main {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  min-height: 100%;
+  padding: 16px 28px 32px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #fcfcfd;
+  overflow: visible;
+}
+.op-shell-reference .app-reference-complex .op-main {
+  padding: 0;
+}
+.op-shell-reference .app-reference-content .ws-workspace {
+  display: block;
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+  --ws-space: 28px;
+}
+.app-reference-content :is(.ws-main, .sp-shell) {
+  height: auto;
+  overflow: visible;
+}
+.op-shell-reference :is(.op-page-header h1, .in-heading-title h1, .sp-header h1, .dl-header h1),
+.rd-market-theme:not(.rd-market-view) .rd-workspace-header h1 {
+  font-size: 25px;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.app-reference-content .ws-workspace :is(.in-page-heading, .sp-header, .dl-header) {
+  padding: 16px var(--ws-space) 24px;
+}
+.app-reference-content .dl-breadcrumb {
+  display: none;
+}
+.app-reference-subnav {
+  display: grid;
+  gap: 2px;
+  margin: 2px 0 8px 18px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border-default);
+}
+.rd-market-theme .mw-reference-rail {
+  overflow: hidden;
+}
+.mw-reference-rail > :is(.mw-window-controls, .rd-rail-brand) {
+  flex-shrink: 0;
+}
+.mw-reference-rail > .mw-primary-navigation {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.op-shell .in-page-heading .app-sample-note {
+  display: inline-flex;
+  margin-top: 12px;
+  padding: 4px 8px;
+  border: 1px solid #d7dbe1;
+  border-radius: 5px;
+  color: #5e6673;
+  font-size: 11px;
+}
+.app-reference-subnav a {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.rd-market-theme .mw-reference-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 0;
+  padding: 12px 0 0;
+}
+.mw-reference-footer .app-workspace-tools,
+.mw-shell-tools .op-icon-button,
+.rd-market-theme .mw-reference-footer > a {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  width: 100%;
+  min-height: 40px;
+  height: auto;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 450;
+}
+.mw-reference-footer .app-workspace-tools:hover {
+  background: #edeff3;
+}
+.mw-reference-footer .app-workspace-tools {
+  order: 1;
+}
+.mw-shell-tools .op-icon-button {
+  order: 2;
+}
+.rd-market-theme .mw-reference-footer > a {
+  order: 3;
+}
+.mw-shell-tools .op-account {
+  position: relative;
+  order: 4;
+  margin-top: 4px;
+}
+.mw-account-label {
+  bottom: 7px;
+}
+.app-frame-loading {
+  padding: 32px;
+  color: #5e6673;
+  font-size: 13px;
+}
+
+/* Sign-in uses the same typography, surfaces and controls as the workspace. */
+body:has(.auth-reference) {
+  background: #f5f6f8;
+}
+.auth-reference {
+  width: min(100% - 32px, 440px);
+  padding: clamp(32px, 10vh, 100px) 0;
+  font-family: Operator, Arial, sans-serif;
+  color: #242932;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.auth-reference-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  font-weight: 650;
+}
+.auth-reference-brand > span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 25px;
+  border: 1px solid #d2d6dd;
+  border-radius: 4px;
+  background: #e1e4e9;
+}
+.auth-reference .card {
+  padding: 28px;
+  border-color: #d7dbe1;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px #20283808;
+}
+.auth-reference h1 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+.auth-reference .muted {
+  color: #5e6673;
+}
+.auth-reference .button {
+  min-height: 44px;
+  border-radius: 7px;
+  background: #242932;
+}
+.auth-reference .field :is(input, select, textarea) {
+  min-height: 44px;
+  border-color: #d7dbe1;
+  border-radius: 7px;
+}
+.auth-reference a {
+  color: #426f6b;
+}
+.auth-reference :is(input, button, a):focus-visible {
+  outline: 2px solid #426f6b;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .op-shell-reference .app-reference-content .op-main {
+    padding: 16px 18px 28px;
+  }
+  .op-shell-reference .app-reference-complex .op-main {
+    padding: 0;
+  }
+  .op-shell-reference .app-reference-content .ws-workspace {
+    --ws-space: 18px;
+  }
+  .app-reference-subnav a,
+  .mw-reference-footer .app-workspace-tools,
+  .mw-shell-tools .op-icon-button,
+  .rd-market-theme .mw-reference-footer > a {
+    min-height: 44px;
+  }
+  .auth-reference .card {
+    padding: 22px;
+  }
+}

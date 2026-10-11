@@ -17,7 +17,7 @@ export default async function ActivityPage({
   const { filter } = await searchParams;
   const { tenant } = await loadOperatorBusiness(businessId);
   const client = await createSupabaseServerClient();
-  const [imports, ingestion, transitions, ledger] = await Promise.all([
+  const [imports, ingestion, transitions, ledger, sessions] = await Promise.all([
     client
       .from("measurement_import_runs")
       .select("id, status, created_at, accepted_count, rejected_count")
@@ -27,7 +27,7 @@ export default async function ActivityPage({
       .limit(30),
     client
       .from("ingestion_runs")
-      .select("id, status, requested_at, error_code")
+      .select("id, status, source_kind, requested_at, error_code")
       .eq("business_id", businessId)
       .eq("tenant_id", tenant.tenantId)
       .order("requested_at", { ascending: false })
@@ -46,9 +46,26 @@ export default async function ActivityPage({
       .eq("tenant_id", tenant.tenantId)
       .order("created_at", { ascending: false })
       .limit(30),
+    client
+      .from("decision_records")
+      .select("id, title, question, created_at")
+      .eq("business_id", businessId)
+      .eq("tenant_id", tenant.tenantId)
+      .eq("decision_type", "FIRST_MARKETING_SESSION")
+      .is("archived_at", null)
+      .order("created_at", { ascending: false })
+      .limit(30),
   ]);
   const base = `/app/businesses/${businessId}`;
   const rows = [
+    ...(sessions.data ?? []).map((row) => ({
+      id: row.id,
+      at: row.created_at,
+      title: row.title,
+      status: "Brief saved",
+      detail: "The session question was recorded. Open Execution for the actual analysis status.",
+      href: `${base}/execution`,
+    })),
     ...(imports.data ?? []).map((row) => ({
       id: row.id,
       at: row.created_at,
@@ -60,7 +77,8 @@ export default async function ActivityPage({
     ...(ingestion.data ?? []).map((row) => ({
       id: row.id,
       at: row.requested_at,
-      title: "Website ingestion",
+      title:
+        row.source_kind === "OWNER_PROFILE" ? "Business information imported" : "Website ingestion",
       status: humanize(row.status),
       detail: row.error_code
         ? "Ingestion did not complete. Review the source and retry from Business."
@@ -103,7 +121,7 @@ export default async function ActivityPage({
           Failures
         </Link>
       </nav>
-      {[imports, ingestion, transitions, ledger].some((result) => result.error) ? (
+      {[imports, ingestion, transitions, ledger, sessions].some((result) => result.error) ? (
         <ErrorState title="Some activity could not load">
           Available records are shown below. Refresh before treating this list as complete.
         </ErrorState>

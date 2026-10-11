@@ -1,5 +1,9 @@
 # AI marketing judgment, local candidate
 
+Update, 2026-09-20: new application reasoning runs require the initiating user's ChatGPT or Claude account through the [personal account bridge](../operator-ui/AI_ACCOUNTS.md). The API provider remains for explicit historical evaluation tools only; the application worker no longer falls back to it. The notes below describe the older API-backed candidate unless superseded by the linked setup.
+
+Update, 2026-09-15: the driver now runs through persisted Inngest worker tasks and queue recovery; the browser only starts/cancels/observes. Fixed creative adapters and read-only outcome import are documented in [creative runtime](../creative/RUNTIME.md). Older dated verification below is historical. Live provider capability and hosted registration/Auth remain unverified.
+
 Status, 2026-09-14: implemented and connected in the current Operator Desk worktree.
 Software tests and disposable PostgreSQL verification are separate from model
 capability, hosted Supabase Auth, and release verification. No real inference,
@@ -28,7 +32,7 @@ unchanged Growth Diagnostician. Its failure is recorded as unavailable with its
 reason rather than blocking the lead model or supplying fabricated confidence.
 AI selection is not mapped back to a fixed bottleneck or weighted planner answer.
 
-One advance request performs one persisted task. Targeted private retrieval and
+One worker invocation performs one persisted task. Targeted private retrieval and
 source-bound numerical work can feed a revised diagnosis. A selective challenge
 can precede revision. A separate semantic assessment checks all material claims,
 missing assertions and objections. It is a separate call, not an independent

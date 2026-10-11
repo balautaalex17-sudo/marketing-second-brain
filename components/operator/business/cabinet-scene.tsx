@@ -9,10 +9,11 @@ import {
   SRGBColorSpace,
   type Object3D,
   OrthographicCamera,
+  PCFShadowMap,
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import type { CabinetProps, CabinetRecord } from "./business-cabinet";
-import type { BusinessSection } from "@/lib/operator/business-catalog";
+import type { BusinessSection } from "@/lib/operator/business-sections";
 
 type SceneProps = CabinetProps & {
   active: boolean;
@@ -43,7 +44,11 @@ function recordCard(record: CabinetRecord, index: number) {
   context.fillRect(25, 25, 4, 206);
   context.fillStyle = "#7c8d9d";
   context.font = "20px sans-serif";
-  context.fillText(record.draft ? "LOCAL DRAFT" : "BUSINESS RECORD", 49, 60);
+  context.fillText(
+    record.statusLabel?.toUpperCase() ?? (record.draft ? "LOCAL DRAFT" : "BUSINESS RECORD"),
+    49,
+    60,
+  );
   context.fillStyle = "#314254";
   context.font = "28px sans-serif";
   const title = record.title.length > 25 ? record.title.slice(0, 24) + "…" : record.title;
@@ -223,7 +228,7 @@ export default function CabinetScene(props: SceneProps) {
   return (
     <Canvas
       orthographic
-      shadows
+      shadows={{ type: PCFShadowMap }}
       dpr={[1, 1.5]}
       frameloop={props.active ? "demand" : "never"}
       camera={{ position: [5.2, 5.3, 10], near: 0.1, far: 40, zoom: 60 }}

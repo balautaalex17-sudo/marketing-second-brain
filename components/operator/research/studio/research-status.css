@@ -1,0 +1,341 @@
+/* Research inherits Market's existing semantic palette; ordinary metadata stays neutral. */
+.rs-status,
+.rs-attention,
+.rs-tooltip {
+  --rs-ink: #242932;
+  --rs-muted: #5e6673;
+  --rs-surface: #fff;
+  --rs-hover: #f0f2f5;
+  --rs-focus: #2757a5;
+  --rs-tone: var(--rs-muted);
+}
+.rs-status[data-state][data-tone="danger"],
+.rs-attention[data-tone="danger"] {
+  --rs-tone: #a34743;
+}
+.rs-status[data-state][data-tone="warning"],
+.rs-attention[data-tone="warning"] {
+  --rs-tone: #8d6427;
+}
+.rs-status[data-state][data-tone="success"],
+.rs-attention[data-tone="success"] {
+  --rs-tone: #366d59;
+}
+.rs-status[data-state][data-tone="active"],
+.rs-attention[data-tone="active"] {
+  --rs-tone: #426483;
+}
+.rs-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--rs-muted);
+  vertical-align: middle;
+  transition: color 180ms ease-out;
+}
+.rs-status[data-state][data-variant="emphasized"] {
+  color: var(--rs-tone);
+  font-weight: 600;
+}
+.rs-status[data-compact] {
+  font-size: 12px;
+}
+.rs-status[data-state] > .rs-status-label {
+  color: inherit;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+.rs-status > svg {
+  flex-shrink: 0;
+}
+.rs-marker {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--rs-tone);
+}
+.rs-spinner {
+  animation: rs-spin 850ms linear infinite;
+}
+@keyframes rs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.rs-attention,
+.st-app button.rs-attention[data-variant] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 18px;
+  width: 100%;
+  height: auto;
+  min-height: 64px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--rs-tone) 5%, var(--rs-surface));
+  color: var(--rs-ink);
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+  font: inherit;
+  box-shadow: none;
+  transition:
+    background-color 180ms ease-out,
+    box-shadow 180ms ease-out;
+}
+.rs-attention:hover,
+.st-app button.rs-attention[data-variant]:hover {
+  background: color-mix(in srgb, var(--rs-tone) 9%, var(--rs-surface));
+}
+.rs-attention-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.rs-attention-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.rs-attention-count {
+  font-variant-numeric: tabular-nums;
+  color: var(--rs-ink);
+}
+.rs-attention-detail {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--rs-tone) 15%, var(--rs-muted));
+  overflow-wrap: anywhere;
+}
+.rs-attention-trailing {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.rs-attention-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 84px;
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 1px solid #d3d7de;
+  border-radius: 8px;
+  background: var(--rs-surface);
+  color: var(--rs-ink);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 20px;
+  white-space: nowrap;
+  transition:
+    background-color 180ms ease-out,
+    border-color 180ms ease-out,
+    color 180ms ease-out;
+}
+.rs-attention:not(:disabled):hover .rs-attention-cta,
+.rs-attention:focus-visible .rs-attention-cta {
+  border-color: #b8bec8;
+  background: #f5f6f8;
+}
+.rs-attention:focus-visible .rs-attention-cta {
+  border-color: #737985;
+}
+.rs-attention:not(:disabled):active .rs-attention-cta,
+.rs-attention[data-selected] .rs-attention-cta {
+  border-color: #aeb5c0;
+  background: #e9ecf0;
+}
+.rs-attention:disabled .rs-attention-cta {
+  border-color: #e4e7ec;
+  background: #f4f5f7;
+  color: var(--rs-muted);
+}
+.rs-attention[data-variant="row"],
+.st-app button.rs-attention[data-variant="row"] {
+  min-height: 68px;
+  border-radius: 9px;
+  background: transparent;
+}
+.rs-attention[data-variant="row"]:hover,
+.st-app button.rs-attention[data-variant="row"]:hover {
+  background: var(--rs-hover);
+}
+.rs-attention[data-selected],
+.st-app button.rs-attention[data-variant][data-selected] {
+  background: #eaf1f8;
+  box-shadow: inset 0 0 0 1px #cedce9;
+}
+.rs-attention:focus-visible,
+.st-app .rs-attention:focus-visible,
+.ct-inspector .rs-attention:focus-visible,
+.rs-status:focus-visible {
+  outline: 2px solid var(--rs-focus);
+  outline-offset: 3px;
+}
+.rs-attention:disabled,
+.st-app button.rs-attention[data-variant]:disabled {
+  opacity: 1;
+  cursor: default;
+  background: var(--surface-2, #f4f5f7);
+  color: var(--rs-muted);
+}
+.rs-tooltip {
+  max-width: min(340px, calc(100vw - 32px));
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--rs-ink);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.6;
+  box-shadow: 0 4px 14px #20252c18;
+  overflow-wrap: anywhere;
+  z-index: 200;
+}
+.rs-tooltip > svg {
+  fill: var(--rs-ink);
+  background: var(--rs-ink);
+}
+/* Integrations alter only status and requirement surfaces. */
+.rb-readiness-decision > .rs-readiness-copy {
+  flex: 1;
+}
+.rb-readiness .rs-freshness {
+  display: flex;
+  margin-top: 7px;
+}
+.ct-row:has(.rs-attention) {
+  padding: 0;
+}
+.ct-row:has(.rs-attention) > [role="gridcell"] > .ct-row-layout {
+  display: block;
+}
+.ct-row:has(.rs-attention):hover {
+  background: transparent;
+}
+.ct-row[data-selected] .rs-attention {
+  background: #eaf1f8;
+}
+.ct-row:has(.rs-attention) .ct-inline {
+  padding: 0 14px 14px;
+}
+.st-app .st-tree-copy .rs-status {
+  font-size: 12px;
+}
+.st-app .st-preflight-checks {
+  display: grid;
+  gap: 4px;
+  margin-block: 12px;
+}
+.rs-readiness-copy,
+.st-preflight-checks,
+.rs-requirement-list {
+  container: research-signals / inline-size;
+}
+@container research-signals (max-width: 520px) {
+  .rs-attention,
+  .st-app button.rs-attention[data-variant] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rs-attention-trailing {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+.st-preflight-unavailable {
+  padding: 14px;
+  background: #f4f5f7;
+  border-radius: 12px;
+}
+.st-preflight-unavailable p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #5e6673;
+  margin: 5px 0 0;
+}
+.st-branch-editor .rs-requirement-list {
+  display: grid;
+  gap: 2px;
+  margin-block: 14px;
+}
+.ct-resolution .rs-source-assessment {
+  margin: 0 0 12px;
+}
+.rp-section > summary span > .rs-status {
+  color: #8d6427;
+}
+.rp-section > summary .rs-status-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: inherit;
+}
+.st-app .rb-source-chip:has(.rs-status) svg {
+  color: #5e6673;
+}
+.st-app .rb-source-chip:has(.rs-status) > button:first-child {
+  flex-wrap: wrap;
+}
+@media (max-width: 650px) {
+  .rs-attention,
+  .st-app button.rs-attention[data-variant] {
+    gap: 9px;
+    padding: 12px;
+  }
+  .rs-attention-trailing {
+    gap: 8px;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .rs-attention-summary {
+    font-size: 14px;
+  }
+  .rs-attention-detail {
+    font-size: 13px;
+  }
+  .rb-readiness-decision > .rs-readiness-copy {
+    width: 100%;
+  }
+}
+@media (max-width: 430px) {
+  .rs-attention,
+  .st-app button.rs-attention[data-variant] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rs-attention-trailing {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rs-status,
+  .rs-attention,
+  .rs-attention-cta,
+  .st-app button.rs-attention[data-variant] {
+    transition: none;
+  }
+  .rs-spinner {
+    animation: none;
+  }
+}

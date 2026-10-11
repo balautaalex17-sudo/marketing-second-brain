@@ -21,7 +21,7 @@ Source status: Source-bound binary analysis and sample planning implemented and 
 
 Turn a testable idea into reviewable, versioned creative assets.
 
-Source status: Text draft adapter connected locally; image, video and live publication adapters remain unconnected. Real model output has not been verified.
+Source status: Fixed OpenAI Images, safe SVG and Remotion adapters connect to existing private versioned work. SVG/PNG and a public-capture MP4 were rendered locally; browser-closed database recovery passed. Live paid images, container isolation, hosted workers and publication remain unverified.
 
 | Step | Process | Proposed performer |
 | --- | --- | --- |

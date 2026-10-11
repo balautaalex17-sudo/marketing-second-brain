@@ -1,0 +1,65 @@
+/* Market and Customers use Overview's sidebar and full-height white workspace. */
+.st-app.studio-active.research-active .st-workspace {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+.st-research-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 26px var(--st-workspace-inset) 28px;
+  overflow: auto;
+}
+.st-research-content {
+  min-width: 0;
+  min-height: 0;
+}
+.st-research-content .rd-workspace {
+  padding: 0;
+}
+.st-research-content .rd-workspace > .rd-workspace-header,
+.st-research-content .rd-workspace > .sp-sample {
+  margin-top: 16px;
+}
+.st-research-main[data-section="market"] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.st-research-content.rd-market-reference,
+.st-research-content.rd-market-reference .rd-workspace,
+.st-research-content.rd-market-reference .rd-engine,
+.st-research-content.rd-market-reference .rd-work-area,
+.st-research-content.rd-market-reference .rd-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
+.st-research-content.rd-market-reference .rd-main {
+  width: 100%;
+}
+.st-research-content .mf-workspace {
+  grid-template-rows: max-content minmax(0, 1fr);
+}
+.st-research-content.rd-market-reference
+  :is(
+    .mw-mission-setup,
+    .mw-supporting-records,
+    .re-manual-records,
+    .rd-workspace-header,
+    .sp-sample
+  ) {
+  display: none;
+}
+@media (max-width: 767px) {
+  .st-research-main {
+    padding-top: 64px;
+    padding-bottom: 18px;
+  }
+}

@@ -1,0 +1,37 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(sb);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(sb);
+@source "../components/ui";
+
+@theme inline {
+  --color-background: var(--rd-surface);
+  --color-foreground: var(--rd-ink);
+  --color-card: var(--rd-panel);
+  --color-card-foreground: var(--rd-ink);
+  --color-sidebar: var(--rd-sidebar);
+  --color-sidebar-foreground: var(--rd-ink);
+  --color-sidebar-accent: var(--rd-subtle);
+  --color-sidebar-accent-foreground: var(--rd-ink);
+  --color-sidebar-primary: var(--rd-action);
+  --color-sidebar-primary-foreground: var(--rd-action-ink);
+  --color-sidebar-border: var(--rd-line);
+  --color-sidebar-ring: var(--rd-focus);
+  --color-primary: var(--rd-action);
+  --color-primary-foreground: var(--rd-action-ink);
+  --color-secondary: var(--rd-subtle);
+  --color-secondary-foreground: var(--rd-ink);
+  --color-muted: var(--rd-subtle);
+  --color-muted-foreground: var(--rd-muted);
+  --color-accent: var(--rd-subtle);
+  --color-accent-foreground: var(--rd-ink);
+  --color-popover: var(--rd-popover);
+  --color-popover-foreground: var(--rd-ink);
+  --color-destructive: var(--rd-danger);
+  --color-border: var(--rd-line);
+  --color-input: var(--rd-control-line);
+  --color-ring: var(--rd-focus);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}

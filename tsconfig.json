@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["dom", "dom.iterable", "es2022"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "es2022"
+    ],
     "allowJs": false,
     "skipLibCheck": true,
     "strict": true,
@@ -19,7 +23,9 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": [
+        "./*"
+      ]
     }
   },
   "include": [
@@ -27,7 +33,52 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    ".next/dev/types/**/*.ts",
+    ".next/director-production/types/**/*.ts",
+    ".next/director-production/dev/types/**/*.ts",
+    ".next/activity-workspace/types/**/*.ts",
+    ".next/activity-workspace/dev/types/**/*.ts",
+    ".next/activity-production/types/**/*.ts",
+    ".next/activity-production/dev/types/**/*.ts",
+    ".next/overview-production/types/**/*.ts",
+    ".next/overview-production/dev/types/**/*.ts",
+    ".next/overview-final/types/**/*.ts",
+    ".next/overview-final/dev/types/**/*.ts",
+    ".next-research-continuity-dev/types/**/*.ts",
+    ".next-research-continuity-dev/dev/types/**/*.ts",
+    ".next-research-continuity-build/types/**/*.ts",
+    ".next-research-continuity-build/dev/types/**/*.ts",
+    ".next-inbox-rounded-panels-final-20261011/types/**/*.ts",
+    ".next-inbox-rounded-panels-final-20261011/dev/types/**/*.ts",
+    ".next-continuity/types/**/*.ts",
+    ".next-continuity/dev/types/**/*.ts",
+    ".next-premium-activity-dev/types/**/*.ts",
+    ".next-premium-activity-dev/dev/types/**/*.ts",
+    ".next-premium-activity-production/types/**/*.ts",
+    ".next-premium-activity-production/dev/types/**/*.ts",
+    ".next-premium-activity-final/types/**/*.ts",
+    ".next-premium-activity-final/dev/types/**/*.ts",
+    ".next/research-object-links/types/**/*.ts",
+    ".next/research-object-links/dev/types/**/*.ts",
+    ".next/research-status-20261011/types/**/*.ts",
+    ".next/research-status-20261011/dev/types/**/*.ts",
+    ".next/research-object-links-build/types/**/*.ts",
+    ".next/research-object-links-build/dev/types/**/*.ts",
+    ".next/research-status-final-20261011/types/**/*.ts",
+    ".next/research-status-final-20261011/dev/types/**/*.ts",
+    ".next/attention-editor-20261011/types/**/*.ts",
+    ".next/attention-editor-20261011/dev/types/**/*.ts",
+    ".next/research-status-validation-20261011/types/**/*.ts",
+    ".next/research-status-validation-20261011/dev/types/**/*.ts",
+    ".next/research-status-release-20261011/types/**/*.ts",
+    ".next/research-status-release-20261011/dev/types/**/*.ts",
+    ".next-research-polish-20261011/types/**/*.ts",
+    ".next-research-polish-20261011/dev/types/**/*.ts",
+    ".next-research-polish-production-20261011/types/**/*.ts",
+    ".next-research-polish-production-20261011/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "supabase"]
+  "exclude": [
+    "node_modules",
+    "supabase"
+  ]
 }

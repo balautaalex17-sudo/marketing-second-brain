@@ -4,13 +4,20 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
 vi.mock("server-only", () => ({}));
-vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }),
+  useSearchParams: () => new URLSearchParams(),
+}));
 vi.stubGlobal("React", React);
 afterAll(() => vi.unstubAllGlobals());
 import { JudgmentWorkspace } from "@/components/operator/judgment-workspace";
 import { newRun } from "@/lib/ai-judgment/runner";
 import { context, proposal, assessment, policy, route, now, actorId, runId } from "./fixtures";
-function render(withRun: boolean) {
+function render(
+  withRun: boolean,
+  props: Partial<React.ComponentProps<typeof JudgmentWorkspace>> = {},
+  history = false,
+) {
   const c = context(),
     p = proposal();
   const run = newRun({
@@ -38,13 +45,21 @@ function render(withRun: boolean) {
     React.createElement(JudgmentWorkspace, {
       businessId: c.businessId,
       initial: {
-        runs: withRun ? [run] : [],
+        runs: withRun
+          ? [
+              run,
+              ...(history
+                ? [{ ...run, id: `${runId}-previous`, question: "Previous saved direction" }]
+                : []),
+            ]
+          : [],
         available: false,
         readOnly: !withRun,
         message: withRun
           ? "Synthetic component rendering check. No model or authentication connection."
           : "AI reasoning is unavailable: no approved model connection is configured.",
       },
+      ...props,
     }),
   );
   if (process.env.WRITE_JUDGMENT_UI_FIXTURE === "1") {
@@ -79,5 +94,25 @@ describe("judgment interface rendering, with Next navigation mocked", () => {
     expect(html).toContain("Unpublished draft");
     expect(html).toContain("Prepare selected work for review");
     expect(html).not.toContain("confirmed_executed");
+  });
+  it("renders the embedded goal and decision panels with saved direction and interventions", () => {
+    const goal = render(true, { embedded: true, panel: "goal" });
+    expect(goal).toContain('class="op-panel wf-judgment"');
+    expect(goal).toContain('aria-label="Goal and direction"');
+    expect(goal).toContain("Saved original goal");
+    expect(goal).toContain("Revise goal or direction");
+
+    const decision = render(true, { embedded: true, panel: "decision" });
+    expect(decision).toContain("Decision");
+    expect(decision).toContain("Review lead fit");
+    expect(decision).toContain("Review sales delay");
+    expect(decision).toContain("Prepare selected work for review");
+  });
+  it("keeps an unavailable embedded goal read-only and exposes history when supplied", () => {
+    const html = render(false, { embedded: true, panel: "goal" });
+    expect(html).toContain('aria-label="Goal and direction"');
+    expect(html).toMatch(/<button[^>]*disabled=""[^>]*>Investigate and recommend<\/button>/);
+    const withHistory = render(true, { embedded: true, panel: "goal" }, true);
+    expect(withHistory).toContain("Decision history");
   });
 });

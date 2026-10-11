@@ -4,10 +4,13 @@ node_modules/
 out/
 coverage/
 *.tsbuildinfo
+.creative-runtime/
+reports/creative-pilot/video/render-bundle/
 
 # Test and deployment output
 playwright-report/
 test-results/
+.impeccable/review/
 .vercel/
 *.log
 

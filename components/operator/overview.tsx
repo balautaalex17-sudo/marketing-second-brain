@@ -44,6 +44,7 @@ export function Overview({ model, base }: { model: BusinessOverviewVM; base: str
     <>
       <PageHeader
         title="Overview"
+        description={model.business.name}
         action={
           <div className="op-actions">
             <span className="op-snapshot-date">
@@ -74,7 +75,7 @@ export function Overview({ model, base }: { model: BusinessOverviewVM; base: str
             />
           ))}
         </section>
-        <PerformancePanels model={model} />
+        <PerformancePanels model={model} base={base} />
         <div className="op-dashboard-bottom">
           <section className="op-review-panel">
             <div className="op-section-heading">

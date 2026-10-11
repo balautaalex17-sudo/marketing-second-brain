@@ -201,7 +201,10 @@
     "prompts/RESEARCH_AGENT.md",
     "lib/ai-judgment/runner.ts",
     "lib/ai-judgment/server.ts",
+    "lib/ai-judgment/worker.ts",
+    "lib/creative/worker.ts",
     "docs/ai-judgment/RUNTIME.md",
+    "docs/creative/RUNTIME.md",
     "lib/closed-loop/v1/server.ts",
     "lib/experiment-ledger/v0/experiment.ts",
     "lib/execution/workflow.ts",
@@ -246,5 +249,5 @@
   ],
   "aiStatus": "LOCAL_SLICE_IMPLEMENTED_LIVE_MODEL_PENDING",
   "designDecision": "design-proposals/decision.md",
-  "generatedAt": "2026-09-14T11:08:25.510Z"
+  "generatedAt": "2026-09-15T13:45:14.578Z"
 }

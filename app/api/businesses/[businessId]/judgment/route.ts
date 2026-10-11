@@ -4,6 +4,7 @@ import { z } from "zod";
 import { JudgmentError } from "@/lib/ai-judgment/contracts";
 import {
   startJudgment,
+  readJudgment,
   advanceJudgment,
   cancelJudgment,
   recoverJudgment,
@@ -16,6 +17,7 @@ export const maxDuration = 120;
 const command = z.discriminatedUnion("action", [
   z.strictObject({
     action: z.literal("start"),
+    agentProvider: z.enum(["chatgpt", "claude"]).optional(),
     operationId: z.uuid(),
     question: z.string().trim().min(5).max(2000),
     supersedesRunId: z.uuid().nullable(),
@@ -45,7 +47,7 @@ export async function POST(
       input.action === "start"
         ? await startJudgment(businessId, input)
         : input.action === "advance"
-          ? await advanceJudgment(businessId, input.runId, request.signal)
+          ? await advanceJudgment(businessId, input.runId)
           : input.action === "cancel"
             ? await cancelJudgment(businessId, input.runId)
             : input.action === "recover"
@@ -72,6 +74,27 @@ export async function POST(
               : 409,
         headers: { "Cache-Control": "private, no-store" },
       },
+    );
+  }
+}
+
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ businessId: string }> },
+) {
+  try {
+    const { businessId } = await params;
+    z.uuid().parse(businessId);
+    const runId = z.uuid().parse(request.nextUrl.searchParams.get("runId"));
+    return NextResponse.json(
+      { run: await readJudgment(businessId, runId) },
+      { headers: { "Cache-Control": "private, no-store" } },
+    );
+  } catch (error) {
+    unstable_rethrow(error);
+    return NextResponse.json(
+      { error: "The saved run is unavailable in this business." },
+      { status: 403 },
     );
   }
 }

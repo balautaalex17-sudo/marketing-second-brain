@@ -12,6 +12,7 @@ import {
 } from "./contracts";
 import { applyCommand } from "./workflow";
 import { parseExecutionRecord } from "./validation";
+import { sha256Canonical } from "@/lib/decision-context/v0/canonical";
 
 interface ExecutionRpcClient {
   rpc(
@@ -79,9 +80,9 @@ export async function executeStoredCommand(
   const previous = records.find((r) => r.id === input.id) ?? null;
   if ((previous?.revision ?? 0) !== input.revision)
     throw new Error("The record changed. Reload before saving.");
-  if (command.type === "create" && command.workType === "experiment")
+  if ((command.type === "start" || command.type === "schedule") && previous?.workType === "experiment")
     throw new Error(
-      "Authoritative experiment composition must feed the existing atomic Ledger adapter. Create guided research or operational work, or inspect Ledger history.",
+      "Experiment launch requires the authoritative Ledger adapter. This saved design is a draft, not Ledger execution authority.",
     );
   const plan =
     command.type === "create" || command.type === "edit"
@@ -89,6 +90,18 @@ export async function executeStoredCommand(
       : previous
         ? currentVersion(previous).plan
         : null;
+  if (command.type === "create" || command.type === "edit") {
+    for (const asset of command.plan.assets) {
+      if (!asset.creative?.receipt) continue;
+      const saved =
+        previous &&
+        currentVersion(previous).plan.assets.find((item) => item.id === asset.id)?.creative;
+      if (!saved?.receipt || sha256Canonical(saved) !== sha256Canonical(asset.creative))
+        throw new Error(
+          "Only the creative worker can attach a render receipt. Preserve an existing output unchanged or save a new draft without a receipt.",
+        );
+    }
+  }
   if (
     plan?.campaignId &&
     !records.some((r) => r.id === plan.campaignId && r.workType === "campaign" && r.id !== input.id)

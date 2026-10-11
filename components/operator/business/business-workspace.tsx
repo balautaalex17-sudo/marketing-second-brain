@@ -189,6 +189,9 @@ export function BusinessWorkspace() {
       <div className="bw-layout">
         <aside className="bw-index">
           <BusinessCabinet
+            basePath={base}
+            sourceHref="/demo/fieldwork/brain?view=evidence"
+            storageNotice="Fieldwork sample · Drafts stay in this browser"
             selected={selectedSection}
             records={cabinetRecords}
             sectionCounts={Object.fromEntries(

@@ -12,5 +12,7 @@ export default defineConfig([
     "node_modules/**",
     "supabase/.temp/**",
     "docs/algorithm-map/**",
+    ".creative-runtime/**",
+    "reports/creative-pilot/video/render-bundle/**",
   ]),
 ]);

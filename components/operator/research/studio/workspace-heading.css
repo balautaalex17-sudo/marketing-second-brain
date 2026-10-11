@@ -1,0 +1,180 @@
+/* Investigation navigation follows the inset page headings in Market and Sources. */
+.st-app.studio-active {
+  --st-workspace-inset: 40px;
+}
+.st-investigation-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 32px var(--st-workspace-inset) 0;
+  flex-shrink: 0;
+}
+.st-investigation-copy {
+  flex: 1;
+  min-width: 0;
+}
+.st-investigation-copy p {
+  margin-top: 7px;
+  color: var(--st-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.st-investigation-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  padding-top: 3px;
+  flex-shrink: 0;
+}
+.st-investigation-actions .st-connection-details {
+  display: block;
+  font-size: 12px;
+}
+.st-investigation-actions .st-connection-details > summary {
+  min-height: 36px;
+}
+.st-save-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--st-muted);
+}
+.st-investigation-actions .st-connection-details > div {
+  width: min(280px, calc(100vw - 40px));
+  top: 40px;
+}
+.st-investigation-actions .st-revision-controls {
+  gap: 2px;
+  border: 0;
+  padding: 0;
+}
+.st-investigation-actions .st-revision-controls button {
+  width: 36px;
+  height: 36px;
+}
+.st-investigation-actions .st-button {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+.st-investigation-navigation {
+  width: 100%;
+  max-width: 1500px;
+  margin: 18px auto 0;
+  padding: 0 var(--st-workspace-inset);
+  flex-shrink: 0;
+}
+.st-investigation-navigation .st-workspace-tabs {
+  height: 46px;
+  gap: 27px;
+  padding: 0;
+  border-bottom: 1px solid var(--st-line);
+}
+.st-investigation-navigation .st-workspace-tabs > button {
+  font-size: 13px;
+  border-radius: 0;
+  white-space: nowrap;
+}
+.st-return-to-research {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-left: auto;
+  color: var(--st-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.st-return-to-research:hover {
+  color: var(--st-ink);
+}
+.studio-active .st-main {
+  padding-top: 24px;
+  padding-inline: var(--st-workspace-inset);
+}
+@media (max-width: 1100px) {
+  .st-app.studio-active {
+    --st-workspace-inset: 24px;
+  }
+  .st-investigation-heading {
+    gap: 20px;
+  }
+  .st-investigation-actions {
+    gap: 10px;
+  }
+}
+@media (max-width: 800px) {
+  .st-investigation-heading {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .st-investigation-copy {
+    flex-basis: 100%;
+  }
+  .st-investigation-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    padding-top: 0;
+  }
+  .st-investigation-actions .st-connection-details {
+    margin-right: auto;
+  }
+  .st-investigation-actions .st-connection-details > div {
+    left: 0;
+    right: auto;
+  }
+}
+@media (max-width: 650px) {
+  .st-app.studio-active {
+    --st-workspace-inset: 20px;
+  }
+  .st-investigation-heading {
+    padding-top: 60px;
+  }
+  .st-investigation-copy .st-title-input {
+    font-size: 25px !important;
+  }
+  .st-investigation-actions .st-connection-details > summary,
+  .st-investigation-actions .st-revision-controls button,
+  .st-investigation-actions .st-button {
+    height: 44px;
+  }
+  .st-investigation-actions .st-revision-controls button {
+    width: 44px;
+  }
+  .st-investigation-actions .st-connection-details > div {
+    top: 48px;
+  }
+  .st-investigation-navigation {
+    margin-top: 10px;
+  }
+  .st-investigation-navigation .st-workspace-tabs {
+    gap: 22px;
+    height: auto;
+    min-height: 46px;
+    flex-wrap: wrap;
+  }
+  .st-investigation-navigation .st-workspace-tabs > button {
+    min-height: 46px;
+    font-size: 12px;
+  }
+  .st-return-to-research {
+    flex-basis: 100%;
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .st-app.studio-active {
+    --st-workspace-inset: 16px;
+  }
+  .st-investigation-actions {
+    gap: 4px;
+  }
+  .st-investigation-actions .st-button {
+    padding-inline: 10px;
+  }
+}

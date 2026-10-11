@@ -1,0 +1,519 @@
+/* Same-role styles for Brief, Market and Competitors. Plan and Sources keep their own layout. */
+.st-app,
+.rd-market-reference,
+.rd-competitor-reference,
+.st-popover,
+.rb-picker,
+.rp-popover,
+.cf-popover,
+.mf-filter-popover,
+.mf-preview-dialog {
+  --research-font: MarketInter, Arial, sans-serif;
+  --research-ink: #242730;
+  --research-muted: #656872;
+  --research-line: #e5e7ec;
+  --research-hover: #f7f8fa;
+  --research-selected: #f2f3f7;
+  --research-focus: #426483;
+  --research-type-page: 28px;
+  --research-type-detail: 18px;
+  --research-type-section: 16px;
+  --research-type-body: 14px;
+  --research-type-control: 13px;
+  --research-type-meta: 12px;
+  --research-type-caption: 11px;
+  --research-weight-body: 400;
+  --research-weight-label: 500;
+  --research-weight-heading: 600;
+  --research-space-related: 8px;
+  --research-space-content: 16px;
+  --research-space-section: 24px;
+  --research-space-page: 32px;
+  --research-detail-width: 360px;
+  --research-control-height: 36px;
+}
+
+/* The embedded content used to inherit Operator from the older research wrapper. */
+.st-app.studio-active:is(.brief-active, .research-active) {
+  --st-workspace-inset: var(--research-space-page);
+  --st-ink: var(--research-ink);
+  --st-muted: var(--research-muted);
+  --st-line: var(--research-line);
+  --st-focus: var(--research-focus);
+  font-family: var(--research-font);
+}
+.st-app.studio-active:is(.brief-active, .research-active) .st-sidebar {
+  background: var(--research-frame, #f2f3f5);
+}
+.st-app .st-research-content,
+.st-app .st-research-content .rd-workspace,
+.st-app .st-research-content :is(.mf-workspace, .cf-workspace) {
+  font-family: var(--research-font);
+  --background: #fff;
+  --text-primary: var(--research-ink);
+  --text-secondary: var(--research-muted);
+  --border-subtle: var(--research-line);
+  --rd-focus: var(--research-focus);
+}
+.st-app .st-research-main:is([data-section="market"], [data-section="competitors"]) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-block: var(--research-space-page);
+}
+.st-app .st-research-content.rd-competitor-reference,
+.st-app .st-research-content.rd-competitor-reference .rd-workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  gap: 0;
+}
+
+/* One page-title role, independent of whether the title is text or an editable input. */
+.st-app.studio-active.brief-active .st-investigation-heading {
+  padding-top: var(--research-space-page);
+  gap: var(--research-space-section);
+}
+.st-app.brief-active .st-investigation-copy .st-title-input,
+.research-design-scope :is(.mf-intro, .cf-page-header .mf-intro) h1 {
+  font-family: var(--research-font);
+  font-size: var(--research-type-page) !important;
+  font-weight: var(--research-weight-heading);
+  line-height: 1.25 !important;
+  letter-spacing: -0.025em;
+}
+.research-design-scope .mf-intro p {
+  font-size: var(--research-type-body);
+  line-height: 1.6;
+  margin-top: 4px;
+  max-width: 70ch;
+  color: var(--research-muted);
+}
+.research-design-scope :is(.mf-workspace, .cf-workspace) {
+  grid-template-rows: max-content minmax(0, 1fr);
+}
+.research-design-scope .mf-page-header {
+  gap: var(--research-space-section);
+  margin-bottom: var(--research-space-section);
+}
+.research-design-scope .mf-actions {
+  margin-top: 0;
+  padding-right: 0;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.research-design-scope .mf-intro {
+  min-width: 0;
+}
+.research-design-scope .mf-cycle {
+  min-width: 110px;
+  flex-shrink: 0;
+}
+.research-design-scope .cf-range {
+  height: var(--research-control-height);
+  font-size: var(--research-type-meta);
+}
+.research-design-scope .mf-cycle > span {
+  font-size: var(--research-type-caption);
+  color: var(--research-muted);
+}
+.research-design-scope .mf-cycle time {
+  font-size: var(--research-type-control);
+}
+
+/* Controls share their type and visible height. Tabs keep an underline, not a pill corner. */
+.st-app.brief-active .st-investigation-actions .st-button,
+.st-app.brief-active :is(.rb-text-button, .rb-attach-button),
+.research-design-scope .mf-actions [data-slot="button"] {
+  min-height: var(--research-control-height);
+  height: auto;
+  padding: 8px 12px;
+  font-size: var(--research-type-control);
+  font-weight: var(--research-weight-label);
+  line-height: 1.4;
+  border-radius: 9px;
+  box-shadow: none;
+}
+.research-design-scope .mf-actions [data-variant="ghost"] {
+  width: var(--research-control-height);
+  padding: 0;
+}
+.st-app.brief-active .st-investigation-navigation {
+  margin-top: var(--research-space-content);
+}
+.st-app.brief-active .st-investigation-navigation .st-workspace-tabs > button,
+.research-design-scope .cf-tabs [role="tab"] {
+  font-size: var(--research-type-control);
+  font-weight: var(--research-weight-label);
+  border-radius: 0;
+}
+.research-design-scope :is(.mf-filters, .cf-toolbar) {
+  gap: var(--research-space-related);
+}
+.research-design-scope .mf-filters {
+  height: var(--research-control-height);
+  flex-basis: var(--research-control-height);
+  grid-template-columns: minmax(0, 1fr) 180px var(--research-control-height);
+}
+.research-design-scope :is(.mf-chips, .cf-filters) [data-slot="button"] {
+  height: var(--research-control-height);
+  padding-inline: 10px;
+  font-size: var(--research-type-meta);
+  font-weight: var(--research-weight-label);
+}
+.research-design-scope .mf-chips {
+  justify-content: flex-start;
+  overflow: hidden;
+}
+.research-design-scope .mf-chips button:nth-child(n + 5) {
+  display: none;
+}
+.mf-filter-popover .mf-category-select {
+  display: flex;
+}
+.research-design-scope :is(.mf-search, .cf-search) {
+  height: var(--research-control-height);
+}
+.research-design-scope :is(.mf-search, .cf-search) input[data-slot="input"] {
+  height: calc(var(--research-control-height) - 2px);
+  font-size: var(--research-type-meta);
+}
+.research-design-scope .mf-filter-trigger[data-slot="button"] {
+  width: var(--research-control-height);
+  height: var(--research-control-height);
+}
+
+/* Summary, table and inspector use the same spacing rhythm on the two research pages. */
+.research-design-scope .mf-board {
+  grid-template-columns: minmax(0, 1fr) var(--research-detail-width);
+  grid-template-rows: 88px minmax(0, 1fr);
+  gap: var(--research-space-section);
+}
+.research-design-scope .cf-workspace {
+  grid-template-columns: minmax(0, 1fr) var(--research-detail-width);
+  column-gap: var(--research-space-section);
+}
+.research-design-scope :is(.mf-metrics, .cf-metrics) {
+  height: 88px;
+  margin: 0;
+  border-color: var(--research-line);
+  border-radius: 16px;
+  background: #fff;
+}
+.research-design-scope :is(.mf-metrics, .cf-metrics) > div {
+  padding-inline: var(--research-space-content);
+  column-gap: 10px;
+  grid-template-rows: auto auto;
+}
+.research-design-scope :is(.mf-metrics, .cf-metrics) dd {
+  font-size: 24px;
+  font-weight: var(--research-weight-heading);
+  line-height: 1.3;
+}
+.research-design-scope :is(.mf-metrics, .cf-metrics) dt {
+  font-size: var(--research-type-meta);
+  line-height: 1.5;
+  white-space: normal;
+}
+.research-design-scope :is(.mf-metrics, .cf-metrics) small {
+  font-size: var(--research-type-caption);
+  line-height: 1.5;
+  color: var(--research-muted);
+  white-space: normal;
+}
+.research-design-scope .mf-chart {
+  margin-top: 0;
+  height: 88px;
+  padding: 12px var(--research-space-content);
+  border-color: var(--research-line);
+  border-radius: 16px;
+}
+.research-design-scope .mf-chart h2,
+.research-design-scope .mf-chart-months {
+  font-size: var(--research-type-caption);
+  font-weight: var(--research-weight-body);
+  color: var(--research-muted);
+}
+.research-design-scope .mf-chart svg {
+  height: 36px;
+}
+.research-design-scope .cf-primary-panel {
+  grid-template-rows: 112px 44px 60px minmax(0, 1fr) 44px;
+  background: #fff;
+}
+.research-design-scope .mf-table {
+  margin-left: 0;
+  width: 100%;
+  overflow-x: auto;
+}
+.research-design-scope :is(.mf-table-grid, .mf-table-head, .mf-table-body) {
+  min-width: 720px;
+}
+.research-design-scope :is(.mf-table-head, .cf-table-head .cf-table-grid) {
+  font-size: var(--research-type-meta);
+  font-weight: var(--research-weight-label);
+  color: var(--research-muted);
+}
+.research-design-scope :is(.mf-row, .cf-row) {
+  font-size: var(--research-type-control);
+  line-height: 1.5;
+  min-height: 52px;
+}
+.research-design-scope .mf-row [role="cell"] {
+  padding: 10px;
+}
+.research-design-scope .cf-row {
+  height: 56px;
+}
+.research-design-scope .cf-company {
+  gap: 10px;
+}
+.research-design-scope .cf-company strong {
+  font-size: var(--research-type-control);
+  font-weight: var(--research-weight-label);
+  line-height: 1.5;
+}
+.research-design-scope :is(.cf-company small, .cf-key-move, .mf-row time) {
+  font-size: var(--research-type-meta);
+}
+.research-design-scope :is(.mf-badge, .cf-threat) {
+  font-size: var(--research-type-caption);
+  font-weight: var(--research-weight-label);
+}
+.research-design-scope :is(.mf-detail, .cf-detail-panel) {
+  padding: 20px;
+  border: 1px solid var(--research-line);
+  border-radius: 16px;
+  background: #fff;
+}
+.research-design-scope .mf-detail h3,
+.research-design-scope .cf-profile-header h2 {
+  font-size: var(--research-type-detail);
+  font-weight: var(--research-weight-heading);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+.research-design-scope .mf-detail p,
+.research-design-scope .cf-description,
+.research-design-scope .cf-list-card li,
+.research-design-scope .cf-implications p {
+  font-size: var(--research-type-body);
+  line-height: 1.6;
+}
+.research-design-scope .mf-detail h4,
+.research-design-scope .cf-detail-content h3 {
+  font-size: var(--research-type-control);
+  font-weight: var(--research-weight-heading);
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+.research-design-scope .mf-detail section {
+  margin-bottom: var(--research-space-section);
+}
+.research-design-scope .mf-detail-meta,
+.research-design-scope .cf-profile-header p,
+.research-design-scope :is(.cf-table-footer, .cf-table-footer > span small) {
+  font-size: var(--research-type-meta);
+}
+.research-design-scope :is(.mf-view-evidence, .mf-launch, .mf-opportunity)[data-slot="button"] {
+  font-size: var(--research-type-meta);
+  font-weight: var(--research-weight-label);
+}
+.research-design-scope .cf-detail-navigation .cf-tabs [role="tab"] {
+  font-size: var(--research-type-meta);
+}
+.research-design-scope :is(.mf-evidence-ledger strong, .cf-kpis dd) {
+  font-size: var(--research-type-detail);
+  font-weight: var(--research-weight-heading);
+}
+.research-design-scope :is(.mf-evidence-ledger span, .cf-kpis dt, .cf-kpis small) {
+  font-size: var(--research-type-caption);
+}
+.research-design-scope :is(.mf-row, .cf-row)[data-selected="true"] {
+  background: var(--research-selected);
+}
+
+/* Brief is a reading surface. Its prose stays 16px; surrounding interface roles match Market. */
+.st-app.brief-active .st-main {
+  padding-top: var(--research-space-section);
+}
+.st-app.studio-active.brief-active .st-brief:has(.rp-inspector) {
+  grid-template-columns: minmax(0, 1fr) var(--research-detail-width);
+  gap: var(--research-space-page);
+}
+.st-app.studio-active.brief-active .rb-document {
+  padding: var(--research-space-section);
+}
+.st-app.studio-active.brief-active .rp-inspector {
+  padding: var(--research-space-section);
+  border: 1px solid var(--research-line);
+  border-radius: 16px;
+}
+.st-app.brief-active .rb-document-heading h2,
+.st-app.brief-active .rp-heading h2,
+.st-app.brief-active .rc-heading h2 {
+  font-size: var(--research-type-section);
+  font-weight: var(--research-weight-heading);
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+.st-app.brief-active .ct-workspace .ct-heading h2 {
+  font-size: var(--research-type-section);
+  font-weight: var(--research-weight-heading);
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+.st-app.brief-active .rb-editor h2 {
+  font-size: var(--research-type-body);
+  font-weight: var(--research-weight-heading);
+  margin-top: var(--research-space-section);
+}
+.st-app.brief-active
+  :is(.rp-heading p, .rp-label, .rp-helper, .rp-control small, .rb-document-hints) {
+  font-size: var(--research-type-meta);
+  line-height: 1.6;
+}
+.st-app.brief-active .rp-inspector :is(.rp-control, .rp-preset-trigger, .rp-segment button) {
+  font-size: var(--research-type-control);
+}
+.st-app.brief-active .rp-primary {
+  gap: var(--research-space-content);
+}
+.st-app.brief-active .rp-section > summary strong {
+  font-size: var(--research-type-control);
+  font-weight: var(--research-weight-label);
+}
+.st-app.brief-active .rp-section > summary span > span {
+  font-size: var(--research-type-meta);
+}
+.st-app.brief-active .ia-workspace:has(.rc-workspace) {
+  margin-top: var(--research-space-page);
+  padding: var(--research-space-section);
+  border-color: var(--research-line);
+}
+
+@media (min-width: 1600px) {
+  .st-app,
+  .rd-market-reference,
+  .rd-competitor-reference {
+    --research-detail-width: 380px;
+  }
+}
+@media (max-width: 1280px) {
+  .st-app,
+  .rd-market-reference,
+  .rd-competitor-reference {
+    --research-detail-width: 320px;
+  }
+  .research-design-scope .mf-filters {
+    grid-template-columns: minmax(0, 1fr) 150px var(--research-control-height);
+  }
+}
+@media (max-width: 1100px) {
+  .research-design-scope .mf-board {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 88px 88px minmax(0, 1fr);
+    gap: var(--research-space-content);
+  }
+  .research-design-scope .cf-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .st-app.studio-active.brief-active .st-brief:has(.rp-inspector) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--research-space-page);
+  }
+  .st-app.studio-active.brief-active .rp-inspector {
+    padding: var(--research-space-section);
+  }
+}
+@media (max-width: 767px) {
+  .st-app,
+  .rd-market-reference,
+  .rd-competitor-reference {
+    --research-type-page: 26px;
+    --research-space-page: 20px;
+    --research-control-height: 44px;
+  }
+  .st-app.studio-active.brief-active .st-investigation-heading,
+  .st-app .st-research-main:is([data-section="market"], [data-section="competitors"]) {
+    padding-top: 64px;
+  }
+  .research-design-scope .mf-page-header {
+    flex-direction: column;
+    gap: var(--research-space-content);
+  }
+  .research-design-scope .mf-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: var(--research-space-related);
+  }
+  .research-design-scope .mf-cycle {
+    margin-right: auto;
+  }
+  .st-app.studio-active.brief-active .st-main {
+    padding-inline: var(--research-space-page);
+  }
+  .st-app.studio-active.brief-active :is(.rb-document, .rp-inspector) {
+    padding: var(--research-space-content);
+  }
+  .research-design-scope :is(.mf-table-grid, .mf-table-head, .mf-table-body) {
+    min-width: 0;
+  }
+  .research-design-scope :is(.mf-metrics, .cf-metrics) {
+    height: 112px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .research-design-scope :is(.mf-metrics, .cf-metrics) > div {
+    padding-inline: 10px;
+  }
+  .research-design-scope :is(.mf-metrics, .cf-metrics) dd {
+    font-size: 22px;
+  }
+  .research-design-scope .mf-board {
+    grid-template-rows: 112px 88px minmax(0, 1fr);
+  }
+  .research-design-scope .cf-primary-panel {
+    grid-template-rows: 136px 44px 112px minmax(0, 1fr) 52px;
+  }
+  .research-design-scope .mf-filters {
+    grid-template-columns: minmax(0, 1fr) 130px var(--research-control-height);
+  }
+  .research-design-scope .mf-chips {
+    justify-content: flex-start;
+  }
+  .research-design-scope .mf-row,
+  .research-design-scope .mf-row:first-child {
+    min-height: 112px;
+    padding: 10px 4px;
+  }
+  .research-design-scope .mf-row [role="cell"] {
+    padding: 4px;
+    font-size: var(--research-type-meta);
+  }
+  .research-design-scope .mf-row [role="cell"]:first-child {
+    font-size: var(--research-type-control);
+  }
+  .research-design-scope .mf-row [data-label]::before {
+    font-size: var(--research-type-caption);
+  }
+  .research-design-scope .cf-tabs [role="tab"] {
+    min-height: 44px;
+  }
+  .research-design-scope .cf-filters [data-slot="button"] {
+    padding-inline: 9px;
+  }
+  .st-app.brief-active .st-investigation-actions {
+    gap: var(--research-space-related);
+  }
+}
+@media (pointer: coarse) {
+  .research-design-scope :is(.cf-row-menu, .cf-table-footer [data-slot="button"]) {
+    min-width: 40px;
+    min-height: 44px;
+  }
+}

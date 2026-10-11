@@ -1,12 +1,5 @@
-import { Suspense } from "react";
-import { BrainWorkspace } from "@/components/operator/brain-workspace";
+import { redirect } from "next/navigation";
 
-export const metadata = { title: "Brain" };
-
-export default function DemoBrainPage() {
-  return (
-    <Suspense>
-      <BrainWorkspace />
-    </Suspense>
-  );
+export default function Page() {
+  redirect("/workspace/brain");
 }

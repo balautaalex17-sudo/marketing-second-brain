@@ -3,7 +3,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { businessSections, type BusinessSection } from "@/lib/operator/business-catalog";
+import { businessSections, type BusinessSection } from "@/lib/operator/business-sections";
 
 export type CabinetRecord = {
   id: string;
@@ -11,6 +11,7 @@ export type CabinetRecord = {
   title: string;
   summary: string;
   draft: boolean;
+  statusLabel?: string;
 };
 
 // Match the physical cabinet, read left to right across each drawer row.
@@ -38,6 +39,7 @@ function CabinetPoster({ failed = false }: { failed?: boolean }) {
         src="/models/business-cabinet.png"
         alt="Business cabinet with labelled section drawers"
         fill
+        loading="eager"
         sizes="(max-width: 650px) 100vw, (max-width: 1100px) 42vw, 540px"
       />
       {failed ? <span>Choose a section to continue</span> : <span>Opening your cabinet…</span>}
@@ -64,6 +66,9 @@ export function BusinessCabinet(
   props: CabinetProps & {
     sectionCounts: Partial<Record<BusinessSection, number>>;
     onNavigate: () => void;
+    basePath: string;
+    sourceHref: string;
+    storageNotice: string;
   },
 ) {
   const container = useRef<HTMLDivElement>(null);
@@ -109,7 +114,7 @@ export function BusinessCabinet(
         </div>
         <Link
           className="bc-overview-link"
-          href="/demo/fieldwork/brief?section=summary"
+          href={`${props.basePath}?section=summary`}
           scroll={false}
           onClick={props.onNavigate}
           aria-current={props.selected === "summary" ? "page" : undefined}
@@ -153,7 +158,7 @@ export function BusinessCabinet(
               return (
                 <Link
                   key={id}
-                  href={`/demo/fieldwork/brief?section=${id}`}
+                  href={`${props.basePath}?section=${id}`}
                   scroll={false}
                   onClick={() => {
                     setHovered(null);
@@ -186,7 +191,9 @@ export function BusinessCabinet(
                     <button key={record.id} onClick={() => props.onRecord(record.id)}>
                       <span>
                         <strong>{record.title}</strong>
-                        <small>{record.draft ? "Local draft" : record.summary}</small>
+                        <small>
+                          {record.statusLabel ?? (record.draft ? "Local draft" : record.summary)}
+                        </small>
                       </span>
                       <span aria-hidden="true">↗</span>
                     </button>
@@ -212,8 +219,8 @@ export function BusinessCabinet(
         </div>
       </div>
       <footer className="bc-footer">
-        <span>Fieldwork sample · Drafts stay in this browser</span>
-        <Link href="/demo/fieldwork/brain?view=evidence">
+        <span>{props.storageNotice}</span>
+        <Link href={props.sourceHref}>
           Source library <span aria-hidden="true">↗</span>
         </Link>
       </footer>

@@ -40,6 +40,9 @@ export function configuredProvider(
     if (
       routes.some(
         (r) =>
+          r.provider !== "openai" ||
+          r.inputUsdPerMillion <= 0 ||
+          r.outputUsdPerMillion <= 0 ||
           !["developers.openai.com", "platform.openai.com"].includes(new URL(r.reference).hostname),
       )
     )

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 
 export function FolderMetric({
@@ -16,14 +15,6 @@ export function FolderMetric({
 }) {
   return (
     <article className={"op-folder op-folder-" + tone}>
-      <Image
-        src={"/fieldwork/folder-" + tone + ".svg"}
-        alt=""
-        fill
-        unoptimized
-        className="op-folder-art"
-        sizes="(max-width:600px) 100vw, 33vw"
-      />
       <div className="op-folder-content">
         <div className="op-folder-label">
           <h2>{label}</h2>

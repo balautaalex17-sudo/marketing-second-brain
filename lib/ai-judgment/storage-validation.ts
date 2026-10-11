@@ -45,6 +45,7 @@ const schema = z
     id: z.uuid(),
     operationId: z.uuid(),
     actorId: z.uuid(),
+    agentProvider: z.enum(["chatgpt", "claude"]).optional(),
     tenantId: z.uuid(),
     businessId: z.uuid(),
     revision: z.number().int().nonnegative(),
@@ -72,7 +73,7 @@ const schema = z
       })
       .strict(),
     policy: runPolicySchema,
-    promptVersion: z.literal(PROMPT_VERSION),
+    promptVersion: z.enum([PROMPT_VERSION, "marketing-strategist.2026-09-13.1"]),
     policyVersion: z.literal(POLICY_VERSION),
     mode: z.enum(["workflow", "single_model"]),
     ablations: z.object({ memory: z.boolean(), research: z.boolean(), challenge: z.boolean() }),

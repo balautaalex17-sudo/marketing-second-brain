@@ -1,0 +1,27 @@
+{
+  "id": "nexas-work-profitability-v1",
+  "businessName": "Nexas Work",
+  "objective": "Sustainable profitability: verified paid demand, positive contribution after variable costs, then coverage of recurring operating costs.",
+  "asOf": "2026-09-14",
+  "sources": [
+    { "id": "owner-no-paywall-20260914", "title": "Current payment readiness", "detail": "The owner confirmed: there is no paywall yet. Paying customers, collected cash and costs were not supplied.", "source": "Owner statement in implementation task, 2026-09-14", "recordedAt": "2026-09-14" },
+    { "id": "nexas-source-776bb6d", "title": "Current default-branch source audit", "detail": "Default branch master resolves to 776bb6d0e8b0b63723d7f496f6d0e67108a8782a. Source contains writing and classroom routes and quota controls. No billing checkout path was found in inspected API/action/security/package surfaces; push subscriptions are unrelated to billing.", "source": "https://github.com/balautaalex17-sudo/Nexus-Work/tree/776bb6d0e8b0b63723d7f496f6d0e67108a8782a", "recordedAt": "2026-09-14" },
+    { "id": "nexas-historical-marketing", "title": "Historical strategy, not current financial evidence", "detail": "marketing.md describes prices as launch hypotheses and warns that unlimited usage needs cost controls. Its historical teacher and individual propositions do not establish a live paid offer.", "source": "https://github.com/balautaalex17-sudo/Nexus-Work/blob/776bb6d0e8b0b63723d7f496f6d0e67108a8782a/marketing.md", "recordedAt": "2026-09-14" }
+  ],
+  "payerHypothesis": "Romanian adults preparing for Cambridge B2 First, initially reached only through separately authorized existing access.",
+  "offerHypothesis": "A clearly limited writing-feedback pack for one verified B2 writing flow, with explicit count, expiry, purchase terms and refund policy. Price remains unknown until per-operation cost and willingness to pay are measured.",
+  "whyThisHypothesis": "One existing individual writing path has fewer proposed billing and pooled-quota dependencies than classroom seats. This is an implementation-feasibility inference; audience access, teaching value and willingness to pay remain unverified.",
+  "firstQuestion": "Can a customer buy the defined pack and reliably receive only the promised writing-feedback access?",
+  "unknowns": ["Actual paying customers and cash receipts", "Measured writing, speaking, mock-exam and free-user costs", "Current checkout, entitlement, refund and renewal behavior", "Teacher seat billing and pooled quota enforcement", "Current activation, seven-day return and paid conversion", "Consent for genuine writing-feedback screen evidence", "Approved price, pack allowance and refund terms", "Approved inference, image and render budget"],
+  "milestones": ["Define and authorize a paid offer", "Test checkout, webhook replay, access limits, expiry and refund behavior in a payment sandbox", "Verify actual paid demand after separate launch authorization", "Reconcile contribution, free usage and complete operating costs"],
+  "destination": "https://nexaswork.com/dashboard/writing",
+  "destinationStatus": "Source-confirmed route, authenticated feedback flow not exercised; not an approved sales destination",
+  "advertisingBudgetMinor": 0,
+  "paidTestingBudgetMicrousd": null,
+  "publication": "manual_export_after_exact_creative_review",
+  "reviewConclusion": "Payment readiness is the first observed bottleneck. Do not scale acquisition or claim profitability. The next useful evidence is a defined, authorized offer and a sandbox purchase-to-access test.",
+  "creativeBatch": [
+    { "id": "writing-feedback-comprehension", "hypothesis": "Seeing the real feedback flow makes the proposed value easier to understand.", "hook": "What does writing feedback actually show?", "status": "private_storyboard_pending_consented_product_capture" },
+    { "id": "writing-next-revision", "hypothesis": "A genuine before-submission to feedback demonstration makes the next revision clearer.", "hook": "Know what to revise in your next draft.", "status": "private_storyboard_pending_consented_product_capture" }
+  ]
+}

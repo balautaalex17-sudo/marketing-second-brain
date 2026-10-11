@@ -22,9 +22,14 @@ export default async function BusinessesPage() {
           <p className="muted">Tenant-isolated business context.</p>
         </div>
         {canManageKnowledge(tenant.role) ? (
-          <Link className="button" href="/app/businesses/new">
-            New business
-          </Link>
+          <div className="row">
+            <Link className="button" href="/app/businesses/import">
+              Set up from business information
+            </Link>
+            <Link className="button secondary" href="/app/businesses/new">
+              New empty business
+            </Link>
+          </div>
         ) : null}
       </div>
       <section className="card stack">

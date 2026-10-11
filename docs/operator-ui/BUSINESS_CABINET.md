@@ -1,5 +1,7 @@
 # Blender Business cabinet
 
+The 2026-09-17 [connected design](CONNECTED_DESIGN.md) now uses this asset in the authenticated Nexas Work workspace. The account-backed implementation supersedes the demo-only scope below; the original asset and interaction history remains preserved.
+
 2026-09-06. Local demo route: `/demo/fieldwork/brief`.
 
 ## Scope and design

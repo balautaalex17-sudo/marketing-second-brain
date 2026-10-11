@@ -1,5 +1,137 @@
 # Decisions
 
+## 2026-10-11: Keep Market and Customers inside Overview
+
+The user's latest instruction supersedes the separate Market/Customers preview dashboard frame. Use Overview as their common interface with canonical `tab=market` and `tab=customers` addresses, preserve investigation/filter context and forward existing links. Reuse the current research content with an optional embedded presentation; preserve existing storage, sample labels, governed controls and unrelated routes. Native history retains the mounted page frame, and Overview owns Ctrl K while embedded. [Implementation and checks](../docs/operator-ui/OVERVIEW_RESEARCH_INTEGRATION.md).
+
+## 2026-10-11: Give activity actions an explicit button shape
+
+The user's Inspect screenshot supersedes the activity row's borderless action-label treatment. Scope the outlined treatment to `.ct-queue .rs-attention-cta`, preserving native single-button rows, statuses and separate object-navigation links. Use 84px/34px minimum action dimensions, 8px corners and 13px medium text; retain a 32px collapse control and existing row touch targets. Verify rendered states, keyboard/touch inspection, editor collapse, reduced motion and unchanged research records in disposable desktop/phone contexts. [Evidence](../reports/research-studio/activity-buttons-2026-10-11/verification.json).
+
+## 2026-10-11: Make the attention editor one compact neutral task
+
+The user's latest screenshot request supersedes the repeated context, colored queue statuses and 660px inline treatment of version 9. Preserve the whole activity section and application identity; replace the editor's inner frame/breadcrumbs/helper copy with one context line, one prominent question and a 720px measure. Use native audience radios whose checked state derives from the existing draft, retaining all audience names/origins and custom entry. Keep one black Save changes, quiet Cancel and a collapse chevron. Hide only the radio legend visually, preserving its accessible group name. Keep the header's DOM element stable when hints disappear so Escape returns focus; intercept radio arrows at the native section before GridList captures row navigation. Data/model/store logic and investigation relationships are unchanged. [Scoped contract](../.impeccable/surfaces/research-activity.md) and [evidence](../reports/research-studio/attention-editor-2026-10-11/README.md).
+
+## 2026-10-11: Research objects share one navigation primitive
+
+Use a research-specific `ResearchObjectLink` instead of independently styled object buttons and text actions. Compact links belong beside dense content; preview rows expose the object name, type and saved context. Existing shadcn Tooltip supplies non-interactive hover/focus context. Next.js `onNavigate` preserves in-place behavior while real URLs preserve modifier-click and copied destinations. Branch selection comes from the URL on first load, avoiding an unsolicited preference write. Keep research editing and access resolution as their existing explicit actions. [API and verification](../docs/RESEARCH_OBJECT_LINKS.md).
+
+## 2026-10-11: Refine the accepted activity architecture with staged research controls
+
+The Premium Research Activity & Inspector Refinement brief preserves version 8's rounded segmented workspace. Version 9 changes craftsmanship and hierarchy rather than architecture: 21px section typography, compact neutral rows, a bounded 660px inline control, saved-context suggestions, validation, explicit Save/Cancel and an unpublished session draft tied to its original revision. A shared checkpoint receipt guards immediate Undo across every affected investigation. Use the existing store/model/version machinery rather than creating another state system. Requested primitives compose existing Radix/Framer Motion dependencies; add only Sonner. [Version 9 contract](../.impeccable/surfaces/research-activity.md).
+
+Source inspection leads with the object, actual status and concise problem, then stages the access assessment before saving. Group source/investigation/branch links spatially and place detail in one Collapsible, with one scroll body and pinned actions. Recording access cannot change content, collection or retrieval. Keep a resolved source editable while guarding its stable identity and every affected revision. Capture settled editor/inspector states, retain disposable local verification and prepare the authorized manual screenshot submission because the connected sender cannot attach images. External approval remains pending until the actual Director response says DESIGN APPROVED — STOP.
+
+## 2026-10-11: Version 8 continuity uses real saved state and the final whole-area outline
+
+The Final Research Continuity attachment supersedes the paired Inbox/History composition with one Needs attention / Investigations workspace. The later explicit **Whole Research activity area** clarification supersedes its no-outer-card preference. Use a 16px neutral outline around the whole section, 24px desktop and 18px/16px mobile padding, and compact 8px outlined actions including Review. Keep the inherited Market identity and Brief/Protocol integration. Adopt the requested actual React Aria queue/previews, adapted Dice Base Editable and Kibo Tree, existing Sheet, and structured comparison/audit adapters. [Version 8 authority](../.impeccable/surfaces/research-activity.md).
+
+Retain stable source groups and explicit underlying resolution. Compare full snapshots rather than audit summaries. Restore through the existing store checkpoint path only after schema/plan validation, confirmation and an expected-current-revision check; invalidate immediate Undo after newer work. Preserve audit independently and keep its filters in full history. PRODUCT.md, DESIGN.md and design.json are unchanged; older composition/460px notes remain recorded drift. The [internal verdict](../reports/research-studio/continuity-final-2026-10-11/FINISH-REVIEW-VERDICT.md) clears four fixes only. The Director confirmed text receipt and DESIGN APPROVAL PENDING while awaiting images; the blocked upload invokes the authorized manual packet fallback. Production compilation is unverified. No local evidence grants external or release approval.
+
+## 2026-10-11: Inbox and History share the document and preserve rounded geometry
+
+The latest explicit brief supersedes the former full-width Needs attention / Recent investigations composition only. Use an integrated 40/60 Inbox/History section beneath the existing Brief and Protocol, four initial rows/events, natural document flow, one divider and stacking at 1080px. The follow-up **also keep the rounded borders** retains 24/16/12/9px page/panel/row/control corners. Reuse existing Item/Sheet/Popover and saved selectors without adding a component system. The editor, Readiness, exact requirements, grouped source commit, inspection focus, IDs, local persistence and audit remain authoritative. [Version 6 contract](../.impeccable/surfaces/research-activity.md).
+
+Population event descriptions must reflect specified/changed/cleared before/after values while preserving original audit facts. Full History separates investigations from events and keeps local Draft/Saved plan states distinct from execution. Preserve global PRODUCT.md, DESIGN.md and design.json, recording their superseded Activity notes without refreshing identity. The [internal verdict](../reports/research-studio/inbox-history-2026-10-11/FINISH-REVIEW-VERDICT.md) clears three fixes only. The current external attachment was blocked before submission; the manual packet is ready and approval is pending. No prior conversation feedback is approval for this candidate.
+
+## 2026-10-11: Research shares the restored rounded geometry
+
+The user explicitly requested restoring the rounded page/composer treatment across all Research components. Use a scoped shared stylesheet loaded by the root layout, with page/panel/row/control corners of 24/16/12/9px. This preserves cold-route loads and navigation between Studio, Market, Customers and Competitors. Keep Readiness within Brief, one integrated Activity list, the existing three resizable Plan panes and on-demand inspectors. The neutral palette, typography, real state, stable IDs and local persistence remain authoritative. Record only the approved geometry supplement in DESIGN.md/design.json; retain unrelated history. [Source and local verification](../reports/research-studio/rounded/verification.json).
+
+## 2026-10-11: Research Continuity derives requests from saved research
+
+The later user request supersedes the permanent 40/60 Inbox/History composition. Keep one full-width object list and on-demand inspection within the incumbent Market world. Use the same derived requirements for Readiness, grouped attention and History filters; group source dependencies by ID, kind, URL and immutable file key rather than title. Confirming access updates every affected investigation in one workspace commit, while inspecting/dismissing changes only selection. Retain exact resolution targets, revision snapshots and full audit access. [Contract and final local evidence](../docs/RESEARCH_BRIEF_ACTIVITY.md).
+
+Preserve PRODUCT.md, DESIGN.md and design.json under the extension boundary. General agents perform the unavailable dedicated handoffs. Local verification does not establish external Director approval, source retrieval, permission grants, hosted persistence or plan execution; the manual screenshot packet awaits the actual external response.
+
+## 2026-10-11: Overview owns the Research Studio workspace
+
+The user requested moving Studio into Overview and populating the workspace without an added data banner. Reuse the full Studio at `/preview/overview`, keep old entry points as parameter-preserving redirects, and remove the duplicate navigation destination. Keep contextual New investigation and existing History/search actions usable. Persist the one-time initialization flag with the workspace records, preserving existing data and selection instead of replacing storage or recreating records on each load. Four editable planning investigations use the existing domain and audit functions; provider execution remains outside this change. [Local verification](../reports/research-studio/overview/verification.json) covers exact navigation, persistence, existing-data preservation, capacity and responsive behavior.
+
+## 2026-10-10: One authoritative Brief with truthful local context and activity
+
+The later complete Brief request expands the prior Inbox/History scope. Keep all optional sections in the existing Plate document, preserve Protocol functionality/sidebar/Research Plan and inherit the existing Market visual world. References use actual saved IDs; immutable attachment keys retain original browser-local bytes through replace/remove/Undo. Explicit building/rebuilding uses saved input freshness and preserves evidence-bearing branches. Attention follows underlying persisted conditions, while audit events survive the bounded Undo history and retain unknown old timestamps. This prevents duplicate Brief authority, pretend evidence and dismiss-only resolution. [Contract and verified behavior](../docs/RESEARCH_BRIEF_ACTIVITY.md).
+
+Preserve global DESIGN.md/design.json and report their pre-existing disagreement without treating this extension as a system refresh. The [general reviewer verdict](../reports/research-studio/activity/finish-verdict.md) ships only the scored audit timestamp fix. Chrome rejected the external screenshot upload; manual packet submission and explicit Director approval remain pending. General agents substitute for the unavailable dedicated review/documentation roles. No external approval, provider execution or deployment is inferred from local checks.
+
+## 2026-10-10: Research Studio refinement stays frontend-only
+
+The user requested implementation of the referenced visual component refinements, then explicitly constrained the work to “no backend.” Keep the existing React/Next.js three-pane Studio, local versioned plan and Market styling. Derive requirement state and diffs from actual local records; reuse existing Kibo, DndKit, React Flow and AI Elements components. Preserve live execution and retrieval as unavailable. Verification uses a separate local origin and disposable fixture so the original preview's drafts remain intact. See [component report](../docs/RESEARCH_STUDIO_COMPONENTS.md).
+
+## 2026-10-04: Activity follows findings
+
+The user requested the activity report above Investigation record and more curved lines. Move the actual component into the findings column so reading and visual order agree at every width. Use Reaviz smooth interpolation, which resolves to monotone curves, preserving saved points without overshooting them. Keep the selected finding inspector in its existing context column.
+
+## 2026-10-04: Shared light workspace with explicit preview fixtures
+
+The user's request to improve Market spacing, match the other screens and add test data supersedes the earlier fixed 164px/compact geometry and empty Market preview. Preserve the light reference's hierarchy while using a 208px rail, readable type, 24px gaps and responsive two-column analysis. The user subsequently pinned the resulting Market screenshot for the entire app. Reuse its actual navigation/frame through WorkspaceFrame and ResearchLayout, with contextual Strategy/Work links and a Workspace tools disclosure; preserve the content topology of each workflow. Close mobile navigation before opening Search so competing dialogs do not hide the active search. Adapt the supplied incident card to saved research counts; do not show fictitious incident metrics, convert missing data to zero or treat added preview cycles as live research. Synthetic sources and disabled execution remain explicit. [Implementation](../docs/operator-ui/MARKET_SPACING.md).
+
+## 2026-10-04: Supplied Market image governs the layout geometry
+
+The user's latest correction explicitly asks for the uploaded layout to be copied. This supersedes the initial combined Market / Customers composition. Keep a 164px light rail, compact heading with the required scope switch, left summary and seven-column table, and a 312px right history/inspector column. Move setup controls into disclosures instead of inserting new rows above the reference's primary content. Preserve saved data and governed controls; unassessed fields and sparse sample data must not be replaced with the reference's illustrative business claims. Original inline SVG plots only actual saved cycles and does not invent missing months. See [current layout and evidence](../docs/operator-ui/MARKET_REFERENCE_LAYOUT.md).
+
+## 2026-10-04: One light Market workspace with two research scopes
+
+The user's later light redesign request and uploaded Market reference supersede the earlier dark direction for Market and Customers. Consolidate navigation under Market, with accessible Market / Customers tabs sharing one findings/context layout. Preserve existing customer deep links, explicit scope assignment, saved record identities and all governed execution paths. Use the installed Efferd/shadcn frame and primitives with scoped light tokens, including portals; do not invent trend, confidence or business-impact data. See [implementation and evidence](../docs/operator-ui/MARKET_CUSTOMERS.md).
+
+## 2026-10-04: Scoped Research identity from Efferd and shadcn
+
+The user rejected the inherited light layout, requested a complete redesign, then selected shadcn black and softer corners. These explicit corrections supersede the attachment's light palette and 4–8px panel defaults for Research. Compose the free Efferd Dashboard 2/App Shell 2 hierarchy with actual shadcn Sidebar, Card, Table, Tabs, Dialog and Sheet primitives; public Pro previews are structural references, not licensed source. Use neutral dark tokens, a vertical five-view rail, inset scrolling canvas, 16px panels and 8px controls. Keep other workspace identities and the existing tenant, evidence-version, budget, consent and experiment approval rules. Record this as a scoped supplement to DESIGN.md and its sidecar. Local evidence and remaining integration boundaries: [Research design](../docs/operator-ui/RESEARCH_DESIGN.md).
+
+## 2026-09-30: Three areas, primary tasks and contextual supporting views
+
+The user requested a professional, intuitive layout and independent Luna proposals. The three proposals agreed that Intelligence, Strategy and Execution should form a learning loop, with research able to shape the idea and audience before a complete business profile exists. Use the user's three-area table as the navigation contract: Research, Assumptions and Knowledge; Overview, Direction, Opportunities, Priorities and Roadmap; Production, Experiments and Performance. Put Growth Constraints inside Direction, production subviews inside Production and result/review subviews inside Performance. Keep every original route and governed transition reachable. Prefer a question-first entry and optional research summaries over a mandatory sources-first chain or a flat list of all resources. This supersedes the primary navigation order from 2026-09-26 and the five-area layout from 2026-09-20 for the modern workspace; legacy surfaces and authority boundaries remain. Verification and captures are in [Workspace organization](../docs/operator-ui/WORKSPACE_ORGANIZATION.md).
+
+## 2026-09-30: One Knowledge destination, distinct claims and original evidence
+
+The user requested combining evidence and knowledge while assumptions become knowledge through validation. Replace separate navigation destinations with Knowledge containing Reviewed claims and Evidence library. Keep assumptions separate and confidence attached to them. Prefer reusable original observations and exact relationship links over copied evidence text or inference from shared sources. Preserve evidence that predates a claim through an unlinked library view, and preserve contradictions through original edge labels. Claim validation keeps its existing ID, evidence and review history. Connected actions continue through existing governed reviews; sample mutations are temporary. This supersedes the separate Evidence destination accepted on 2026-09-26, without changing underlying evidence/claim categories or approval rules. Tests and browser captures are documented in [Workspace intelligence](../docs/operator-ui/INTELLIGENCE.md).
+
+## 2026-09-30: Confidence describes assumptions, evidence retains its context
+
+The user explicitly corrected evidence confidence labels. In Context, reserve confidence badges and filters for assumptions; observations/results carry their recorded status, source, date and limitations. Knowledge carries verification/review status and source coverage. Keep stored confidence fields for compatibility, without using them to grade evidence or flag observations as weak. Research confidence labels describe interpretations. This supersedes the shared confidence presentation in the original intelligence design; it does not weaken existing claim validation or action approval rules. Local tests cover legacy low-confidence evidence and recorded conflicts, and browser checks cover the shared list/inspector on desktop and mobile.
+
+## 2026-09-26: Sources through results, with validation and evidence feedback
+
+The user specified Sources → Evidence → Assumptions → validation → Knowledge → Direction → Bottlenecks → Priorities → Roadmap → Results, with results returning as new evidence. This supersedes the Context order Sources, Knowledge, Assumptions. Keep Focus as a summary and Graph/Gaps as inspection tools. Use one shared navigation definition and project existing evidence and execution outcomes with their original classifications. Sample claims must pass explicit evidence review before promotion; connected record authority remains with the existing review services. A completed task or reported outcome alone does not establish knowledge. See [Decision flow](../docs/operator-ui/DECISION_FLOW.md).
+
+## 2026-09-26: One planning identity, separate authority and outcome states
+
+The requested five-tab Strategy workspace shares one tenant-scoped, versioned planning aggregate. A priority gains a commitment under the same ID when explicitly approved, initially in Next; approval does not authorize execution or consume cycle capacity. Allocation to Now checks capacity and dependencies, while actual execution status remains owned by the existing execution record. New research and execution drafts save atomically with their planning links. Direction revisions preserve the approved version until review and flag downstream approvals afterward. Context references retain original IDs and versions, including supporting source changes; an unavailable execution record cannot establish dependency completion. Reject separate per-tab stores, inferred metrics, automatic launches and silently promoted outcomes. Local tests and reference captures support the implementation; hosted release remains a separate integration step. See [Strategy workspace](../docs/operator-ui/STRATEGY_WORKSPACE.md).
+
+## 2026-09-20: personal subscription connections for reasoning agents
+
+The user requested ChatGPT and Claude in Channels, using each user's account. Use official Codex App Server managed authentication and the unmodified Claude Code login/runtime; do not capture session tokens or reimplement provider OAuth. A separate persistent process owns private tenant/user credential directories because serverless web requests cannot retain live login processes. Pin the selected provider to each new run, use its original actor, preserve consent/approval boundaries, and reject legacy runs rather than silently changing billing. Keep an exclusive durable dispatch marker to stop uncertain duplicate inference. Claude's current callback requires sign-in on its agent host; generic remote Claude OAuth is not claimed. Tests use disposable accounts and simulated inference. Sources, deployment requirements and remaining activation are in [AI accounts](../docs/operator-ui/AI_ACCOUNTS.md).
+
+## 2026-09-19: three connected views of existing knowledge and work
+
+The user rejected the flat Business register and chose a knowledge-hub reference with collections and agents. Keep Business readable, put reference-style knowledge browsing in Brain, and retain actual work in Execution. Share saved record IDs and evidence rather than copying data between views. Existing role prompt files are definitions, not proof of runtime activity; only stored strategist runs can expose per-run context. Preserve original global navigation and separate candidate review from canonical fact confirmation. No schema change or permission expansion is needed. See [direction and verification](../docs/operator-ui/KNOWLEDGE_HUB.md).
+
+## 2026-09-19: Explorer scope is the Business tab
+
+User clarification supersedes the shared-shell part of the earlier explorer decision. Preserve Operator Desk navigation and all other section layouts; mount the record explorer only inside the connected `/brief` route. Keep app navigation/account actions outside the local record-view sidebar, with one main landmark and separate mobile controls. Local build, type/lint and isolated desktop/phone checks verify the boundary.
+
+## 2026-09-19: Business brief as a record explorer
+
+The user's explorer brief supersedes the connected cabinet layout. Keep one business navigation, derive saved views from stable record identities, and expose the full active collection independently of the seven-question shortlist. Keep review and fact promotion separate and server-authorized; do not manufacture dates or file metadata. Use native history for URL state and business-scoped session scroll positions. Browser verification uses an isolated Next.js fixture app because no authenticated local database was available. Preventing React's automatic form reset preserves failed decisions and corrections. Evidence and remaining live checks: docs/operator-ui/BRIEF_EXPLORER.md.
+
+## 2026-09-19: keep fingerprint, remove overview folders
+
+The owner selected the existing fingerprint design but rejected the three folder-shaped overview metrics. Remove only their decorative image layer and use normal-flow white cards matching chart panels. Preserve real data and unavailable/unknown states; do not restore demo figures or alter the Business cabinet.
+
+## 2026-09-19: combine compiled public configuration with runtime server secrets
+
+The first hosted save after configuring the owner-approved Preview secret failed because `NEXT_PUBLIC_APP_URL` was compiled by Next but absent from `process.env` enumeration. Reuse `getPublicEnv()` direct references and merge them with runtime values before server validation. Do not hard-code a deployment URL or weaken validation. Two regression tests cover successful merging and continued rejection of a missing server credential. The corrected preview saves real setup and content drafts; AI and paid-ad flags remain false. No schema, production alias, provider authorization or spending change was required.
+
+## 2026-09-17: channel portals reuse Execution without inventing connections
+
+The owner requested account/tool portals and delegated organic selection to Nexas Work's product description. Use TikTok, Instagram and YouTube for demonstration hypotheses, Facebook/LinkedIn for teacher-facing hypotheses, and separate Meta/Google/TikTok ad setup. Keep setup and preparation inside the existing scoped Execution record/version model instead of introducing a second work queue or fake browser-local connection toggles. Checklist completion is operator reported; OAuth, provider access and dispatch remain unconfigured. Draft recipes authorize no publishing, messaging, paid generation or ad spend. Current platform docs supersede older Google Ads developer-token setup instructions. Existing server persistence needs its server credential before hosted save/reload can be claimed. Details and evidence: [Channels](../docs/operator-ui/CHANNELS.md).
+
+## 2026-09-17: Preserve the selected artwork while replacing its demo data source
+
+The owner requested the final fingerprint and Blender piece in the connected app. Reuse the existing fingerprint mask/palette and ceramic cabinet instead of generating new artwork. The fingerprint legend reports actual evidence counts, not the old sample goal percentages. Geometry remains decorative and explicitly described. Cabinet sections/cards read canonical tenant-scoped records and active owner instructions; they do not import the fictional business catalog or use browser-local business copies. Keep extraction candidates in their separate review flow so a layout change cannot promote their authority.
+
+Local authenticated inspection verified the real 8/3/10 evidence counts and 29 total cabinet records. It exposed hidden record details after a card click, search masking selected results, and an inherited flex alignment shrinking the record panel. Fix those interactions with stable record-ID focus handling, clearing search on selection, and full available panel width. Reuse accessible section links, mobile deferred loading, reduced motion, and the poster failure path. Preview publication preserves existing production/database/spend boundaries. Details and evidence: `docs/operator-ui/CONNECTED_DESIGN.md`.
+
 Accepted project decisions are append-only. If a decision changes, add a new entry that names the superseded decision and update `STATE.md`.
 
 ## Decision: 2026-09-05, bounded paid-canary candidate
@@ -340,3 +472,99 @@ The user explicitly requested pushing everything to main, superseding the previo
 ## 2026-09-14: Update the existing graph deployment through a verified package
 
 The user authorized updating the public graph URL after the main source push. Reuse the exact existing Vercel project/domain and verify a preview before publishing production. The connector exposed undocumented inline-file fields and smaller 3 MB/file, 4 MB/total upload limits than the host API. Preserve the graph's bytes through a reproducible data split and gzip package with explicit response headers and URL rewrites. Local reconstruction, preview checks and public decoded asset hashes prove the packaging preserves content. Both viewport/language checks and all 13 public assets pass; the previous HTML URL still resolves. No runtime errors were returned for the selected one-hour window. No model or application/database release authority follows from publishing this static diagram. Evidence: docs/algorithm-map/LIVE-PUBLICATION.md.
+
+## 2026-09-15: Update Operator Desk through its existing protected preview
+
+The user requested updating Operator Desk after the local creative/pilot implementation. Reuse the established protected preview workflow on the existing beta project, preserve its stable production aliases and configuration, and upload the tested working tree with explicit dirty-tree metadata and a source manifest. Exclude the new local render directory as well as existing credentials and reports. Cloud build and 20 hosted synthetic checks passed, including the new three-engine controls and import panel at desktop/phone widths. This establishes the hosted interface, not authenticated business production, worker registration or paid-provider authority. Evidence: docs/operator-ui/BETA_DEPLOYMENT.md and reports/creative-pilot/hosted/verification.json. Source remains uncommitted/unpushed.
+
+## 2026-09-15: Empty public workspace supersedes seeded business examples
+
+The user requested removing all fake information. This supersedes the earlier request to reproduce reference-dashboard metrics in the public preview. Reuse the existing shell and empty states, remove all fixture-backed public page entry points, redirect legacy URLs, and represent missing metrics as unavailable. Do not insert Nexas facts into an unassigned public workspace or erase potentially operator-entered browser notes. Existing fixture storage is not read by the clean pages; software test fixtures remain isolated verification inputs. Preserve authenticated business routes and authority rules. Local production build/seven browser checks and cloud build/eight hosted checks are verified. Evidence: docs/operator-ui/EMPTY_WORKSPACE.md and reports/operator-ui/empty-workspace/verification.json.
+
+## 2026-09-15: Import real business evidence before the first session
+
+The owner wants the whole app populated for Nexas Work and its first marketing session to use the published system. Reuse existing canonical Product Brain records and the model-led judgment/Execution path. Save a source-linked private profile and first-session decision brief atomically, retaining hypotheses and unknown economics. Compare writing, classroom, and Learn instead of hardcoding the initial offer winner. Do not call a saved brief an executed AI session.
+
+Canonical tables intentionally deny direct client writes. Add a narrow owner-reviewed manual intake function that constructs source, ingestion, candidate, and confirmation lineage, then uses the unchanged fact-promotion check. Internal source URNs distinguish owner statements from fetched websites; network-fetch metadata remains false. Statement locators must include the claim key to avoid collapsing several same-category facts from one source. Preserve source expiry, atomic rollback, tenant scope, and exact-content replay. Six new disposable database checks and the existing authority checks pass.
+
+The owner approved a separate Supabase project at the returned $0 monthly quote. Creation and the requested retry were both rejected by the account project limit. Do not pause another business, upgrade billing, reuse Nexas production storage, or fabricate a connected workspace. Provider configuration and inference budget remain pending. Evidence and remaining activation work: `docs/operator-ui/NEXAS_FIRST_SESSION.md`.
+
+## 2026-09-15: Reuse the restored, repository-linked Second Brain project
+
+The connected Supabase account changed after the original project-limit failures. The newly visible `Marketing Second Brain` project (`izrpnbtvucviexrnezco`) matches this repository's MCP configuration and prior hosted-verification record. Resumed that existing Free-plan database instead of creating a duplicate or using Nexas Work production. Applied the six missing tested migrations after confirming the existing 22 and zero user/business records. Hosted owner import, retry, draft-session, and outsider-denial checks passed inside one rolled-back transaction; no synthetic account or profile remained.
+
+Published the connected protected preview and configured only its exact authentication callback. Account signup and real owner import remain pending. AI/provider/worker/budget boundaries remain disabled. The named `sava-pass-staging` project is already paused and consumes no active slot; its irreversible deletion is pending an exact-project answer. Recheck connected account identity when resource discovery changes; do not carry an earlier account's project inventory forward as current fact. Evidence: `docs/operator-ui/NEXAS_FIRST_SESSION.md` and `reports/operator-ui/nexas-session/hosted-setup.json`.
+
+## 2026-09-16: Populate the actual owner workspace and verify its readers
+
+The owner supplied credentials and requested sign-in plus real Nexas Work information. Verified email confirmation and created the real workspace through onboarding. Browser upload was blocked by the extension permission, so the reviewed profile was saved through the same import RPC with a normal password-authenticated owner SDK session. No service-role key, SQL identity impersonation, duplicate account, or artificial evidence was used. The saved counts are eight facts, three hypotheses, ten unknowns, eight directives, and one DRAFT first-session brief; there are no judgment runs, inference policies, or creative jobs.
+
+Actual hosted use caught a timestamp validation defect that the earlier fixture checks missed: PostgreSQL emits explicit UTC offsets, while the confirmation reader accepted only the Z form. Accept timezone offsets and cover UTC/nonzero-offset review and archive dates. Also redirect the obsolete dashboard landing page to Operator Desk. Nine focused tests, lint, and builds pass; published the protected preview and verified owner sign-in and persisted evidence. Keep real API-format examples in boundary tests. Financial unknowns remain unknown, and model/worker setup plus an explicit inference budget remain the next dependency.
+
+## 2026-09-20: One workspace for knowledge, agents and work
+
+The user's explicit 'combine them in one copy the design there' supersedes the earlier Business-only visual boundary and the later separate Business/Brain/Execution views. Use the chosen Agent AI Knowledge Base composition across these three areas, while preserving real records, role truthfulness and existing work controls. A shared navigation is enough; do not merge database record types or invent agent runtimes. Old brief links retain their record context through the workspace redirect. See docs/operator-ui/UNIFIED_WORKSPACE.md.
+
+## 2026-09-20: Keep app identity outside the workspace redesign
+
+The user rejected losing the main navbar and seeing the Operator Desk logo change colour when entering Workspace. The reference governs the inner resource browser; it does not replace the global app header or brand. Reuse the same WorkspaceShell header and black brand symbol on all pages, remove the duplicate rail, and fit panels beneath that header. Preserve the combined Business/Brain/Work model and actual actions.
+
+## 2026-09-20: Operate the graph through existing records
+
+The user's clarification requires the graph's system inside Workspace, not an embedded architecture picture. Three independent smaller-model assessments agreed to connect existing durable judgment and execution records. Chose six main steps with detailed forms underneath rather than the ten-step alternative or all 180 recipes. Direction changes create linked replacement runs after active reasoning is stopped; no in-flight question rewrite or duplicate workflow state. Exact prepared IDs and tenant/business scope join the records. Provider delivery, account activation and causal evidence retain their existing limits. Source and verification: [Workspace flow](../docs/operator-ui/WORKSPACE_FLOW.md).
+
+## 2026-09-20: Organize Workspace by recurring user jobs
+
+The user clarified that the entire page, except Agents, should express the growth process in approachable user language. They explicitly requested Chat with Pro for the organization decision. The completed `6 Pro` Chat consultation recommended five recurring areas: Next actions, Business & offer, Growth plan, Create & test, Results & learning. Accept this organization while preserving the existing visual world and durable controls. This supersedes the preceding six-step primary navigation; internal stages remain useful for exact control selection and historical links. Missing input, review, unavailable setup, actual failure and uncertain provider outcomes must remain distinct. Pro received a detailed written brief because the extension denied screenshot upload. [Decision and acceptance](../docs/operator-ui/WORKSPACE_ORGANIZATION.md).
+
+## 2026-09-25: Context and reasoning as five evidence views
+
+The user supplied five precise OperatorDesk references and asked for a coherent implementation, including reusable mock data. This supersedes the Business & offer destination label for the connected intelligence entry and adds Sources, Knowledge, Assumptions, Graph and Gaps, while preserving the existing Work/review routes. Use a separate explicitly labeled sample preview rather than injecting fixture claims into a real business. Connected confidence remains Not assessed when absent; only exact saved citations become graph relationships. Reuse installed d3-force and static SVG geometry for the new compact intelligence map, keeping the older canvas graph unchanged. Preview mutations are in-memory and reset on reload; connected mutations continue through existing governed screens. Evidence, component architecture, page structures and verification are in docs/operator-ui/INTELLIGENCE.md.
+
+## 2026-09-27: Research shares evidence and the planning record
+
+Extend the existing Operator Desk shell with Research, Market, Customers, Competitors and Opportunities before Strategy, following the supplied structures. Reuse the versioned Strategy cycle and its atomic save, membership checks and immutable history; separate per-tab stores would break evidence and decision identity. A reviewed finding projects into Knowledge, while sending a Ready opportunity creates one candidate and keeps approval separate from a Roadmap commitment. Editing validated evidence clears its validation and requests downstream review.
+
+Keep reference metrics illustrative in the shared preview fixture and leave missing connected measurements unknown. Research conclusions annotate original assumptions instead of overwriting their claims. Outcome review can explicitly request review of related priorities; automatically invalidating every commitment was too broad and broke dependency allocation. Reuse targeted source-version checks and evidence links for review scope.
+
+Build, focused tests, disposable SQL and desktop/phone flows pass; the fresh reviewer scored the seven reported fixes resolved. No hosted migration, business write, model call or deployment occurred. Hosted persistence remains the next integration boundary. See [Research workspace](../docs/operator-ui/RESEARCH_WORKSPACE.md).
+
+## 2026-09-29: Reuse execution and planning records for delivery and review
+
+Work, Campaigns, Experiments, Creative and Live share the existing versioned execution record. Measurement snapshots, review dimensions, insights and consequences extend the existing planning aggregate. This keeps asset approvals and placements bound to exact versions and permits an atomic local planning change without a second campaign database. Review progress is independent of data validity and interpretation. Applying a decision checks the target and transitive source evidence, preserves the audit trail and does not grant publishing or spend authority. Evidence: lib/delivery, tests/delivery and docs/operator-ui/DELIVERY_WORKSPACES.md. Hosted persistence and provider adapters remain separate integration boundaries.
+
+## 2026-10-03: Research becomes a durable decision process
+
+The user's explicit Research intelligence specification supersedes the manual-record-first entry for Research. Keep the existing light Operator Desk shell and shared evidence graph, put decision findings and testable opportunities first, and retain the older records as supporting notes. Research remains before Strategy. A run starts from private business evidence plus governed shared methods, scales investigations to the decision and never converts generated proposals into validated knowledge automatically.
+
+Use the existing account provider, authorized website transport, execution drafts and reviewed-learning retrieval. Add only the durable research policy/run/history boundary needed for independent parallel work. Freeze inputs before judges, balance provider families and candidate order, retain dissent and old versions, and reserve an entire dispatch batch before any model call. Unknown provider outcomes keep their hold and require reconciliation rather than a blind retry. Exact-page retrieval and draft handoff are the current boundary; live inference, unrestricted research discovery, model-quality comparison and a real Ledger experiment remain unverified. See [Research engine](../docs/operator-ui/RESEARCH_ENGINE.md).
+
+## 2026-10-04: A connected Research control surface with honest analytical marks
+
+The user's dark institutional Research specification and rounded MacBook-style steering supersede the earlier light Research appearance. Retain the existing Efferd/shadcn/Radix frame, services and tenant boundaries. Use one selected opportunity across the decision, ranked table, categorical map, unknowns, evaluator panel and contextual evidence inspector. Keep the table primary and charts subordinate to decisions.
+
+Numeric source confidence, profit inputs and information gain are absent from current records. Use rank versus verification category, retrieval-age buckets and recorded ballot dispersion rather than fabricated quantitative coordinates. Evaluator agreement is a family-balanced preference share, not a market-success probability. Small original CSS/HTML/SVG marks avoid a new chart or graph runtime; cmdk is the only new dependency. References, 36 evaluated patterns, 18 integrated enhancements and verification are in [the interface implementation](../docs/operator-ui/RESEARCH_INTELLIGENCE_IMPLEMENTATION.md).
+
+## 2026-10-04: Market disclosure and metadata hierarchy
+
+Decision: keep the neutral Market identity and native disclosure behavior; add icon/title/description/count headers and meaningful neutral assessment cues. Use container width rather than only viewport width to reflow a seven-column findings table when navigation/inspection narrows it. Evidence: the first 768px capture showed squeezed words; the refined tablet records and two-column summary are readable without overflow. Do not infer Direction, Impact or confidence from an icon, fixture statement or chart. Implementation and verification: docs/operator-ui/MARKET_POLISH.md.
+
+## 2026-10-04: Pin Market to the latest 1536px reference
+
+The user's latest screenshot supersedes earlier Market geometry and typography only: local Inter, a 196px rail, compact findings and a fixed viewport with findings-only scrolling. Keep Customers and the shared Manrope/208px architecture in their existing scope. Reference signals and trajectory are labelled UI fixtures; connected missing references and assessments remain visible. Refresh preserves the research timestamp; investigation actions reuse governed preflight without execution or spend authority. Build/TypeScript, lint, 36 focused tests and the final four-viewport browser rerun passed. Evidence and limits: [Market reference replication](../docs/operator-ui/MARKET_REFERENCE_1536.md).
+
+## 2026-10-04: Research-only navigation for the current scope
+
+The user explicitly requested only Research with Market and Competitors for now. This supersedes broader visible sidebar menus without deleting supporting page implementations. Reuse one menu across Market, Competitors and alternate shared frames so page-specific reference styling cannot introduce extra destinations. Local unit/type/lint and desktop/phone browser checks passed; no deployment requested.
+
+## 2026-10-04: Share a flat Research browser between Market and Competitors
+
+The user's follow-up supersedes the two reference frames: use one flat viewport shell with Market/Competitors route tabs and shared Inter, heading, summary and detail tracks. Keep Market chart visible at every width and desktop detail above 1100px regardless of height; narrow inspection uses a closeable contained overlay. Internal detail scroll resets on selection; phone inspection hides covered controls and focuses Close/Back after render. Preserve saved-record projections, fixture boundaries and governed workflows. Browser/keyboard, 19 tests, final build/TypeScript and lint passed; the fresh review/addendum ships the two repairs. Two build workers were a temporary memory workaround only. [Contract and evidence](../docs/operator-ui/RESEARCH_UNIFIED_BROWSER.md).
+
+## 2026-10-04: Gaps as uncertainty and decision context
+
+The redesigned Gaps view inherits the current light Research browser and reuses IntelRecord, explicit evidence edges and canonical decision links. Optional gap assessments remain unknown when absent. Research drafts carry missing evidence and affected decisions; creating a draft or completing a checklist does not resolve uncertainty. Sample resolution requires a reviewed conclusion and dated, source-backed evidence; connected changes retain the existing review workflow. See [implementation and evidence](../docs/operator-ui/GAPS_WORKSPACE.md). No deployment or provider execution.
+
+## 2026-10-11: Keep inner bubbles and remove the surrounding Research frame
+
+The user's latest correction keeps the existing rounded panels, composers and controls, allows the sidebar to retain its light grey colour, and removes only the big frame around the whole page. Use a full-height white workspace with no surrounding border, radius or gutters; preserve inner bubbles and the existing navigation and editing behaviour.

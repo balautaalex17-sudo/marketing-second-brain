@@ -2,6 +2,7 @@
 .env*
 .mcp.json
 .operator-ui/
+.creative-runtime/
 .git/
 .github/
 .next/
@@ -14,6 +15,7 @@ active/
 artifacts/
 design/
 reports/
+.impeccable/review/
 coverage/
 playwright-report/
 test-results/

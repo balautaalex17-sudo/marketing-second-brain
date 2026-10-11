@@ -1,5 +1,6 @@
 import type { BusinessOverviewVM } from "@/lib/operator/contracts";
 import { EvidenceLink } from "./evidence-inspector";
+import { GoalFingerprint } from "./goal-fingerprint";
 import { OperatorIcon } from "./operator-icon";
 
 export function money(value: number, currency = "EUR") {
@@ -160,7 +161,7 @@ export function KnowledgeChart({ model }: { model: BusinessOverviewVM }) {
     </div>
   );
 }
-export function PerformancePanels({ model }: { model: BusinessOverviewVM }) {
+export function PerformancePanels({ model, base }: { model: BusinessOverviewVM; base?: string }) {
   return (
     <div className="op-visual-grid">
       <section className="op-chart-panel op-chart-wide">
@@ -199,10 +200,28 @@ export function PerformancePanels({ model }: { model: BusinessOverviewVM }) {
       </section>
       <section className="op-chart-panel op-chart-evidence">
         <div className="op-section-heading">
-          <h2>Business evidence</h2>
+          <h2>Your business fingerprint</h2>
           <OperatorIcon name="business" />
         </div>
-        <KnowledgeChart model={model} />
+        <GoalFingerprint
+          items={[
+            {
+              label: "Confirmed",
+              value: model.facts,
+              href: base ? `${base}/brief?kind=fact` : undefined,
+            },
+            {
+              label: "Hypotheses",
+              value: model.assumptions,
+              href: base ? `${base}/brief?kind=hypothesis` : undefined,
+            },
+            {
+              label: "Open questions",
+              value: model.unknowns,
+              href: base ? `${base}/brief?kind=unknown` : undefined,
+            },
+          ]}
+        />
       </section>
     </div>
   );

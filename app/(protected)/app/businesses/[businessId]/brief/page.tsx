@@ -1,6 +1,5 @@
-import { BusinessBrief } from "@/components/operator/business/business-brief";
-import { loadBusinessBrief } from "@/lib/operator/business-service";
-import { confirmProductFactAction, reviewProductCandidateAction } from "./actions";
+import { redirect } from "next/navigation";
+import { loadOperatorBusiness } from "@/lib/operator/overview-service";
 
 export const metadata = { title: "Business brief" };
 
@@ -9,17 +8,14 @@ export default async function BusinessBriefPage({
   searchParams,
 }: {
   params: Promise<{ businessId: string }>;
-  searchParams: Promise<{ candidate?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const [{ businessId }, search] = await Promise.all([params, searchParams]);
-  const model = await loadBusinessBrief(businessId);
-  return (
-    <BusinessBrief
-      model={model}
-      base={`/app/businesses/${businessId}`}
-      candidateId={search.candidate}
-      reviewAction={reviewProductCandidateAction}
-      confirmFactAction={confirmProductFactAction}
-    />
-  );
+  const { businessId } = await params;
+  await loadOperatorBusiness(businessId);
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(await searchParams)) {
+    if (typeof value === "string") query.set(key === "section" ? "collection" : key, value);
+  }
+  if (query.get("collection") === "all") query.delete("collection");
+  redirect(`/app/businesses/${businessId}/memory${query.size ? `?${query}` : ""}`);
 }
