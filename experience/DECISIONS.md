@@ -568,3 +568,11 @@ The redesigned Gaps view inherits the current light Research browser and reuses 
 ## 2026-10-11: Keep inner bubbles and remove the surrounding Research frame
 
 The user's latest correction keeps the existing rounded panels, composers and controls, allows the sidebar to retain its light grey colour, and removes only the big frame around the whole page. Use a full-height white workspace with no surrounding border, radius or gutters; preserve inner bubbles and the existing navigation and editing behaviour.
+
+
+## 2026-09-28: Let Research feed the existing planning record
+
+Keep questions, signals, segments, competitors, findings and opportunities in the versioned Strategy cycle. This preserves one evidence trail and the existing tenant, role and review controls. A validated finding may enter Knowledge; sending a Ready opportunity creates a priority candidate, while approval remains a separate decision before Roadmap. Source publication does not apply the pending hosted Strategy migration or grant execution authority. See [Research workspace](../docs/operator-ui/RESEARCH_WORKSPACE.md).
+
+
+Accepted project decisions are append-only. If a decision changes, add a new entry that names the superseded decision and update `STATE.md`.

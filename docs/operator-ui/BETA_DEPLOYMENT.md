@@ -255,3 +255,11 @@ Deployment: `dpl_8ifKfa1F4P1chCfJ4ydaguHdVj3C`, READY, preview target, team nexu
 The resource browser now sits below the incumbent Operator Desk top navigation with its original black logo. The separate icon rail was removed. Work retains the Workspace active item. Desktop and phone browser checks confirm consistent identity, mobile menu behavior, no document overflow at 320/390/1024/wide sizes, and a stable header during resource scrolling. TypeScript, scoped lint, cloud build and both layout detector checks pass. The fresh finishing review returned ship for this scoped correction.
 
 Authenticated hosted reads passed for the resource browser, agent, legacy brief redirect, Work and knowledge management. Each content page contains the shared main navigation and original brand symbol; the duplicate rail is absent. No business data, model/provider activity, permissions, or production aliases changed. Vercel sign-in protection remains enabled. Source was directly uploaded from the working tree; no Git push or merge is claimed.
+
+
+## Research and Strategy beta release, 2026-09-29
+
+- Production beta: https://marketing-second-brain-beta.vercel.app, deployment `dpl_Bvs7qak9sRBYrtvWNCF3Z788pLFB` (READY). Vercel protection remains enabled.
+- Application source: GitHub `main` commit `4d2c3813e4313bfb863f66bcd99a23e596f25b3b`, deployed from a clean worktree to the `nexuswork/marketing-second-brain-beta` project. The build passed compilation and TypeScript. The deployment was verified at its exact URL, then promoted to the beta alias.
+- Live verification: the beta alias resolves to that deployment; `/api/health` returns `status: ok`; `/preview/research` and all five Research tab URLs return HTTP 200. The served Research page carries the expected deployment ID.
+- The health response reports `supabaseConfigured: false`. The Strategy migration was not applied. Sample views are available, while connected saving and authenticated business flows remain unverified until hosted Supabase is configured and the migration is applied.

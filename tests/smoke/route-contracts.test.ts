@@ -27,6 +27,9 @@ describe("Phase 1 route contracts", () => {
     );
     await expect(
       source("app/(protected)/app/businesses/[businessId]/memory/page.tsx"),
+    ).resolves.toContain("<LegacyMemory");
+    await expect(
+      source("app/(protected)/app/businesses/[businessId]/memory/legacy-memory.tsx"),
     ).resolves.toContain("ContextBuilderForm");
     await expect(source("app/onboarding/page.tsx")).resolves.toContain(
       "Create your first workspace",
@@ -52,6 +55,9 @@ describe("Phase 1 route contracts", () => {
     );
     await expect(
       source("app/(protected)/app/businesses/[businessId]/memory/page.tsx"),
+    ).resolves.toContain("<LegacyMemory");
+    await expect(
+      source("app/(protected)/app/businesses/[businessId]/memory/legacy-memory.tsx"),
     ).resolves.toContain("ContextBuilderForm");
   });
 });

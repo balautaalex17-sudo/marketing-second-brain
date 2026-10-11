@@ -54,3 +54,15 @@ This change is local and has not been deployed. The existing project state repor
 Signals, competitor information, source dates and assessments are entered or linked by an operator. No crawler, automatic competitor monitoring, demand time series, causal validation, paid model call or execution launch is added. Missing measurements remain unset. Reviewed Knowledge here is a workspace projection with provenance, not an automatic promotion to global Product Brain facts.
 
 Next acceptance check: in a configured test business, create a question from an assumption, record and validate a finding, send its opportunity for review, approve the candidate, and reload Research, Knowledge and Roadmap as the appropriate roles.
+
+
+## Historical main verification, 2026-09-28
+
+- Production build and TypeScript passed.
+- The isolated main-branch release checkout passed the full local suite (1,107 tests; one opt-in test skipped), repository lint, formatting and documentation checks on 2026-09-28.
+- 46 focused unit/service/regression tests passed across Research, Strategy, Knowledge, Intelligence and workspace navigation.
+- 24 disposable PGlite checks passed against the actual Strategy and execution SQL, including tenancy, roles, revision conflicts, atomic changes and retry behaviour. No hosted database was contacted.
+- All ten existing Strategy browser scenarios are covered: eight passed on the initial run; the two affected investigation/outcome scenarios passed after correction. Routine outcome review preserves unrelated commitments; review escalation is explicit.
+- Additional local browser flows passed: opportunity → candidate → approval → Roadmap → reload; research conclusion → Context; finding stance edit → validation → Knowledge; assumption → question; stable counts, working filters, cross-tab selection and phone findings navigation. No browser errors were observed.
+- All five tabs were captured at desktop size, with additional 1440px desktop and 390px phone captures from the production build. The phone page has no document-level horizontal overflow. Captures remain in the local review folder and are excluded from this source commit.
+- The fresh reviewer's final disposition was **Ship the implemented scope**. The verdict scored the seven previously reported findings resolved; it was a targeted fix review, not an independent rerun of the test suite. General agents performed the Impeccable reviewer and documenter roles because dedicated roles were unavailable.

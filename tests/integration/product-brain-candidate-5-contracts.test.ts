@@ -97,12 +97,16 @@ describe("Product Brain Candidate.5 implementation contracts", () => {
 
   it("renders business-role, status, member, and fact-promotion controls", async () => {
     const page = await source("app/(protected)/app/businesses/[businessId]/memory/page.tsx");
+    const legacy = await source(
+      "app/(protected)/app/businesses/[businessId]/memory/legacy-memory.tsx",
+    );
 
-    expect(page).toContain("canManageKnowledge(businessMembership.role)");
-    expect(page).not.toContain("canManageKnowledge(tenant.role)");
-    expect(page).toContain("Reviewed evidence awaiting fact confirmation");
-    expect(page).toContain("Business members");
-    expect(page).toContain("Website ingestion status");
-    expect(page).toContain("promotionEvidenceId");
+    expect(page).toContain("<LegacyMemory");
+    expect(legacy).toContain("canManageKnowledge(businessMembership.role)");
+    expect(legacy).not.toContain("canManageKnowledge(tenant.role)");
+    expect(legacy).toContain("Reviewed evidence awaiting fact confirmation");
+    expect(legacy).toContain("Business members");
+    expect(legacy).toContain("Website ingestion status");
+    expect(legacy).toContain("promotionEvidenceId");
   });
 });

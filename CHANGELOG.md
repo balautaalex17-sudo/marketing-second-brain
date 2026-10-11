@@ -1026,3 +1026,9 @@ All meaningful changes to the permanent project workspace are recorded here. Dat
 - Remove the rejected full-width toolbar and duplicate Brief heading; put one editable investigation title, real local-save disclosure, history and Launch beside the inset heading, followed by underlined view tabs and All research.
 - Preserve existing state, schema, dependencies, editor, rounded Protocol, Plan and Sources. Scope the responsive styles to the new heading, including the inherited tablet visibility repair and 44px phone actions.
 - Pass production build, full TypeScript, scoped app lint and 17 disposable browser checks at five widths with 11 captures and zero runtime/console errors. Fresh internal review ships; global design and adjacent source files are preserved. Browser-local only, with no hosted execution or deployment claim. [Handoff and evidence](reports/studio-navigation/HANDOFF.md).
+
+
+## 2026-09-29: Deploy Research and Strategy to the beta URL
+
+- Deployed application commit `4d2c381` to the protected Vercel beta project and promoted verified deployment `dpl_Bvs7qak9sRBYrtvWNCF3Z788pLFB` to https://marketing-second-brain-beta.vercel.app.
+- Verified the cloud build, beta health endpoint and all five Research tab URLs. Hosted Supabase remains unconfigured; the Strategy migration and connected saving remain pending. See [Beta deployment](docs/operator-ui/BETA_DEPLOYMENT.md).
