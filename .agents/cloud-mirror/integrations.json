@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "scope": "Mirror the user's current setup, without adding new services or permissions",
+  "account_connectors": [
+    {"name": "GitHub", "plugin_id": "plugin_connector_1p_1a69035c238881919c4190932b2df699", "account_status": "installed", "cloud_status": "verify in task"},
+    {"name": "Supabase", "plugin_id": "plugin_asdk_app_69d3e5ee6a708191baa733f7b8931995", "account_status": "installed", "cloud_status": "verify in task"},
+    {"name": "Vercel", "plugin_id": "plugin_connector_690a90ec05c881918afb6a55dc9bbaa1", "account_status": "installed", "cloud_status": "verify in task"},
+    {"name": "Google Calendar", "plugin_id": "plugin_connector_1p_f8509de903288191b14a160c6c5d20b0", "account_status": "installed", "cloud_status": "verify in task"}
+  ],
+  "custom_mcp_servers": [
+    {"name": "Higgsfield", "transport": "remote HTTPS", "url": "https://mcp.higgsfield.ai/mcp", "desktop_status": "configured", "cloud_status": "requires supported remote MCP registration and existing account authorization"},
+    {"name": "Blender", "transport": "local process", "desktop_status": "configured with blender-mcp", "cloud_status": "desktop Blender session is not in the Cloud VM"},
+    {"name": "Node REPL", "transport": "local process", "desktop_status": "Windows runtime", "cloud_status": "use the platform's Cloud runtime, not the Windows executable"}
+  ],
+  "other_platform_capabilities_observed_locally": [
+    "ChatGPT Space", "Codex Document Control", "Font Pairing", "Pets", "Sites",
+    "Plugin Management", "Code Review", "Web search", "Image generation", "Browser tools"
+  ],
+  "requirements": [
+    "Check actual available Cloud tools. Filesystem skill discovery alone does not prove connector access.",
+    "Reuse existing account connections and permission settings. Do not change global approval settings.",
+    "Do not copy auth.json, OAuth caches, API keys, browser profiles, or desktop configuration secrets.",
+    "A connector may be account-scoped rather than installed in the VM. Verify with the supported tool inventory and a minimal read-only check.",
+    "If a connector is unavailable, identify its exact missing connection or platform limitation. Do not simulate access.",
+    "Adding credentials, expanding sensitive access, broadening VM networking, or creating a private-network bridge needs a concrete approval step."
+  ]
+}
