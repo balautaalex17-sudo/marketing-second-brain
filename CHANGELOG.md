@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-10-11: Verify regular Cloud chat connectors and local readiness
+
+- Record exact snapshot/mirror verification, four successful read-only connector checks, exact Nexus Vercel beta ownership and fresh inert browser checks. Preserve application source and existing design. See docs/CODEX_CLOUD_ACCESS_CHECK.md.
+
 ## 2026-10-11: Remove the outer Research page frame
 
 - Fill the viewport with a white Research workspace and remove only its surrounding border, rounded corners and outer gutters. Keep the smaller panel, composer and control bubbles, and retain the light grey sidebar.

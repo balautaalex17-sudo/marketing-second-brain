@@ -124,7 +124,7 @@ function SignalDetail({
       {signal ? (
         <>
           <header className="mf-detail-heading">
-            <span>Market signal</span>
+            <span className="mf-sr-only">Market signal</span>
             <Button variant="ghost" aria-label="Close finding details" onClick={close}>
               <X size={14} />
             </Button>
@@ -218,7 +218,7 @@ function SignalDetail({
         </>
       ) : (
         <>
-          <span className="mf-detail-label">Market signal</span>
+          <span className="mf-sr-only">Market signal</span>
           <h3>Select a finding to inspect</h3>
           <p>Its evidence, business implication and next investigation appear here.</p>
         </>

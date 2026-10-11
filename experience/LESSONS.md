@@ -393,3 +393,7 @@ Efferd source-bar fills used border-style without clearing the other border widt
 **LOCAL_LESSON:** Moving Saved locally into the new investigation heading left it subject to an older tablet `display: none` rule. A `display: block` override scoped to the new action container restored visibility without changing the older surface. When relocating a control, inspect inherited rules at the target widths as well as its new layout. [Final production checks](../reports/studio-navigation/verification.json) verify tablet visibility and phone disclosure after the repair; [scoped styles](../components/operator/research/studio/workspace-heading.css). This is local layout evidence, without a broader usability claim.
 
 - 2026-10-11: Verify rounded geometry on the visible section container itself. Rounded inner rows and controls do not give the parent an outline; compare all four container corners and border color with the intended sibling panels on desktop and mobile.
+
+## 2026-10-11: Cloud chat connectors and runtime are separate
+
+LOCAL_LESSON: setup-chat tool absence does not establish regular-chat connector absence. In this regular chat, four connector reads succeeded while the runtime had no secrets or outbound identities. Check callable tools and minimal reads in the actual chat; do not replace working connectors with CLI login or infer application credentials. Evidence: [Cloud access check](../docs/CODEX_CLOUD_ACCESS_CHECK.md). Scope: this session, not all environments.

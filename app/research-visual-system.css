@@ -31,6 +31,8 @@
   --research-space-page: 32px;
   --research-detail-width: 360px;
   --research-control-height: 36px;
+  --research-radius-control: 9px;
+  --research-radius-panel: 16px;
 }
 
 /* The embedded content used to inherit Operator from the older research wrapper. */
@@ -114,7 +116,8 @@
 }
 .research-design-scope .cf-range {
   height: var(--research-control-height);
-  font-size: var(--research-type-meta);
+  font-size: var(--research-type-control);
+  border-radius: var(--research-radius-control);
 }
 .research-design-scope .mf-cycle > span {
   font-size: var(--research-type-caption);
@@ -134,7 +137,7 @@
   font-size: var(--research-type-control);
   font-weight: var(--research-weight-label);
   line-height: 1.4;
-  border-radius: 9px;
+  border-radius: var(--research-radius-control);
   box-shadow: none;
 }
 .research-design-scope .mf-actions [data-variant="ghost"] {
@@ -161,7 +164,7 @@
 .research-design-scope :is(.mf-chips, .cf-filters) [data-slot="button"] {
   height: var(--research-control-height);
   padding-inline: 10px;
-  font-size: var(--research-type-meta);
+  font-size: var(--research-type-control);
   font-weight: var(--research-weight-label);
 }
 .research-design-scope .mf-chips {
@@ -179,7 +182,7 @@
 }
 .research-design-scope :is(.mf-search, .cf-search) input[data-slot="input"] {
   height: calc(var(--research-control-height) - 2px);
-  font-size: var(--research-type-meta);
+  font-size: var(--research-type-control);
 }
 .research-design-scope .mf-filter-trigger[data-slot="button"] {
   width: var(--research-control-height);
@@ -200,7 +203,7 @@
   height: 88px;
   margin: 0;
   border-color: var(--research-line);
-  border-radius: 16px;
+  border-radius: var(--research-radius-panel);
   background: #fff;
 }
 .research-design-scope :is(.mf-metrics, .cf-metrics) > div {
@@ -229,7 +232,7 @@
   height: 88px;
   padding: 12px var(--research-space-content);
   border-color: var(--research-line);
-  border-radius: 16px;
+  border-radius: var(--research-radius-panel);
 }
 .research-design-scope .mf-chart h2,
 .research-design-scope .mf-chart-months {
@@ -262,6 +265,9 @@
   line-height: 1.5;
   min-height: 52px;
 }
+.research-design-scope :is(.mf-row, .cf-row, .mf-metrics, .cf-metrics, .cf-kpis) {
+  font-variant-numeric: tabular-nums;
+}
 .research-design-scope .mf-row [role="cell"] {
   padding: 10px;
 }
@@ -282,11 +288,14 @@
 .research-design-scope :is(.mf-badge, .cf-threat) {
   font-size: var(--research-type-caption);
   font-weight: var(--research-weight-label);
+  padding: 2px 8px;
+  border-radius: 5px;
+  line-height: 1.5;
 }
 .research-design-scope :is(.mf-detail, .cf-detail-panel) {
-  padding: 20px;
+  padding: var(--research-space-section);
   border: 1px solid var(--research-line);
-  border-radius: 16px;
+  border-radius: var(--research-radius-panel);
   background: #fff;
 }
 .research-design-scope .mf-detail h3,
@@ -295,6 +304,22 @@
   font-weight: var(--research-weight-heading);
   line-height: 1.4;
   letter-spacing: -0.015em;
+}
+.research-design-scope .mf-detail-heading {
+  position: relative;
+  height: 0;
+}
+.research-design-scope .mf-detail-heading [data-slot="button"] {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--research-radius-control);
+}
+.research-design-scope .mf-detail h3 {
+  margin: 0 0 var(--research-space-related);
+  padding-right: 40px;
 }
 .research-design-scope .mf-detail p,
 .research-design-scope .cf-description,
@@ -317,6 +342,34 @@
 .research-design-scope .cf-profile-header p,
 .research-design-scope :is(.cf-table-footer, .cf-table-footer > span small) {
   font-size: var(--research-type-meta);
+}
+.research-design-scope .mf-detail-meta {
+  gap: var(--research-space-related);
+  margin-bottom: var(--research-space-content);
+  color: var(--research-muted);
+  line-height: 1.5;
+}
+.research-design-scope .mf-detail-meta > span {
+  padding: 0;
+  background: transparent;
+}
+.research-design-scope .mf-detail-meta > span + span::before {
+  margin-left: 0;
+  margin-right: var(--research-space-related);
+}
+.research-design-scope :is(.mf-sample-label, .mf-unassessed) {
+  font-size: var(--research-type-caption);
+  color: var(--research-muted);
+  line-height: 1.5;
+}
+.research-design-scope .mf-row time {
+  color: var(--research-muted);
+}
+.research-design-scope .cf-table-footer [data-slot="button"] {
+  width: 32px;
+  height: 32px;
+  font-size: var(--research-type-meta);
+  border-radius: var(--research-radius-control);
 }
 .research-design-scope :is(.mf-view-evidence, .mf-launch, .mf-opportunity)[data-slot="button"] {
   font-size: var(--research-type-meta);
@@ -350,7 +403,7 @@
 .st-app.studio-active.brief-active .rp-inspector {
   padding: var(--research-space-section);
   border: 1px solid var(--research-line);
-  border-radius: 16px;
+  border-radius: var(--research-radius-panel);
 }
 .st-app.brief-active .rb-document-heading h2,
 .st-app.brief-active .rp-heading h2,
@@ -370,6 +423,9 @@
   font-size: var(--research-type-body);
   font-weight: var(--research-weight-heading);
   margin-top: var(--research-space-section);
+}
+.st-app.brief-active .rb-editor {
+  max-width: 72ch;
 }
 .st-app.brief-active
   :is(.rp-heading p, .rp-label, .rp-helper, .rp-control small, .rb-document-hints) {
@@ -410,6 +466,9 @@
   }
   .research-design-scope .mf-filters {
     grid-template-columns: minmax(0, 1fr) 150px var(--research-control-height);
+  }
+  .research-design-scope :is(.mf-detail, .cf-detail-panel) {
+    padding: var(--research-space-content);
   }
 }
 @media (max-width: 1100px) {
