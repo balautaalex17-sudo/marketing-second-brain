@@ -1,5 +1,15 @@
 # Marketing Second Brain
 
+An AI growth system that learns one company's product, researches where its customers are, runs and measures campaigns, and remembers what actually worked. A small team gets the marketing judgement of a much bigger one.
+
+- **Professional Marketing Core:** 949 traceable knowledge nodes with sources, 412 typed relationships, decision routes, playbooks and anti-playbooks, checked by deterministic validation tests.
+- **Private product brain:** tenant-isolated memory per business on Supabase with Row Level Security.
+- **Closed loop:** experiment ledger, measurement connectors and governance gates before anything spends money.
+
+Stack: TypeScript · Next.js · Supabase · Vitest. Built by [Alex](https://github.com/balautaalex17-sudo).
+
+---
+
 ## Working name
 
 **Marketing Second Brain**
